@@ -66,7 +66,7 @@ def m_sign_init(window: np.ndarray, reference: np.ndarray) -> np.ndarray:
     return estimate.astype(np.complex128)
 
 
-def stci_coarse(windows: np.ndarray, reference: np.ndarray) -> int:
+def stci_coarse(windows: np.ndarray, reference: np.ndarray, *, return_statistic=False):
     """Short-time coherent-integration coarse delay estimate."""
     n_windows, pulse_length = windows.shape[1], windows.shape[0]
     integration_length = max(1, int(np.fix(pulse_length / 50)))
@@ -79,11 +79,12 @@ def stci_coarse(windows: np.ndarray, reference: np.ndarray) -> int:
     else:
         moving = cumulative
     statistic = np.sum(np.abs(moving) ** 2, axis=1).real
-    return int(np.argmax(statistic))
+    delay = int(np.argmax(statistic))
+    return (delay, statistic) if return_statistic else delay
 
 
 def expp_1d(windows: np.ndarray, reference: np.ndarray, modulation: np.ndarray,
-            centre: int, gate_half_width: int, iterations: int = 60):
+            centre: int, gate_half_width: int, iterations: int = 60, *, extreme_point=True):
     """Extreme-point-promoting delay search on a gated probability simplex.
 
     The objective maximizes |v^H u|^2 + gamma ||u||^2 over the simplex.
@@ -102,7 +103,7 @@ def expp_1d(windows: np.ndarray, reference: np.ndarray, modulation: np.ndarray,
         distribution[centre] = 1.0
         return distribution, centre
 
-    penalty = 1e-4 * norm_squared
+    penalty = 1e-4 * norm_squared if extreme_point else 0.0
     lipschitz_scale = 2.0 * norm_squared
     distribution = np.zeros(n_windows)
     distribution[centre] = 1.0
@@ -118,7 +119,8 @@ def expp_1d(windows: np.ndarray, reference: np.ndarray, modulation: np.ndarray,
         momentum_point = next_distribution + (momentum - 1.0) / next_momentum * (
             next_distribution - distribution)
         distribution, momentum = next_distribution, next_momentum
-        penalty = min(penalty * 1.2, 2.0 * norm_squared)
+        if extreme_point:
+            penalty = min(penalty * 1.2, 2.0 * norm_squared)
 
     return distribution, int(np.argmax(distribution))
 
@@ -135,10 +137,13 @@ def _difference_gram_product(values: np.ndarray) -> np.ndarray:
 
 
 def ls_expp_i(window: np.ndarray, reference: np.ndarray, initial: np.ndarray,
-              alpha_tv: float, outer_iterations: int, inner_iterations: int):
+              alpha_tv: float, outer_iterations: int, inner_iterations: int, *,
+              penalty_mode="homotopy"):
     """Homotopy-penalized alternating least-squares / projected modulation solver."""
     if outer_iterations < 1 or inner_iterations < 1:
         raise ValueError("outer_iterations and inner_iterations must be positive")
+    if penalty_mode not in ("homotopy", "none", "fixed_terminal"):
+        raise ValueError("Unknown modulation penalty mode")
     abs_reference_squared = np.abs(reference) ** 2
     reference_conjugate_observation = np.conj(reference) * window
     modulation = initial.copy().astype(np.complex128)
@@ -149,12 +154,14 @@ def ls_expp_i(window: np.ndarray, reference: np.ndarray, initial: np.ndarray,
     bound = np.sqrt(2.0) / 2.0
     rotate = np.exp(1j * np.pi / 4)
     inverse_rotate = np.exp(-1j * np.pi / 4)
+    fixed_penalty = 2.5 * (float(np.abs(gain) ** 2) * base_curvature + 4.0 * alpha_tv + 1e-8) - 1.0
 
     for _ in range(outer_iterations):
         gain_squared = float(np.abs(gain) ** 2)
         curvature = gain_squared * base_curvature + 4.0 * alpha_tv + 1e-8
         for value in homotopy:
-            penalty = value * curvature / 2.0 - 1.0
+            penalty = (value * curvature / 2.0 - 1.0 if penalty_mode == "homotopy"
+                       else fixed_penalty if penalty_mode == "fixed_terminal" else 0.0)
             step = 1.0 / (curvature + abs(penalty) + 1e-8)
             gradient = (gain_squared * abs_reference_squared * modulation
                         - np.conj(gain) * reference_conjugate_observation
