@@ -15,7 +15,8 @@
 \draw[arr] (in)--(stci);
 \draw[arr] (stci)--(expp); \draw[arr] (expp)--(top);
 \draw[arr] (top)--(ls); \draw[arr] (ls)--(mathout);
-\draw[arr,teal!70!black] (mathout.north)--++(0,.65)-|node[pos=.5,above]{three outer search iterations}(expp.north);
+\draw[arr,teal!70!black] (mathout.north)--++(0,.65)-|(expp.north);
+\node[fill=white,inner sep=1pt,text=teal!70!black] at (8,.65) {three outer search iterations};
 \node[learn] (iq) at (12.8,-2.1) {Shared dechirped\\I/Q context};
 \node[learn] (cnn) at (9.6,-2.1) {Residual CNN\\$\widehat{\Delta k}\in[-8,8]$};
 \node[learn] (correct) at (6.4,-2.1) {Clip corrected delay\\$\widehat k_{\rm CNN}$};
