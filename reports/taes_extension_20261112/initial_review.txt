@@ -1,0 +1,16 @@
+Initial compilation of 6783c58: 13 pages, no fatal TeX errors.
+Algorithm 1 and 2 render, but Algorithm 1 described the EXPP update twice and
+could be read as applying two steps. Replace those lines by a single update
+referencing the displayed accelerated projected equation.
+Proposition 1 / proof have the correct fixed-gain strict-concavity argument.
+Two displayed equations exceed the column width by about 34 pt. The final balance
+call in the second column overflows by 111 pt. The framework is too tall and has
+crossing arrows/overlapping labels; the single-plot final page wastes space.
+Original section references (II, III, IV) no longer match the expanded section
+structure. Replace hand-written section numbers by labels/references.
+The stabilized gain update uses epsilon>0; the exact profiled unregularized
+least-squares identity holds with epsilon=0 (and a nonzero reference vector).
+State this explicitly in both languages rather than altering the numerical
+solver. The QPSK-promoting arrow pointed outside the diamond; route it toward
+a feasible vertex. These are exposition/graphics corrections, not method changes.
+Official IEEEtaes.cls and IEEEtaes.bst must remain byte-for-byte unchanged.

@@ -1,4 +1,4 @@
-\section{Physics-Guided Mathematical Solver}
+\section{Physics-Guided Mathematical Solver}\label{sec:solver}
 The joint problem in~\eqref{eq:joint_discrete_problem} contains a global integer delay and a high-dimensional discrete modulation sequence. The proposed solver addresses these variables through a coarse-to-fine procedure. It first constructs all length-$M$ windows, then obtains a coarse delay estimate using short-time coherent integration (STCI). A one-dimensional extreme-point-promoting (EXPP) search refines the delay hypothesis on a probability simplex. Instead of committing to the resulting peak, the method retains a local set of candidate windows, screens them using a low-cost correlation score, and applies the relaxed modulation solver to the top candidates. The candidate with the largest post-refinement correlation score is selected. The stages are detailed below.
 
 \subsection{Sliding-Window Representation}
@@ -19,14 +19,16 @@ z_k[i]=y_k[i]x^*[i].
 \end{equation}
 The known LFM phase is removed, leaving the RIS phase sequence, complex gain, and noise when the window is correctly aligned. A short moving coherent integration of length $W$ is then computed:
 \begin{equation}
+\begin{aligned}
 J_{\mathrm{STCI}}[k]
-=
+&=
 \sum_{i=0}^{M-W}
 \left|
 \sum_{r=0}^{W-1}z_k[i+r]
 \right|^2,
-\qquad
-k_{\mathrm{init}}=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
+\\
+k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
+\end{aligned}
 \label{eq:stci_statistic}
 \end{equation}
 The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$.
@@ -61,15 +63,11 @@ The continuation parameter is initialized as
 $\gamma_0=10^{-4}\|\bm v_{\mathcal G}\|_2^2$, where $\bm v_{\mathcal G}$ is the gated correlation vector. At each iteration it is multiplied by $1.2$ and capped at $2\|\bm v_{\mathcal G}\|_2^2$. A projected accelerated-gradient update is applied:
 \begin{equation}
 \begin{aligned}
-\bm u^{(r+1)}
-&=\operatorname{Proj}_{\Delta_L}
-\left(\bm q^{(r)}
-+\eta_r\left[
-2\operatorname{Re}\!\left(
-\bm v_{\mathcal G}(\bm v_{\mathcal G}^H\bm q^{(r)})
-\right)
-+2\gamma_r\bm q^{(r)}
-\right]\right),
+\bm a^{(r)}={}&2\operatorname{Re}\!\left(
+\bm v_{\mathcal G}(\bm v_{\mathcal G}^H\bm q^{(r)})\right)
++2\gamma_r\bm q^{(r)},\\
+\bm u^{(r+1)}={}&\operatorname{Proj}_{\Delta_L}
+\left(\bm q^{(r)}+\eta_r\bm a^{(r)}\right).
 \end{aligned}
 \label{eq:delay_expp_update}
 \end{equation}
@@ -208,14 +206,14 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
 \State $\bm m\gets$ fourth-power phase-compensated initialization from $\bm y_k$
 \For{$a=1,\ldots,A$}
     \State $\bm v\gets\bm Y^H(\bm x\odot\bm m)$; gate $\bm v$ around $k$
-    \State Initialize $\bm u$ as the one-hot vector at $k$
+    \State Initialize $\bm u=\bm q=\bm e_k$, $t=1$, and $\gamma=10^{-4}\|\bm v\|^2$
     \For{$r=1,\ldots,I_E$}
-        \State Update $\gamma_r$ using the prescribed increasing schedule
-        \State Perform accelerated projected ascent of~\eqref{eq:delay_expp}
-        \State $\bm u\gets\operatorname{Proj}_{\Delta_L}(\bm u+\text{EXPP ascent step})$
+        \State Apply the single projected step~\eqref{eq:delay_expp_update}
+        \State Update accelerated point $\bm q$ and momentum $t$
+        \State $\gamma\gets\min(1.2\gamma,2\|\bm v\|^2)$
     \EndFor
     \State $k_{\mathrm{raw}}\gets\arg\max_\ell u_\ell$
-    \State Form $\mathcal K_{\mathrm{loc}}=\{\ell:|\ell-k_{\mathrm{raw}}|\leq H\}$
+    \State Form $\mathcal K_{\mathrm{loc}}=\{\ell\in\mathcal K:|\ell-k_{\mathrm{raw}}|\leq H\}$
     \State Retain the $K$ candidates with largest $S_{\mathrm{fast}}(\ell)$
     \State $S_{\max}\gets-\infty$
     \ForAll{$k_c$ in the retained candidate set}

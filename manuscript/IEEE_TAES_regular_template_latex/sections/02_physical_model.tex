@@ -1,4 +1,4 @@
-\section{Physical Signal and Observation Model}
+\section{Physical Signal and Observation Model}\label{sec:physical}
 \subsection{LFM Reference and RIS Phase Modulation}
 Consider a complex-baseband linear-frequency-modulated (LFM) pulse with duration $T_p$ and bandwidth $B$. Let $T_s=1/f_s$ be the sampling interval and $M=\lfloor T_p/T_s\rfloor$ the number of samples in the pulse. Ignoring the rectangular pulse support for the moment, the sampled reference waveform is
 \begin{equation}
@@ -66,7 +66,7 @@ g\bm X\bm m
 \frac{g}{q}\bm X(q\bm m).
 \label{eq:global_phase_ambiguity}
 \end{equation}
-Thus, the recovered sequence is identifiable only up to a common four-state rotation. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~III maximizes symbol agreement over all four possible global rotations.
+Thus, the recovered sequence is identifiable only up to a common four-state rotation. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~\ref{sec:experiments} maximizes symbol agreement over all four possible global rotations.
 
 \subsection{Likelihood and a Profiled Delay Criterion}
 Under the Gaussian noise model, the negative log-likelihood, up to an additive constant and a positive scale, is
@@ -85,16 +85,16 @@ For fixed $k$ and $\bm m$, the least-squares estimate of the complex gain is
 {\bm m^H\bm X^H\bm X\bm m+\epsilon},
 \label{eq:profile_gain}
 \end{equation}
-where $\epsilon>0$ is a small numerical stabilizer. Substituting this estimate into the data-fit term yields
+where $\epsilon>0$ is a small numerical stabilizer. For the analytical profile, set $\epsilon=0$ and assume $\bm X\bm m\ne\bm0$. Eliminating the exact least-squares gain gives
 \begin{equation}
 \min_g
 \left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
 =
 \|\bm y\|_2^2-
 \frac{|\bm m^H\bm X^H\bm y_k|^2}
-{\bm m^H\bm X^H\bm X\bm m+\epsilon}.
+{\bm m^H\bm X^H\bm X\bm m}.
 \label{eq:profile_likelihood}
 \end{equation}
-For a discrete two-bit sequence, $|m[i]|=1$, and for the unit-modulus LFM reference, $|x[i]|=1$. Hence the denominator in~\eqref{eq:profile_likelihood} is approximately $M$, independent of the particular discrete sequence. In this discrete case, maximizing the normalized correlation energy is equivalent to minimizing the profiled data-fit term.
+The finite-$\epsilon$ gain update is a numerical approximation to this identity. For a discrete two-bit sequence, $|m[i]|=1$, and for the unit-modulus LFM reference, $|x[i]|=1$. Hence the denominator in~\eqref{eq:profile_likelihood} is exactly $M$, independent of the particular discrete sequence. In this discrete case, maximizing the normalized correlation energy is equivalent to minimizing the profiled data-fit term.
 
-This observation motivates correlation-based candidate screening. However, the practical solver also evaluates continuous relaxed modulation vectors, whose norms need not be constant. Its final candidate ranking uses the unnormalized correlation score defined in Section~II-C. That score is a computationally inexpensive heuristic and is not asserted to be exactly equivalent to the profiled likelihood for arbitrary relaxed vectors.
+This observation motivates correlation-based candidate screening. However, the practical solver also evaluates continuous relaxed modulation vectors, whose norms need not be constant. Its final candidate ranking uses the unnormalized correlation score defined in Section~\ref{sec:solver}. That score is a computationally inexpensive heuristic and is not asserted to be exactly equivalent to the profiled likelihood for arbitrary relaxed vectors.

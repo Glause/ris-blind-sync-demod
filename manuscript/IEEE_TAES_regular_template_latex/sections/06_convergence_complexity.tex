@@ -1,4 +1,4 @@
-\section{Convergence and Computational Complexity}
+\section{Convergence and Computational Complexity}\label{sec:analysis}
 \subsection{Properties of the Delay-Simplex EXPP Objective}
 The delay objective in~\eqref{eq:delay_expp} is strictly convex on $\Delta_L$ for $\gamma>0$. Its global maximizer is therefore an extreme point of the simplex, as established by the same convex-combination argument used in Section~II-B. This explains why the continuous delay weights can represent a discrete delay hypothesis at a global maximizer. However, maximizing a convex function over a simplex is nonconcave; the projected accelerated-gradient iterations are not guaranteed to find that global maximizer. The theoretical statement concerns the geometry of the global optimum, not the convergence of the implemented heuristic.
 

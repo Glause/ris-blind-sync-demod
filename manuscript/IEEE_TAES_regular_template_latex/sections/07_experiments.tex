@@ -1,10 +1,10 @@
-\section{Experimental Results}
+\section{Experimental Results}\label{sec:experiments}
 \subsection{Simulation Model and Reproducibility Protocol}
 The experiments use the single-pulse observation model in~\eqref{eq:full_observation}. The LFM pulse duration is $T_p=8~\mu$s, bandwidth is $B=10$ MHz, sampling rate is $f_s=40$ MHz, pulse length is $M=320$, and received-record length is $N=3200$. The target range is sampled uniformly from $[5,6)$ km and mapped to an integer delay. The nominal $1$-MHz RIS modulation setting produces 16 constant-phase blocks of 20 samples each, with each phase independently selected from $\mathcal Q$. The additive noise is circular complex Gaussian with unit variance, and the complex gain magnitude is set to $10^{\mathrm{SNR}/20}$. Intra-pulse Doppler is zero.
 
 The tested SNR values are $-4,-2,0,2,4,$ and $6$ dB. Each SNR uses 200 test records, with seeds 9999--10198. The same seed identifies the same underlying delay and phase sequence across SNR levels, while the two compared methods process exactly the same received array at each SNR. Training uses a disjoint seed range, 20000--22399. No test record is excluded, and neither the checkpoint nor the test seeds are selected using test performance.
 
-The mathematical solver uses $\alpha=6$, three outer search iterations, 60 EXPP iterations per outer iteration, a delay gate half-width of $M/2$, local candidate half-width $H=8$, and $K=8$ retained candidates. Each candidate is refined using two modulation outer passes and 60 inner projected updates per pass. The CNN uses the record-level training split described in Section~II-E.
+The mathematical solver uses $\alpha=6$, three outer search iterations, 60 EXPP iterations per outer iteration, a delay gate half-width of $M/2$, local candidate half-width $H=8$, and $K=8$ retained candidates. Each candidate is refined using two modulation outer passes and 60 inner projected updates per pass. The CNN uses the record-level training split described in Section~\ref{sec:cnn}.
 
 \subsection{Evaluation Metrics}
 The delay error for record $i$ is

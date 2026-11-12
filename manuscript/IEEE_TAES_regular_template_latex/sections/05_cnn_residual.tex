@@ -1,4 +1,4 @@
-\section{CNN-Based Residual Delay Correction}
+\section{CNN-Based Residual Delay Correction}\label{sec:cnn}
 The mathematical solver explicitly exploits the known LFM waveform and the two-bit phase alphabet. Its remaining errors at low SNR are dominated by incorrect delay selection rather than by the modulation estimator on an exactly aligned window. We therefore introduce a lightweight CNN to predict a bounded residual delay correction. The CNN is applied after the mathematical solver and does not replace the model-based phase estimator.
 
 \subsection{Residual Classification Formulation}
