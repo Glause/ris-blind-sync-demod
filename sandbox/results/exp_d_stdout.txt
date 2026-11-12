@@ -1,0 +1,42 @@
+== Experiment D: composition (A2_FINAL math + retrained mixture CNN) ==
+A2_KW = {'alpha_tv': 6.0, 'am_iter': 3, 'expp_inner': 60, 'gate_ratio': 0.5, 'search_half': 8, 'ls_outer': 2, 'ls_inner': 60, 'top_k': 8, 'n_starts': 1}
+[D-mixture-A2] generating 2400 records, mode=mixture, workers=14...
+[D-mixture-A2] done in 167.1s -> X=(4800, 2, 321), y=(4800,), class_hist=[93, 39, 56, 61, 103, 181, 271, 487, 2182, 496, 298, 170, 115, 67, 43, 33, 105]
+[cache] saved D:\0gzh\RL_cbm_extract\sandbox\results\exp_d_mixture_a2_cache.npz
+mixture data X=(4800, 2, 321) class_hist=[93, 39, 56, 61, 103, 181, 271, 487, 2182, 496, 298, 170, 115, 67, 43, 33, 105]
+[D-mixture-A2-noweight] ep01 loss=2.0321 val_acc=0.436 val_MAE=1.568
+[D-mixture-A2-noweight] ep02 loss=1.5803 val_acc=0.578 val_MAE=1.492
+[D-mixture-A2-noweight] ep03 loss=1.0459 val_acc=0.731 val_MAE=1.214
+[D-mixture-A2-noweight] ep04 loss=0.7357 val_acc=0.803 val_MAE=0.979
+[D-mixture-A2-noweight] ep05 loss=0.5414 val_acc=0.849 val_MAE=0.633
+[D-mixture-A2-noweight] ep06 loss=0.3947 val_acc=0.885 val_MAE=0.471
+[D-mixture-A2-noweight] ep07 loss=0.2875 val_acc=0.890 val_MAE=0.426
+[D-mixture-A2-noweight] ep08 loss=0.2271 val_acc=0.921 val_MAE=0.299
+[D-mixture-A2-noweight] ep09 loss=0.1718 val_acc=0.922 val_MAE=0.263
+[D-mixture-A2-noweight] ep10 loss=0.1333 val_acc=0.929 val_MAE=0.299
+[D-mixture-A2-noweight] ep11 loss=0.1157 val_acc=0.921 val_MAE=0.319
+[D-mixture-A2-noweight] ep12 loss=0.0952 val_acc=0.926 val_MAE=0.272
+[D-mixture-A2-noweight] ep13 loss=0.0868 val_acc=0.935 val_MAE=0.246
+[D-mixture-A2-noweight] ep14 loss=0.0740 val_acc=0.933 val_MAE=0.251
+[D-mixture-A2-noweight] ep15 loss=0.0779 val_acc=0.938 val_MAE=0.181
+[D-A2+CNN] e2e wall=110.7s
+     -4.0dB  math: MAE=3.93 hit= 16.5% m=47.32%   cnn: MAE=1.95 hit= 56.0% m=66.13%   ¦¤m=+18.80
+     -2.0dB  math: MAE=2.45 hit= 38.5% m=62.46%   cnn: MAE=0.82 hit= 78.0% m=81.08%   ¦¤m=+18.62
+      0.0dB  math: MAE=0.62 hit= 86.5% m=88.40%   cnn: MAE=0.15 hit= 94.0% m=93.38%   ¦¤m=+4.98
+      2.0dB  math: MAE=0.14 hit= 98.5% m=97.02%   cnn: MAE=0.06 hit= 99.0% m=97.38%   ¦¤m=+0.36
+      4.0dB  math: MAE=0.06 hit= 99.0% m=98.38%   cnn: MAE=0.03 hit= 99.5% m=98.72%   ¦¤m=+0.34
+      6.0dB  math: MAE=0.03 hit= 99.5% m=99.35%   cnn: MAE=0.00 hit=100.0% m=99.67%   ¦¤m=+0.32
+
+=== D vs B2: end-to-end cnn m_acc (200 seeds x 6 SNR) ===
+  SNR |  A2 math  A2+CNN_D     dD | BASEmath  BASE+V3    dV3
+ -4.0 |    47.32     66.13 +18.80 |    47.47    66.23 +18.76
+ -2.0 |    62.46     81.08 +18.62 |    57.96    83.14 +25.17
+  0.0 |    88.40     93.38  +4.98 |    86.05    92.95  +6.90
+  2.0 |    97.02     97.38  +0.36 |    97.05    97.69  +0.64
+  4.0 |    98.38     98.72  +0.34 |    98.49    98.97  +0.48
+  6.0 |    99.35     99.67  +0.32 |    99.37    99.69  +0.32
+
+A2+CNN_D   pooled(-4..6)= 89.39  low(-4,-2,0)= 80.19  -4dB= 66.13 hit= 56.0
+BASE+V3    pooled(-4..6)= 89.78  low(-4,-2,0)= 80.77  -4dB= 66.23 hit= 59.0
+
+Done in 301.9s -> results/exp_d_compose.json

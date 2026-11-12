@@ -1,0 +1,96 @@
+== Experiment B2: validate mixture CNN on large held-out set ==
+[B2-mixture] generating 2400 records, mode=mixture, workers=14...
+[B2-mixture] done in 159.2s -> X=(4800, 2, 321), y=(4800,), class_hist=[118, 38, 54, 61, 111, 182, 280, 491, 2067, 519, 297, 176, 127, 69, 51, 30, 129]
+[cache] saved D:\0gzh\RL_cbm_extract\sandbox\results\exp_b2_mixture_cache.npz
+
+mixture data: X=(4800, 2, 321) class_hist=[118, 38, 54, 61, 111, 182, 280, 491, 2067, 519, 297, 176, 127, 69, 51, 30, 129]
+
+=== V3: mixture, NO class weights ===
+[V3-mixture-noweight] ep01 loss=2.0645 val_acc=0.400 val_MAE=1.751
+[V3-mixture-noweight] ep02 loss=1.6001 val_acc=0.561 val_MAE=1.685
+[V3-mixture-noweight] ep03 loss=1.0882 val_acc=0.703 val_MAE=1.390
+[V3-mixture-noweight] ep04 loss=0.7531 val_acc=0.787 val_MAE=1.435
+[V3-mixture-noweight] ep05 loss=0.5266 val_acc=0.840 val_MAE=1.196
+[V3-mixture-noweight] ep06 loss=0.4005 val_acc=0.869 val_MAE=0.694
+[V3-mixture-noweight] ep07 loss=0.2956 val_acc=0.887 val_MAE=0.592
+[V3-mixture-noweight] ep08 loss=0.2370 val_acc=0.910 val_MAE=0.403
+[V3-mixture-noweight] ep09 loss=0.1775 val_acc=0.911 val_MAE=0.396
+[V3-mixture-noweight] ep10 loss=0.1303 val_acc=0.910 val_MAE=0.351
+[V3-mixture-noweight] ep11 loss=0.1092 val_acc=0.911 val_MAE=0.417
+[V3-mixture-noweight] ep12 loss=0.0979 val_acc=0.907 val_MAE=0.411
+[V3-mixture-noweight] ep13 loss=0.0984 val_acc=0.900 val_MAE=0.443
+[V3-mixture-noweight] ep14 loss=0.0782 val_acc=0.932 val_MAE=0.260
+[V3-mixture-noweight] ep15 loss=0.0839 val_acc=0.901 val_MAE=0.414
+
+### large eval: reference_cnn1d_v1 ###
+[reference_cnn1d_v1] e2e wall=111.0s
+     -4.0dB  math: MAE=4.33 hit= 16.5% m=47.47%   cnn: MAE=3.08 hit= 48.5% m=60.15%   ¦¤m=+12.67
+     -2.0dB  math: MAE=2.82 hit= 31.0% m=57.96%   cnn: MAE=1.71 hit= 73.0% m=76.78%   ¦¤m=+18.82
+      0.0dB  math: MAE=0.84 hit= 82.0% m=86.05%   cnn: MAE=0.59 hit= 92.0% m=91.32%   ¦¤m=+5.27
+      2.0dB  math: MAE=0.10 hit= 98.5% m=97.05%   cnn: MAE=0.05 hit= 99.5% m=97.67%   ¦¤m=+0.61
+      4.0dB  math: MAE=0.05 hit= 99.0% m=98.49%   cnn: MAE=0.01 hit= 99.5% m=98.97%   ¦¤m=+0.48
+      6.0dB  math: MAE=0.03 hit= 99.5% m=99.37%   cnn: MAE=0.00 hit=100.0% m=99.69%   ¦¤m=+0.32
+     SNR |  math m%   cnn m%     ¦¤m | math hit  cnn hit | math MAE  cnn MAE
+    -4.0 |    47.47    60.15 +12.67 |     16.5     48.5 |     4.33     3.08
+    -2.0 |    57.96    76.78 +18.82 |     31.0     73.0 |     2.82     1.71
+     0.0 |    86.05    91.32  +5.27 |     82.0     92.0 |     0.84     0.59
+     2.0 |    97.05    97.67  +0.61 |     98.5     99.5 |     0.10     0.05
+     4.0 |    98.49    98.97  +0.48 |     99.0     99.5 |     0.05     0.01
+     6.0 |    99.37    99.69  +0.32 |     99.5    100.0 |     0.03     0.00
+
+### large eval: V1_matched_weight ###
+[V1_matched_weight] e2e wall=116.0s
+     -4.0dB  math: MAE=4.33 hit= 16.5% m=47.47%   cnn: MAE=2.48 hit= 26.5% m=56.70%   ¦¤m=+9.23
+     -2.0dB  math: MAE=2.82 hit= 31.0% m=57.96%   cnn: MAE=1.37 hit= 53.0% m=70.44%   ¦¤m=+12.47
+      0.0dB  math: MAE=0.84 hit= 82.0% m=86.05%   cnn: MAE=0.50 hit= 85.5% m=89.73%   ¦¤m=+3.67
+      2.0dB  math: MAE=0.10 hit= 98.5% m=97.05%   cnn: MAE=0.05 hit= 97.5% m=97.18%   ¦¤m=+0.12
+      4.0dB  math: MAE=0.05 hit= 99.0% m=98.49%   cnn: MAE=0.01 hit= 99.0% m=98.72%   ¦¤m=+0.23
+      6.0dB  math: MAE=0.03 hit= 99.5% m=99.37%   cnn: MAE=0.01 hit= 99.5% m=99.41%   ¦¤m=+0.04
+     SNR |  math m%   cnn m%     ¦¤m | math hit  cnn hit | math MAE  cnn MAE
+    -4.0 |    47.47    56.70  +9.23 |     16.5     26.5 |     4.33     2.48
+    -2.0 |    57.96    70.44 +12.47 |     31.0     53.0 |     2.82     1.37
+     0.0 |    86.05    89.73  +3.67 |     82.0     85.5 |     0.84     0.50
+     2.0 |    97.05    97.18  +0.12 |     98.5     97.5 |     0.10     0.05
+     4.0 |    98.49    98.72  +0.23 |     99.0     99.0 |     0.05     0.01
+     6.0 |    99.37    99.41  +0.04 |     99.5     99.5 |     0.03     0.01
+
+### large eval: V2_mixture_weight ###
+[V2_mixture_weight] e2e wall=115.3s
+     -4.0dB  math: MAE=4.33 hit= 16.5% m=47.47%   cnn: MAE=1.57 hit= 57.0% m=66.34%   ¦¤m=+18.87
+     -2.0dB  math: MAE=2.82 hit= 31.0% m=57.96%   cnn: MAE=0.57 hit= 77.5% m=81.88%   ¦¤m=+23.92
+      0.0dB  math: MAE=0.84 hit= 82.0% m=86.05%   cnn: MAE=0.14 hit= 93.0% m=93.29%   ¦¤m=+7.23
+      2.0dB  math: MAE=0.10 hit= 98.5% m=97.05%   cnn: MAE=0.03 hit= 99.5% m=97.69%   ¦¤m=+0.64
+      4.0dB  math: MAE=0.05 hit= 99.0% m=98.49%   cnn: MAE=0.01 hit= 99.5% m=98.97%   ¦¤m=+0.48
+      6.0dB  math: MAE=0.03 hit= 99.5% m=99.37%   cnn: MAE=0.00 hit=100.0% m=99.69%   ¦¤m=+0.32
+     SNR |  math m%   cnn m%     ¦¤m | math hit  cnn hit | math MAE  cnn MAE
+    -4.0 |    47.47    66.34 +18.87 |     16.5     57.0 |     4.33     1.57
+    -2.0 |    57.96    81.88 +23.92 |     31.0     77.5 |     2.82     0.57
+     0.0 |    86.05    93.29  +7.23 |     82.0     93.0 |     0.84     0.14
+     2.0 |    97.05    97.69  +0.64 |     98.5     99.5 |     0.10     0.03
+     4.0 |    98.49    98.97  +0.48 |     99.0     99.5 |     0.05     0.01
+     6.0 |    99.37    99.69  +0.32 |     99.5    100.0 |     0.03     0.00
+
+### large eval: V3_mixture_noweight ###
+[V3_mixture_noweight] e2e wall=114.6s
+     -4.0dB  math: MAE=4.33 hit= 16.5% m=47.47%   cnn: MAE=1.70 hit= 59.0% m=66.23%   ¦¤m=+18.76
+     -2.0dB  math: MAE=2.82 hit= 31.0% m=57.96%   cnn: MAE=0.55 hit= 82.0% m=83.14%   ¦¤m=+25.17
+      0.0dB  math: MAE=0.84 hit= 82.0% m=86.05%   cnn: MAE=0.15 hit= 93.0% m=92.95%   ¦¤m=+6.90
+      2.0dB  math: MAE=0.10 hit= 98.5% m=97.05%   cnn: MAE=0.03 hit= 99.5% m=97.69%   ¦¤m=+0.64
+      4.0dB  math: MAE=0.05 hit= 99.0% m=98.49%   cnn: MAE=0.01 hit= 99.5% m=98.97%   ¦¤m=+0.48
+      6.0dB  math: MAE=0.03 hit= 99.5% m=99.37%   cnn: MAE=0.00 hit=100.0% m=99.69%   ¦¤m=+0.32
+     SNR |  math m%   cnn m%     ¦¤m | math hit  cnn hit | math MAE  cnn MAE
+    -4.0 |    47.47    66.23 +18.76 |     16.5     59.0 |     4.33     1.70
+    -2.0 |    57.96    83.14 +25.17 |     31.0     82.0 |     2.82     0.55
+     0.0 |    86.05    92.95  +6.90 |     82.0     93.0 |     0.84     0.15
+     2.0 |    97.05    97.69  +0.64 |     98.5     99.5 |     0.10     0.03
+     4.0 |    98.49    98.97  +0.48 |     99.0     99.5 |     0.05     0.01
+     6.0 |    99.37    99.69  +0.32 |     99.5    100.0 |     0.03     0.00
+
+=== B2 SUMMARY (mean cnn m_acc over -4..6 dB, 200 seeds each) ===
+   math-only                pooled= 81.07 low(-4,-2,0)= 63.83 -4dB m= 47.47 hit= 16.5
+   V3_mixture_noweight      pooled= 89.78 low(-4,-2,0)= 80.77 -4dB m= 66.23 hit= 59.0
+   V2_mixture_weight        pooled= 89.64 low(-4,-2,0)= 80.50 -4dB m= 66.34 hit= 57.0
+   reference_cnn1d_v1       pooled= 87.43 low(-4,-2,0)= 76.08 -4dB m= 60.15 hit= 48.5
+   V1_matched_weight        pooled= 85.36 low(-4,-2,0)= 72.29 -4dB m= 56.70 hit= 26.5
+
+Done in 639.4s -> results/exp_b2_validate.json

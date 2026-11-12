@@ -1,0 +1,9 @@
+# Python bytecode caches (regenerable, not source)
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS junk
+Thumbs.db
+.DS_Store

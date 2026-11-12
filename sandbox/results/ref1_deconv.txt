@@ -1,0 +1,2330 @@
+
+
+[[PAGE 1/13]]
+1
+An Optimization-based Deconvolution Approach for
+Recovering Time-varying Phase Modulation Signal
+of Metasurface
+Hong Xu, Member, IEEE, Yunhao Zhang, Qin Pan, Yinghui Quan, Senior Member, IEEE,
+Abstract—Metasurfaces can alter radar echo characteristics
+by dynamically modulating the phase of incident electromagnetic
+waves, thereby degrading radar signal processing performance.
+Recovering the time-varying phase modulation signal of meta-
+surfaces from radar echoes is crucial for understanding mod-
+ulation patterns or suppressing modulation effects. To address
+this problem, we introduce an optimization-based deconvolution
+approach in this paper. Firstly, an optimization model for recov-
+ering phase-modulated signals from metasurfaces is established
+by combining the least squares deconvolution principle, total
+variation of the modulating signal, and imaginary part constraint.
+Furthermore, a composite optimization approach (COA) to solve
+the deconvolution optimization problem is developed, in which the
+alternating minimization (AM) and alternating direction method
+of multipliers (ADMM) frameworks are integrated to optimize
+the attenuation factor and the modulation phase sequence. In
+addition, the convergence and computational complexity analysis
+of the proposed COA is conducted. Finally, the effectiveness of the
+proposed method is validated through simulation and measured
+experiments.
+Index Terms—Deconvolution, time-varying phase modulation,
+alternating minimization, alternating direction method of multi-
+pliers, metasurface.
+I. INTRODUCTION
+M
+ETASURFACES, by applying time-varying phase mod-
+ulation to incident electromagnetic waves, degrade
+radar signal processing performance and provide new degrees
+of freedom for electronic countermeasures (ECM) [1], [2]. It
+is foreseeable that with the proliferation of targets equipped
+with metasurfaces, radar electronic counter-countermeasures
+will face new challenges. Recovering the time-varying phase
+modulation signal of metasurfaces from radar echoes is crucial
+for understanding modulation patterns or suppressing modu-
+lation effects, thus deserving in-depth investigation. This also
+constitutes the main focus of our study.
+This work has been partially supported by the National Natural Science
+Foundation of China(62301408, 62331019), the China Postdoctoral Science
+Foundation(2022M722503), the Fundamental Research Funds for the Central
+Universities(20103237691). (Corresponding author:Hong Xu, Yinghui Quan.)
+Hong Xu and Yunhao Zhang are with the Hangzhou Research Institute
+of Xidian University, Hangzhou 311231, China; are with the Xi’an Key
+Laboratory of Advanced Remote Sensing, School of Electronic Engineering,
+Xidian University, Xi’an 710071, P. R. China(e-mail: xuhong@xidian.edu.cn)
+Qin Pan and Yinghui Quan are with the Department of remote sensing
+science and technology, School of Electronic Engineering, Xidian University;
+are with the Xi’an Key Laboratory of Advanced Remote Sensing, School
+of Electronic Engineering, Xidian University; are with the Key Laboratory
+of Collaborative Intelligence Systems, Ministry of Education, School of
+Electronic Engineering, Xidian University, Xi’an 710071, P. R. China (e-mail:
+qinp@stu.xidian.edu.cn; yhquan@mail.xidian.edu.cn).
+A. Related Works
+A metasurface is an artificially designed surface capable
+of rapidly and dynamically controlling electromagnetic wave
+properties such as phase, frequency, and polarization [3], [4],
+[5]. It offers advantages including low power consumption,
+reconfigurability, and multifunctionality. In contrast to tra-
+ditional methods of radar cross-section (RCS) reduction or
+radar jamming, metasurfaces alter radar echo characteristics
+by modifying unit properties to achieve temporal phase mod-
+ulation, thereby impacting radar detection performance [6].
+This approach has garnered widespread attention in recent
+years. Typical metasurfaces include the time-domain modu-
+lated metasurface (TMM) [7], [8], [9] and phase switching
+screen (PSS) [10], [11].
+Similar to the concept of spread spectrum communication,
+Tennant proposed the use of PSS to broaden the spectrum
+of incident radar signals [12], [13]. This is achieved by
+introducing a phase difference of π to reduce the power density
+of radar echoes, thereby decreasing the RCS of the target. A
+wideband adjustable metasurface integrated with PIN diodes
+is introduced in [14]. By pseudo-randomly modulating the
+metasurface phase in the time domain, it spreads the incoming
+narrowband signal into a spectrum resembling white noise. In
+[15], a TMM-based invisibility cloaking method is introduced
+by dynamically adjusting the reflected phase of incident radar
+signals effectively shifting the Doppler frequency of moving
+targets to near zero. This makes it challenging for the radar
+to distinguish between the target and clutter, thereby compro-
+mising radar detection of moving targets.
+In the domain of radar jamming applications, leveraging
+the dynamic and reconfigurable control of electromagnetic
+waves by TMM, it has been applied to target range deception,
+angle deception, image spoofing, and trajectory deception.
+By taking advantage of the range-Doppler coupling effect of
+linear frequency modulated (LFM) signal, different TMM-
+based radar spoofing methods are proposed in [16], [2], [17],
+[18] by shifting the frequency of the incident LFM signal in
+the time or Doppler domain to generate false range or velocity
+targets. A direction of arrival (DOA) deception method for
+radar with time-dependent targets controlled by the TMM
+is proposed in [19] by modulating the backscattered echoes
+phase. In addition, due to its dynamic RCS control capabilities,
+TMM-based deception methods have also been extended to
+radar image feature deception [20], [21], [22], [23], [24].
+Based on the aforementioned works, it is clear that the
+
+
+[[PAGE 2/13]]
+2
+essence of how metasurfaces impact radar detection lies in
+altering the modulation characteristics of signals, causing a
+mismatch between the target echo and the reference signal.
+Therefore, recovering the modulation phase sequence from
+target echoes is crucial for understanding modulation patterns
+or implementing modulation suppression techniques. In recent
+years, statistical modeling-driven approaches [25] [26] and
+data-driven methods [27] [28] based on deep learning have
+been applied to radar signal or interference signal identi-
+fication. Particularly, the latter has become the mainstream
+approach, leveraging typical features of signals in the time do-
+main, frequency domain, time-frequency (TF) domain, bispec-
+trum domain, and others to achieve type recognition. However,
+active interference identification algorithms mentioned above
+face challenges when applied to identifying TMM-modulated
+signals. This is primarily lies in the following:
+1) Active interference typically employs digital radio fre-
+quency memory (DRFM) to re-transmit radar signals to
+achieve suppression or deception effects, resulting in a
+higher jamming-to-noise ratio (JNR) [29]. In contrast,
+metasurfaces generally operate passively, making their
+energy characteristics less distinct compared to active
+interference.
+2) Unlike active radar jammer, where signals are actively
+generated, metasurfaces operate by reflecting signals
+through its elements in a multiplicative manner. Conse-
+quently, the target signal undergoes nonlinear modula-
+tion, making it difficult to filter out using linear filtering
+methods in traditional active radar jamming suppression
+[30].
+B.
+Contributions of this Paper
+In this paper, we consider utilizing the deconvolution
+method to recover the phase-modulated signal from the meta-
+surface. The main contributions of the paper are as follows:
+1) We establish an optimization model for recovering
+phase-modulated signals from metasurfaces based on
+deconvolution. Firstly, following the least squares de-
+convolution principle, we minimize the Euclidean norm
+of the product of the received echo and the transmitted
+signal modulated by the phase modulation signal, serv-
+ing as the foundational objective function. Furthermore,
+taking into account the characteristics and regularities
+of the phase modulation signal, we incorporate the total
+variation of the phase and the imaginary part of the
+modulation signal into the objective function to facilitate
+optimization. Lastly, considering the discrete nature of
+phase modulation signals, we incorporate discrete phase
+constraints.
+2) We propose a composite optimization approach (COA)
+to solve the deconvolution optimization problem. Firstly,
+considering that the optimization model involves a com-
+binatorial optimization problem with multiple variables,
+we relax the discrete phase constraints to continuous
+phase conditions. Secondly, considering the optimization
+model involves two variables, namely the attenuation
+factor and the modulation phase sequence, we employ
+alternating minimization (AM) to alternately solve for
+these two variables. Furthermore, addressing the op-
+timization problem of the modulation phase sequence
+under the constant modulus constraint, we utilize the
+alternating direction method of multipliers (ADMM)
+algorithm to solve the problem and discrete the ob-
+tained continuous phases. Finally, we provide the con-
+vergence criteria and computational complexity of the
+COA method.
+3) We conduct simulations and real-world experiments to
+validate the effectiveness of the proposed COA method.
+For the simulation validation, we assess the recovery
+performance of COA for both period phase modulations
+(PPM) and random phase modulations (RPM), compar-
+ing the root mean square error (RMSE) under different
+signal-to-noise ratio (SNR) conditions. In our experi-
+mental validation, we employ a physical PSS with 1-bit
+phase modulation to evaluate the performance of COA,
+analyzing the radar pulse compression performance post-
+deconvolution.
+C.
+Paper Structure and Notations
+The rest of this paper is organized as follows. Section II
+introduces the radar echo signal model modulated by TMM
+and the traditional least squares deconvolution method. In
+Section III, we propose a COA method to solve the decon-
+volution optimization problem. In Section IV, we validate our
+theoretic results using simulations and provided an analysis
+of the recovery performance of each methods. In Section V,
+we conducted physical experiments using a physical PSS to
+validate the proposed theory. Section VI concludes the paper.
+The following notation is adopted. Boldface upper-case
+letters represent matrices, boldface lower-case letters denote
+column vectors, and standard lower-case letters stand for
+scalars. R (C) denotes the real(complex) field. ℜ{·} and ℑ{·}
+represent the real and imaginary parts of a complex sequence,
+respectively. arg (·) denotes the argument of a complex num-
+ber. exp (·) denotes the exponential function. Superscripts (·)∗,
+(·)T , (·)H, and (·)−1denote the complex conjugate, transpose,
+conjugate transpose and inverse, respectively. |·| denotes the
+absolute value. ∥·∥p denotes the p-norm of a vector. I stands
+for the identity matrix. diag (x) is a diagonal matrix with
+vector x filling its principal diagonal. λmin (·) denotes the
+smallest eigenvalue of a matrix. ∇(·) denotes the gradient
+of a vector function.
+II. SYSTEM MODEL AND PROBLEM FORMULATION
+As shown in Fig. 1, we consider a radar target detection
+scenario where the reflected signal is affected by the PSS,
+in which we provide an illustrative representation that a PSS
+employs a 1-bit phase shift. To be more specific, the PSS can
+be switched between ”On” and ”Off” states adjusted by the
+FPGA controller, resulting in a phase-shift difference of π in
+the reflected signal.
+Consider the transmitting waveform of radar has a pulse
+width of Tp, while the modulation speed of PSS is denoted as
+Tc. To ensure that PSS can influence radar signal processing,
+
+
+[[PAGE 3/13]]
+3
+FPGA
+Radar
+Incident signal
+Reflected signal
+Incident signal
+Reflected signal
+PPM
+RPM
+Incident
+signal
+Ampitude
+Frequency
+Ampitude
+Convolution
+PPM
+RPM
+PSS
+Fig. 1: Illustration of the radar target detection scenario where the target is a PSS which can generate PPM or RPM on reflected
+echos.
+its modulation speed needs to be smaller than the radar pulse
+width. Thus, it can be assumed that Tp > Tc. It follows that
+the reflection coefficient r(t) of the PSS for the monopulse
+can be expressed as follows
+r (t) =
+M−1
+X
+m=0
+Rmg (t −mTc)
+(1)
+where M = Tp/Tc denotes the modulation times performed
+on a monopulse. g (t) denotes a rectangular pulse indicator
+function, formulated by
+g (t) =
+ 1, 0 ≤t < Tc
+0, otherwise
+(2)
+Rm represents the modulation coefficient of PSS in the m-th
+time slot, defined by
+Rm = Am exp (jϕm)
+(3)
+where Am and ϕm represent the reflection amplitude and
+phase shift of the m-th time slot respectively. This paper
+considers the influence of phase modulation on radar echoes.
+Thus it is assumed that Am = 1. In addition, we also take into
+account that the phase shift of the PSS can be quantized into
+a finite set of discrete values. Due to technological and cost
+constraints, the PSS primarily utilizes 1-bit phase modulation
+modes [3]. In this case, Φ = {0, π}. Then the radar echo
+reflected from a PSS target can be given by
+y(t) = x(t)r (t) + n(t)
+(4)
+where x(t) denote the un-modulated echo of the target. In this
+paper, x(t) can be the LFM waveform, phase-coded modula-
+tion (PCM) waveform or others. n(t) represents receiver noise
+of radar. Clearly, from the frequency domain perspective, (4)
+indicates that PSS applies convolution modulation to the echo,
+resulting in a nonlinear transformation. From this perspective,
+recovering the modulation phase signal can be seen as a
+deconvolution process.
+To facilitate our analysis, we incorporate signal attenuation
+into the equation and rewrite it in discrete signal form as
+follows:
+y = κ0Xm + n
+(5)
+Where X
+=
+diag (x), x
+∈
+CN×1, m
+∈
+CN×1, and
+n ∈CN×1 represent the discrete signals of the transmission
+signal, modulation phase sequence, and noise sequence, re-
+spectively. κ0 ≥0 represents the attenuation factor of the
+radar transmission waveform, caused by spatial radiation and
+receiver processing.
+From (5), the recovery of the modulation phase sequence
+can be formulated as the following constrained least squares
+problem:
+P
+
+
+
+
+
+
+
+min
+κ0,m
+∥y −κ0Xm∥2
+2
+s.t.
+κ0 ≥0
+arg (mn) ∈{0, π} , n = 1, · · · , N
+(6)
+If we ignore the attenuation factor and the discrete phase
+constraint, the deconvolution problem in
+(6) can be solved
+using the least squares (LS) method, given by
+ˆmLS =
+(XTX)
+−1XTy
+(XTX)−1XTy
+
+2
+(7)
+However, the LS method has limitations, primarily because
+it cannot enforce the discrete nature of phase modulation
+sequences, estimate attenuation factors, or utilize the char-
+acteristic patterns of modulation sequences for optimized
+deconvolution solving.
+III. DECONVOLUTION METHOD BY A COMPOSITE
+OPTIMIZATION APPROACH
+In this section, we introduce the total variation of the
+phase sequence and constraints on the imaginary part into
+the objective function, establishing an optimization model for
+recovering the phase-modulation signal of the metasurface.
+Furthermore, we propose a COA to solve the optimization
+problem of deconvolution. Finally, we analyze the convergence
+and computational complexity of the COA method.
+
+
+[[PAGE 4/13]]
+4
+A. The Deconvolution Optimization Model
+Clearly, the optimization problem P involves a combina-
+torial optimization with multiple variables and is NP-hard.
+In this regard, this paper addresses this issue by relaxing
+condition arg (mn) ∈{0, π}to enforce a continuous phase
+constraint, i.e., |m (n)| = 1,
+n = 1, · · · , N. By solving
+the continuous phase optimization problem and employing
+discrete phase methods to determine discrete phase values. In
+this case, the optimization problem P can be relaxed as
+⌢
+P
+
+
+
+
+
+
+
+min
+κ0,m
+∥y −κ0Xm∥2
+2
+s.t.
+κ0 ≥0
+|m (n)| = 1, n = 1, · · · , N.
+(8)
+To ensure solution accuracy, we incorporate total variation and
+imaginary part constraint into the objective function.
+1) Total Variation: Unlike the random phase variations of
+noise, the phase modulation sequence remains constant over
+the duration of Tc. Therefore, the total variation D(m) of the
+phase sequence can be introduced into the objective function
+to suppress noise, ensuring signal recovery under low SNR
+conditions. It is defined as follows:
+D (m) ≜
+N−1
+X
+n=1
+[m (n + 1) −m (n)]2 = ∥Dm∥2
+2
+(9)
+where D is a bidiagonal matrix defined as follows:
+D =
+
+
+−1
+1
+0
+· · ·
+0
+0
+−1
+1
+...
+...
+...
+...
+...
+...
+0
+0
+0
+0
+−1
+1
+
+
+.
+(10)
+2) Imaginary Part Constraint: Furthermore, considering
+that the 1-bit phase modulation sequence takes values of [0, π],
+the imaginary part is therefore constant and equal to 0. Thus,
+imaginary part of the modulation sequence ℑ{m} can be
+introduced into the optimization objective, where ℑ{m} can
+be represented as:
+ℑ{m} ≜m −m∗
+2
+.
+(11)
+Therefore, taking into account both the total variation of the
+sequence and the constraint on the imaginary part,
+⌢
+P can be
+modified to
+⌢
+P
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+min
+κ0,m
+∥y −κ0Xm∥2
+2 + λ ∥Dm∥2
+2
++ β
+
+m −m∗
+2
+
+2
+2
+s.t.
+κ0 ≥0
+|m (n)| = 1,
+n = 1, · · · , N.
+(12)
+where λ and β represent the weights of the total variation
+constraint and the imaginary part constraint, respectively. It
+is important to note that the constraint of ˜P is the constant
+modulus of the sequence, making it a non-convex optimization
+problem involving multiple variables. In the next section, we
+introduce the COA method, which approximates the solution
+to problem ˜P by solving a series of convex optimization
+problems.
+B. The Proposed COA Method
+Clearly, ˜P is a binary optimization problem concerning
+the attenuation factor and the modulation phase sequence.
+Therefore, based on the AM framework, the problem can
+be decomposed into two sub-optimization problems that are
+easier to solve. Specifically, denote the objective function of ˜P
+as f (κ0, m). Then, in the (i + 1)-th iteration, we can first fix
+the attenuation factor κ(i)
+0
+and minimize f
+
+κ(i)
+0 , m(i+1)
+to
+seek for the phase sequence m(i+1). Similarly, once m(i+1) is
+obtained, we can fix m(i+1) and minimize f
+
+κ(i+1)
+0
+, m(i+1)
+to search for κ(i+1)
+0
+.
+To be more specific, at (i + 1)-th iteration, the above-
+mentioned two subproblems are formulated as:
+˜P(i+1)
+m
+
+
+
+
+
+
+
+
+
+
+
+
+
+min
+m
+y −κ(i)
+0 Xm
+
+2
+2 + λ ∥Dm∥2
+2
++ β
+
+m −m∗
+2
+
+2
+2
+s.t.
+|m (n)| = 1,
+n = 1, · · · , N,
+(13)
+and
+˜P(i+1)
+κ0
+(
+min
+κ0
+y −κ0Xm(i)2
+2
+s.t. κ0 ≥0
+(14)
+where
+
+κ(i)
+0 , m(i)
+represents the optimal values at the (i)-th
+iteration. Therefore, the subsequent discussion mainly focuses
+on how to solve ˜P(i+1)
+m
+and ˜P (i+1)
+κ0
+to achieve the aforemen-
+tioned alternating optimization.
+1) Solution to ˜P(i+1)
+m
+: Clearly, the constraints of ˜P(i+1)
+m
+are
+non-convex. To solve this problem, we employ the ADMM
+framework. By modifying the constraints of ˜P(i+1)
+m
+as m =
+ejΦ where Φ = [ϕ1, ϕ2, · · · , ϕN]T represents the phase
+sequence of the modulation signal, the augmented Lagrangian
+function corresponding to the objective function of ˜P(i+1)
+m
+can
+be expressed as:
+Lρ (Φ, m, u)
+=
+y −κ(i)
+0 Xm
+
+2
+2 + λ ∥Dm∥2
+2 + β
+
+m −m∗
+2
+
+2
+2
++ ρ
+2
+m −ejΦ + u
+2
+2 −∥u∥2
+2
+
+(15)
+where ρ (ρ > 0) and u ∈CN×1 represent the step size
+variable and the scaled dual variable, respectively. Then, the
+following iterative steps derived from the alternating direction
+method of multipliers in (15) are applied to solve (13):
+Φ(t+1) = arg min
+Φ Lρ
+
+Φ, m(t), u(t)
+(16a)
+m(t+1) = arg min
+m Lρ
+
+Φ(t+1), m, u(t)
+(16b)
+u(t+1) = u(t) + m(t+1) −ejΦ(t+1)
+(16c)
+where t denotes the number of iterations in solving ˜P(i+1)
+m
+.
+In what follows, we show that (16) has closed-form solutions
+at each ADMM iteration, by deducing Φ(t+1) and m(t+1) in
+(16a) and (16b).
+
+
+[[PAGE 5/13]]
+5
+First of all, (16a) can be formulated by
+˜P(t+1)
+Φ
+(
+min
+Φ
+m(t) −ejΦ + u(t)2
+2
+s.t.
+ejΦn = 1,
+n = 1, · · · , N.
+(17)
+Note that ˜P(t+1)
+Φ
+can be transformed into a linear programming
+problem [31] and its closed-form solution is given by
+Φ(t+1) = arg
+
+m(t) + u(t)
+.
+(18)
+Now we turn to (16b). Define ˆm(t) = ejΦ(t+1) −u(t), then
+(16b) can be simplified to:
+m(t+1) = arg min
+m
+y −κ(i)
+0 Xm
+
+2
+2 + ρ
+2
+m −ˆm(t)
+2
+2
++ λ ∥Dm∥2
+2 + β
+
+m −m∗
+2
+
+2
+2
+(19)
+Lemma 1. The closed-form solution to (19) is given by
+m(t+1)
+=
+
+Ax −β
+2 I
+−1
+ℜ{bx} + j
+
+Ax + β
+2 I
+−1
+ℑ{bx}
+(20)
+where
+Ax =
+
+κ(i)
+0
+2 XHX
+T + ρ
+2I + λ
+ DHD
+T + β
+2 I,
+(21)
+and
+bx = κ(i)
+0
+ XHy
+∗+ ρ
+2
+
+ˆm(t)∗
+.
+(22)
+Proof. It is clear that the optimization problem in (19) is an
+unconstrained quadratic optimization problem. The first-order
+derivative of Lρ
+ m, ˆm(t)
+with respect to m is as follows:
+∇mLρ
+
+m, ˆm(t)
+=
+
+κ(i)
+0
+2
+XHXm −κ(i)
+0 XHy + ρ
+2
+
+m −ˆm(t)
++ λDHDm + β
+2 (m −m∗)
+=
+
+κ(i)
+0
+2
+XHX + ρ
+2I + λDHD + β
+2 I
+
+m
+−
+
+κ(i)
+0 XHy + ρ
+2 ˆm(t) + β
+2 m∗
+
+= Axm −bx −β
+2 m∗.
+(23)
+Clearly, the solution to (19) can be obtained by setting (23)
+to 0, i.e.,
+Axm −bx −β
+2 m∗= 0.
+(24)
+Let m = ℜ{m} + jℑ{m}, we have
+ℜ{m}
+
+Ax −β
+2 I
+
++ jℑ{m}
+
+Ax + β
+2 I
+
+= ℜ{bx} + jℑ{bx} .
+(25)
+Let the real and imaginary parts of (25) equal on both sides.
+The solution to ℜ{m} and ℑ{m} is given by
+
+
+
+
+
+ℜ{m} =
+
+Ax −β
+2 I
+−1
+ℜ{bx}
+ℑ{m} =
+
+Ax + β
+2 I
+−1
+ℑ{bx}
+(26)
+Algorithm 1 ADMM for solving ˜P(i+1)
+m
+Input: Ax, bx, ρ, λ, β, tmax, κ(i)
+0 , i, ε
+Output: m(i+1)
+Initialize: minit = m(0), uinit = u(0)
+0 , t = 0
+1: while not converged do
+2:
+Φ(t+1) is calculated by (17)
+3:
+m(t+1) is calculated by (20)
+4:
+u(t+1) is calculated by (16c)
+5:
+The algorithm satisfies the convergence condition
+when
+m(t+1) −m(t)
+2 ≤ε or t + 1 ≥tmax
+6:
+t = t+1;
+7: end while
+8: m(i+1) = m(t+1)
+which indicates (19). This completes the proof of Lemma 1.
+When the ADMM iterations in (16) converge, the solution
+to problem
+˜P(i+1)
+m
+is m(i+1) = m(t+1). We summarize
+the ADMM for solving ˜P(i+1)
+m
+as Algorithm 1, where tmax
+denotes the maximum number of iterations, and ε represents
+the convergence threshold.
+2) Solution to ˜P (i+1)
+κ0
+: Given m(i+1), the objective function
+of ˜P(i+1)
+κ0
+is a quadratic optimization problem, and its closed-
+form solution is as follows
+κ(i+1)
+0
+= yHXm(i+1) +
+ Xm(i+1)Hy
+2
+ Xm(i+1)HXm(i+1)
+.
+(27)
+To ensure that the solution of the phase sequence satisfies
+the discrete sequence constraint, this paper quantizes the
+solved continuous phase shift into discrete phases, specifically
+φn = arg minθn
+ θn −arg
+ m⋆
+n
+
+(28)
+where θn ∈{0, π}, arg
+ m⋆
+n
+
+represents the continuous phase
+values obtained from solving the n-th sequence. In this case,
+the reconstructed discrete phase-modulated signal is given by
+m⋆
+D (n) = exp (jφn). We summarize the COA as Algorithm
+2 where imax denotes the maximum number of iterations.
+C. Convergence and Computational Complexity Analysis
+Essentially, the COA method is a compound approach
+that integrates the AM and ADMM. Specifically, the outer
+optimization employs the AM framework, while the inner op-
+timization adopts the ADMM framework. Firstly, concerning
+the inner optimization, we have the following lemma:
+Lemma 2. The dual variable u of the optimization problem
+˜P(i+1)
+m
+is bounded by the primal variable m, such that
+u(t+1) −u(t)
+2 ≤2
+ρ
+Ex −ρ
+2I
+
+2 + β
+2
+ m(t+1) −m(t)
+2
+(29)
+where
+Ex = A −ρ
+2I =
+
+κ(i)
+0
+2
+XHX + λDHD + β
+2 I.
+(30)
+
+
+[[PAGE 6/13]]
+6
+Algorithm 2 COA for solving (12)
+Input: Ax, bx, ρ, λ, β, tmax, imax, ε
+Output: m⋆
+D
+Initialize: minit = m(0), κinit = κ(0)
+0 , i = 0
+1: while not converged do
+2:
+Given a fixed κ(i)
+0 , obtain m(i+1) according to Algo-
+rithm 1
+3:
+Given a fixed m(i+1), obtain κ(i+1)
+0
+according to (27)
+4:
+The algorithm satisfies the convergence condition
+when
+m(i+1) −m(i)
+2 ≤ε or t + 1 ≥imax
+5:
+i = i+1;
+6: end while
+7: m⋆= m(i+1)
+8: Obtain m⋆
+D according to (28)
+When the augmented Lagrangian step size variable satisfies
+ρ >
+s
+λ2
+min (Ex) + 16
+
+∥Ex∥2 + β
+2
+2
+−λmin (Ex)
+(31)
+The
+sequence
+of
+objective
+functions
+
+Lρ
+ Φ(t+1), m(t+1), u(t+1)	
+,
+computed
+using
+(16),
+converges.
+Additionally,
+as
+t
+→
+∞
+it
+holds
+that
+m(t+1) = m(t), u(t+1) = u(t) and Φ(t+1) = Φ(t).
+Proof. See Appendix A.
+Therefore, the convergence of COA is ensured by the
+alternating optimization scheme. Specifically, it adheres to the
+following principles:
+f
+
+κ(i)
+0 , m(i) (a)
+≥f
+
+κ(i)
+0 , m(i+1) (b)
+≥f
+
+κ(i+1)
+0
+, m(i+1)
+.
+(32)
+Here, (a) is guaranteed by Lemma 2, (b) is ensured by solving
+the problem ˜P(i+1)
+κ0
+. Clearly, with an increase in the number
+of iterations, f
+
+κ(i)
+0 , m(i)
+monotonically decreases. Further-
+more, the objective function satisfies f
+
+κ(i)
+0 , m(i)
+≥0.
+Therefore, COA converges.
+Furthermore, we analyzes the computational complexity
+involved in solving ˜P(i+1)
+m
+and ˜Pκ0(i+1) during the (i + 1)-
+th iteration. This primarily includes four types of operations:
+iterative solving of Φ, m, and u within the inner ADMM
+algorithm, as well as solving κ0 within the outer AM al-
+gorithm. First, consider the computational complexity of the
+inner ADMM algorithm. The computational complexity for
+calculating Φ and u is both O(N), which is negligible.
+For computing m, the complexity is O(2N 3) + O(2N 2).
+Here, O(2N 3) arises from the matrix inversion operations
+in (20), involving
+
+Ax −β
+2 I
+−1
+and
+
+Ax + β
+2 I
+−1
+, and
+O(2N 2) comes from the matrix inversion and column-vector
+multiplication in (20). It is important to note that Ax and bx
+can be computed before the ADMM iterations and are not
+recalculated in each iteration. In summary, the computational
+complexity of ADMM is O(2N 3 + 2KADMMN 2), where
+KADMM represents the number of iterations.
+Next, consider the computational complexity of solving
+κ(i+1)
+0
+. The terms XHy and yHX in the numerator and XHX
+in the denominator do not affect the complexity significantly.
+The two matrix multiplication operations in the numerator
+have a complexity of O(2N 2), and similarly, the two matrix
+multiplication operations in the denominator also have a
+complexity of O(2N 2). Therefore, the overall complexity of
+the outer-layer optimization is O(4N 2). Combining the above
+conclusions, the computational complexity of one iteration of
+the COA method alternation is O
+ 2N 3 + 2KADMMN 2
++
+O
+ 4N 2
+. It is important to note that the convergence rate
+of the inner ADMM algorithm is only O (1/t). In practical
+applications, the predictor-corrector acceleration strategy [32]
+can be employed to improve the convergence rate to O
+ 1/t2
+.
+IV. SIMULATION
+In this section, the effectiveness of the proposed algorithm
+is validated through simulation experiments. To fully evaluate
+the performance of the methods, we compare the LS method
+with various constraints-based COA methods. Furthermore, to
+assess the impact of introducing total variation and imaginary
+part constraints, we categorize the COA method into the
+following five cases, as shown in TABLE I.
+A. Simulation Scenarios and Performance Metrics
+In the simulation, the signal waveform is configured as a
+LFM signal with a pulse width of 8 µs and a bandwidth of 10
+MHz. The modulation ratio of the phase modulation signal is
+1-bit, with a modulation frequency of 1 MHz. The modulation
+methods encompass two modes: period phase modulation and
+random phase modulation, abbreviated as PPM and RPM
+respectively for ease of reference in the subsequent text.
+The received noise is modeled as complex Gaussian white
+noise, and the SNR is set according to different experimental
+scenarios. In the COA method, ρ changes during the iteration
+process, κ(1)
+0
+= 1, λ = 1.5, β = 0.5, tmax = 50, imax = 10,
+ε = 0.01.
+50
+100
+150
+200
+250
+iteration number
+0
+2000
+4000
+6000
+8000
+10000
+12000
+14000
+lagrangian function
+Outer Iterations
+Inner Iterations
+250
+255
+260
+1085
+1090
+1095
+1100
+1105
+Fig. 2: Convergence Curve of Iterations
+To assess the effectiveness of the LS and COA methods,
+this paper adopts the root mean dquared error (RMSE) as the
+simulation evaluation performance metric. We detail RMSE
+into RMSE-T and RMSE-F. RMSE-T represents the RMSE
+
+
+[[PAGE 7/13]]
+7
+TABLE I: The COA method under five conditions.
+Abbreviation
+Description
+COA-a
+In ˜P, the objective function does not include total variation and imaginary part constraints, and the solution for m is not discretized.
+COA-b
+In ˜P, the objective function includes imaginary part constraints but does not include total variation, and the solution for m is not discretized.
+COA-c
+In ˜P, the objective function includes total variation but does not include imaginary part constraints, and the solution for m is not discretized.
+COA-d
+In ˜P,the objective function includes both total variation and imaginary part constraints, and the solution for m is not discretized.
+COA-e
+In ˜P,the objective function includes both total variation and imaginary part constraints, and the solution for m has been discretized.
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-d
+original signal
+(a)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-e
+original signal
+(b)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-d
+original signal
+(c)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-e
+original signal
+(d)
+Fig. 3: Real and imaginary parts of the recovered signal under PPM and RPM. (a) COA-d. (b) COA-e. (c) COA-d. (d) COA-e.
+between the original modulated signal and the recovered
+modulated signal in the time domain. RMSE-F represents the
+root mean squared error between their normalized spectra after
+discrete fourier transform (DFT). Let the original modulated
+signal be denoted as m, and the modulated time-domain
+sequence recovered by each methods be denoted as ˆm. The
+computation of RMSE-T is as follows
+RMSE-T =
+v
+u
+u
+t 1
+N
+N
+X
+n=1
+| ˆm (n) −m (n)|2.
+(33)
+Where N is the length of the sequence. Let the normalized
+spectral sequence of the original modulated signal m be
+denoted as M = DFT (m), and the normalized spectral
+sequence of the recovered modulated signal ˆm be denoted
+as ˆ
+M = DFT ( ˆm). The computation of RMSE-F is as follows
+RMSE-F =
+v
+u
+u
+t 1
+N
+N
+X
+n=1
+ ˆ
+M (n) −M (n)
+
+2
+.
+(34)
+Clearly, the smaller the RMSE-T value, the closer the re-
+covered signal is to the real signal in the time domain
+sequence; likewise, the smaller the RMSE-F value, the closer
+the recovered signal is to the real signal in terms of spectral
+function.
+B. Comparison Results between Recovered Signals and Orig-
+inal Signals
+In this part, under an input SNR of 0 dB, the COA-d
+and COA-e methods are utilized for deconvolution processing.
+A comparative analysis is conducted on the time-domain,
+frequency-domain, and time-frequency domain results between
+the recovered signal and the original signal.
+In the experiment, we first validated the convergence of the
+COA method. As shown in Fig. 2, We plotted the iterative
+values of the outer AM algorithm and the Lagrangian function
+curve of the inner ADMM algorithm for the COA-e method.
+This overall reflects a continuous decrease in the value of
+the Lagrangian function with the iteration number, ultimately
+converging.
+Fig. 3 present the real and imaginary parts of the recovered
+signal under PPM and RPM. From the figures, it can be
+observed that the real part of the recovered signal closely
+resembles the original signal, while the imaginary part exhibits
+some fluctuations, albeit with overall smaller magnitudes.
+After discretization processing, the real and imaginary parts of
+the recovered signal closely match those of the original signal,
+as shown in Fig. 3(b) Fig. 3(d). Therefore, the proposed COA
+method can effectively achieve deconvolution processing of
+the signal, resulting in satisfactory recovery of the modulated
+signal.
+Fig. 4 depict the spectrum of the recovered signal under
+period and random modulation. Fig. 5 and Fig. 6 respectively
+illustrate the time-frequency representation of the recovered
+signal under period and random modulation. From the results
+shown in Fig. 3 - Fig. 6, it can be observed that the proposed
+COA method is capable of effectively recovering the spectrum
+and time-frequency characteristics of the original signal. Ad-
+ditionally, the recovery results are closer to the true modulated
+signal when phase discretization is applied.
+C. Performance Analysis at Different SNRs
+In this section, we analyze the deconvolution performance
+of various methods under different SNR conditions. In the
+simulation, the SNR ranges from -15 dB to 15 dB. To provide
+quantitative analysis results, we compare the RMSE-T and
+RMSE-F of each method.
+Based on Fig. 7 and Fig. 8, the overall deconvolution
+performance of the methods ranks as follows: COA-e >
+
+
+[[PAGE 8/13]]
+8
+-20
+-15
+-10
+-5
+0
+5
+10
+15
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+original signal
+COA-d
+(a)
+-20
+-15
+-10
+-5
+0
+5
+10
+15
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+original signal
+COA-e
+(b)
+-20
+-15
+-10
+-5
+0
+5
+10
+15
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+original signal
+COA-d
+(c)
+-20
+-15
+-10
+-5
+0
+5
+10
+15
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+original signal
+COA-e
+(d)
+Fig. 4: Spectral plot of the recovered signal under under PPM and RPM. (a) COA-d. (b) COA-e. (c) COA-d. (d) COA-e.
+(a)
+(b)
+(c)
+Fig. 5: Time-frequency representation of the recovered signal under PPM. (a) Original signal. (b) COA-d. (c) COA-e.
+(a)
+(b)
+(c)
+Fig. 6: Time-frequency representation of the recovered signal under RPM. (a) Original signal. (b) COA-d. (c) COA-e.
+COA-d > COA-c > COA-b > COA-a > LS. The COA-
+e method exhibits the best comprehensive restoration per-
+formance, especially at higher SNRs, with a noticeable per-
+formance improvement compared to the other five methods.
+However, due to the discretization approximation limitations of
+the COA-e method, there may be cases where the RMSE of the
+approximately discretized signal is lower than that of the un-
+discretized signal at extremely low SNRs. In such scenarios,
+the COA-d method or COA-e method can be flexibly used
+based on the actual usage context. Additionally, we observed
+that methods incorporating total variation constraints show
+significantly improved performance compared to those without
+such constraints.
+Table II shows a comparison of the performance of different
+methods under the condition of an SNR of 0 dB. From Table
+II, we can see that for PPM the RMSE-T performance of
+COA-e decreased by 65.42%, 65.47%, 62.62%, 49.93%, and
+42.62% compared to LS, COA-a, COA-b, COA-c, and COA-
+TABLE II: Performance of methods at 0 dB.
+Method
+RMSE-T
+RMSE-F
+PPM
+RPM
+PPM
+RPM
+LS
+0.7592
+0.7644
+0.1255
+0.1254
+COA-a
+0.7601
+0.7572
+0.0425
+0.1228
+COA-b
+0.7022
+0.6999
+0.0377
+0.1101
+COA-c
+0.5243
+0.4484
+0.0238
+0.0602
+COA-d
+0.4575
+0.3801
+0.0205
+0.0509
+COA-e
+0.2625
+0.1888
+0.0118
+0.0254
+d, respectively; while the RMSE-F of COA-e decreased by
+90.60%, 72.24%, 68.70%, 50.42%, and 42.44% compared to
+LS, COA-a, COA-b, COA-c, and COA-d, respectively. For
+RPM, the RMSE-T parameter of COA-e decreased by 75.30%,
+75.07%, 73.02%, 57.89%, and 50.33% compared to LS, COA-
+a, COA-b, COA-c, and COA-d, respectively; while the RMSE-
+F parameter of COA-e decreased by 79.74%, 79.32%, 76.93%,
+57.81%, and 50.10% compared to LS, COA-a, COA-b, COA-
+c, and COA-d, respectively. In summary, it can be concluded
+
+
+[[PAGE 9/13]]
+9
+-15
+-10
+-5
+0
+5
+10
+15
+SNR/dB
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+1.4
+RMSE-T
+LS
+COA-a
+COA-b
+COA-c
+COA-d
+COA-e
+(a)
+-15
+-10
+-5
+0
+5
+10
+15
+SNR/dB
+0
+0.05
+0.1
+0.15
+0.2
+0.25
+0.3
+0.35
+0.4
+RMSE-F
+LS
+COA-a
+COA-b
+COA-c
+COA-d
+COA-e
+(b)
+Fig. 7: Performance of methods under PPM. (a) RMSE-T (b)
+RMSE-F
+that using the COA method and discretizing the recovered
+signal effectively reflects the characteristics and modulation
+methods of the original signal.
+V. EXPERIMENTS
+In this section, we utilize a physical PSS with 1-bit phase
+modulation to validate the proposed theory. The experimental
+setup in a darkroom is depicted in Fig. 9. In the figure, the
+transmitting antenna is connected to a signal generator (Rohde
+& Schwarz SMA100B) to generate radar transmission wave-
+forms, while the receiving antenna is connected to a wideband
+oscilloscope (Keysight UXRO592A) for acquiring and storing
+echo signals. The operational state of the PSS is controlled by
+a computer, allowing for adjustment of modulation speed and
+mode. The PSS consists of 30×30 units, with dimensions of
+300mm × 300mm. Its control module is located on the back
+of the PSS and is connected to the computer via Ethernet for
+modulation parameter settings. The PSS operates in the X-
+band with a center frequency of 10 GHz, and a modulation
+period of 1 MHz. To validate the feasibility of the experimental
+setup, we utilize single-carrier signals to analyze the reflection
+coefficient results. The power of the single-carrier signal is
+set to 25dBm, with a pulse width of 10µs. As shown in
+Fig. 10, the modulation results of the experimental scenario
+-15
+-10
+-5
+0
+5
+10
+15
+SNR/dB
+0
+0.2
+0.4
+0.6
+0.8
+1
+1.2
+1.4
+RMSE-T
+LS
+COA-a
+COA-b
+COA-c
+COA-d
+COA-e
+(a)
+-15
+-10
+-5
+0
+5
+10
+15
+SNR/dB
+0
+0.05
+0.1
+0.15
+0.2
+0.25
+0.3
+0.35
+0.4
+RMSE-F
+LS
+COA-a
+COA-b
+COA-c
+COA-d
+COA-e
+(b)
+Fig. 8: Performance of methods under RPM. (a) RMSE-T (b)
+RMSE-F
+Horn antenna
+Broadband oscilloscope
+Signal generator
+Phase switching screen
+Computer 
+controller
+Fig. 9: Experimental scene for measuring.
+are consistent with the preset parameters. In the scenario, the
+phase difference between the ON and OFF states is 190.86◦.
+The average phases for the two states are −96.38◦and 94.49◦,
+respectively, with standard deviations of 1.49◦and 3.33◦for
+the phases, respectively.
+In the subsequent experiments, the signal transmission
+power will be reduced to 0dBm to meet practical scenarios.
+We collected echo data separately under PPM and RPM, and
+attempted to recover the modulated signals using COA-d and
+then discretize the recovered signals using COA-e. The recov-
+
+
+[[PAGE 10/13]]
+10
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+Time/us
+-180
+-150
+-120
+-90
+-60
+-30
+0
+30
+60
+90
+120
+150
+180
+Measured phase
+Phase curve
+OFF state
+ON state
+Fig. 10: Measured Phase.
+-4
+-2
+0
+2
+4
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+-4
+-2
+0
+2
+4
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-d
+COA-e
+(a)
+-4
+-2
+0
+2
+4
+Time/us
+-1
+0
+1
+Amplitude
+Real part of the signal
+-4
+-2
+0
+2
+4
+Time/us
+-1
+0
+1
+Amplitude
+Imaginary part of the signal
+COA-d
+COA-e
+(b)
+Fig. 11: Real and imaginary parts of the measured results. (a)
+PPM. (b) RPM.
+-20
+-10
+0
+10
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+COA-d
+COA-e
+(a)
+-20
+-10
+0
+10
+20
+Frequency/MHz
+0
+0.2
+0.4
+0.6
+0.8
+1
+Normalized amplitude
+COA-d
+COA-e
+(b)
+Fig. 12: spectral plot of the measured results. (a) PPM. (b)
+RPM.
+ery results are illustrated in Fig. 11 and Fig. 12. The results
+indicate that under the scenario of an output power of 0 dBm,
+the signals recovered by the COA-d method closely match the
+modulation mode, modulation period, and modulation phase
+difference set before the experiment. Subsequently, employing
+the COA-e method further discretized the recovered sequences,
+effectively controlling the details of signal imaginary parts and
+modulation phase variations. Consequently, the obtained mod-
+ulation sequences closely resemble the original modulation
+sequences.
+In addition, the experiment validated the beneficial impact
+of deconvolution recovery signals on pulse compression. As
+depicted in Fig. 13, the original echo y and the recovered
+signals obtained through the COA-d and COA-e methods,
+denoted as yd = YmT
+d and ye = YmT
+e respectively, were
+subjected to pulse compression processing. Here, md and me
+represent the recovered signals from the COA-d and COA-e
+methods, respectively, and Y = diag (y).
+0
+200
+400
+600
+800
+1000
+1200
+Sampling points
+0
+0.05
+0.1
+0.15
+0.2
+0.25
+Amplitudes
+Original echo signal
+COA-d
+COA-e
+630
+640
+650
+0.235
+0.24
+0.245
+(a)
+0
+200
+400
+600
+800
+1000
+1200
+Sampling points
+0
+0.02
+0.04
+0.06
+0.08
+0.1
+0.12
+0.14
+0.16
+0.18
+0.2
+Amplitudes
+Original echo signal
+COA-d
+COA-e
+620
+640
+660
+0.16
+0.17
+0.18
+0.19
+(b)
+Fig. 13: The pulse compression result of the measured data
+(a) PPM. (b) RPM.
+The experiment reveals that the peak pulse compression
+results of the original echo y under PPM exhibit a shift,
+forming symmetric false targets, while under RPM, pulse
+compression shows defocusing, making it difficult to converge
+into distinct peaks. However, after deconvolution using the
+COA method, the shift under PPM is corrected, resulting in
+reformed sharp peaks, while under RPM, correct peaks are
+restored from the defocused pulse compression results.We also
+observed that the pulse compression recovery performance
+under PPM is better than under RPM, with the peak recovery
+amplitude increasing by 2.51 dB.
+In summary, the COA method demonstrates its effectiveness
+in recovering the modulation information of the measured
+signals.
+
+
+[[PAGE 11/13]]
+11
+VI. CONCLUSION
+In this paper, an optimization-based deconvolution approach
+for recovering the time-varying phase modulation signal of
+the metasurface is introduced. To this end, we establish an
+optimization model for recovering phase-modulated signals
+from metasurfaces by combining the least squares deconvo-
+lution principle, the total variation of the modulating signal,
+and an imaginary part constraint. Furthermore, we develop a
+COA method to solve the deconvolution optimization problem,
+in which the AM and ADMM frameworks are integrated
+to optimize the attenuation factor and the modulation phase
+sequence. Additionally, we conduct convergence and compu-
+tational complexity analysis of the proposed COA. Through
+simulation and measured experiments, we have the following
+conclusions:
+(1) Compared with the traditional LS method, the proposed
+COA considers the total variation of the modulation signal
+and an imaginary part constraint. Thus, it utilizes more prior
+information from the modulated signal, thereby enhancing the
+deconvolution performance under low SNR conditions.
+(2) Compared to the imaginary part constraint, total vari-
+ation offers greater support in enhancing deconvolution per-
+formance. Additionally, considering that current metasurfaces
+often employ discrete phase modulation with fewer bits, the
+proposed method prioritizes continuous phase optimization
+followed by discretization. This strategy has proven effective
+in simulations and experimental validations, particularly under
+high SNR conditions.
+APPENDIX A
+PROOF OF LEMMA 2
+The
+solution
+of
+(19)
+utilizes
+the
+condition
+∇mLρ
+ Φ(t+1), m(t+1), u(t)
+= 0, which means
+∇mLρ
+
+Φ(t+1), m, u(t)
+|m=m(t+1)
+= ∇mg
+
+m(t+1)
++ ρ
+2
+
+m(t+1) −eΦ(t+1) + u(t)
+= ∇mg
+
+m(t+1)
++ ρ
+2u(t+1) = 0.
+(35)
+Thus, we have
+u(t+1) = −2
+ρ∇mg
+
+m(t+1)
+(36)
+where
+g (m) =
+y −κ(i)
+0 Xm
+
+2
+2+λ ∥Dm∥2
+2+β
+
+m −m∗
+2
+
+2
+2
+(37)
+In this case, we have
+∇mg
+
+m(t+1)
+−∇mg
+
+m(t)
+2
+=
+Ex
+
+m(t+1) −m(t)
+−β
+2 I
+
+m(t+1)∗
+−
+
+m(t)∗
+2
+(a)
+≤
+
+∥Ex∥2 + β
+2
+ m(t+1) −m(t)
+2.
+(38)
+Here, in (a), the triangular inequality property of norms is
+utilized, along with the fact that
+ m(t+1)
+−
+ m(t)
+2 =
+m(t+1) −m(t)
+2. Furthermore, by combining (36) and (38),
+we have
+u(t+1) −u(t)
+2
+= 2
+ρ
+∇mg
+
+m(t+1)
+−∇mg
+
+m(t)
+2
+≤2
+ρ
+
+∥Ex∥2 + β
+2
+ m(t+1) −m(t)
+2 .
+(39)
+Therefore, the dual variable u of the optimization problem
+˜P(i+1)
+m
+is bounded by the primal variable m and it satisfies
+(29).
+The difference between the augmented Lagrangian functions
+at the iteration t + 1 and iteration t can be expressed as
+Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+−Lρ
+
+Φ(t), m(t), u(t)
+= Lρ
+
+Φ(t+1), m(t), u(t)
+−Lρ
+
+Φ(t), m(t), u(t)
+|
+{z
+}
+∆L(i)
+ρ
++ Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+−Lρ
+
+Φ(t+1), m(t+1), u(t)
+|
+{z
+}
+∆L(ii)
+ρ
++ Lρ
+
+Φ(t+1), m(t+1), u(t)
+−Lρ
+
+Φ(t+1), m(t), u(t)
+|
+{z
+}
+∆L(iii)
+ρ
+(40)
+where ∆L(i)
+ρ
+satisfies ∆L(i)
+ρ ≤0. L(ii)
+ρ
+satisfies
+∆L(ii)
+ρ
+= ρℜ
+n
+u(t+1) −u(t) 
+m(t+1) −ejΦ(t+1)o
+= ρ
+u(t+1) −u(t)
+2
+2
+≤4
+ρ
+
+∥Ex∥2 + β
+2
+2m(t+1) −m(t)
+2
+2.
+(41)
+∆L(iii)
+ρ
+satisfies
+∆L(iii)
+ρ
+(a)
+≤ℜ
+nD
+∇mLρ
+
+Φ(t+1), m(t+1), u(t)
+, m(t+1) −m(t)Eo
+−η
+2
+m(t+1) −m(t)
+2
+2
+(b)
+= −η
+2
+m(t+1) −m(t)
+2
+2
+(c)
+= −1
+2
+
+λmin (Ex) + ρ
+2
+ m(t+1) −m(t)
+2
+2.
+(42)
+where (a) utilizes the fact that Lρ
+ Φ(t+1), m, u(t)
+is a
+strongly convex function with respect to m, and η > 0; (b)
+is derived from the optimal conditions of (16b). (c) utilizes
+the conditions of η = λmin (Ey) + ρ
+2, as Lρ
+ Φ(t+1), m, u(t)
+is twice differentiable with respect to m, hence η satisfies
+∇2
+mLρ
+ Φ(t+1), m, u(t)
+≥ηI for all m [33], [34].
+
+
+[[PAGE 12/13]]
+12
+Combining (41) and (42), (40) satisfies
+Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+−Lρ
+
+Φ(t), m(t), u(t)
+≤
+"
+4
+ρ
+
+∥Ex∥2 + β
+2
+2
+−1
+2
+
+λmin (Ex) + ρ
+2
+#
+|
+{z
+}
+(i)
+×
+m(t+1) −m(t)
+2
+2.
+(43)
+Clearly, when (i) < 0 in (43), the augmented Lagrangian
+function is decreasing. In this case,
+ρ >
+s
+λ2
+min (Ex) + 16
+
+∥Ex∥2 + β
+2
+2
+−λmin (Ex) .
+(44)
+Next, we prove that the Lagrangian function has a lower
+bound, given by
+Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+= g
+
+m(t+1)
++ ρℜ
+
+u(t+1)H 
+m(t+1) −ejΦ(t+1)
++ ρ
+2
+m(t+1) −ejΦ(t+1)
+2
+2
+(a)
+= g
+
+m(t+1)
++ 2ℜ
+
+∇mg
+
+m(t+1)H 
+ejΦ(t+1) −m(t)
++ ρ
+2
+m(t+1) −ejΦ(t+1)
+2
+2
+(b)
+≥g
+
+ejΦ(t+1)
++ ℜ
+
+∇mg
+
+m(t+1)H 
+ejΦ(t+1) −m(t)
+(c)
+≥g
+
+ejΦ(t+1)
+≥0
+(45)
+where (a) utilizes the Lipschitz continuity [35] of the gradient
+of g (m); (b) utilizes the property that g (m) is a convex
+function. Combining (43) and (44), it can be inferred that when
+t →∞,
+Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+−Lρ
+
+Φ(t), m(t), u(t)
+→0.
+(46)
+Thus, Lρ (Φ, m, u) is convergent. From
+(42), it can be
+inferred that
+0 = Lρ
+
+Φ(t+1), m(t+1), u(t+1)
+−Lρ
+
+Φ(t), m(t), u(t)
+≤(i)
+m(t+1) −m(t)
+2
+≤0.
+(47)
+Therefore, m(t+1) = m(t). Furthermore, according to (38),
+it follows that u(t+1) = u(t). From (16c), it is known that
+m(t+1) = ejΦ(t+1), hence Φ(t+1) = Φ(t).
+This completes the proof of Lemma 2.
+REFERENCES
+[1] X. Wang and C. Caloz, “Pseudorandom sequence (space–) time-
+modulated metasurfaces: Principles, operations, and applications,” IEEE
+Antennas and Propagation Magazine, vol. 64, no. 4, pp. 135–144, 2022.
+[2] H. Xu, Y. Quan, X. Zhou, H. Chen, and T. J. Cui, “A novel approach for
+radar passive jamming based on multiphase coding rapid modulation,”
+IEEE Transactions on Geoscience and Remote Sensing, vol. 61, pp. 1–
+14, 2023.
+[3] T. J. Cui, M. Q. Qi, X. Wan, J. Zhao, and Q. Cheng, “Coding
+metamaterials, digital metamaterials and programmable metamaterials,”
+Light: science & applications, vol. 3, no. 10, pp. e218–e218, 2014.
+[4] J. Hu, S. Bandyopadhyay, Y.-h. Liu, and L.-y. Shao, “A review on
+metasurface: from principle to smart metadevices,” Frontiers in Physics,
+vol. 8, p. 586087, 2021.
+[5] H.-T. Chen, A. J. Taylor, and N. Yu, “A review of metasurfaces: physics
+and applications,” Reports on progress in physics, vol. 79, no. 7, p.
+076401, 2016.
+[6] X. Wang and C. Caloz, “Spread-spectrum selective camouflaging based
+on time-modulated metasurface,” IEEE Transactions on Antennas and
+Propagation, vol. 69, no. 1, pp. 286–295, 2020.
+[7] L. Zhang, X. Q. Chen, S. Liu, Q. Zhang, J. Zhao, J. Y. Dai, G. D.
+Bai, X. Wan, Q. Cheng, G. Castaldi et al., “Space-time-coding digital
+metasurfaces,” Nature communications, vol. 9, no. 1, p. 4334, 2018.
+[8] J. Y. Dai, J. Zhao, Q. Cheng, and T. J. Cui, “Independent control
+of harmonic amplitudes and phases via a time-domain digital coding
+metasurface,” Light: Science & Applications, vol. 7, no. 1, p. 90, 2018.
+[9] G. Sun, J. Wang, S. Xing, D. Huang, D. Feng, and X. Wang, “A
+flexible conformal multifunctional time-modulated metasurface for radar
+characteristics manipulation,” IEEE Transactions on Microwave Theory
+and Techniques, 2023.
+[10] A. Tennant and B. Chambers, “Time-switched array analysis of phase-
+switched screens,” IEEE Transactions on Antennas and Propagation,
+vol. 57, no. 3, pp. 808–812, 2009.
+[11] G. Sun, S. Xing, J. Wang, D. Feng, and X. Wang, “Flexible con-
+formal multifunctional time-varying phase-modulated metasurface with
+polarization control for radar feature transformation,” Advanced Optical
+Materials, p. 2301743, 2024.
+[12] B. Chambers and A. Tennant, “The phase-switched screen,” IEEE
+Antennas and Propagation Magazine, vol. 46, no. 6, pp. 23–37, 2004.
+[13] ——, “A smart radar absorber based on the phase-switched screen,”
+IEEE Transactions on Antennas and Propagation, vol. 53, no. 1, pp.
+394–403, 2005.
+[14] M. Liu, A. B. Kozyrev, and I. V. Shadrivov, “Time-varying metasurfaces
+for broadband spectral camouflage,” Physical Review Applied, vol. 12,
+no. 5, p. 054052, 2019.
+[15] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Broadband radar invisibility
+with time-dependent metasurfaces,” Scientific Reports, vol. 11, no. 1, p.
+14187, 2021.
+[16] W. Lang, Y. Liu, S. Mei, F. Zhou, and X. Yang, “A periodic multiple
+phases modulation active deception jamming for multistatic radar sys-
+tem,” IEEE Transactions on Aerospace and Electronic Systems, 2022.
+[17] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Radar range deception
+with time-modulated scatterers,” IEEE Transactions on Antennas and
+Propagation, 2023.
+[18] X. Fang, M. Li, S. Li, D. Ramaccia, A. Toscano, F. Bilotti, and D. Ding,
+“Diverse frequency time modulation for passive false target spoofing:
+Design and experiment,” IEEE Transactions on Microwave Theory and
+Techniques, 2023.
+[19] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Direction of arrival deception
+with time-modulated scatterers,” IEEE Transactions on Radar Systems,
+2023.
+[20] L. Xu, D. Feng, R. Zhang, and X. Wang, “High-resolution range profile
+deception method based on phase-switched screen,” IEEE Antennas and
+Wireless Propagation Letters, vol. 15, pp. 1665–1668, 2016.
+[21] J. Wang, D. Feng, L. Xu, and W. Hu, “Synthetic aperture radar image
+modulation using phase-switched screen,” IEEE Antennas and Wireless
+Propagation Letters, vol. 17, no. 5, pp. 911–915, 2018.
+[22] J. Wang, D. Feng, Z. Xu, Q. Wu, and W. Hu, “Time-domain digital-
+coding active frequency selective surface absorber/reflector and its imag-
+ing characteristics,” IEEE Transactions on Antennas and Propagation,
+vol. 69, no. 6, pp. 3322–3331, 2020.
+[23] S. Li, J. Wang, X. Fang, G. Lu, M. Li, W. Chen, and C. Chen, “Jamming
+of isar imaging with time-modulated metasurface partially covered on
+targets,” IEEE Antennas and Wireless Propagation Letters, vol. 22, no. 2,
+pp. 372–376, 2022.
+[24] Y. Sun, C. Wang, H. Yuan, W. Sun, X. Yuan, M. Jin, Q. Wang, and
+
+
+[[PAGE 13/13]]
+13
+M. Chen, “Electromagnetic metasurface with object information and
+position illusion in radar vision at microwave frequencies,” Advanced
+Optical Materials, vol. 11, no. 17, p. 2300318, 2023.
+[25] F. Bandiera, A. Farina, D. Orlando, and G. Ricci, “Detection algorithms
+to discriminate between radar targets and ecm signals,” IEEE Transac-
+tions on Signal Processing, vol. 58, no. 12, pp. 5984–5993, 2010.
+[26] H. Zhou, Z. Wang, R. Wu, X. Xu, and Z. Guo, “Jamming recognition
+algorithm based on variational mode decomposition,” IEEE Sensors
+Journal, 2023.
+[27] Q. Lv, Y. Quan, W. Feng, M. Sha, S. Dong, and M. Xing, “Radar
+deception jamming recognition based on weighted ensemble cnn with
+transfer learning,” IEEE Transactions on Geoscience and Remote Sens-
+ing, vol. 60, pp. 1–11, 2021.
+[28] J. Zhang, Z. Liang, C. Zhou, Q. Liu, and T. Long, “Radar compound
+jamming cognition based on a deep object detection network,” IEEE
+Transactions on Aerospace and Electronic Systems, 2022.
+[29] C.-z. Li, W.-m. Su, H. Gu, C. Ma, and J.-l. Chen, “Improved interrupted
+sampling repeater jamming based on drfm,” in 2014 IEEE International
+Conference on Signal Processing, Communications and Computing
+(ICSPCC).
+IEEE, 2014, pp. 254–257.
+[30] C. Zhou, Q. Liu, and X. Chen, “Parameter estimation and suppression
+for drfm-based interrupted sampling repeater jammer,” IET Radar, Sonar
+& Navigation, vol. 12, no. 1, pp. 56–63, 2018.
+[31] J. Liang, H. C. So, J. Li, and A. Farina, “Unimodular sequence design
+based on alternating direction method of multipliers,” IEEE Transactions
+on Signal Processing, vol. 64, no. 20, pp. 5367–5381, 2016.
+[32] Q. T. Dinh, C. Savorgnan, and M. Diehl, “Adjoint-based predictor-
+corrector sequential convex programming for parametric nonlinear opti-
+mization,” SIAM Journal on Optimization, vol. 22, no. 4, pp. 1258–1284,
+2012.
+[33] E. K. Ryu and S. Boyd, “Primer on monotone operator methods,” Appl.
+comput. math, vol. 15, no. 1, pp. 3–43, 2016.
+[34] H. Huang, H. C. So, and A. M. Zoubir, “Sparse array beamformer design
+via admm,” IEEE Transactions on Signal Processing, 2023.
+[35] M. Hong, Z.-Q. Luo, and M. Razaviyayn, “Convergence analysis of
+alternating direction method of multipliers for a family of nonconvex
+problems,” SIAM Journal on Optimization, vol. 26, no. 1, pp. 337–364,
+2016.

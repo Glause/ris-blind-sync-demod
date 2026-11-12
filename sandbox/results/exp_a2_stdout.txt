@@ -1,0 +1,63 @@
+
+### 2D grid: search_half x top_k (n_starts=1) ###
+  sh=4,tk=3                          | -4dB m=55.33 hit= 22.5 MAE= 3.00 | 0dB m=72.05 hit= 57.5 MAE= 1.43 | joint=63.69 (3.5s)
+  sh=4,tk=5                          | -4dB m=53.91 hit= 27.5 MAE= 3.25 | 0dB m=77.85 hit= 70.0 MAE= 1.57 | joint=65.88 (3.5s)
+  sh=4,tk=8                          | -4dB m=53.37 hit= 25.0 MAE= 3.27 | 0dB m=89.11 hit= 87.5 MAE= 0.68 | joint=71.24 (3.8s)
+  sh=6,tk=3                          | -4dB m=55.33 hit= 22.5 MAE= 3.00 | 0dB m=72.05 hit= 57.5 MAE= 1.43 | joint=63.69 (3.5s)
+  sh=6,tk=5                          | -4dB m=51.73 hit= 22.5 MAE= 3.58 | 0dB m=77.85 hit= 70.0 MAE= 1.57 | joint=64.79 (3.5s)
+  sh=6,tk=8                          | -4dB m=55.39 hit= 30.0 MAE= 3.48 | 0dB m=87.33 hit= 85.0 MAE= 0.85 | joint=71.36 (3.8s)
+  sh=6,tk=12                         | -4dB m=50.09 hit= 20.0 MAE= 4.03 | 0dB m=89.09 hit= 87.5 MAE= 0.70 | joint=69.59 (4.3s)
+  sh=8,tk=3                          | -4dB m=55.33 hit= 22.5 MAE= 3.00 | 0dB m=72.05 hit= 57.5 MAE= 1.43 | joint=63.69 (3.4s)
+  sh=8,tk=5                          | -4dB m=51.91 hit= 22.5 MAE= 3.65 | 0dB m=77.85 hit= 70.0 MAE= 1.57 | joint=64.88 (3.6s)
+  sh=8,tk=8                          | -4dB m=54.38 hit= 27.5 MAE= 3.95 | 0dB m=88.95 hit= 87.5 MAE= 0.60 | joint=71.66 (3.7s)
+  sh=8,tk=12                         | -4dB m=50.62 hit= 20.0 MAE= 4.88 | 0dB m=90.73 hit= 90.0 MAE= 0.38 | joint=70.68 (4.2s)
+  sh=8,tk=17                         | -4dB m=50.77 hit= 20.0 MAE= 4.65 | 0dB m=92.37 hit= 92.5 MAE= 0.28 | joint=71.57 (5.0s)
+  sh=10,tk=3                         | -4dB m=55.33 hit= 22.5 MAE= 3.00 | 0dB m=72.05 hit= 57.5 MAE= 1.43 | joint=63.69 (3.4s)
+  sh=10,tk=5                         | -4dB m=52.70 hit= 22.5 MAE= 3.58 | 0dB m=77.85 hit= 70.0 MAE= 1.57 | joint=65.27 (3.5s)
+  sh=10,tk=8                         | -4dB m=54.51 hit= 27.5 MAE= 4.12 | 0dB m=87.28 hit= 85.0 MAE= 0.78 | joint=70.89 (3.8s)
+  sh=10,tk=12                        | -4dB m=52.12 hit= 22.5 MAE= 5.10 | 0dB m=89.03 hit= 87.5 MAE= 0.60 | joint=70.58 (4.2s)
+  sh=10,tk=17                        | -4dB m=50.72 hit= 20.0 MAE= 5.03 | 0dB m=90.73 hit= 90.0 MAE= 0.38 | joint=70.73 (4.9s)
+  sh=12,tk=3                         | -4dB m=55.33 hit= 22.5 MAE= 3.00 | 0dB m=72.05 hit= 57.5 MAE= 1.43 | joint=63.69 (3.4s)
+  sh=12,tk=5                         | -4dB m=52.51 hit= 22.5 MAE= 3.25 | 0dB m=77.85 hit= 70.0 MAE= 1.57 | joint=65.18 (3.5s)
+  sh=12,tk=8                         | -4dB m=54.38 hit= 27.5 MAE= 4.40 | 0dB m=87.24 hit= 85.0 MAE= 1.07 | joint=70.81 (3.8s)
+  sh=12,tk=12                        | -4dB m=52.53 hit= 22.5 MAE= 4.88 | 0dB m=87.38 hit= 85.0 MAE= 0.78 | joint=69.95 (4.2s)
+  sh=12,tk=17                        | -4dB m=48.95 hit= 20.0 MAE= 6.08 | 0dB m=90.73 hit= 90.0 MAE= 0.38 | joint=69.84 (4.8s)
+
+  >> best grid: sh=8,tk=8 joint=71.66
+
+### ls_outer x ls_inner at search_half=8, top_k=8 ###
+  lo=1,li=20                         | -4dB m=48.21 hit= 22.5 MAE= 4.58 | 0dB m=84.29 hit= 80.0 MAE= 0.72 | joint=66.25 (4.2s)
+  lo=1,li=40                         | -4dB m=45.73 hit= 15.0 MAE= 4.25 | 0dB m=82.05 hit= 75.0 MAE= 0.90 | joint=63.89 (3.3s)
+  lo=1,li=60                         | -4dB m=50.40 hit= 17.5 MAE= 4.00 | 0dB m=86.68 hit= 85.0 MAE= 0.57 | joint=68.54 (3.4s)
+  lo=2,li=20                         | -4dB m=47.88 hit= 17.5 MAE= 3.77 | 0dB m=87.91 hit= 87.5 MAE= 0.50 | joint=67.90 (3.2s)
+  lo=2,li=40                         | -4dB m=50.55 hit= 20.0 MAE= 4.33 | 0dB m=83.83 hit= 80.0 MAE= 0.82 | joint=67.19 (3.5s)
+  lo=2,li=60                         | -4dB m=52.68 hit= 25.0 MAE= 4.15 | 0dB m=91.32 hit= 92.5 MAE= 0.75 | joint=72.00 (3.7s)
+  lo=3,li=20                         | -4dB m=48.91 hit= 17.5 MAE= 3.88 | 0dB m=89.36 hit= 90.0 MAE= 0.45 | joint=69.14 (3.4s)
+  lo=3,li=40                         | -4dB m=54.38 hit= 27.5 MAE= 3.95 | 0dB m=88.95 hit= 87.5 MAE= 0.60 | joint=71.66 (3.7s)
+  lo=3,li=60                         | -4dB m=52.64 hit= 22.5 MAE= 4.00 | 0dB m=89.68 hit= 90.0 MAE= 0.72 | joint=71.16 (4.1s)
+  lo=4,li=20                         | -4dB m=49.89 hit= 15.0 MAE= 3.98 | 0dB m=87.27 hit= 85.0 MAE= 0.57 | joint=68.58 (3.5s)
+  lo=4,li=40                         | -4dB m=52.18 hit= 25.0 MAE= 4.20 | 0dB m=88.01 hit= 85.0 MAE= 0.65 | joint=70.09 (3.9s)
+  lo=4,li=60                         | -4dB m=51.12 hit= 25.0 MAE= 4.50 | 0dB m=89.71 hit= 90.0 MAE= 0.72 | joint=70.41 (4.5s)
+
+  >> best ls: lo=2,li=60 joint=72.00
+
+### alpha_tv refined at sh=8,tk=8,lo=2,li=60 ###
+  alpha_tv=3.0                       | -4dB m=50.38 hit= 20.0 MAE= 4.38 | 0dB m=84.09 hit= 77.5 MAE= 0.75 | joint=67.23 (3.7s)
+  alpha_tv=4.0                       | -4dB m=52.68 hit= 25.0 MAE= 4.15 | 0dB m=91.32 hit= 92.5 MAE= 0.75 | joint=72.00 (3.7s)
+  alpha_tv=5.0                       | -4dB m=47.00 hit= 17.5 MAE= 4.40 | 0dB m=91.54 hit= 92.5 MAE= 0.38 | joint=69.27 (3.6s)
+  alpha_tv=6.0                       | -4dB m=55.88 hit= 32.5 MAE= 3.48 | 0dB m=89.89 hit= 90.0 MAE= 0.62 | joint=72.88 (3.6s)
+  alpha_tv=8.0                       | -4dB m=53.14 hit= 27.5 MAE= 4.00 | 0dB m=89.83 hit= 90.0 MAE= 0.65 | joint=71.48 (3.6s)
+  alpha_tv=10.0                      | -4dB m=51.79 hit= 20.0 MAE= 4.20 | 0dB m=89.98 hit= 90.0 MAE= 0.60 | joint=70.89 (3.7s)
+  alpha_tv=12.0                      | -4dB m=49.38 hit= 22.5 MAE= 4.28 | 0dB m=89.86 hit= 90.0 MAE= 0.60 | joint=69.62 (3.6s)
+  alpha_tv=16.0                      | -4dB m=50.44 hit= 20.0 MAE= 4.65 | 0dB m=86.73 hit= 85.0 MAE= 0.82 | joint=68.59 (3.8s)
+
+  >> best alpha_tv: alpha_tv=6.0 joint=72.88
+
+### FINAL combined config ###
+  kwargs: {'alpha_tv': 6.0, 'am_iter': 3, 'expp_inner': 60, 'gate_ratio': 0.5, 'search_half': 8, 'ls_outer': 2, 'ls_inner': 60, 'top_k': 8, 'n_starts': 1}
+  FINAL                              | -4dB m=55.88 hit= 32.5 MAE= 3.48 | 0dB m=89.89 hit= 90.0 MAE= 0.62 | joint=72.88 (3.8s)
+
+=== A2 SUMMARY ===
+  BASE (paper) joint = 70.81  (-4dB 54.38 / 0dB 87.24)
+  FINAL  joint = 72.88  (-4dB 55.88 / 0dB 89.89)
+  gain = +2.07 pts, speedup ~3x (n_starts 3->1)

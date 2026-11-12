@@ -1,0 +1,117 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {I}INTRODUCTION}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Previous Work}{1}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Contributions}{2}{subsection.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}SIGNAL MODEL AND PROBLEM FORMULATION}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}LFM and two-bit modulation model}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:lfm}{{1}{2}{}{equation.1}{}}
+\newlabel{eq:qpsk}{{2}{2}{}{equation.2}{}}
+\newlabel{eq:signal}{{3}{2}{}{equation.3}{}}
+\newlabel{eq:observation}{{4}{2}{}{equation.4}{}}
+\newlabel{eq:dimensions}{{5}{2}{}{equation.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Joint inverse problem}{2}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:window}{{6}{2}{}{equation.6}{}}
+\newlabel{eq:ideal}{{7}{2}{}{equation.7}{}}
+\newlabel{eq:diamond}{{8}{2}{}{equation.8}{}}
+\newlabel{eq:relaxed}{{9}{2}{}{equation.9}{}}
+\newlabel{eq:global}{{10}{2}{}{equation.10}{}}
+\newlabel{eq:onehot}{{11}{3}{}{equation.11}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}PHYSICS-GUIDED CANDIDATE-SEARCH SOLVER}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Sliding-window representation}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}STCI coarse localization}{3}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:dechirp}{{12}{3}{}{equation.12}{}}
+\newlabel{eq:stci}{{13}{3}{}{equation.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}One-dimensional EXPP localization}{3}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:corrvec}{{14}{3}{}{equation.14}{}}
+\newlabel{eq:simplex}{{15}{3}{}{equation.15}{}}
+\newlabel{eq:expp}{{16}{3}{}{equation.16}{}}
+\newlabel{eq:exppgrad}{{17}{3}{}{equation.17}{}}
+\newlabel{eq:fista}{{19}{3}{}{equation.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Local candidate enumeration}{3}{subsection.3.4}\protected@file@percent }
+\newlabel{eq:localset}{{20}{3}{}{equation.20}{}}
+\newlabel{eq:fastscore}{{21}{3}{}{equation.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}LS-EXPP-I modulation update}{4}{subsection.3.5}\protected@file@percent }
+\newlabel{eq:gupdate}{{22}{4}{}{equation.22}{}}
+\newlabel{eq:mgrad}{{23}{4}{}{equation.23}{}}
+\newlabel{eq:mupdate}{{24}{4}{}{equation.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F}Alternating minimization}{4}{subsection.3.6}\protected@file@percent }
+\newlabel{eq:am}{{25}{4}{}{equation.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}CONVERGENCE AND COMPLEXITY}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Convergence of the fixed-window modulation update}{4}{subsection.4.1}\protected@file@percent }
+\newlabel{eq:descent}{{28}{4}{}{equation.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Computational complexity}{4}{subsection.4.2}\protected@file@percent }
+\newlabel{eq:complexity}{{30}{4}{}{equation.30}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}LEARNING EXTENSIONS}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Physics-guided convolutional correction head}{4}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:dk}{{31}{4}{}{equation.31}{}}
+\newlabel{eq:cnn}{{32}{4}{}{equation.32}{}}
+\citation{guo_homotopy}
+\citation{xu_coa}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Deep-unfolding implementation}{5}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:unfold}{{35}{5}{}{equation.35}{}}
+\newlabel{eq:learnparams}{{36}{5}{}{equation.36}{}}
+\newlabel{eq:unfoldloss}{{37}{5}{}{equation.37}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}EXPERIMENTAL RESULTS}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Simulation scenario and performance metrics}{5}{subsection.6.1}\protected@file@percent }
+\newlabel{eq:conditional}{{38}{5}{}{equation.38}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Single-frame recovery illustration}{5}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Comparison methods and protocol}{5}{subsection.6.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Single-frame recovery at 0 dB (seed 42). (a) True two-bit phase (red dash-dotted) versus recovered hard decision, with symbol errors circled. (b) Continuous relaxation against the four ideal constellation points. (c) True and estimated delay windows over the received magnitude.}}{6}{figure.1}\protected@file@percent }
+\newlabel{fig:singleframe}{{1}{6}{Single-frame recovery at 0 dB (seed 42). (a) True two-bit phase (red dash-dotted) versus recovered hard decision, with symbol errors circled. (b) Continuous relaxation against the four ideal constellation points. (c) True and estimated delay windows over the received magnitude}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Alternating-minimization convergence for the frame of Fig.~\ref {fig:singleframe}: sweep score (left axis) and window index (right axis) versus outer iteration.}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:convergence}{{2}{6}{Alternating-minimization convergence for the frame of Fig.~\ref {fig:singleframe}: sweep score (left axis) and window index (right axis) versus outer iteration}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Comparison With Synchronization and Demodulation Baselines (40 Trials)}}{6}{table.1}\protected@file@percent }
+\newlabel{tab:baselines}{{I}{6}{Comparison With Synchronization and Demodulation Baselines (40 Trials)}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}SNR robustness}{6}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}Method selection}{6}{subsection.6.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Recovered modulation spectrum versus truth (left) and time-frequency ridge of the recovered dechirped echo (right) for the frame of Fig.~\ref {fig:singleframe}.}}{7}{figure.3}\protected@file@percent }
+\newlabel{fig:spectrum}{{3}{7}{Recovered modulation spectrum versus truth (left) and time-frequency ridge of the recovered dechirped echo (right) for the frame of Fig.~\ref {fig:singleframe}}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Comparison of Candidate-Search Variants}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:heuristics}{{II}{7}{Comparison of Candidate-Search Variants}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Comparison of the current Python solver with the transferred Matlab burn-in and correlation-refinement mechanisms.}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:comparison}{{4}{7}{Comparison of the current Python solver with the transferred Matlab burn-in and correlation-refinement mechanisms}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Modulation accuracy versus SNR. The Monte Carlo curve uses 200 trials per SNR; the comparison-set curve uses the 40 seeds shared with Table I.}}{7}{figure.5}\protected@file@percent }
+\newlabel{fig:snr}{{5}{7}{Modulation accuracy versus SNR. The Monte Carlo curve uses 200 trials per SNR; the comparison-set curve uses the 40 seeds shared with Table I}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Window MAE and exact-hit rate of the proposed candidate-search method at three representative SNRs.}}{7}{figure.6}\protected@file@percent }
+\newlabel{fig:window}{{6}{7}{Window MAE and exact-hit rate of the proposed candidate-search method at three representative SNRs}{figure.6}{}}
+\citation{xu_coa}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces End-to-end CPU runtime of representative synchronization and demodulation methods.}}{8}{figure.7}\protected@file@percent }
+\newlabel{fig:runtime}{{7}{8}{End-to-end CPU runtime of representative synchronization and demodulation methods}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Modulation accuracy and runtime versus STCI start count $S$ and retained candidate count $K$.}}{8}{figure.8}\protected@file@percent }
+\newlabel{fig:ablation}{{8}{8}{Modulation accuracy and runtime versus STCI start count $S$ and retained candidate count $K$}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F}Measured-data validation}{8}{subsection.6.6}\protected@file@percent }
+\newlabel{subsec:measured}{{F}{8}{}{subsection.6.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}ABLATION, FAILURE ANALYSIS, AND REPRODUCIBILITY}{8}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Runtime and accuracy tradeoff}{8}{subsection.7.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Representative Performance of the Current Solver}}{8}{table.3}\protected@file@percent }
+\newlabel{tab:snr}{{III}{8}{Representative Performance of the Current Solver}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Mean End-to-End CPU Runtime per Record (40 Records per SNR)}}{8}{table.4}\protected@file@percent }
+\newlabel{tab:runtime}{{IV}{8}{Mean End-to-End CPU Runtime per Record (40 Records per SNR)}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Ablation of multi-start and candidate count}{8}{subsection.7.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Ablation of STCI Starts and Retained Candidate Count (40 Trials)}}{9}{table.5}\protected@file@percent }
+\newlabel{tab:ablation}{{V}{9}{Ablation of STCI Starts and Retained Candidate Count (40 Trials)}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Failure modes}{9}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces 200-Trial Modulation Accuracy (\%) With 95\% Paired Bootstrap Confidence Intervals (Seeds 9999--10198)}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:ci}{{VI}{9}{200-Trial Modulation Accuracy (\%) With 95\% Paired Bootstrap Confidence Intervals (Seeds 9999--10198)}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Reproducible implementation}{9}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}A practical algorithmic summary}{9}{subsection.7.5}\protected@file@percent }
+\bibcite{xu_coa}{1}
+\bibcite{guo_homotopy}{2}
+\bibcite{monga}{3}
+\bibcite{bengio}{4}
+\bibcite{jang}{5}
+\bibcite{raissi}{6}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}MOVING-TARGET MULTI-PULSE EXTENSION}{10}{section.8}\protected@file@percent }
+\newlabel{eq:multiframe}{{39}{10}{}{equation.39}{}}
+\newlabel{eq:motion}{{40}{10}{}{equation.40}{}}
+\newlabel{eq:tbd}{{41}{10}{}{equation.41}{}}
+\newlabel{eq:viterbi}{{42}{10}{}{equation.42}{}}
+\newlabel{eq:inddemod}{{43}{10}{}{equation.43}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}DISCUSSION}{10}{section.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {X}CONCLUSION}{10}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{REFERENCES}{10}{section.10}\protected@file@percent }
+\bibcite{tbd}{7}
+\gdef \@abspage@last{11}

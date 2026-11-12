@@ -1,0 +1,88 @@
+
+### axis: w_coh ###
+  w_coh=0.0      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_coh=0.05     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  w_coh=0.1      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_coh=0.15     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  w_coh=0.2      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  w_coh=0.25     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  w_coh=0.3      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_coh=0.4      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_coh=0.5      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  w_coh=0.75     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_coh=1.0      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+
+### axis: gate_ratio ###
+  gate_ratio=0.25     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  gate_ratio=0.35     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  gate_ratio=0.5      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  gate_ratio=0.65     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  gate_ratio=0.8      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  gate_ratio=1.0      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+
+### axis: expp_inner ###
+  expp_inner=20       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.5s)
+  expp_inner=30       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  expp_inner=45       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  expp_inner=60       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  expp_inner=80       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  expp_inner=120      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (8.0s)
+  expp_inner=180      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (8.5s)
+
+### axis: w_ncoh ###
+  w_ncoh=0.0      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.7s)
+  w_ncoh=0.05     | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.9s)
+  w_ncoh=0.1      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.9s)
+  w_ncoh=0.2      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.9s)
+  w_ncoh=0.4      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  w_ncoh=0.8      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.9s)
+  w_ncoh=1.6      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (8.1s)
+
+### axis: alpha_tv ###
+  alpha_tv=1.0      | -4dB m=40.77% hit=  5.0% MAE= 5.83 |  0dB m=58.23% hit= 32.5% MAE= 2.50 |  joint=49.50  (7.7s)
+  alpha_tv=2.0      | -4dB m=43.75% hit= 10.0% MAE= 5.65 |  0dB m=72.34% hit= 60.0% MAE= 1.88 |  joint=58.05  (7.8s)
+  alpha_tv=4.0      | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (8.0s)
+  alpha_tv=6.0      | -4dB m=49.08% hit= 25.0% MAE= 4.70 |  0dB m=87.98% hit= 87.5% MAE= 1.20 |  joint=68.53  (7.8s)
+  alpha_tv=8.0      | -4dB m=50.76% hit= 27.5% MAE= 3.95 |  0dB m=88.09% hit= 87.5% MAE= 1.12 |  joint=69.43  (7.9s)
+  alpha_tv=12.0     | -4dB m=54.08% hit= 30.0% MAE= 4.17 |  0dB m=87.94% hit= 87.5% MAE= 1.00 |  joint=71.01  (7.7s)
+
+### axis: search_half ###
+  search_half=4        | -4dB m=53.37% hit= 25.0% MAE= 3.27 |  0dB m=89.11% hit= 87.5% MAE= 0.68 |  joint=71.24  (7.7s)
+  search_half=6        | -4dB m=55.39% hit= 30.0% MAE= 3.48 |  0dB m=87.33% hit= 85.0% MAE= 0.85 |  joint=71.36  (7.7s)
+  search_half=8        | -4dB m=54.38% hit= 27.5% MAE= 3.95 |  0dB m=88.95% hit= 87.5% MAE= 0.60 |  joint=71.66  (7.7s)
+  search_half=12       | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.8s)
+  search_half=16       | -4dB m=52.21% hit= 25.0% MAE= 5.38 |  0dB m=85.70% hit= 82.5% MAE= 1.20 |  joint=68.95  (7.7s)
+  search_half=24       | -4dB m=50.07% hit= 20.0% MAE= 7.05 |  0dB m=84.23% hit= 80.0% MAE= 1.02 |  joint=67.15  (7.8s)
+
+### axis: top_k ###
+  top_k=3        | -4dB m=55.33% hit= 22.5% MAE= 3.00 |  0dB m=72.05% hit= 57.5% MAE= 1.43 |  joint=63.69  (6.3s)
+  top_k=5        | -4dB m=52.51% hit= 22.5% MAE= 3.25 |  0dB m=77.85% hit= 70.0% MAE= 1.57 |  joint=65.18  (7.1s)
+  top_k=8        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.6s)
+  top_k=12       | -4dB m=52.53% hit= 22.5% MAE= 4.88 |  0dB m=87.38% hit= 85.0% MAE= 0.78 |  joint=69.95  (8.9s)
+  top_k=17       | -4dB m=48.95% hit= 20.0% MAE= 6.08 |  0dB m=90.73% hit= 90.0% MAE= 0.38 |  joint=69.84  (11.0s)
+
+### axis: n_starts ###
+  n_starts=1        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (3.7s)
+  n_starts=2        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (5.5s)
+  n_starts=3        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.3s)
+  n_starts=5        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (11.0s)
+
+### axis: am_iter ###
+  am_iter=1        | -4dB m=53.96% hit= 25.0% MAE= 3.83 |  0dB m=85.45% hit= 80.0% MAE= 1.10 |  joint=69.70  (3.7s)
+  am_iter=2        | -4dB m=54.30% hit= 27.5% MAE= 4.42 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.77  (5.5s)
+  am_iter=3        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (7.4s)
+  am_iter=4        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (9.1s)
+  am_iter=5        | -4dB m=54.38% hit= 27.5% MAE= 4.40 |  0dB m=87.24% hit= 85.0% MAE= 1.07 |  joint=70.81  (11.1s)
+
+Saved -> D:\0gzh\RL_cbm_extract\sandbox\results\exp_a_param_sweep.json   total wall 439.7s
+
+=== per-axis winners (joint = mean of -4dB and 0dB m_acc) ===
+  w_coh          best=0.0      joint=70.81 (baseline joint=70.81, gain=+0.00)
+  gate_ratio     best=0.25     joint=70.81 (baseline joint=70.81, gain=+0.00)
+  expp_inner     best=20       joint=70.81 (baseline joint=70.81, gain=+0.00)
+  w_ncoh         best=0.0      joint=70.81 (baseline joint=70.81, gain=+0.00)
+  alpha_tv       best=12.0     joint=71.01 (baseline joint=70.81, gain=+0.20)
+  search_half    best=8        joint=71.66 (baseline joint=70.81, gain=+0.86)
+  top_k          best=8        joint=70.81 (baseline joint=70.81, gain=+0.00)
+  n_starts       best=1        joint=70.81 (baseline joint=70.81, gain=+0.00)
+  am_iter        best=3        joint=70.81 (baseline joint=70.81, gain=+0.00)

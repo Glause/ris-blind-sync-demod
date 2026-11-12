@@ -1,0 +1,179 @@
+{
+  "config": {
+    "A2_KW": {
+      "alpha_tv": 6.0,
+      "am_iter": 3,
+      "expp_inner": 60,
+      "gate_ratio": 0.5,
+      "search_half": 8,
+      "ls_outer": 2,
+      "ls_inner": 60,
+      "top_k": 8,
+      "n_starts": 1
+    },
+    "snrs_test": [
+      -4.0,
+      -2.0,
+      0.0,
+      2.0,
+      4.0,
+      6.0
+    ],
+    "n_test": 200,
+    "test_seed_start": 9999,
+    "train_info": {
+      "best_val_acc": 0.9375
+    }
+  },
+  "per_snr": {
+    "-4": {
+      "n": 200,
+      "math_MAE": 3.93,
+      "math_hit": 0.165,
+      "math_m_acc": 47.321875,
+      "math_m_acc_at_k_ok": 85.39772727272727,
+      "cnn_MAE": 1.945,
+      "cnn_hit": 0.56,
+      "cnn_m_acc": 66.1265625,
+      "cnn_m_acc_at_k_ok": 82.34654017857143
+    },
+    "-2": {
+      "n": 200,
+      "math_MAE": 2.45,
+      "math_hit": 0.385,
+      "math_m_acc": 62.4640625,
+      "math_m_acc_at_k_ok": 93.14935064935065,
+      "cnn_MAE": 0.82,
+      "cnn_hit": 0.78,
+      "cnn_m_acc": 81.08125,
+      "cnn_m_acc_at_k_ok": 90.86338141025641
+    },
+    "0": {
+      "n": 200,
+      "math_MAE": 0.625,
+      "math_hit": 0.865,
+      "math_m_acc": 88.3984375,
+      "math_m_acc_at_k_ok": 96.28070809248555,
+      "cnn_MAE": 0.155,
+      "cnn_hit": 0.94,
+      "cnn_m_acc": 93.3765625,
+      "cnn_m_acc_at_k_ok": 96.20511968085107
+    },
+    "2": {
+      "n": 200,
+      "math_MAE": 0.14,
+      "math_hit": 0.985,
+      "math_m_acc": 97.0171875,
+      "math_m_acc_at_k_ok": 97.9616116751269,
+      "cnn_MAE": 0.06,
+      "cnn_hit": 0.99,
+      "cnn_m_acc": 97.38125,
+      "cnn_m_acc_at_k_ok": 97.96559343434343
+    },
+    "4": {
+      "n": 200,
+      "math_MAE": 0.06,
+      "math_hit": 0.99,
+      "math_m_acc": 98.3765625,
+      "math_m_acc_at_k_ok": 99.04356060606061,
+      "cnn_MAE": 0.03,
+      "cnn_hit": 0.995,
+      "cnn_m_acc": 98.71875,
+      "cnn_m_acc_at_k_ok": 99.04522613065326
+    },
+    "6": {
+      "n": 200,
+      "math_MAE": 0.025,
+      "math_hit": 0.995,
+      "math_m_acc": 99.35,
+      "math_m_acc_at_k_ok": 99.67022613065326,
+      "cnn_MAE": 0.0,
+      "cnn_hit": 1.0,
+      "cnn_m_acc": 99.6703125,
+      "cnn_m_acc_at_k_ok": 99.6703125
+    }
+  },
+  "wall_s": 301.9019410610199,
+  "compare_base_v3": {
+    "-4": {
+      "n": 200,
+      "math_MAE": 4.335,
+      "math_hit": 0.165,
+      "math_m_acc": 47.4734375,
+      "math_m_acc_at_k_ok": 83.37121212121212,
+      "cnn_MAE": 1.7,
+      "cnn_hit": 0.59,
+      "cnn_m_acc": 66.2296875,
+      "cnn_m_acc_at_k_ok": 81.6604872881356
+    },
+    "-2": {
+      "n": 200,
+      "math_MAE": 2.82,
+      "math_hit": 0.31,
+      "math_m_acc": 57.9640625,
+      "math_m_acc_at_k_ok": 92.15725806451613,
+      "cnn_MAE": 0.55,
+      "cnn_hit": 0.82,
+      "cnn_m_acc": 83.1390625,
+      "cnn_m_acc_at_k_ok": 90.84603658536585
+    },
+    "0": {
+      "n": 200,
+      "math_MAE": 0.845,
+      "math_hit": 0.82,
+      "math_m_acc": 86.0546875,
+      "math_m_acc_at_k_ok": 96.1280487804878,
+      "cnn_MAE": 0.155,
+      "cnn_hit": 0.93,
+      "cnn_m_acc": 92.953125,
+      "cnn_m_acc_at_k_ok": 96.02150537634408
+    },
+    "2": {
+      "n": 200,
+      "math_MAE": 0.105,
+      "math_hit": 0.985,
+      "math_m_acc": 97.0515625,
+      "math_m_acc_at_k_ok": 97.99492385786802,
+      "cnn_MAE": 0.025,
+      "cnn_hit": 0.995,
+      "cnn_m_acc": 97.69375,
+      "cnn_m_acc_at_k_ok": 98.00094221105527
+    },
+    "4": {
+      "n": 200,
+      "math_MAE": 0.05,
+      "math_hit": 0.99,
+      "math_m_acc": 98.4921875,
+      "math_m_acc_at_k_ok": 99.13510101010101,
+      "cnn_MAE": 0.005,
+      "cnn_hit": 0.995,
+      "cnn_m_acc": 98.9734375,
+      "cnn_m_acc_at_k_ok": 99.13630653266331
+    },
+    "6": {
+      "n": 200,
+      "math_MAE": 0.025,
+      "math_hit": 0.995,
+      "math_m_acc": 99.3703125,
+      "math_m_acc_at_k_ok": 99.6859296482412,
+      "cnn_MAE": 0.0,
+      "cnn_hit": 1.0,
+      "cnn_m_acc": 99.6859375,
+      "cnn_m_acc_at_k_ok": 99.6859375
+    }
+  },
+  "compare_base_math_only": {
+    "pooled": 81.06770833333333,
+    "pooled_low": 63.830729166666664,
+    "m4": 47.4734375,
+    "hit4": 16.5
+  },
+  "pooled": {
+    "A2_CNN_D": 89.39244791666665,
+    "A2_CNN_D_low": 80.19479166666666,
+    "BASE_V3": 89.77916666666665,
+    "BASE_V3_low": 80.77395833333333,
+    "D_minus_V3_pooled": -0.38671875,
+    "D_minus_V3_low": -0.5791666666666657
+  }
+}

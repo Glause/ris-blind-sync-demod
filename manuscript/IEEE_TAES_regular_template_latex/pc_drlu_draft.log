@@ -1,0 +1,903 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.1.9)  12 NOV 2026 11:51
+entering extended mode
+ \write18 enabled.
+ %&-line parsing enabled.
+**pc_drlu_draft.tex
+(./pc_drlu_draft.tex
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+(./IEEEtaes.cls
+
+LaTeX Warning: You have requested document class `IEEEtaes',
+               but the document class provides `IEEEphot'.
+
+Document Class: IEEEphot 2009/06/23 V1.2
+-- See the "IEEEphot_HOWTO" manual for usage information.
+\@IEEEtrantmpdimenA=\dimen141
+\@IEEEtrantmpdimenB=\dimen142
+\@IEEEtrantmpcountA=\count196
+\@IEEEtrantmpcountB=\count197
+\@IEEEtrantmptoksA=\toks17
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 3
+84.
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
+)
+-- Using 8.25in x 10.75in (IEEE Photonics PaperSize) paper.
+-- Using PDF output.
+\@IEEEnormalsizeunitybaselineskip=\dimen143
+-- This is a 10 point document.
+\CLASSINFOnormalsizebaselineskip=\dimen144
+\CLASSINFOnormalsizeunitybaselineskip=\dimen145
+\IEEEnormaljot=\dimen146
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <5> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <7> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8.25> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8.25> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <8> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.28844> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10.28844> not available
+
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <12> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <17> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <20> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <18> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 742.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/it' in size <18> not available
+(Font)              Font shape `OT1/ptm/b/it' tried instead on input line 742.
+\IEEEilabelindentA=\dimen147
+\IEEEilabelindentB=\dimen148
+\IEEEilabelindent=\dimen149
+\IEEEelabelindent=\dimen150
+\IEEEdlabelindent=\dimen151
+\IEEElabelindent=\dimen152
+\IEEEiednormlabelsep=\dimen153
+\IEEEiedmathlabelsep=\dimen154
+\IEEEiedtopsep=\skip49
+\c@section=\count198
+\c@subsection=\count199
+\c@subsubsection=\count266
+\c@paragraph=\count267
+\c@IEEEsubequation=\count268
+\abovecaptionskip=\skip50
+\belowcaptionskip=\skip51
+\c@figure=\count269
+\marginfigbox=\box52
+\c@table=\count270
+\margintabbox=\box53
+\@IEEEeqnnumcols=\count271
+\@IEEEeqncolcnt=\count272
+\@AffLeftSkip=\skip52
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2024/06/23 v1.3e Standard LaTeX Color (DPC)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/iftex/ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+Package color Info: Redefining color white on input line 3361.
+\tempbox=\box54
+\abstractbox=\box55
+\keybox=\box56
+\@IEEEtmpitemindent=\dimen155
+\c@IEEEbiography=\count273
+\@IEEEtranrubishbin=\box57
+\footheight=\dimen156
+\typeheight=\dimen157
+\typewidth=\dimen158
+\authorcount=\count274
+\chkaucount=\count275
+\tempcount=\count276
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen159
+\WF@size=\dimen160
+\c@WF@wrappedlines=\count277
+\WF@box=\box58
+\WF@everypar=\toks18
+Package: wrapfig 2003/01/31  v 3.6
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/tools/array.sty
+Package: array 2024/10/17 v2.6g Tabular extension package (FMi)
+\col@sep=\dimen161
+\ar@mcellbox=\box59
+\extrarowheight=\dimen162
+\NC@list=\toks19
+\extratabsurround=\skip53
+\backup@length=\skip54
+\ar@cellbox=\box60
+)
+\quotebox=\box61
+\quoteskp=\skip55
+\sdquoteskp=\skip56
+\quotecnt=\count278
+\@partialpageht=\dimen163
+\store@outputbox=\box62
+\storedboxheight=\dimen164
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-11-05 v7.01l Hypertext links for LaTeX
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks20
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys
+.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (d:/Program Files/texlive/2025/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/gettitlestring/gettitlest
+ring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count279
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/02/11 v2.5l e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count280
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen165
+\Hy@linkcounter=\count281
+\Hy@pagecounter=\count282
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-11-05 v7.01l Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count283
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-11-05 v7.01l Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4040.
+Package hyperref Info: Option `breaklinks' set `true' on input line 4040.
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count284
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen166
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count285
+\Field@Width=\dimen167
+\Fld@charsize=\dimen168
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring ON on input line 6060.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+ (d:/Program Files/texlive/2025/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count286
+\c@Item=\count287
+\c@Hfootnote=\count288
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-11-05 v7.01l Hyperref driver for pdfTeX
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count289
+\c@bookmark@seq@number=\count290
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/rerunfilecheck/rerunfileche
+ck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/generic/uniquecounter/uniquecount
+er.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip57
+))
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2024/11/05 v2.17t AMS math features
+\@mathmargin=\skip58
+
+For additional information on amsmath, use the `?' option.
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen169
+))
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen170
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count291
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count292
+\leftroot@=\count293
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count294
+\DOTSCASE@=\count295
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box63
+\strutbox@=\box64
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen171
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count296
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count297
+\dotsspace@=\muskip18
+\c@parentequation=\count298
+\dspbrk@lvl=\count299
+\tag@help=\toks22
+\row@=\count300
+\column@=\count301
+\maxfields@=\count302
+\andhelp@=\toks23
+\eqnshift@=\dimen172
+\alignsep@=\dimen173
+\tagshift@=\dimen174
+\tagwidth@=\dimen175
+\totwidth@=\dimen176
+\lineht@=\dimen177
+\@envbody=\toks24
+\multlinegap=\skip59
+\multlinetaggap=\skip60
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks26
+\thm@bodyfont=\toks27
+\thm@headfont=\toks28
+\thm@notefont=\toks29
+\thm@headpunct=\toks30
+\thm@preskip=\skip61
+\thm@postskip=\skip62
+\thm@headsep=\skip63
+\dth@everypar=\toks31
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen178
+\lightrulewidth=\dimen179
+\cmidrulewidth=\dimen180
+\belowrulesep=\dimen181
+\belowbottomsep=\dimen182
+\aboverulesep=\dimen183
+\abovetopsep=\dimen184
+\cmidrulesep=\dimen185
+\cmidrulekern=\dimen186
+\defaultaddspace=\dimen187
+\@cmidla=\count303
+\@cmidlb=\count304
+\@aboverulesep=\dimen188
+\@belowrulesep=\dimen189
+\@thisruleclass=\count305
+\@lastruleclass=\count306
+\@thisrulewidth=\dimen190
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+)
+\Gin@req@height=\dimen191
+\Gin@req@width=\dimen192
+) (d:/Program Files/texlive/2025/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+LaTeX Info: Redefining \color on input line 762.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+\c@theorem=\count307
+\c@lemma=\count308
+\c@proposition=\count309
+\c@remark=\count310
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/l3backend/l3backend-pdftex.
+def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count311
+\l__pdf_internal_box=\box65
+) (./pc_drlu_draft.aux)
+\openout1 = `pc_drlu_draft.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 21.
+LaTeX Font Info:    ... okay on input line 21.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count312
+\scratchdimen=\dimen193
+\scratchbox=\box66
+\nofMPsegments=\count313
+\nofMParguments=\count314
+\everyMPshowfont=\toks32
+\MPscratchCnt=\count315
+\MPscratchDim=\dimen194
+\MPnumerator=\count316
+\makeMPintoPDFobject=\count317
+\everyMPtoPDFconversion=\toks33
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.
+sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cf
+g
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 21.
+ (./pc_drlu_draft.out) (./pc_drlu_draft.out)
+\@outlinefile=\write3
+\openout3 = `pc_drlu_draft.out'.
+
+
+
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 3
+5.
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+)
+LaTeX Font Info:    Calculating math sizes for size <8.25> on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
+
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
+
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
+5.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+Underfull \hbox (badness 6204) in paragraph at lines 36--38
+[]\OT1/ptm/b/it/8.25 Abstract--- \OT1/ptm/b/n/8.25 Blind syn-chro-niza-tion and
+ de-mod-u-la-tion of
+ []
+
+
+
+
+Underfull \hbox (badness 2582) in paragraph at lines 47--48
+\OT1/ptm/m/n/10.28844 means of con-trol-ling elec-tro-mag-netic re-flec-tion. B
+y
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+[1{d:/Program Files/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{
+d:/Program Files/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+Underfull \hbox (badness 1484) in paragraph at lines 60--61
+[]\OT1/ptm/m/n/10.28844 We com-pare the pro-posed solver with trans-
+ []
+
+LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 68
+.
+
+
+
+
+[2]
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 207--210
+\OT1/ptm/m/n/10.28844 An energy-normalized co-her-ence term $\OML/cmm/m/it/10 C
+\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k\OT1/cmr/m/n/10 ) =
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 207--210
+\OMS/cmsy/m/n/10 j [][] \OML/cmm/m/it/10 Y\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 i; 
+k\OT1/cmr/m/n/10 ][]\OMS/cmsy/m/n/10 j[]\OML/cmm/m/it/10 =\OT1/cmr/m/n/10 ([][]
+ \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 Y\OT1/cmr/m/n/10 [\OML/cmm/m/it/10 i; k\OT1
+/cmr/m/n/10 ][]\OMS/cmsy/m/n/10 j[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^O\OT1/
+cmr/m/n/10 )$ \OT1/ptm/m/n/10.28844 was also
+ []
+
+
+Underfull \hbox (badness 4467) in paragraph at lines 207--210
+\OT1/ptm/m/n/10.28844 phys-i-cally plau-si-ble win-dows un-til the mod-u-la-tio
+n
+ []
+
+
+
+[3]
+** ATTENTION: \proof is deprecated (line 259). Use \IEEEproof instead.
+
+
+
+
+[4]
+Overfull \hbox (122.42638pt too wide) detected at line 315
+[][][]\OMS/cmsy/m/n/10 L[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 ^^Q[]\OMS/cmsy/m/
+n/10 k\OML/cmm/m/it/10 m[] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 m[]\OMS/cmsy/m
+/n/10 k[] \OT1/cmr/m/n/10 + \OML/cmm/m/it/10 ^^Q[] [][] \OT1/cmr/m/n/10 + \OML/
+cmm/m/it/10 ^^Q[] [] [][] :
+ []
+
+
+
+Package epstopdf Info: Source file: <figures/single_frame_recovery.eps>
+(epstopdf)                    date: 2026-11-12 11:44:07
+(epstopdf)                    size: 144895 bytes
+(epstopdf)             Output file: <figures/single_frame_recovery-eps-converte
+d-to.pdf>
+(epstopdf)                    date: 2026-11-12 11:45:35
+(epstopdf)                    size: 92216 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/single_frame_recove
+ry-eps-converted-to.pdf figures/single_frame_recovery.eps>
+(epstopdf)             \includegraphics on input line 334.
+Package epstopdf Info: Output file is already uptodate.
+<figures/single_frame_recovery-eps-converted-to.pdf, id=227, 970.62625pt x 246.
+9225pt>
+File: figures/single_frame_recovery-eps-converted-to.pdf Graphic file (type pdf
+)
+<use figures/single_frame_recovery-eps-converted-to.pdf>
+Package pdftex.def Info: figures/single_frame_recovery-eps-converted-to.pdf  us
+ed on input line 334.
+(pdftex.def)             Requested size: 492.0pt x 125.16394pt.
+Package epstopdf Info: Source file: <figures/convergence_curve.eps>
+(epstopdf)                    date: 2026-11-12 11:44:07
+(epstopdf)                    size: 40116 bytes
+(epstopdf)             Output file: <figures/convergence_curve-eps-converted-to
+.pdf>
+(epstopdf)                    date: 2026-11-12 11:45:36
+(epstopdf)                    size: 19867 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/convergence_curve-e
+ps-converted-to.pdf figures/convergence_curve.eps>
+(epstopdf)             \includegraphics on input line 341.
+Package epstopdf Info: Output file is already uptodate.
+<figures/convergence_curve-eps-converted-to.pdf, id=228, 341.275pt x 231.86626p
+t>
+File: figures/convergence_curve-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/convergence_curve-eps-converted-to.pdf>
+Package pdftex.def Info: figures/convergence_curve-eps-converted-to.pdf  used o
+n input line 341.
+(pdftex.def)             Requested size: 240.0pt x 163.0624pt.
+Package epstopdf Info: Source file: <figures/spectrum_timefreq.eps>
+(epstopdf)                    date: 2026-11-12 11:44:07
+(epstopdf)                    size: 714101 bytes
+(epstopdf)             Output file: <figures/spectrum_timefreq-eps-converted-to
+.pdf>
+(epstopdf)                    date: 2026-11-12 11:45:36
+(epstopdf)                    size: 33640 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/spectrum_timefreq-e
+ps-converted-to.pdf figures/spectrum_timefreq.eps>
+(epstopdf)             \includegraphics on input line 348.
+Package epstopdf Info: Output file is already uptodate.
+<figures/spectrum_timefreq-eps-converted-to.pdf, id=231, 753.81625pt x 264.99pt
+>
+File: figures/spectrum_timefreq-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/spectrum_timefreq-eps-converted-to.pdf>
+Package pdftex.def Info: figures/spectrum_timefreq-eps-converted-to.pdf  used o
+n input line 348.
+(pdftex.def)             Requested size: 492.0pt x 172.9531pt.
+
+
+[5]
+Overfull \hbox (13.93341pt too wide) in paragraph at lines 360--384
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package epstopdf Info: Source file: <figures/method_comparison.eps>
+(epstopdf)                    date: 2026-11-10 17:32:41
+(epstopdf)                    size: 44244 bytes
+(epstopdf)             Output file: <figures/method_comparison-eps-converted-to
+.pdf>
+(epstopdf)                    date: 2026-11-10 17:34:17
+(epstopdf)                    size: 22283 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/method_comparison-e
+ps-converted-to.pdf figures/method_comparison.eps>
+(epstopdf)             \includegraphics on input line 417.
+Package epstopdf Info: Output file is already uptodate.
+<figures/method_comparison-eps-converted-to.pdf, id=253, 500.87125pt x 188.705p
+t>
+File: figures/method_comparison-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/method_comparison-eps-converted-to.pdf>
+Package pdftex.def Info: figures/method_comparison-eps-converted-to.pdf  used o
+n input line 417.
+(pdftex.def)             Requested size: 240.0pt x 90.42188pt.
+Package epstopdf Info: Source file: <figures/snr_robustness.eps>
+(epstopdf)                    date: 2026-11-10 17:32:41
+(epstopdf)                    size: 32130 bytes
+(epstopdf)             Output file: <figures/snr_robustness-eps-converted-to.pd
+f>
+(epstopdf)                    date: 2026-11-10 17:34:17
+(epstopdf)                    size: 17448 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/snr_robustness-eps-
+converted-to.pdf figures/snr_robustness.eps>
+(epstopdf)             \includegraphics on input line 424.
+Package epstopdf Info: Output file is already uptodate.
+<figures/snr_robustness-eps-converted-to.pdf, id=254, 291.0875pt x 196.735pt>
+File: figures/snr_robustness-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/snr_robustness-eps-converted-to.pdf>
+Package pdftex.def Info: figures/snr_robustness-eps-converted-to.pdf  used on i
+nput line 424.
+(pdftex.def)             Requested size: 240.0pt x 162.20929pt.
+Package epstopdf Info: Source file: <figures/window_metrics.eps>
+(epstopdf)                    date: 2026-11-10 17:32:41
+(epstopdf)                    size: 30982 bytes
+(epstopdf)             Output file: <figures/window_metrics-eps-converted-to.pd
+f>
+(epstopdf)                    date: 2026-11-10 17:34:18
+(epstopdf)                    size: 14965 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/window_metrics-eps-
+converted-to.pdf figures/window_metrics.eps>
+(epstopdf)             \includegraphics on input line 431.
+Package epstopdf Info: Output file is already uptodate.
+<figures/window_metrics-eps-converted-to.pdf, id=255, 290.08376pt x 196.735pt>
+File: figures/window_metrics-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/window_metrics-eps-converted-to.pdf>
+Package pdftex.def Info: figures/window_metrics-eps-converted-to.pdf  used on i
+nput line 431.
+(pdftex.def)             Requested size: 240.0pt x 162.77065pt.
+Package epstopdf Info: Source file: <figures/runtime_comparison.eps>
+(epstopdf)                    date: 2026-11-12 10:56:42
+(epstopdf)                    size: 25843 bytes
+(epstopdf)             Output file: <figures/runtime_comparison-eps-converted-t
+o.pdf>
+(epstopdf)                    date: 2026-11-12 11:45:37
+(epstopdf)                    size: 14664 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/runtime_comparison-
+eps-converted-to.pdf figures/runtime_comparison.eps>
+(epstopdf)             \includegraphics on input line 438.
+Package epstopdf Info: Output file is already uptodate.
+<figures/runtime_comparison-eps-converted-to.pdf, id=256, 356.33125pt x 204.765
+pt>
+File: figures/runtime_comparison-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/runtime_comparison-eps-converted-to.pdf>
+Package pdftex.def Info: figures/runtime_comparison-eps-converted-to.pdf  used 
+on input line 438.
+(pdftex.def)             Requested size: 240.0pt x 137.91357pt.
+Package epstopdf Info: Source file: <figures/search_ablation.eps>
+(epstopdf)                    date: 2026-11-12 10:56:42
+(epstopdf)                    size: 34803 bytes
+(epstopdf)             Output file: <figures/search_ablation-eps-converted-to.p
+df>
+(epstopdf)                    date: 2026-11-12 11:45:38
+(epstopdf)                    size: 15264 bytes
+(epstopdf)             Command: <epstopdf --outfile=figures/search_ablation-eps
+-converted-to.pdf figures/search_ablation.eps>
+(epstopdf)             \includegraphics on input line 445.
+Package epstopdf Info: Output file is already uptodate.
+<figures/search_ablation-eps-converted-to.pdf, id=257, 500.87125pt x 196.735pt>
+
+File: figures/search_ablation-eps-converted-to.pdf Graphic file (type pdf)
+<use figures/search_ablation-eps-converted-to.pdf>
+Package pdftex.def Info: figures/search_ablation-eps-converted-to.pdf  used on 
+input line 445.
+(pdftex.def)             Requested size: 240.0pt x 94.2696pt.
+
+
+[6 <./figures/single_frame_recovery-eps-converted-to.pdf> <./figures/convergenc
+e_curve-eps-converted-to.pdf>]
+Underfull \hbox (badness 10000) in paragraph at lines 473--474
+[]\OT1/ptm/m/n/10.28844 The CNN cor-rec-tion head, re-trained with
+ []
+
+
+
+
+Underfull \vbox (badness 1521) has occurred while \output is active []
+
+
+
+[7 <./figures/spectrum_timefreq-eps-converted-to.pdf> <./figures/method_compari
+son-eps-converted-to.pdf> <./figures/snr_robustness-eps-converted-to.pdf> <./fi
+gures/window_metrics-eps-converted-to.pdf>]
+
+
+Overfull \hbox (7.02798pt too wide) in paragraph at lines 491--503
+ [][] 
+ []
+
+
+Underfull \hbox (badness 3396) in paragraph at lines 505--506
+[]\OT1/ptm/m/n/10.28844 The candidate-search solver takes ap-prox-i-mately
+ []
+
+
+
+[8 <./figures/runtime_comparison-eps-converted-to.pdf> <./figures/search_ablati
+on-eps-converted-to.pdf>]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 5
+30.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
+File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
+)
+Underfull \vbox (badness 3815) has occurred while \output is active []
+
+
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 538--539
+[]\OT1/ptm/m/n/10.28844 The prin-ci-pal im-ple-men-ta-tion is or-ga-nized
+ []
+
+
+Underfull \hbox (badness 5431) in paragraph at lines 538--539
+\OT1/ptm/m/n/10.28844 into a math-e-mat-i-cal core and a solver wrap-per.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 538--539
+[][]\OT1/pcr/m/n/10.28844 solve_window_v3_core.py []\OT1/ptm/m/n/10.28844 con-t
+ains sliding-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 538--539
+\OT1/ptm/m/n/10.28844 window con-struc-tion, STCI, EXPP-1D, the
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 538--539
+\OT1/ptm/m/n/10.28844 tridi-ag-o-nal TV ac-tion, pro-jec-tion, and scor-ing.
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 538--539
+\OT1/ptm/m/n/10.28844 The fol-low-ing set-tings re-pro-duce the low-SNR
+ []
+
+
+Overfull \hbox (0.74954pt too wide) in paragraph at lines 543--543
+[]\OT1/pcr/m/n/10.28844 alpha_tv=6.0, am_iter=3, expp_inner=60,[] 
+ []
+
+
+Overfull \hbox (0.74954pt too wide) in paragraph at lines 543--543
+[]\OT1/pcr/m/n/10.28844 gate_ratio=0.5, search_half=8, top_k=8,[] 
+ []
+
+
+Underfull \vbox (badness 5050) has occurred while \output is active []
+
+
+
+[9]
+
+
+
+[10]
+
+
+
+[11
+
+] (./pc_drlu_draft.aux)
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
+(rerunfilecheck)             Checksum: 4A94D9EB72C5DFED3CCD1A30C59EF8AC;6916.
+ ) 
+Here is how much of TeX's memory you used:
+ 11811 strings out of 473189
+ 184474 string characters out of 5712631
+ 602920 words of memory out of 5000000
+ 34768 multiletter control sequences out of 15000+600000
+ 605556 words of font info for 137 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 90i,11n,93p,1191b,568s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx
+10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmex10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmmi10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmmi5.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi7.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi8.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/ty
+pe1/public/amsfonts/cm/cmr10.pfb><d:/Program Files/texlive/2025/texmf-dist/font
+s/type1/public/amsfonts/cm/cmr5.pfb><d:/Program Files/texlive/2025/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmr7.pfb><d:/Program Files/texlive/2025/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmr8.pfb><d:/Program Files/texlive/2025/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><d:/Program Files/texlive/2025/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb><d:/Program Files/texlive/20
+25/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb><d:/Program Files/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb><d:/Program Files/te
+xlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb><d:/Progra
+m Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb><
+d:/Program Files/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb><d:
+/Program Files/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb><d:/
+Program Files/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><d:/Prog
+ram Files/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb><d:/Program
+ Files/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><d:/Program Fil
+es/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on pc_drlu_draft.pdf (11 pages, 518563 bytes).
+PDF statistics:
+ 894 PDF objects out of 1000 (max. 8388607)
+ 454 compressed objects within 5 object streams
+ 127 named destinations out of 1000 (max. 500000)
+ 329 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,44 @@
+{
+  "tag": "paper_baseline",
+  "solver_kwargs": {
+    "alpha_tv": 4.0,
+    "am_iter": 3,
+    "expp_inner": 60,
+    "gate_ratio": 0.5,
+    "search_half": 12,
+    "ls_outer": 3,
+    "ls_inner": 40,
+    "top_k": 8,
+    "n_starts": 3
+  },
+  "snrs": [
+    -4.0,
+    0.0
+  ],
+  "n_samples": 40,
+  "seed_start": 9999,
+  "n_workers": 14,
+  "wall_time_s": 8.807902336120605,
+  "per_snr": {
+    "-4": {
+      "n": 40,
+      "win_MAE": 4.4,
+      "win_hit": 0.275,
+      "m_acc_mean": 54.375,
+      "m_acc_std": 22.85061138580603,
+      "m_acc_when_k_ok": 83.38068181818181,
+      "k_err_p50": 2.0,
+      "k_err_p90": 14.200000000000003
+    },
+    "0": {
+      "n": 40,
+      "win_MAE": 1.075,
+      "win_hit": 0.85,
+      "m_acc_mean": 87.2421875,
+      "m_acc_std": 22.432891317897678,
+      "m_acc_when_k_ok": 96.03860294117646,
+      "k_err_p50": 0.0,
+      "k_err_p90": 3.1000000000000014
+    }
+  }
+}

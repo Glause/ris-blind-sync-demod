@@ -1,0 +1,1392 @@
+
+
+[[PAGE 1/12]]
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+28585
+Homotopy Manifold Optimization Algorithm for
+Extracting Multiplicative Phase
+Modulation Signals
+Ziheng Guo , Hong Xu , Member, IEEE, Yunhao Zhang, and Yinghui Quan , Senior Member, IEEE
+Abstract—Phase modulation jamming (PMJ) alters the
+characteristics of radar echo signals through multiplica-
+tive time-varying phase modulation, thereby degrading the
+performance of conventional radar signal processing. Recov-
+ering the multiplicative phase modulation sequence from
+radar echoes is of critical importance both for understanding
+the modulation characteristics and suppressing the inter-
+ference. To address this issue, a manifold optimization
+algorithm incorporating a homotopy strategy is proposed to
+reconstruct the multiplicative phase modulation signal from
+PMJ-affected radar echoes. Initially, a deconvolution model
+is constructed for 1-bit and 2-bit PMJ, wherein total variation
+regularization and discrete phase constraints are integrated
+within a constant modulus framework. Subsequently, the
+complex combinatorial optimization problem is transformed
+into a continuous optimization task through alternating minimization and manifold optimization on the complex circle.
+Moreover, the homotopy strategy is progressively employed to enforce discrete constraints, thus avoiding entrapment in
+local minima. Finally, simulation tests based on linear frequency-modulated (LFM) signals demonstrate that the proposed
+algorithm outperforms MATLAB’s fmincon solver in terms of root-mean-square error (RMSE) and efficiency. Additionally,
+the 2-bit model is capable of extracting 1-bit sequences, thereby demonstrating the versatility of the proposed algorithm
+across different modulation bit configurations.
+Index Terms— Deconvolution, homotopy strategy, manifold optimization, phase modulation jamming (PMJ).
+I. INTRODUCTION
+P
+HASE modulation jamming (PMJ) introduces phase mod-
+ulation with time varying to radar waveforms, resulting
+in nonlinear distortions of the target echo characteristics [1].
+This causes a mismatch or failure in traditional radar
+Received 10 April 2025; revised 4 June 2025, 11 June 2025,
+and 12 June 2025; accepted 13 June 2025. Date of publication 27 June
+2025; date of current version 1 August 2025. This work was supported
+in part by the National Natural Science Foundation of China under Grant
+62301408 and Grant 62331019, in part by the Fundamental Research
+Funds for the Central Universities, and in part by the Innovation Fund
+of Xidian University under Grant YJSJ25006. The associate editor
+coordinating the review of this article and approving it for publication
+was Prof. Benoit Gosselin. (Corresponding author: Hong Xu.)
+Ziheng Guo, Hong Xu, and Yunhao Zhang are with Hangzhou
+Research Institute of Xidian University, Hangzhou 311231, China, and
+also with Xi’an Key Laboratory of Advanced Remote Sensing, School
+of Information Mechanics and Sensing Engineering, Xidian Univer-
+sity, Xi’an 710071, China (e-mail: 24241214832@stu.xidian.edu.cn;
+xuhong@xidian.edu.cn; 23021211521@stu.xidian.edu.cn).
+Yinghui Quan is with the Department of Remote Sensing Science and
+Technology, School of Information Mechanics and Sensing Engineering,
+Xi’an Key Laboratory of Advanced Remote Sensing and the Key Labora-
+tory of Collaborative Intelligence Systems, Ministry of Education, Xidian
+University, Xi’an 710071, China (e-mail: yhquan@mail.xidian.edu.cn).
+Digital Object Identifier 10.1109/JSEN.2025.3582073
+signal-processing techniques. In the field of radar electronic
+countermeasures (ECMs), the PMJ technique is considered a
+novel jamming paradigm and has been applied to weaken the
+echo energy [2], generate false targets [3], and deceive image
+features [4], among other applications. The PMJ is typically
+implemented on the basis of passive metasurfaces, where pre-
+cise phase control of the incident wave is achieved by carefully
+designing the shape, size, orientation, and arrangement of
+the microstructure units. Representative metasurfaces include
+phase modulation surfaces (PSSs) [5] and time modulation
+metasurfaces (TMMs) [6]. Since the phase modulation of
+the PMJ acts multiplicatively on the radar waveform, it is
+challenging to separate it using conventional separation and
+filtering methods. Therefore, isolating the target signal and the
+modulation signal from the modulated radar echo is of great
+significance for understanding modulation characteristics and
+suppressing interference.
+A. Related Works
+As a novel reconfigurable passive jamming technique, the
+PMJ has received a great deal of attention in recent years.
+Similar to the concept of spread-spectrum communication,
+1558-1748 © 2025 IEEE. All rights reserved, including rights for text and data mining, and training of artificial intelligence
+and similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 2/12]]
+28586
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+Tennant proposes using the PSS to introduce a time-varying
+phase difference of π to broaden the spectrum of the incident
+radar signal, thus reducing the power density of the radar
+echo [7]. Similarly, a tunable broadband metasurface incorpo-
+rating PIN diodes is developed in [8], which pseudorandomly
+modulates the phase in the time domain. This expands the
+incident narrow-band signal into a white noise-like spectrum,
+effectively reducing the echo energy. In [9], a strategy is devel-
+oped to dynamically adjust the reflection phase of the incident
+radar signal, effectively changing the Doppler frequency of
+a moving target to close to zero. This makes it difficult for
+the radar to distinguish between the target and the clutter,
+which disrupts the radar detection of moving targets. In our
+recent work, a quantitative analysis of the impact of random
+phase modulation on the radar pulse compression process
+is carried out [10]. The results indicate that the number of
+modulation segments in the pulsewidth affects the amplitude
+of the matched filter output.
+Furthermore, PMJ has been applied to radar deception
+jamming. Using the range–Doppler coupling effect of linear
+frequency-modulated (LFM) signals, studies such as [11],
+[12], and [13] have proposed various radar deception methods
+based on phase modulation. These methods generate false
+range or velocity targets by altering the frequency of the
+incident LFM signal in the time or Doppler domain. In [14],
+a direction-of-arrival (DOA) deception method for radar is
+introduced based on time-varying phase modulation. Addition-
+ally, a polarization-based target feature manipulation method
+is proposed that utilizes an active polarization conversion
+metasurface [15], enabling false target generation and target
+feature manipulation in dual-polarization high-resolution range
+profiles (HRRP). The effectiveness of this approach is vali-
+dated through experiments. Moreover, PMJ techniques have
+also been extended to applications such as micro-Doppler
+modulation [16], [17], imaging deception in synthetic aperture
+radar (SAR) [18], [19], and inverse synthetic aperture radar
+(ISAR) [20].
+In the field of radar anti-jamming, the relationship between
+jamming signals and target signals is predominantly “addi-
+tive,” allowing interference suppression and target signal
+extraction through methods such as waveform optimization
+design [21], [22], feature-based filtering [23], [24], and data-
+driven approaches [25], [26]. However, since phase modulation
+jamming (PMJ) acts “multiplicatively” on the radar signal, it is
+challenging to filter it out using traditional signal-processing
+techniques, which motivates our research.
+B. Contributions
+In our earlier work, a deconvolution method based on least-
+squares, total phase variation, and imaginary part norm is
+proposed [27]. This method integrated alternating minimiza-
+tion (AM) and the alternating direction method of multipliers
+(ADMM) to solve for multiplicative modulation signals. How-
+ever, this approach is limited to PMJ-1bit. In the field of
+metasurfaces, time-domain phase modulation capabilities have
+advanced to 2-bit or even higher bits [28], [29]. Therefore,
+in this article, we propose a homotopy-manifold optimization
+approach to achieve deconvolution of multiplicative phase
+modulation signals. The specific contributions are as follows.
+1) We establish PMJ extraction models for different PMJ
+bit depths. First, without considering the signal delay,
+we formulated a base objective function by minimizing
+the least-squares of the echo and the transmitted signal
+multiplied by the jamming signal, combined with a total
+variation regularization term based on the principle of
+total variation denoising. Furthermore, to ensure the
+discrete characteristics of PMJ sequences, we introduced
+discrete constraints into the objective function to guar-
+antee high-quality discrete solutions. Proposed models
+can also extract PMJ-1bit from echo even using a 2-bit
+model, which implies that the model can be applied in
+scenarios where the PMJ bit depths are unknown.
+2) We
+propose
+a
+deconvolution
+optimization
+solving
+method based on homotopy-manifold optimization.
+First, considering that the optimization model involves
+two variables, we employ alternating minimization to
+alternately solve for the matching factor and PMJ
+sequence. Furthermore, to address the combinatorial
+optimization problem arising from the discrete PMJ
+sequence, we introduce discrete phase constraints to
+relax the combinatorial optimization problem into a
+continuous constant modulus problem. By utilizing
+an improved manifold optimization algorithm with a
+homotopy optimization strategy, we obtain high-quality
+discrete optimal solutions.
+C. Paper Organization and Notation
+This article is structured as follows. Section I introduces
+the challenges posed by PMJ in radar systems, emphasiz-
+ing the limitations of traditional signal-processing methods
+and the motivation for our approach. Section II presents the
+physical modeling and problem formulation, laying the math-
+ematical groundwork for PMJ extraction as a deconvolution
+task. Section III describes the proposed manifold optimization
+algorithm, enhanced by a homotopy strategy, to address the
+combinatorial optimization problem. Section IV evaluates the
+algorithm’s performance through numerical examples, testing
+its effectiveness across varying bit depths and SNRs. Finally,
+Section V concludes with a summary of key findings and
+future research directions.
+The notation used in this article is defined as follows.
+Here and throughout, bold lower-case letters represent vectors,
+while bold upper-case letters represent matrices. For a vector
+a, aH is its complex conjugate. Scalars are indicated by italic
+letters. The l2-norm is denoted by ∥·∥2, and the element-wise
+operation by ⊙. For a complex number a ∈C, Re(·) is
+its real part, and a∗is the conjugate of a. The element-
+wise power-of-p of a given vector x ∈CN is denoted by
+m◦2n = [m2n
+1 , m2n
+2 , . . . , m2n
+N ]
+T . All variables are introduced
+and defined upon their first use within the context of the
+optimization framework.
+II. PHYSICAL MODELING AND PROBLEM FORMULATION
+PMJ can usually disrupt the normal operation of a target
+radar or communication system by applying phase modulation
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 3/12]]
+GUO et al.: HOMOTOPY MANIFOLD OPTIMIZATION ALGORITHM
+28587
+interference to its signals via a phase modulation metasurface.
+The reflection coefficient refers to the amplitude and phase of
+the modulation imposed by a time-varying phase modulation
+metasurface on an incident electromagnetic wave at a given
+moment. The time-domain expression for the time-varying
+phase-encoded reflection coefficient is as follows:
+M = a(t) exp( jφ(t)).
+(1)
+Here, φ(t) represents the phase encoding sequence and a(t)
+represents the signal amplitude envelope, which, in this article,
+satisfies
+a(t) = 1,
+∀t.
+(2)
+According to the number of phase states, PMJ can be classified
+by bit depths. If the phase has two opposing states, it is referred
+to as PMJ-1bit; if the phase has four states, with each state
+differing by π/4, it is referred to as PMJ-2bits.
+The original signal is modulated by the relative phase
+of the incident electromagnetic wave in each time slice of
+width Tc, meaning that the time-varying phase modulation
+changes its reflection coefficient every Tc in the time domain.
+Consequently, the modulation function can be expressed as
+m(t) =
+∞
+X
+i=−∞
+Mi · g (t −iTc)
+(3)
+where Mi denotes the reflection coefficient of the ith time
+segment and g(·) is the gate function with a pulsewidth of
+Tc. Suppose x(t) and y(t) denote the transmitted signal and
+echo signal, respectively. Without considering the noise, the
+time-varying modulated echo can be expressed as
+y(t) = x(t) · m(t).
+(4)
+In radar systems, x(t) commonly represents an LFM signal,
+also known as a chirp signal, whose frequency increases or
+decreases linearly with time. Based on the properties of the
+Fourier transform (FT), the corresponding expression of (4) in
+the frequency domain is
+FT
+
+y(t)
+
+= X( f ) ⊗M( f )
+(5)
+where FT[·] denotes the Fourier transform. Evidently, from
+the perspective of the spectrum, the formula indicates that
+PMJ imposes a convolutional modulation on the echo signal,
+resulting in a nonlinear transformation that affects the radar
+signal processing, such as pulse compression and coherent
+integration. Consequently, the PMJ extracting problem can be
+regarded as a deconvolution process.
+For the convenience of analysis, we reformulate (4) into a
+discrete signal form
+y = κ0Xm + n
+(6)
+where x ∈CN×1, m ∈CN×1, and n ∈CN×1 represent
+the discrete signal of the transmitted signal waveform, the
+modulated discrete signal without initial phase, and the noise
+sequence, respectively, and X = diag (x). κ0 ∈C represents
+the complex matching factor. We call κ0 a complex matching
+factor because we want it to match the difference between
+the transmitted and received signals due to transmitter gain,
+propagation path loss, and other possible causes. The phase of
+κ0 is also influenced by the initial phase of PMJ.
+Let 2n = {x ∈C|x = e jπl/2n−1,l ∈{0, 1, 2, . . . 2n −
+1}}, n = 1, 2 . . . and
+2N
+n = 2n × 2n × · · · × 2n
+|
+{z
+}
+N times
+then m ∈2N
+n , where n denotes the PMJ bit depths. In this
+article, we mainly focus on PMJ-1bit and PMJ-2bits, namely
+2N
+1 = {0, π} and 2N
+2 = {0, (π/2), π, (3π/2)}, respectively.
+We define κ0 here as a complex constant, its phase can
+compensate for the initial phase discrepancies introduced by
+PMJ. As shown in (6), the problem of extracting the PMJ
+sequence m can be formulated as the following constrained
+least-squares problem:
+P0 :
+(
+min
+κ0,m ∥y −κ0Xm∥2
+s.t. m ∈2N
+n .
+(7)
+Problem P0 is simply based on the minimum mean square
+error. However, when at low SNRs, we usually get poor extrac-
+tion results from P0. Consequently, we need to reduce the
+impact of noise. Total variation denoising is a method widely
+used in image processing and signal denoising [30], [31]. Its
+core idea is to minimize an energy function that includes a data
+fidelity term and a total variation regularization term, aiming to
+reduce noise while preserving edge and structural information.
+In this problem, unlike the random variation of noise phases,
+the phase modulation sequence remains constant within Tc.
+Therefore, the total variation D(m) of the phase sequence can
+be introduced into the objective function to suppress noise and
+ensure PMJ extraction under low SNR conditions. It is defined
+as follows:
+D (m) =
+N
+X
+n=1
+[m (n + 1) −m (n)]2 = ∥Dm∥2
+2
+(8)
+where D is a bi-diagonal matrix defined as follows:
+D =
+
+
+−1 1
+0
+· · · 0
+0
+−1 1
+... ...
+...
+... ... ... 0
+0
+0
+0
+−1 1
+
+
+.
+(9)
+Then, the problem (7) can be rewritten by adding the total
+variation as follows:
+P1 :
+(
+min
+κ0,m ∥y −κ0Xm∥2 + ∥Dm∥2
+s.t. m ∈2N
+n .
+(10)
+This problem is a combinatorial optimization problem, which
+is known to be NP-hard. The problem becomes even more
+difficult due to the long length of the signals involved, as it
+increases the dimensionality of the search space, leading to
+higher computational demands and making exact solutions
+impractical for large instances.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 4/12]]
+28588
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+III. MANIFOLD OPTIMIZATION FOR DECONVOLUTION
+In this section, we transform the combinatorial optimization
+problem into an equality-constrained problem and establish
+a PMJ sequence extraction optimization model based on
+manifold optimization.
+A. Deconvolution Optimization Model
+It is evident that when the PMJ sequence is a 1-bit phase
+modulation sequence, the following equation is satisfied:
+m2
+i = 1, i = 1, 2, . . . , N
+(11)
+when the PMJ sequence m is a 2-bit phase modulation
+sequence, the following equation is satisfied:
+m4
+i = 1, i = 1, 2, . . . , N.
+(12)
+Therefore, an alternative equivalent formulation for m ∈2N
+n
+is m◦2n = 1N, where 1N denotes an N-dimensional column
+vector with all entries equal to 1. So, we can relax the
+original discrete constraint m ∈2N to a continuous phase
+constraint |mi| = 1,
+i = 1, . . . , N, to ensure the constant
+modulus constraint of extraction sequence and put the equality
+constraint into the objective function to make the solution more
+discrete. The problem P1 can be rewritten as
+˜P :
+
+
+
+min
+κ0,m ∥y −κ0Xm∥2
+2 + λ ∥Dm∥2
+2
++α
+m◦2n −1N
+
+2
+2
+s.t.
+|mi| = 1,
+i = 1, . . . , N
+(13)
+where λ and α denote the weighting parameters for the
+total variation constraint and the discrete phase constraint,
+respectively.
+Apparently, ˜P is a bivariate optimization problem involving
+the matching factor κ0 and the PMJ sequence m. Therefore,
+it can be decomposed into two more tractable subproblems
+using the AM framework. Specifically, denoting the objective
+function of ˜P as f (κ0, m), in the tth iteration, we can fix
+the matching factor κ(t−1)
+0
+and solve for the phase sequence
+m(t) by minimizing f (κ(t−1)
+0
+, m(t)). Similarly, once m(t) is
+obtained, we can fix m(t) and solve for κ(t)
+0
+by minimizing
+f (κ(t−1)
+0
+, m(t)).
+From a mathematical perspective, during the ith iteration,
+the two subproblems described above can be formulated as
+˜P(t)
+m
+
+
+
+min
+m
+y −κ(t−1)
+0
+Xm
+
+2
+2 + λ ∥Dm∥2
+2
++ α
+m◦2n −1
+
+2
+2
+s.t. |mi| = 1,
+i = 1, . . . , N
+(14)
+and
+˜P(t)
+κ0 : min
+κ0
+y −κ0Xm(t)
+2
+2 .
+(15)
+When κ(t)
+0
+is fixed, ˜P(t)
+m becomes an optimization problem
+with a constant modulus (CM) constraint, which can be solved
+by Riemannian manifold optimization.
+B. RCG Algorithm for Solving (14)
+The fundamental idea of manifold optimization is that
+the variables of the optimization problem typically lie on a
+manifold rather than in a traditional Euclidean space [32].
+Therefore, when performing gradient descent or other opti-
+mization algorithms, operations must be conducted in the
+geometric structure of the manifold to ensure that the variables
+remain on the manifold. The feasible region of the CM
+constraint can be viewed as a complex circle manifold (CCM)
+[33], and the geometric structure of the manifold can help
+avoid certain saddle points, providing high-quality solutions
+for NP-Hard problems. Thus, we treat the problem ˜P(i)
+m as an
+unconstrained optimization problem on CCM, which is defined
+as follows:
+M =
+n
+x ∈CN : |xi| = 1, i = 1, 2, . . . N
+o
+.
+(16)
+Then, ˜P(t)
+m can be reformulated as
+˜P(t)
+m : min
+m∈M f (m) =
+y −κ(t−1)
+0
+Xm
+
+2
+2 + λ ∥Dm∥2
+2
++ α
+m◦2n −1
+
+2
+2 .
+(17)
+Another important reason that drives us to use manifold
+optimization methods to solve problem (17) is that in the
+manifold space, the gradient of f (m) on the complex circle
+manifold is constrained. Note that |m◦2n −1|2
+2 in f (m) is
+a polynomial with a very high degree; even when n = 1,
+the degree reaches 4. If the CM constraint is ignored (if α
+takes a larger value, problem (10) can be directly transformed
+into min f (m) without |mi|2 = 1), it is very easy to fall into
+gradient explosion and local minima when using traditional
+gradient descent method.
+Next, we employ the Riemannian conjugate gradient method
+to solve the optimization problem on the Riemannian manifold
+M.
+1) Compute the Euclidean Gradient: Calculate the Euclidean
+gradient of the objective function at the current point. When
+n = 1, the gradient of f (m) is given by
+∇f (m) = |κ0|2XHXm −κ∗
+0XHy + λDHDm
++ 2αm∗⊙
+
+m◦2 −1
+
+.
+(18)
+For X is a diagonal matrix, let ¯X = XHX is still a diagonal
+matrix, ¯D = DHD, and C = XHy, so (18) can be rewritten as
+∇f (m) = |κ0|2 ¯Xm −κ∗
+0C + λ ¯Dm
++ 2αm∗⊙
+
+m◦2 −1
+
+(19)
+and when n = 2
+∇f (m) = |κ0|2 ¯Xm −κ∗
+0C + λ ¯Dm
++ 4α
+ m∗◦3 ⊙
+
+m◦4 −1
+ 
+.
+(20)
+2) Compute the Riemannian Gradient: The Riemannian gra-
+dient is defined based on the manifold’s geometric structure.
+It uses the manifold’s inner product and connection to guide
+gradient updates, making sure they move in the right direction
+for optimization or computation on the manifold. To compute
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 5/12]]
+GUO et al.: HOMOTOPY MANIFOLD OPTIMIZATION ALGORITHM
+28589
+the Riemannian gradient, we first need to define the tangent
+space M at a point x on the CCM. The tangent space at a
+point on the manifold is the collection of all tangent vectors
+at that point and can be expressed as
+TxM =
+n
+w ∈CN : Re(w ⊙x∗) = 0N
+o
+.
+(21)
+The Riemannian gradient can be viewed as a generalized
+projection of the Euclidean gradient onto the tangent space.
+Here, “generalized” means that a smoothly varying inner
+product, known as the Riemannian metric, must be chosen in
+the tangent space. For CCM, the Riemannian metric is chosen
+as the inner product in the complex Euclidean space
+⟨w, η⟩= Re
+
+wHη
+
+.
+(22)
+Next, we can compute the Riemannian gradient on the com-
+plex circle manifold M, which can be expressed as
+grad fm = ProjTxM(∇f (m))
+= ∇f (m) −Re
+
+(∇f (m))∗⊙m
+
+⊙m
+(23)
+where grad fm represents the Riemannian gradient of the
+real-valued function at point m, and ProjTxM(·) denotes the
+projection onto the tangent space of M at point x.
+3) Compute the Descent Direction: The conjugate gradi-
+ent descent method from Euclidean space can be adapted
+for Riemannian manifold optimization [34]. The conjugate
+gradient method uses conjugate directions for optimization
+updates. This approach avoids redundant calculations in the
+same direction, thereby improving convergence speed. The
+Polak–Ribiere conjugate gradient descent direction is chosen
+as the descent direction, enabling superlinear convergence of
+the proposed algorithm. The descent direction for the ith
+iteration is defined as
+d(i) = −grad fm(t,i) + β(i−1)Transm(t,i)←m(t,i−1)
+
+d(i−1)
+(24)
+where β(i−1) is the Polak–Ribiere parameter, which can be
+calculated by
+β(i−1) =
+
+grad fm(t,i), 1
+
+
+grad fm(t,i−1), grad fm(t,i−1)
+
+(25)
+1 = grad fm(t,i) −Transm(t,i)←m(t,i−1)
+ grad fm(t,i−1)
+
+.
+(26)
+Since manifolds are typically curved, vector operations do
+not always work on manifolds. Two vectors from different
+tangent spaces cannot be added directly. Therefore, the concept
+of vector transport is introduced. Vector transport “moves”
+a vector from one point to another. On the complex circle
+manifold, the vector transport in (24) and (25) is computed as
+follows:
+Transm(t,i)←m(t,i−1)(grad fm(t,i−1))
+= ProjTm(t,i)M(grad fm(t,i−1))
+= grad fm(t,i−1) −m(t,i) ⊙Re
+h
+(grad fm(t,i−1))∗⊙m(t,i)i
+(27)
+Transm(t,i)←m(t,i−1)
+
+d(i−1)
+= ProjTm(t,i)M
+
+d(t,i−1)
+= d(i−1) −m(t,i) ⊙Re
+h
+d(i−1)∗
+⊙m(t,i)i
+.
+(28)
+4) Search for the Descent Step Size: We use a line search
+strategy, which provides a dynamic method for selecting the
+step size, enabling the algorithm to converge more efficiently.
+By adjusting the step size based on the improvement in the
+objective function, the algorithm can increase the step size
+when progress is rapid and decrease when progress slows. The
+well-known Armijo rule is used for the line search, with the
+criterion being to find a step size in each iteration such that
+the function value decreases along the current search direction
+by more than a predetermined proportion. The linear search
+strategy is
+f
+
+Rm(t,i)
+
+δd(i)
+≤f (m(t,i−1)) + ρ
+D
+grad fm(t,i−1), δd(i)E
+(29)
+where ρ ∈(0, 1) is a constant used to control the rate of
+descent and δ is the step size, which can be expressed as
+δ = τ K δ0. Here, δ0 is the initial step size, τ ∈(0, 1) is the
+step size decay factor, K is the number of search iterations,
+and Rm(i) is the retraction operation on the complex circle
+manifold, which will be introduced in the next step.
+5) Retraction: Following the gradient descent approach,
+with the search direction and step size determined, the next
+step would typically involve updating m as m(t,i) = m(t,i−1)+
+δd(i). However, in Riemannian manifold optimization, this
+operation can cause m to deviate from the manifold. Therefore,
+the concept of retraction is introduced to map the updated point
+back onto the manifold, ensuring that each iteration of the
+manifold optimization achieves monotonic convergence of the
+function value. For the complex circle manifold, the retraction
+operation is defined as
+m(t,i) = Rm(t,i−1)
+
+δd(i)
+=
+
+m(t,i−1)
+1
++ δd(i)
+1
+m(t,i−1)
+1
++ δd(i)
+1
+
+, . . . , m(t,i−1)
+N
++ δd(i)
+N
+m(t,i−1)
+N
++ δd(i)
+N
+
+
+
+T
+=
+
+m(t,i−1) + δd(i)
+⊙
+1
+m(t,i−1) + δd(i).
+(30)
+C. Solving (15)
+After the gradient descent on CCM, problem (14) have
+reached the optimal solution m(i). When m(t) is fixed, the
+objective function of ˜P(t)
+κ0 becomes a quadratic optimization
+problem, and its closed-form solution is given by
+κ(t)
+0
+=
+(m(t))HC
+(m(t))H ¯Xm(t) .
+(31)
+So, we have completed the optimization model for PMJ
+extraction based on manifold optimization. To summarize
+the process of the Riemannian conjugate gradient (RCG),
+Algorithm 1 provides a detailed framework of the proposed
+algorithm.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 6/12]]
+28590
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+Fig. 1. Process of homotopy optimization: (a) f(m). (b) g(m). (c) f(m) + 0.1g(m). (d) f(m) + 0.5g(m). (e) f(m) + 0.8g(m). (f) f(m) + 2g(m).
+Algorithm 1 RCG for Solving (13)
+Input: PMJ bit number n, transmitted waveform X,
+received waveform y, phase discretization
+parameters α, the maximum iteration number
+Lmax for the inner loop, the maximum iteration
+number Tmax for the outer loop
+Output: m, κ0
+1 Initialize the complex matching factor κ(0)
+0 , initial phase
+modulation sequence m(0), d(0) = 0, initial step size δ0,
+step size decay factor τ ∈(0, 1), ρ ∈(0, 1);
+2 Set t ←1;
+3 repeat
+4
+Set l ←1, δ ←δ0;
+5
+repeat
+6
+Compute ∇f acc. to Eq. (19) or Eq. (20);
+7
+Compute grad fm(l−1) acc. to Eq. (23);
+8
+Compute d(l), β acc. to Eq. (24), (25);
+9
+repeat
+10
+δ ←τδ;
+11
+Compute f (Rm(l−1)(δd(l)));
+12
+until condition in Eq. (29) holds;
+13
+Compute m(l) acc. to Eq. (30);
+14
+l ←l + 1;
+15
+until l > Lmax;
+16
+Compute κ(t)
+0
+acc. to Eq. (31);
+17
+t ←t + 1;
+18 until the objective function converges or t > Tmax;
+19 return m, κ0;
+It is important to note that while the proposed algorithm
+establishes separate models for PMJ-1bit and PMJ-2bits, the 2-
+bit model is inherently applicable to the 1-bit case as well. Our
+subsequent simulation experiments will demonstrate that the
+2-bit model can also effectively extract PMJ-1bit sequences.
+IV. HOMOTOPY STRATEGY IN MANIFOLD OPTIMIZATION
+In this section, we introduce the homotopy strategy to help
+implement the RCG algorithm, which helps us to obtain more
+discrete solutions.
+A. Homotopy Strategy for Tightening Discrete
+Constraints
+In Section III-A, for problem (13), we introduce the dis-
+crete phase constraint α
+m◦2n −1
+2
+2. Theoretically, a larger
+α could enforce the optimal solution to approach m
+∈
+2N. However, in practice, directly selecting a large α and
+solving problem (17) using Algorithm 1 often yields poor
+results. When α is large, the algorithm tends to become
+easily trapped in local minima. To address this, we adopt
+a homotopy optimization strategy to improve the solution
+process of Algorithm 1. Specifically, we start with a small α,
+such as α = 0, which simplifies problem (17) into a convex
+optimization problem on the manifold. We then gradually
+increase α to a larger value.
+The concept of homotopy optimization has sparked exten-
+sive discussion recently. In [35], the convexity and concavity
+of the objective function are considered to explain how
+homotopy optimization can gradually change the function’s
+convexity to achieve the optimal solution to the original prob-
+lem. In [36], the relationship between homotopy optimization
+and deep unfolding networks is discussed, and homotopy
+optimization theory can explain the incremental nature of
+parameters in deep unfolding networks. In [37] and [38],
+homotopy optimization is applied to solve a series of con-
+stant modulus problems. Homotopy optimization constructs a
+continuous deformation path that transitions from a simpler
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 7/12]]
+GUO et al.: HOMOTOPY MANIFOLD OPTIMIZATION ALGORITHM
+28591
+Algorithm 2 HoTRCG for Solving (13)
+Input: PMJ bit number n, transmitted waveform X,
+received waveform y, an increasing sequence α,
+the maximum iteration number Lmax for the inner
+loop, the maximum iteration number Tmax for the
+outer loop;
+1 ; Output: m, κ0;
+2 Initialize the complex matching factor κ(0)
+0 , initial phase
+modulation sequence m(0), d(0) = 0, initial step size δ0,
+step size decay factor τ ∈(0, 1), ρ ∈(0, 1);
+3 Set t ←1;
+4 repeat
+5
+Set l ←1, δ ←δ0;
+6
+repeat
+7
+Set α ←αl;
+8
+Execute Line 6-13 in Algorithm 1 using αl;
+l ←l + 1;
+9
+until l > Lmax;
+10
+Compute κ(t)
+0
+acc. to Eq. (31);
+11
+t ←t + 1;
+12 until the objective function converges or t < Tmax;
+13 return m, κ0;
+problem to the original complex problem, thereby finding the
+solution to the target problem. This method is widely used
+in numerical computation, machine learning, and other fields,
+particularly for complex or nonconvex optimization problems
+that are difficult to solve directly.
+For clarity, we track the optimization process of a single
+element m1 in m, ignoring the total variation term to focus
+on illustrating the homotopy optimization. Fig. 1(a) and (b)
+depicts the results of f (m1) = |y1 −κ0x1m1|2 and g(m1) =
+|m2
+1 −1|2 on the CCM, with the horizontal axis representing
+the phase of m1. The initial m1 is set to 0.8π, and the original
+optimal solution lies near φ = 1.65π, whereas the desired
+solution should be at φ = 2π (i.e., m1 = 1).
+Using the RCG algorithm on the CCM, m1 moves signifi-
+cantly toward 1.65π. When α is increased to 0.1, as shown in
+Fig. 1(c), the combined objective function f (m1) + 0.1g(m1)
+shifts the optimal solution closer to 2π. Repeating this process
+[Fig. 1(c)–(f)], the optimal solution gradually converges near
+2π. While penalty functions altering the optimal solution
+structure are not uncommon, the key advantage of homotopy
+optimization lies in its ability to bypass local minima. For
+example, if a large α is directly chosen [Fig. 1(f)], a local
+minimum emerges at φ = π, which could trap the original
+RCG algorithm. In contrast, the homotopy strategy allows
+the optimization path to escape such local minima before
+they dominate, ultimately reaching the global optimum. This
+suggests that homotopy optimization acts as a “soft” penalty
+function, balancing constraint enforcement with robustness
+against suboptimal convergence.
+To date, there is no theoretical guarantee that the homo-
+topy optimization method can ensure convergence to the
+optimal solution [37], but empirical results appear promis-
+ing. We summarize the RCG algorithm incorporating the
+Fig. 2. Convergence curve of proposed algorithms.
+homotopy strategy as HotRCG (see Algorithm 2). Com-
+pared to Algorithm 1, the homotopy-enhanced RCG algorithm
+incrementally increases the value of α during the inner-loop
+updates of m. As demonstrated in subsequent experiments,
+Algorithm 2 significantly improves the solution quality.
+B. Computational Complexity and Convergence Analysis
+Clearly, the computational complexity of HotRCG is as
+same as RCG, which mainly lies in the calculation of ∇f (m)
+by (19) and (20). It has a computational complexity of
+about O(N 2). The computational complexity of the others
+in HotRCG is O(N). The total computational complexity of
+the HotRCG algorithm is O(N 2LmaxTmax + N 2Tmax), where
+Lmax and Tmax are the numbers of the inner iteration and outer
+iteration of Algorithm 2.
+The convergence analysis for extracting PMJ sequences can
+be divided into two parts. First, we analyze the convergence
+of the AM framework used to solve the optimization problem
+˜P. The AM iteratively optimizes the variables m and κ0 by
+solving subproblems P(t)
+m and P(t)
+κ0 .
+Theorem 1: Assume
+that
+the
+sequence
+{(m(t), κt
+0)}
+is
+bounded, sequence { f (m(t), κt
+0)} can converge to a finite value
+f ∗.
+Proof: When soling P(t)
+m , m(t)
+is the minimizer of
+f (κ(t−1)
+0
+, m), so
+f
+
+κ(t−1)
+0
+, m(t)
+≤f
+
+κ0(t−1), m(t−1)
+.
+(32)
+When solving P(t)
+κ0 , κ(t)
+0
+is the minimizer of f (κ0, m(t−1)),
+so
+f
+
+κ(t)
+0 , m(t)
+≤f
+
+κ(t−1)
+0
+, m(t)
+.
+(33)
+Combining these, we have
+f
+
+κ(t)
+0 , m(t)
+≤f
+
+κ(t−1)
+0
+, m(t)
+≤f
+
+κ(t−1)
+0
+, m(t−1)
+.
+(34)
+Since
+f is bounded below (nonnegative), the sequence
+{ f (κ(t)
+0 , m(t))} converges to a finite value f ∗.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 8/12]]
+28592
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+Fig. 3.
+PMJ-1bit extraction. (a) fmincon. (b) RCG-1bit. (c) HoTRCG-1bit. (d) RCG-1bit with the same α = 1 as HotRCG-1bit. (e) fmincon-1bit with
+the same α = 1 as HotRCG-1bit.
+Hence, we complete the proof.
+For the RCG algorithm for solving subproblem P(t)
+m , the
+proof of convergence can be seen in [39]. Fig. 2 shows the
+convergence curve of RCG and HotRCG, from which we can
+see that the RCG algorithm converges very quickly while it
+is meaningless to talk about the convergence of HoTRCG due
+to the increasing penalty sequence αimax.
+V. NUMERICAL EXAMPLES
+In this section, we provide several numerical examples to
+demonstrate the performance of the two proposed algorithms.
+To thoroughly evaluate the performance of the algorithm,
+we divide it into four specific cases and compare them with
+the general solver fmincon in MATLAB to optimize the
+problem. The details of these algorithms are outlined in
+Table I.
+A. Simulation Scenario and Performance Metrics
+In the simulation, the signal waveform is set as an LFM
+signal with a pulsewidth of 8 µs and a bandwidth of 40 MHz,
+and the sampling rate is 80 MHz. The received noise is
+complex Gaussian white noise, and the SNR is set to 0 dB.
+The PMJ modulation frequency is 1 MHz, with a random
+modulation pattern. The initial phase ϕ0 of PMJ is set to (π/6)
+for 1-bit modulation and (π/8) for 2-bit modulation.
+To
+evaluate
+the
+effectiveness
+of
+extracting
+the
+PMJ
+sequences, we use the root-mean-square error (RMSE)
+between the true PMJ sequence and the extracted PMJ as the
+performance metric for simulation evaluation. RMSE measures
+the accuracy of the time-domain estimation. Let the true PMJ
+sequences be ˆm and the extracted time-domain sequence from
+each algorithm be m. The RMSE is calculated as follows:
+RMSE =
+v
+u
+u
+t 1
+N
+N
+X
+n=1
+ ˆm (n) −m (n)
+2.
+(35)
+Clearly, a smaller RMSE value indicates that the extracted
+sequences are closer to the true signal in the time-domain
+sequence.
+Bit error rate (BER) is a very common metric in the field
+of communications, used to measure the reliability of data
+communication. Here, we have adopted the definition of BER
+to evaluate the effectiveness of our extracted PMJ sequences.
+After discretizing the extracted PMJ sequences, we compare
+them with the true PMJ sequences. Any discrepancies are
+counted as erroneous discrete points. For each algorithm,
+we run 400 times (the length of PMJ sequences is 640)
+and count the number of points for each error. It is also
+important to note that our proposed algorithm considers the
+temporal continuity of PMJ sequences within the Tc duration.
+Consequently, it exhibits a gradual transition at phase jump
+instants (related to the designed total variation parameter). This
+factor significantly degrades the BER.
+We first explore the extraction performance of our proposed
+1-bit models for PMJ-1bit. The parameter settings of the three
+models are as follows.
+1) All the methods use the same total variation parameter
+λ = 2.
+2) For fmincon and RCG algorithms: discrete phase con-
+straint parameter α
+=
+0.4, maximum outer loop
+iterations jmax = 3, and maximum inner loop iterations
+imax = 40.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 9/12]]
+GUO et al.: HOMOTOPY MANIFOLD OPTIMIZATION ALGORITHM
+28593
+TABLE I
+ALGORITHM DESCRIPTIONS
+Fig. 4. PMJ-2bit extraction. (a) fmincon. (b) RCG-2bit. (c) HoTRCG-2bit.
+Fig. 5. PMJ-3bit time–frequency-domain extraction. (a) Time domain. (b) Spectrum.
+3) For HoTRCG: an incremental sequence {αi} ranging
+from 0 to 1 with a step size of 1/imax, maximum outer
+loop iterations jmax = 6, and maximum inner loop
+iterations imax = 50.
+In Fig. 3, the results of three 1-bit models to extract PMJ-
+1bit sequences are shown. The true PMJ-1bit phase is drawn
+with a red dashed-dotted line, including the initial phase
+ϕ0 = (π/6) (extraction results also include the phase of
+the complex matching constant κ0). Their final RMSEs and
+running time are presented in Table II. All the algorithms
+achieve good results in extracting PMJ-1bit. The solving
+results of fmincon show more sharp points and seem to be
+not smooth compared with the result of HoTRCG. HoTRCG
+achieves superior solution quality (lower RMSE and higher
+discreteness). It is reasonable because the total variance can
+play a very limited role within PMJ pulsewidth Tc, while
+discrete phase constraints play a more important role. HotRCG
+uses a larger discrete phase constraint parameter, which can
+help achieve a high-quality discrete solution. Fig. 3(d) and
+(e) shows the results of PMJ-1bit extraction solved by RCG-
+1bit and fmincon-1bit when choosing the same discrete phase
+constraints parameter α = 1, which seems to be very poor.
+fmincon and RCG can be easily trapped in local minima
+when using a large discrete phase constraints parameter.
+Consequently, the homotopy strategy is useful for improving
+the quality of the extraction results. However, the growing α
+introduces uncertainty, necessitating more iterations (and thus
+more runtime) to stabilize the solution.
+Similar to Figs. 2 and 4(b) and (c) illustrate results of
+extracting
+the
+PMJ-2bit
+sequence
+using
+the
+RCG-2bit
+and HoTRCG-2bit algorithms, respectively (the true signal
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 10/12]]
+28594
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+Fig. 6. PMJ-1bit extraction by the 2-bit model. (a) fmincon-2bits. (b) RCG-2bits. (c) HoTRCG-2bits.
+Fig. 7. RMSE versus SNR. (a) PMJ-1bit. (b) PMJ-2bits.
+TABLE II
+ALGORITHMS RUNTIME AND METRICS FOR PMJ-1BIT
+includes the initial phase ϕ0 = (π/8), and the extracted PMJ
+sequences account for the phase of the complex constant κ0).
+These results are compared with those obtained using the
+fmincon solver. Parameter settings for Fig. 2 are as follows.
+1) All the methods use a total variation parameter λ = 1.8.
+2) For fmincon and RCG algorithms: discrete phase con-
+straint parameter α
+=
+0.16, maximum outer loop
+iterations jmax = 3, and maximum inner loop iterations
+imax = 40.
+3) For HoTRCG: an incremental sequence {αi} ranging
+from 0 to 0.6 with a step size of 1/imax, maximum
+outer loop iterations jmax = 4, and maximum inner loop
+iterations imax = 80.
+Table III shows the runtime and final RMSE of each
+algorithm for solving PMJ-2bits. Consistent with the results
+TABLE III
+ALGORITHMS RUNTIME AND METRICS FOR PMJ-2BITS
+of extracting PMJ-1bit, the HoTRCG algorithm demonstrates
+significant advantages in solution quality, while the RCG
+algorithm excels in computational efficiency. This further
+validates the effectiveness of the homotopy strategy in achiev-
+ing high-quality discrete solutions, though it costs additional
+computational time.
+In problem (13), we can further set n = 3 to establish a
+model for extracting PMJ-3bits. However, it is significantly
+challenging, as n = 3 implies eight possible phase states
+for PMJ, resulting in a highly complex combinatorial opti-
+mization problem. The RCG algorithm tends to converge to
+local optima, and while the HoTRCG algorithm shows some
+promise, its performance remains suboptimal. At low SNRs,
+the extracted PMJ sequences often settle near the true phase
+states (e.g., if the true phase is 0, the phase of extracted
+sequences may converge to −π/4, 0, or π/4). Despite this,
+the extracted results are acceptable in terms of spectrum and
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 11/12]]
+GUO et al.: HOMOTOPY MANIFOLD OPTIMIZATION ALGORITHM
+28595
+final RMSE. The time–frequency-domain results for extracting
+PMJ-3bits using HoTRCG-3bit are shown in Fig. 5(a) and (b).
+The experiment is conducted with an SNR of 3 dB, a total
+variation parameter λ = 2.2, an incremental sequence {αi}
+ranging from 0 to 0.15, a maximum outer loop iteration
+count jmax = 3, and a maximum inner loop iteration count
+imax = 200.
+B. Generalizability of the Model
+Next, we aim to explore whether the 2-bit model is equally
+effective in extracting PMJ-1bit sequences. This is particularly
+important because, in many scenarios, especially in radar
+detection, we often cannot determine whether the signal has
+undergone 1-bit or 2-bit PMJ modulation. Fig. 6(a)–(c) shows
+the results of using the 2-bit model to extract PMJ-1bit phase
+modulation sequences, and Table II also provides the final
+RMSE of the extraction results.
+The experiments demonstrate that the 2-bit model performs
+well in extracting PMJ-1bit modulation sequences, achieving
+satisfactory results. This indicates its robustness and versatility
+in handling different modulation scenarios, even when the
+exact modulation type is unknown.
+We also analyze the extraction performance of each
+algorithm under different SNR conditions through experi-
+ments. In the simulation, the SNR ranges from −15 dB to
+15 dB, with a step size of 1 dB. To provide quantitative
+analysis, 50 random sets of PMJ-1bit and PMJ-2bit sequences
+were generated, and the average RMSE of each algorithm was
+compared. The final results are shown in Fig. 7(a) and (b).
+The HoTRCG algorithm demonstrates superior performance
+for both PMJ-1bit and PMJ-2bits, and even in scenarios where
+the modulation bit count is unknown, it consistently delivers
+excellent results.
+VI. CONCLUSION
+We have tackled the extraction of multiplicative phase
+modulation signals induced by PMJ, a radar countermeasure
+that nonlinearly distorts target echoes, complicating conven-
+tional signal separation. The proposed solution is a manifold
+optimization algorithm augmented with a homotopy strategy
+to deconvolve PMJ signals. Optimization models for 1-bit
+and 2-bit PMJ integrate total variation denoising, discrete
+phase constraints, and the constant modulus property. The
+NP-hard combinatorial problem is addressed using alternating
+minimization, splitting the solution into matching factor and
+phase sequence subproblems, with manifold optimization on a
+complex circle manifold enabling continuous relaxation. The
+homotopy strategy enhances this by gradually increasing the
+discrete phase penalty, guiding the algorithm toward global
+optima and bypassing local minima.
+REFERENCES
+[1] H. Xu, Y. Quan, X. Zhou, H. Chen, and T. J. Cui, “A novel approach for
+radar passive jamming based on multiphase coding rapid modulation,”
+IEEE Trans. Geosci. Remote Sens., vol. 61, 2023, Art. no. 5101614.
+[2] X. Wang and C. Caloz, “Pseudorandom sequence (space–) time-
+modulated metasurfaces: Principles, operations, and applications,” IEEE
+Antennas Propag. Mag., vol. 64, no. 4, pp. 135–144, Aug. 2022.
+[3] X. Fang et al., “Diverse frequency time modulation for passive false
+target spoofing: Design and experiment,” IEEE Trans. Microw. Theory
+Techn., vol. 72, no. 3, pp. 1932–1942, Mar. 2024.
+[4] S. Yu, D. Guan, Z. Gu, J. Guo, Z. Liu, and Y. Liu, “Radar target
+complex high-resolution range profile modulation by external time
+coding metasurface,” IEEE Trans. Microw. Theory Techn., vol. 72,
+no. 10, pp. 6083–6093, Oct. 2024.
+[5] B. Chambers and A. Tennant, “The phase-switched screen,” IEEE
+Antennas Propag. Mag., vol. 46, no. 6, pp. 23–37, Dec. 2004.
+[6] L. Zhang et al., “Space-time-coding digital metasurfaces,” Nature Com-
+mun., vol. 9, no. 1, p. 4334, Oct. 2018.
+[7] B. Chambers and A. Tennant, “A smart radar absorber based on the
+phase-switched screen,” IEEE Trans. Antennas Propag., vol. 53, no. 1,
+pp. 394–403, Jan. 2005.
+[8] M. Liu, A. B. Kozyrev, and I. V. Shadrivov, “Time-varying metasurfaces
+for broadband spectral camouflage,” Phys. Rev. Appl., vol. 12, no. 5,
+Nov. 2019, Art. no. 054052.
+[9] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Broadband radar invisibility
+with time-dependent metasurfaces,” Sci. Rep., vol. 11, no. 1, p. 14187,
+Jul. 2021.
+[10] G. Xiao et al., “Theoretical analysis of random phase modulation effects
+on radar pulse compression by the time-modulated metasurface,” IEEE
+Trans. Microw. Theory Techn., pp. 1–14, 2025.
+[11] W. Lang, Y. Liu, S. Mei, F. Zhou, and X. Yang, “A periodic multiple
+phases modulation active deception jamming for multistatic radar sys-
+tem,” IEEE Trans. Aerosp. Electron. Syst., vol. 59, no. 4, pp. 3434–3451,
+Aug. 2023.
+[12] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Radar range deception with
+time-modulated scatterers,” IEEE Trans. Antennas Propag., vol. 71,
+no. 5, pp. 4486–4491, May 2023.
+[13] H. Xu et al., “Effect of periodic phase modulation on the matched
+filtering with insufficient phase shift capability,” IEEE Trans. Aerosp.
+Electron. Syst., vol. 61, no. 3, pp. 5755–5770, Jun. 2025
+[14] V. Kozlov, D. Vovchuk, and P. Ginzburg, “Direction of arrival decep-
+tion with time-modulated scatterers,” IEEE Trans. Radar Syst., vol. 1,
+pp. 90–95, 2023.
+[15] R. Sui, J. Wang, G. Sun, Z. Xu, and D. Feng, “A dual-polarimetric high
+range resolution profile modulation method based on time-modulated
+APCM,” IEEE Trans. Antennas Propag., vol. 73, no. 2, pp. 1007–1017,
+Feb. 2025.
+[16] L. Xu, D. Feng, and X. Wang, “Improved synthetic aperture radar micro-
+Doppler jamming method based on phase-switched screen,” IET Radar,
+Sonar Navigat., vol. 10, no. 3, pp. 525–534, Mar. 2016.
+[17] Y. Zhu, Z. Xu, X. Ai, Q. Wu, and F. Zhao, “Micro-Doppler modulation
+of space target based on passive interrupted sampling,” IEEE Sensors
+J., vol. 24, no. 11, pp. 18141–18153, Jun. 2024.
+[18] J. Wang, D. Feng, L. Xu, and W. Hu, “Synthetic aperture radar image
+modulation using phase-switched screen,” IEEE Antennas Wireless
+Propag. Lett., vol. 17, no. 5, pp. 911–915, May 2018.
+[19] X. Fang et al., “EM scattering center model-guided passive SAR decep-
+tion using diverse frequency time-modulation,” IEEE Trans. Geosci.
+Remote Sens., vol. 62, 2024, Art. no. 5204413.
+[20] S. Li et al., “Jamming of ISAR imaging with time-modulated metasur-
+face partially covered on targets,” IEEE Antennas Wireless Propag. Lett.,
+vol. 22, pp. 372–376, 2023.
+[21] S. Wei, Y. Fang, Y. Song, S. Wei, and L. Zhang, “Joint jam percep-
+tion and adaptive waveform optimization for anti-interrupted sampling
+repeater jamming,” IEEE Trans. Aerosp. Electron. Syst., vol. 60, no. 1,
+pp. 1129–1147, Feb. 2024.
+[22] Y. Quan, Y. Wu, and Y. Li, “Range–Doppler reconstruction for frequency
+agile and PRF-jittering radar,” IET Radar Sonar. Navig., vol. 12, no. 3,
+pp. 348–352, Mar. 2018.
+[23] R. Peng, W. Wei, D. Sun, S. Tan, and G. Wang, “Dense false target
+jamming recognition based on fast–slow time domain joint frequency
+response features,” IEEE Trans. Aerosp. Electron. Syst., vol. 59, no. 6,
+pp. 9142–9159, Dec. 2023.
+[24] Q. Huang, S. Wei, and L. Zhang, “Robust adaptive time-frequency
+filtering for frequency shift jamming suppression,” IEEE Trans. Aerosp.
+Electron. Syst., vol. 59, no. 6, pp. 7963–7976, Dec. 2023.
+[25] Q. Lv, H. Fan, J. Liu, Y. Zhao, M. Xing, and Y. Quan, “Multilabel
+deep learning-based lightweight radar compound jamming recognition
+method,” IEEE Trans. Instrum. Meas., vol. 73, pp. 1–15, 2024.
+[26] S. Li, M. Liao, K. Xiong, X. Yu, G. Cui, and M. Sha, “Cooperative fre-
+quency scheduling for netted agile radars via decentralized Q-learning,”
+IEEE Trans. Instrum. Meas., vol. 74, pp. 1–12, 2025.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+[[PAGE 12/12]]
+28596
+IEEE SENSORS JOURNAL, VOL. 25, NO. 15, 1 AUGUST 2025
+[27] Y. Zhang, H. Xu, Z. Chen, and Y. Quan, “An improved deconvolution
+algorithm for time-varying phase modulation signals,” in Proc. IEEE
+Int. Conf. Signal, Inf. Data Process. (ICSIDP), Nov. 2024, pp. 1–5.
+[28] T. J. Cui, M. Q. Qi, X. Wan, J. Zhao, and Q. Cheng, “Coding
+metamaterials, digital metamaterials and programmable metamaterials,”
+Light, Sci. Appl., vol. 3, no. 10, p. e218, Oct. 2014.
+[29] L. Zhang et al., “Dynamically realizing arbitrary multi-bit programmable
+phases using a 2-bit time-domain coding metasurface,” IEEE Trans.
+Antennas Propag., vol. 68, no. 4, pp. 2984–2992, Apr. 2020.
+[30] D. C. Dobson and C. R. Vogel, “Convergence of an iterative method
+for total variation denoising,” SIAM J. Numer. Anal., vol. 34, no. 5,
+pp. 1779–1791, Oct. 1997.
+[31] C. R. Vogel and M. E. Oman, “Iterative methods for total variation
+denoising,” SIAM J. Scientific Comput., vol. 17, no. 1, pp. 227–238,
+Jan. 1996.
+[32] J. Hu, X. Liu, Z.-W. Wen, and Y.-X. Yuan, “A brief introduction to
+manifold optimization,” J. Operat. Res. Soc. China, vol. 8, pp. 199–248,
+Jun. 2020.
+[33] K. Alhujaili, V. Monga, and M. Rangaswamy, “Transmit MIMO radar
+beampattern design via optimization on the complex circle manifold,”
+IEEE Trans. Signal Process., vol. 67, no. 13, pp. 3561–3575, Jul. 2019.
+[34] K. Zhong et al., “MIMO radar spectrally compatible waveform design
+via inequality constrained manifold optimization,” IEEE Trans. Cognit.
+Commun. Netw., vol. 11, no. 1, pp. 362–374, Feb. 2025.
+[35] M. Shao and W.-K. Ma, “Binary MIMO detection via homotopy
+optimization and its deep adaptation,” IEEE Trans. Signal Process.,
+vol. 69, pp. 781–796, 2021.
+[36] M. Shao, W. Ma, and J. Liu, “An explanation of deep MIMO detection
+from a perspective of homotopy optimization,” IEEE Open J. Signal
+Process., vol. 4, pp. 108–116, 2023.
+[37] J. Liu, Y. Liu, W.-K. Ma, M. Shao, and A. M. So, “Extreme point
+Pursuit—Part I: A framework for constant modulus optimization,” IEEE
+Trans. Signal Process., vol. 72, pp. 4541–4556, 2024.
+[38] J. Liu, Y. Liu, W.-K. Ma, M. Shao, and A. Man-Cho So, “Extreme point
+Pursuit—Part II: Further error bound analysis and applications,” IEEE
+Trans. Signal Process., vol. 72, pp. 4557–4572, 2024.
+[39] H. Sakai, H. Sato, and H. Iiduka, “Global convergence of Hager–Zhang
+type Riemannian conjugate gradient method,” Appl. Math. Comput.,
+vol. 441, Mar. 2023, Art. no. 127685.
+Ziheng Guo received the B.S. degree in com-
+munication engineering from Hohai University,
+Nanjing, China, in 2024. He is currently pursuing
+the M.Eng. degree in electronic information engi-
+neering with Hangzhou Institute of Technology,
+Xidian University, Hangzhou, China.
+His research interests include radar signal pro-
+cessing and convex optimization theory.
+Hong Xu (Member, IEEE) received the B.S.
+degree
+in
+information
+engineering
+and
+the
+M.S. degree in information and communication
+engineering both from Wuhan Early Warning
+Academy, Wuhan, China, and the Ph.D. degree
+in information and communication engineering
+from Naval University of Engineering, Wuhan,
+in 2013, 2016, and 2020, respectively.
+He is currently an Associate Professor with
+Hangzhou Institute of Technology, Xidian Uni-
+versity, Hangzhou, China. His current research
+interests include radar signal processing and target tracking.
+Yunhao Zhang received the B.S. degree in elec-
+trical engineering from Northeastern University,
+Shenyang, China, in 2023. He is currently pursu-
+ing the M.Eng. degree in electronic information
+engineering with Hangzhou Institute of Technol-
+ogy, Xidian University, Hangzhou, China.
+His research interests include radar signal pro-
+cessing and convex optimization theory.
+Yinghui Quan (Senior Member, IEEE) received
+the B.S. and Ph.D. degrees in electrical engi-
+neering from Xidian University, Xi’an, China, in
+2004 and 2012, respectively.
+He is currently a Full Professor with the
+Department of Remote Sensing Science and
+Technology, School of Information Mechanics
+and Sensing Engineering, Xidian University. His
+research interests include agile radar and radar
+remote sensing.
+Authorized licensed use limited to: XIDIAN UNIVERSITY. Downloaded on September 25,2025 at 14:39:35 UTC from IEEE Xplore.  Restrictions apply. 

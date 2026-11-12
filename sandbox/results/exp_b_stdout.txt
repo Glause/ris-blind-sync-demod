@@ -1,0 +1,82 @@
+== Experiment B: CNN window-correction head, matched distribution ==
+solver preset (math stage): {'alpha_tv': 4.0, 'am_iter': 3, 'expp_inner': 60, 'gate_ratio': 0.5, 'search_half': 12, 'ls_outer': 3, 'ls_inner': 40, 'top_k': 8, 'n_starts': 1}
+train seeds 20000.., test seeds 9999.. (paper-matched)
+
+[reference] loading existing D:\0gzh\RL_cbm_extract\checkpoints_dk\cnn1d_v1.pth
+[reference_cnn1d_v1] e2e wall=14.1s
+     -4.0dB  math: MAE=4.42 hit= 25.0% m=51.56%   cnn: MAE=3.08 hit= 48.3% m=61.36%   ¦¤m=+9.80
+      0.0dB  math: MAE=1.02 hit= 83.3% m=86.97%   cnn: MAE=0.57 hit= 93.3% m=92.22%   ¦¤m=+5.25
+
+=== V0: reproduce fast-k_raw training ===
+[V0-fast] generating 2400 records, mode=fast, workers=14...
+[V0-fast] done in 63.6s -> X=(2400, 2, 321), y=(2400,), class_hist=[23, 15, 16, 26, 56, 110, 209, 402, 662, 398, 215, 112, 66, 36, 11, 13, 30]
+[V0-fast] ep01 loss=2.8456 val_acc=0.189 val_MAE=1.892
+[V0-fast] ep02 loss=2.8236 val_acc=0.031 val_MAE=7.203
+[V0-fast] ep03 loss=2.8216 val_acc=0.047 val_MAE=5.742
+[V0-fast] ep04 loss=2.6736 val_acc=0.222 val_MAE=2.300
+[V0-fast] ep05 loss=2.3288 val_acc=0.144 val_MAE=3.903
+[V0-fast] ep06 loss=1.8420 val_acc=0.272 val_MAE=1.714
+[V0-fast] ep07 loss=1.4287 val_acc=0.317 val_MAE=1.642
+[V0-fast] ep08 loss=1.1004 val_acc=0.564 val_MAE=0.717
+[V0-fast] ep09 loss=0.8212 val_acc=0.517 val_MAE=0.919
+[V0-fast] ep10 loss=0.7012 val_acc=0.569 val_MAE=0.717
+[V0-fast] ep11 loss=0.5949 val_acc=0.708 val_MAE=0.503
+[V0-fast] ep12 loss=0.4362 val_acc=0.678 val_MAE=0.561
+[V0-fast] ep13 loss=0.3727 val_acc=0.686 val_MAE=0.525
+[V0-fast] ep14 loss=0.3284 val_acc=0.686 val_MAE=0.692
+[V0-fast] ep15 loss=0.3208 val_acc=0.800 val_MAE=0.392
+[V0-fast] e2e wall=14.4s
+     -4.0dB  math: MAE=4.42 hit= 25.0% m=51.56%   cnn: MAE=3.30 hit= 35.0% m=58.56%   ¦¤m=+7.00
+      0.0dB  math: MAE=1.02 hit= 83.3% m=86.97%   cnn: MAE=0.75 hit= 80.0% m=88.26%   ¦¤m=+1.29
+
+=== V1: matched k_est training ===
+[V1-matched] generating 2400 records, mode=matched, workers=14...
+[V1-matched] done in 94.2s -> X=(2400, 2, 321), y=(2400,), class_hist=[95, 23, 38, 35, 55, 72, 71, 89, 1405, 121, 82, 64, 61, 33, 40, 17, 99]
+[V1-matched] ep01 loss=2.8418 val_acc=0.014 val_MAE=6.058
+[V1-matched] ep02 loss=2.8331 val_acc=0.014 val_MAE=6.058
+[V1-matched] ep03 loss=2.8278 val_acc=0.042 val_MAE=3.467
+[V1-matched] ep04 loss=2.7854 val_acc=0.142 val_MAE=3.508
+[V1-matched] ep05 loss=2.5657 val_acc=0.131 val_MAE=4.361
+[V1-matched] ep06 loss=2.1340 val_acc=0.467 val_MAE=1.708
+[V1-matched] ep07 loss=1.6638 val_acc=0.358 val_MAE=2.528
+[V1-matched] ep08 loss=1.3340 val_acc=0.664 val_MAE=0.989
+[V1-matched] ep09 loss=0.8848 val_acc=0.644 val_MAE=0.867
+[V1-matched] ep10 loss=0.7202 val_acc=0.692 val_MAE=0.839
+[V1-matched] ep11 loss=0.4914 val_acc=0.747 val_MAE=0.597
+[V1-matched] ep12 loss=0.3975 val_acc=0.747 val_MAE=0.628
+[V1-matched] ep13 loss=0.3131 val_acc=0.744 val_MAE=0.575
+[V1-matched] ep14 loss=0.2249 val_acc=0.767 val_MAE=0.606
+[V1-matched] ep15 loss=0.2560 val_acc=0.761 val_MAE=0.686
+[V1-matched] e2e wall=14.9s
+     -4.0dB  math: MAE=4.42 hit= 25.0% m=51.56%   cnn: MAE=2.68 hit= 26.7% m=57.22%   ¦¤m=+5.66
+      0.0dB  math: MAE=1.02 hit= 83.3% m=86.97%   cnn: MAE=0.67 hit= 85.0% m=88.28%   ¦¤m=+1.31
+
+=== V2: mixture (fast + matched) training ===
+[V2-mixture] generating 2400 records, mode=mixture, workers=14...
+[V2-mixture] done in 163.8s -> X=(4800, 2, 321), y=(4800,), class_hist=[118, 38, 54, 61, 111, 182, 280, 491, 2067, 519, 297, 176, 127, 69, 51, 30, 129]
+[V2-mixture] ep01 loss=2.8382 val_acc=0.022 val_MAE=7.356
+[V2-mixture] ep02 loss=2.8242 val_acc=0.256 val_MAE=2.636
+[V2-mixture] ep03 loss=2.6083 val_acc=0.167 val_MAE=3.246
+[V2-mixture] ep04 loss=1.8602 val_acc=0.589 val_MAE=0.814
+[V2-mixture] ep05 loss=1.2893 val_acc=0.661 val_MAE=0.762
+[V2-mixture] ep06 loss=0.8603 val_acc=0.801 val_MAE=0.471
+[V2-mixture] ep07 loss=0.4986 val_acc=0.825 val_MAE=0.386
+[V2-mixture] ep08 loss=0.3780 val_acc=0.869 val_MAE=0.328
+[V2-mixture] ep09 loss=0.2991 val_acc=0.879 val_MAE=0.317
+[V2-mixture] ep10 loss=0.2529 val_acc=0.892 val_MAE=0.239
+[V2-mixture] ep11 loss=0.2097 val_acc=0.874 val_MAE=0.267
+[V2-mixture] ep12 loss=0.1760 val_acc=0.914 val_MAE=0.193
+[V2-mixture] ep13 loss=0.0974 val_acc=0.922 val_MAE=0.156
+[V2-mixture] ep14 loss=0.0901 val_acc=0.921 val_MAE=0.204
+[V2-mixture] ep15 loss=0.0996 val_acc=0.915 val_MAE=0.221
+[V2-mixture] e2e wall=15.0s
+     -4.0dB  math: MAE=4.42 hit= 25.0% m=51.56%   cnn: MAE=1.63 hit= 58.3% m=67.00%   ¦¤m=+15.44
+      0.0dB  math: MAE=1.02 hit= 83.3% m=86.97%   cnn: MAE=0.25 hit= 91.7% m=92.45%   ¦¤m=+5.48
+
+=== SUMMARY: end-to-end m accuracy after CNN correction ===
+variant                      -4dB m%  -4dB hit%    0dB m%   0dB hit%   joint
+reference_cnn1d_v1             61.36       48.3     92.22       93.3   76.79
+V0_fast_k_raw                  58.56       35.0     88.26       80.0   73.41
+V1_matched_k_est               57.22       26.7     88.28       85.0   72.75
+V2_mixture                     67.00       58.3     92.45       91.7   79.73
+math-only (no CNN)             51.56       25.0     86.97       83.3   69.27
