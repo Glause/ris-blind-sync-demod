@@ -1,2 +1,2 @@
-from .window_runner import test
-if __name__=='__main__': test()
+from .parallel_window import main
+if __name__=='__main__': main()
