@@ -73,7 +73,7 @@ $\gamma_0=10^{-4}\|\bm v_{\mathcal G}\|_2^2$, where $\bm v_{\mathcal G}$ is the 
 \end{aligned}
 \label{eq:delay_expp_update}
 \end{equation}
-where $\bm q^{(r)}$ is the accelerated point and $\eta_r$ is the implementation's conservative step size. The simplex projection is the Euclidean projection onto nonnegative vectors with unit sum. After the prescribed number of iterations, the raw delay estimate is
+where $\bm q^{(r)}$ is the accelerated point and $\eta_r=(2\|\bm v_{\mathcal G}\|_2^2+2\gamma_r+\epsilon)^{-1}$. The gate is applied by setting $v_k=0$ outside $\mathcal G(k_c)=\{k:|k-k_c|\leq G\}$; the projection itself remains onto the full simplex $\Delta_L$, as in the implementation. The acceleration follows $t_{r+1}=(1+\sqrt{1+4t_r^2})/2$ and $\bm q^{(r+1)}=\bm u^{(r+1)}+((t_r-1)/t_{r+1})(\bm u^{(r+1)}-\bm u^{(r)})$, initialized with $t_0=1$. The simplex projection is the Euclidean projection onto nonnegative vectors with unit sum. After the prescribed number of iterations, the raw delay estimate is
 \begin{equation}
 k_{\mathrm{raw}}=\arg\max_k u_k.
 \label{eq:raw_delay}

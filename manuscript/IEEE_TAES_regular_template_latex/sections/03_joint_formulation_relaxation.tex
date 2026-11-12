@@ -123,7 +123,7 @@ The proposition explains why the convex-hull relaxation can remain effective: th
 \subsection{Homotopy Strategy}
 Applying a large positive $\lambda$ from the first iteration can overemphasize the extreme-point term before the data-fit and smoothness terms establish a useful initialization. The implemented continuation begins with a negative penalty and gradually increases it. For inner iteration $r$,
 \begin{equation}
-\rho_r\in\operatorname{linspace}(-1,5,I_L),
+\rho_r=-1+\frac{6(r-1)}{I_L-1},\quad r=1,\ldots,I_L,
 \qquad
 \lambda_r=\frac{\rho_r C_g}{2}-1,
 \label{eq:homotopy_schedule}
