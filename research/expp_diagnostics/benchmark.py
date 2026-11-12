@@ -46,13 +46,13 @@ def main():
         elapsed,k,m=lean_one_d(c)
         rows.append({'group':'window','method':'ONE_D_LEAN','snr':c['snr'],'seed':c['seed'],'seconds':elapsed,'device':'CPU'})
         for name,cfg in methods.items():
-            r,w,_=pipeline(c,cfg,trace=False)
+            r,w,_=pipeline(c,cfg,trace=False,return_iterates=True)
             rows.append({'group':'window','method':name,'snr':c['snr'],'seed':c['seed'],
                 'seconds':r['primary_runtime_seconds'],'device':'CPU' if cfg['family']=='ONE_D_MATCHED' else 'cuda:1',
                 'peak_cuda_allocated_bytes':r['peak_cuda_allocated_bytes'],
                 'process_peak_rss_kib':r['process_peak_rss_kib']})
             if cfg['family']=='ONE_D_MATCHED':
-                assert k==r['k_est']; np.testing.assert_array_equal(m,r['m_primary'] if 'm_primary' in r else m)
+                assert k==r['k_est']; np.testing.assert_array_equal(m,r['_iterates']['m_primary'])
         print('serial benchmark',i+1,'/',len(cases),flush=True)
     stats={}
     for row in rows: stats.setdefault(row['group'],{}).setdefault(row['method'],[]).append(row['seconds'])
