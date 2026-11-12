@@ -1,0 +1,16 @@
+Git delivery attempt, 2026-11-12
+
+Local branch: refactor/taes-paper-and-cleanup
+Local reviewed manuscript commit: 6d83a89
+
+1. git push origin refactor/taes-paper-and-cleanup
+   GitHub rejected SSH authentication: Permission denied (publickey).
+
+2. git push https://github.com/Glause/ris-blind-sync-demod.git HEAD:refs/heads/refactor/taes-paper-and-cleanup
+   GitHub rejected existing HTTPS credentials: HTTP 403, Write access to repository not granted.
+
+No credentials or remote configuration were changed. No force push was attempted.
+The connected GitHub tool can inspect the repository but does not offer a direct
+local Git-object push or a credential bridge. All required local work is committed.
+An authenticated Git push remains necessary; see the final delivery response for
+whether authentication was subsequently restored and the push completed.
