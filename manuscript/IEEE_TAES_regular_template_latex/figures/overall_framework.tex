@@ -1,0 +1,44 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=5mm and 7mm,
+  input/.style={draw=blue!55!black,fill=blue!5,rounded corners=2pt,minimum height=8mm,align=center,text width=25mm},
+  math/.style={draw=teal!65!black,fill=teal!5,rounded corners=2pt,minimum height=10mm,align=center,text width=27mm},
+  detail/.style={draw=teal!50!black,fill=teal!3,rounded corners=2pt,minimum height=9mm,align=center,text width=30mm},
+  learn/.style={draw=orange!75!black,fill=orange!8,rounded corners=2pt,minimum height=9mm,align=center,text width=30mm},
+  output/.style={draw=green!55!black,fill=green!7,rounded corners=2pt,minimum height=9mm,align=center,text width=28mm},
+  arrow/.style={-{Latex[length=2mm]},thick,draw=black!65},
+  feedback/.style={-{Latex[length=2mm]},thick,dashed,draw=orange!85!black}
+]
+\node[input] (y) {Received record\\$\bm y\in\mathbb C^N$};
+\node[input,right=of y] (x) {Known LFM reference\\$\bm x\in\mathbb C^M$};
+\node[math,below=9mm of $(y)!0.5!(x)$] (windows) {Sliding-window representation\\$\bm Y=[\bm y_0,\ldots,\bm y_{L-1}]$};
+\draw[arrow] (y.south) -- (windows.north west);
+\draw[arrow] (x.south) -- (windows.north east);
+
+\node[detail,below left=8mm and 1mm of windows] (stci) {STCI coarse localization\\$k_{\mathrm{init}}$};
+\node[detail,below=8mm of windows] (expp) {1-D EXPP delay localization\\simplex $\Delta_L$};
+\node[detail,below right=8mm and 1mm of windows] (screen) {Local candidate screening\\gate $H$, retain top-$K$};
+\draw[arrow] (windows.south) -- (stci.north);
+\draw[arrow] (stci.east) -- (expp.west);
+\draw[arrow] (expp.east) -- (screen.west);
+
+\node[math,below=9mm of expp] (ls) {Candidate-wise LS-EXPP-I\\gain update + projected modulation update};
+\draw[arrow] (screen.south) |- (ls.east);
+\node[detail,below=6mm of ls] (relax) {QPSK diamond relaxation\\$-\frac{\lambda}{2}\|\bm m\|_2^2$ + homotopy};
+\draw[arrow] (ls.south) -- (relax.north);
+\node[math,below=6mm of relax] (select) {Select refined candidate\\correlation score};
+\draw[arrow] (relax.south) -- (select.north);
+
+\node[learn,right=12mm of ls] (iq) {Dechirped IQ context\\around $k_{\mathrm{math}}$};
+\node[learn,below=of iq] (cnn) {Residual CNN\\$\widehat{\Delta k}\in[-8,8]$};
+\node[learn,below=of cnn] (correct) {Correct delay\\$\widehat k_{\mathrm{CNN}}=\widehat k_{\mathrm{math}}+\widehat{\Delta k}$};
+\draw[feedback] (select.east) -- node[above,align=center]{optional\\enhancement} (iq.west);
+\draw[arrow] (iq.south) -- (cnn.north);
+\draw[arrow] (cnn.south) -- (correct.north);
+\draw[feedback] (correct.west) -| node[pos=.25,below,align=center]{re-run the same\\LS-EXPP-I demodulator} (ls.east);
+
+\node[output,below=9mm of select] (out1) {Final integer delay\\$\widehat k$};
+\node[output,right=of out1] (out2) {Two-bit phase sequence\\$\widehat{\bm m}\in\mathcal Q^M$};
+\draw[arrow] (select.south) -- (out1.north);
+\draw[arrow] (select.south east) |- (out2.north);
+\end{tikzpicture}

@@ -1,0 +1,78 @@
+\section{Experimental Results}
+\subsection{Simulation Model and Reproducibility Protocol}
+The experiments use the single-pulse observation model in~\eqref{eq:full_observation}. The LFM pulse duration is $T_p=8~\mu$s, bandwidth is $B=10$ MHz, sampling rate is $f_s=40$ MHz, pulse length is $M=320$, and received-record length is $N=3200$. The target range is sampled uniformly from $[5,6)$ km and mapped to an integer delay. The nominal $1$-MHz RIS modulation setting produces 16 constant-phase blocks of 20 samples each, with each phase independently selected from $\mathcal Q$. The additive noise is circular complex Gaussian with unit variance, and the complex gain magnitude is set to $10^{\mathrm{SNR}/20}$. Intra-pulse Doppler is zero.
+
+The tested SNR values are $-4,-2,0,2,4,$ and $6$ dB. Each SNR uses 200 test records, with seeds 9999--10198. The same seed identifies the same underlying delay and phase sequence across SNR levels, while the two compared methods process exactly the same received array at each SNR. Training uses a disjoint seed range, 20000--22399. No test record is excluded, and neither the checkpoint nor the test seeds are selected using test performance.
+
+The mathematical solver uses $\alpha=6$, three outer search iterations, 60 EXPP iterations per outer iteration, a delay gate half-width of $M/2$, local candidate half-width $H=8$, and $K=8$ retained candidates. Each candidate is refined using two modulation outer passes and 60 inner projected updates per pass. The CNN uses the record-level training split described in Section~II-E.
+
+\subsection{Evaluation Metrics}
+The delay error for record $i$ is
+\begin{equation}
+e_k^{(i)}=|\widehat k^{(i)}-k_0^{(i)}|.
+\end{equation}
+We report the delay mean absolute error (MAE),
+\begin{equation}
+\operatorname{MAE}_k=\frac{1}{T}\sum_{i=1}^{T}e_k^{(i)},
+\end{equation}
+and the exact-delay hit rate,
+\begin{equation}
+\operatorname{Hit}_k=
+\frac{100}{T}\sum_{i=1}^{T}\mathbb I\{\widehat k^{(i)}=k_0^{(i)}\}.
+\end{equation}
+The modulation accuracy accounts for the four-fold global phase ambiguity:
+\begin{equation}
+\operatorname{Acc}_m=
+\frac{100}{T}\sum_{i=1}^{T}
+\max_{q\in\mathcal Q}
+\frac{1}{M}\sum_{t=0}^{M-1}
+\mathbb I\{q\widehat m^{(i)}[t]=m^{(i)}[t]\}.
+\label{eq:modulation_accuracy}
+\end{equation}
+This is a symbol-state accuracy, not a decoded message-bit error rate. We also report conditional modulation accuracy over each method's own exact-delay subset. Since the two methods can have different hit sets, these conditional means are descriptive diagnostics rather than a paired causal comparison. To isolate aligned-window demodulation, we additionally report accuracy on the intersection of records for which both methods estimate the exact delay.
+
+For statistical uncertainty, 10,000 percentile-bootstrap replicates are used. Within each SNR, records are resampled jointly across the two methods to preserve pairing. For the pooled six-SNR result, the 200 seed identities are resampled as clusters, retaining the dependence induced by reusing a seed across SNR levels. Differences are reported as CNN minus mathematical solver, with pointwise 95\% confidence intervals. Conditional means are recomputed using each method's own exact-delay subset within each replicate.
+
+\subsection{CNN Training and Checkpoint Selection}
+The CNN training set contains 2400 original synthetic records, with 600 records at each of $-4,-2,0,$ and $2$ dB. Each record contributes two candidate-centre views, giving 4800 total views. The original records are split into 2040 training records and 360 validation records before view expansion, resulting in 4080 training views and 720 validation views. This record-level split prevents correlated views from the same received signal from appearing in both partitions.
+
+The network is trained with Adam, a learning rate of $10^{-3}$, batch size 64, and 15 epochs. The checkpoint is selected by the highest validation view accuracy, using the first maximum in the event of a tie. The selected checkpoint is from epoch 14, with 90.14\% validation classification accuracy and a residual-class MAE of 0.307 samples. The latter two quantities describe the clipped 17-class residual task; they should not be interpreted as end-to-end delay hit rate or test-set performance.
+
+\subsection{Matched Mathematical and CNN-Assisted Results}
+Table~\ref{tab:results} reports all four metrics for both methods. The CNN-assisted method improves delay estimation most strongly at low SNR. At $-4$ dB, it increases the exact-delay hit rate from 16.5\% to 63.5\% and reduces delay MAE from 3.930 to 1.625 samples. The modulation accuracy increases from 47.32\% to 68.05\%. At $-2$ dB, the hit rate increases from 38.5\% to 78.5\%, and modulation accuracy increases from 62.46\% to 81.35\%. At 2 dB and above, the mathematical solver is already close to saturation, so the absolute gains are smaller.
+
+\input{sections/generated_tables}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{modulation_accuracy_vs_snr}
+\caption{Matched-test modulation accuracy over the six SNR values. Error bars denote marginal pointwise 95\% bootstrap intervals.}
+\label{fig:accuracy}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{synchronization_diagnostics}
+\caption{Exact-delay hit rate and delay MAE for the mathematical solver and its CNN-assisted extension.}
+\label{fig:sync}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{paired_bootstrap_differences}
+\caption{Paired modulation-accuracy differences (CNN minus mathematical solver), with pointwise 95\% bootstrap intervals.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Paired Uncertainty and Conditional Demodulation Analysis}
+Across all 1200 test records, the mathematical solver obtains a mean modulation accuracy of 82.15\%, while the CNN-assisted pipeline obtains 89.84\%. The paired pooled improvement is 7.69 percentage points, with a 95\% seed-cluster bootstrap interval of [6.71, 8.73]. The pooled delay MAE decreases by 0.741 samples, with a paired interval of [-0.855, -0.632], and the exact-delay hit rate increases by 16.17 percentage points, with an interval of [14.08, 18.33].
+
+The conditional modulation accuracy is 97.37\% for the mathematical solver over 877 exact-delay records and 95.26\% for the CNN-assisted method over 1071 exact-delay records. These are different selected subsets. The pooled paired difference of -2.10 percentage points should therefore not be interpreted as a direct degradation of the demodulator. On the 874 records for which both methods estimate the exact delay, both methods obtain exactly the same modulation accuracy, 97.38\%. This result is consistent with the design of the CNN module: it changes the synchronization window, while the aligned-window modulation recovery remains the same model-based procedure.
+
+\subsection{Current Experimental Scope and Additional Evaluations}
+The complete, matched, 1200-record evaluation currently supports a comparison between the mathematical candidate-search solver and its CNN-assisted extension. Historical small-sample comparisons and parameter ablations have not yet been reproduced under the current frozen implementation and are therefore not presented as current experimental evidence. In particular, the following experiments are required before the paper can make broader claims about the contribution of each mathematical stage:
+\begin{itemize}
+\item a matched comparison against unmodulated matched filtering, STCI-only localization, single-window STCI+LS-EXPP-I, and an oracle-window diagnostic;
+\item ablations of the delay EXPP term, the modulation extreme-point penalty and homotopy schedule, candidate count $K$, and local search radius $H$;
+\item a single-record visualization of the STCI peak, EXPP delay distribution, local candidate scores, final mathematical estimate, CNN correction, and recovered phase sequence;
+\item end-to-end runtime measurements, including the mathematical solver, CNN feature construction, CNN inference, and the corrected-window modulation refinement.
+\end{itemize}
+These results should be generated on matched test records and added to the tables and figures before submission. The oracle-window result is an upper-bound diagnostic, not an implementable receiver baseline. All conclusions in the present manuscript are restricted to the single-pulse synthetic model described above.

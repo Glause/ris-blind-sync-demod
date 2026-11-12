@@ -2,9 +2,15 @@
 \documentclass{IEEEtaes}
 \usepackage{amsmath,amssymb,bm,booktabs,multirow,graphicx,cite,url}
 \usepackage{balance}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \graphicspath{{figures/}}
 \newcommand{\Q}{\mathcal Q}
 \newcommand{\D}{\mathcal D}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\clip}{\operatorname{clip}}
 \jvol{XX}
 \jnum{XX}
 \jmonth{XXXXX}
@@ -22,21 +28,20 @@
 \markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
 \maketitle
 \begin{abstract}
-Recovering an RIS-imposed two-bit phase sequence requires estimating both the unknown pulse delay and modulation sequence. These variables are coupled: a delay error destroys LFM coherence, while a modulation error can mislead synchronization. We formulate the task as a joint mixed discrete--continuous inverse problem and develop a physics-guided candidate-search method. Coarse localization is followed by an extreme-point-promoting simplex search, local candidate screening, and alternating gain/modulation refinement. The discrete alphabet is relaxed to its convex hull for tractable projection, while a homotopy-controlled negative quadratic penalty promotes extreme-point solutions. A final hard quantizer restores the physical alphabet. We also study a residual CNN that predicts a bounded delay correction and returns the corrected window to the same model-based demodulator. \input{sections/generated_abstract_results} The experiments identify delay estimation as the main low-SNR bottleneck.
+Recovering a two-bit phase sequence imposed by a reconfigurable intelligent surface (RIS) requires jointly estimating the unknown pulse delay and modulation sequence. These variables are coupled: a delay error misaligns the linear-frequency-modulated (LFM) reference and corrupts demodulation, while an inaccurate modulation estimate can mislead synchronization. This paper formulates the task as a mixed discrete--continuous inverse problem and develops a physics-guided candidate-search solver. The discrete phase alphabet is relaxed to its convex hull to enable tractable projection, and a homotopy-controlled negative quadratic penalty promotes extreme-point solutions. A short-time coherent integration statistic provides coarse localization; a one-dimensional extreme-point-promoting simplex search and local candidate screening refine the delay hypotheses; and alternating complex-gain and modulation updates recover the phase sequence for each retained window. A lightweight convolutional neural network (CNN) is then used only to predict a bounded residual delay correction, after which the same model-based demodulator is applied. Under the considered single-pulse synthetic model, the mathematical solver achieves 47.32\%, 62.46\%, and 88.40\% modulation accuracy at -4, -2, and 0 dB, respectively, while the CNN-assisted pipeline achieves 68.05\%, 81.35\%, and 94.03\%. Matched evaluation over 1200 records shows that the CNN primarily improves synchronization in the low-SNR regime.
 \end{abstract}
 \begin{IEEEkeywords}
 Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
 \end{IEEEkeywords}
 \input{sections/01_introduction}
-\input{sections/02_problem_formulation}
-\input{sections/03_candidate_search}
-\input{sections/04_learning_and_analysis}
-\input{sections/05_experiments}
-\input{sections/06_result_interpretation}
-\section{Discussion}
-Within the considered model, low-SNR performance is primarily limited by delay estimation. Candidate search delays the final decision until modulation reconstruction has evaluated several plausible windows. The CNN further improves residual delay estimation without taking over modulation reconstruction. The current study considers a single pulse, one complex gain, zero intra-pulse Doppler, and additive complex Gaussian noise. It does not establish robustness to multipath, clutter, carrier-frequency offset, phase noise, nonideal RIS states, or measured radar data; such conditions require separate models and controlled experiments.
-\section{Conclusion}
-This paper formulates blind synchronization and two-bit demodulation of an RIS-assisted ambient-backscatter LFM pulse as a coupled inverse problem. The physics-guided candidate-search method combines coarse coherent localization, extreme-point-promoting simplex optimization, local candidate screening, and homotopy-controlled modulation refinement over the convex hull of the two-bit alphabet. A residual CNN predicts a bounded delay correction and returns the corrected window to the same model-based demodulator. Under the current single-pulse synthetic model, the CNN-assisted method is particularly beneficial at low SNR.
+\input{sections/09_framework_figure}
+\input{sections/02_physical_model}
+\input{sections/03_joint_formulation_relaxation}
+\input{sections/04_mathematical_solver}
+\input{sections/05_cnn_residual}
+\input{sections/06_convergence_complexity}
+\input{sections/07_experiments}
+\input{sections/08_conclusion}
 \balance
 \bibliographystyle{IEEEtaes}
 \bibliography{references}

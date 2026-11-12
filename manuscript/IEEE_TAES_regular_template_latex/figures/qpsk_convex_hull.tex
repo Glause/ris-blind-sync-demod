@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=1.0,>=Latex,font=\footnotesize]
+  \draw[->,gray!70] (-1.35,0)--(1.4,0) node[right] {$\operatorname{Re}\{z\}$};
+  \draw[->,gray!70] (0,-1.3)--(0,1.4) node[above] {$\operatorname{Im}\{z\}$};
+  \draw[fill=teal!8,draw=teal!70!black,thick]
+    (1,0)--(0,1)--(-1,0)--(0,-1)--cycle;
+  \draw[densely dashed,gray!70] (0,0)--(1,0);
+  \draw[densely dashed,gray!70] (0,0)--(0,1);
+  \foreach \x/\y/\lab in {1/0/$1$,0/1/$j$,-1/0/$-1$,0/-1/$-j$}{
+    \fill[teal!75!black] (\x,\y) circle (2.1pt);
+    \node[font=\small] at (1.15*\x+0.12,1.15*\y+0.08) {\lab};
+  }
+  \fill[orange!85!black] (0.38,0.32) circle (2.3pt);
+  \node[orange!70!black,anchor=west] at (0.43,0.36) {$z_{\mathrm{relaxed}}$};
+  \draw[->,orange!85!black,thick] (0.38,0.32)--(0.83,0.70);
+  \node[teal!60!black] at (-0.40,0.58) {$\mathcal D$};
+\end{tikzpicture}

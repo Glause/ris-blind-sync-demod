@@ -1,0 +1,100 @@
+\section{Physical Signal and Observation Model}
+\subsection{LFM Reference and RIS Phase Modulation}
+Consider a complex-baseband linear-frequency-modulated (LFM) pulse with duration $T_p$ and bandwidth $B$. Let $T_s=1/f_s$ be the sampling interval and $M=\lfloor T_p/T_s\rfloor$ the number of samples in the pulse. Ignoring the rectangular pulse support for the moment, the sampled reference waveform is
+\begin{equation}
+x[i]=\exp\!\left(j\pi\mu(iT_s)^2\right),\qquad
+i=0,\ldots,M-1,
+\label{eq:lfm_ref}
+\end{equation}
+where $\mu=B/T_p$ is the chirp rate. The reference vector is
+$\bm x=[x[0],\ldots,x[M-1]]^T$ and
+$\bm X=\operatorname{diag}(\bm x)$. In the considered simulation, $|x[i]|=1$ for all $i$.
+
+The RIS applies a two-bit phase sequence
+\begin{equation}
+m[i]\in\mathcal Q,\qquad
+\mathcal Q=\{1,j,-1,-j\},
+\label{eq:qpsk_alphabet}
+\end{equation}
+where each element represents one of four phase states. The sequence is piecewise constant over the RIS control intervals. In the simulation setting, a nominal modulation rate of $1$ MHz partitions the $8~\mu$s pulse into 16 blocks, each containing 20 samples at $f_s=40$ MHz. The phase state of each block is independently selected from $\mathcal Q$.
+
+\subsection{Full-Record Observation Model}
+Let $\bm y\in\mathbb C^N$ denote the complete received record, with $N\geq M$. The unknown pulse delay is an integer
+\begin{equation}
+k_0\in\mathcal K,\qquad
+\mathcal K=\{0,1,\ldots,N-M\}.
+\end{equation}
+For each admissible delay $k$, define the pulse-insertion matrix
+\begin{equation}
+\bm P_k=
+[\bm e_k,\bm e_{k+1},\ldots,\bm e_{k+M-1}]
+\in\{0,1\}^{N\times M},
+\label{eq:insertion_matrix}
+\end{equation}
+where $\bm e_n$ is the $n$th canonical basis vector under zero-based indexing. The matrix $\bm P_k$ inserts an $M$-sample pulse into the $N$-sample record beginning at index $k$. It satisfies
+\begin{equation}
+\bm P_k^H\bm P_k=\bm I_M,\qquad
+\bm P_k^H\bm y=\bm y_k,
+\label{eq:insertion_properties}
+\end{equation}
+where
+$\bm y_k=[y[k],\ldots,y[k+M-1]]^T$
+is the corresponding candidate window.
+
+Under the single-pulse, single-complex-gain model, the observation is
+\begin{equation}
+\boxed{
+\bm y=g\bm P_{k_0}\bm X\bm m+\bm w,
+}
+\label{eq:full_observation}
+\end{equation}
+where $g\in\mathbb C$ is an unknown complex propagation coefficient and
+$\bm w\sim\mathcal{CN}(\bm 0,\sigma_w^2\bm I_N)$ is circular complex Gaussian noise. The present study assumes one isolated pulse, a constant complex gain over the pulse, and zero intra-pulse Doppler. No multipath, clutter, carrier-frequency offset, phase noise, or nonideal RIS-state model is included in the experiments.
+
+For a candidate delay $k$, applying $\bm P_k^H$ to the full record gives
+\begin{equation}
+\bm y_k=g\bm X\bm m+\bm n_k
+\label{eq:candidate_window_model}
+\end{equation}
+when $k=k_0$. For $k\neq k_0$, the extracted segment may contain only a truncated part of the pulse, or a mixture of pulse and noise samples. Therefore, the residual under an incorrect candidate is not merely receiver noise: it also contains model mismatch caused by temporal truncation and reference misalignment. This distinction is important when interpreting the candidate-window objective below.
+
+\subsection{Identifiability and Global Phase Ambiguity}
+The pair $(g,\bm m)$ is not uniquely identifiable without fixing a global phase convention. For any $q\in\mathcal Q$,
+\begin{equation}
+g\bm X\bm m
+=
+\frac{g}{q}\bm X(q\bm m).
+\label{eq:global_phase_ambiguity}
+\end{equation}
+Thus, the recovered sequence is identifiable only up to a common four-state rotation. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~III maximizes symbol agreement over all four possible global rotations.
+
+\subsection{Likelihood and a Profiled Delay Criterion}
+Under the Gaussian noise model, the negative log-likelihood, up to an additive constant and a positive scale, is
+\begin{equation}
+\mathcal L(k,g,\bm m)
+=
+\frac{1}{2\sigma_w^2}
+\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2.
+\label{eq:negative_log_likelihood}
+\end{equation}
+For fixed $k$ and $\bm m$, the least-squares estimate of the complex gain is
+\begin{equation}
+\widehat g(k,\bm m)
+=
+\frac{\bm m^H\bm X^H\bm P_k^H\bm y}
+{\bm m^H\bm X^H\bm X\bm m+\epsilon},
+\label{eq:profile_gain}
+\end{equation}
+where $\epsilon>0$ is a small numerical stabilizer. Substituting this estimate into the data-fit term yields
+\begin{equation}
+\min_g
+\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
+=
+\|\bm y\|_2^2-
+\frac{|\bm m^H\bm X^H\bm y_k|^2}
+{\bm m^H\bm X^H\bm X\bm m+\epsilon}.
+\label{eq:profile_likelihood}
+\end{equation}
+For a discrete two-bit sequence, $|m[i]|=1$, and for the unit-modulus LFM reference, $|x[i]|=1$. Hence the denominator in~\eqref{eq:profile_likelihood} is approximately $M$, independent of the particular discrete sequence. In this discrete case, maximizing the normalized correlation energy is equivalent to minimizing the profiled data-fit term.
+
+This observation motivates correlation-based candidate screening. However, the practical solver also evaluates continuous relaxed modulation vectors, whose norms need not be constant. Its final candidate ranking uses the unnormalized correlation score defined in Section~II-C. That score is a computationally inexpensive heuristic and is not asserted to be exactly equivalent to the profiled likelihood for arbitrary relaxed vectors.
