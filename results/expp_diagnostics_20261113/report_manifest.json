@@ -1,0 +1,12 @@
+{
+  "input_sha256": {
+    "oracle_test/summary.json": "6feaa7c3ad803ee579b4ca5470dea1ba792a574422e3858eb2b5e3e49054404d",
+    "blind_test/summary.json": "f511e815ade68829888d1f58ae7143852752bb3444c2434235446e5338949c72",
+    "delay_test/summary.json": "a99b68305493e1a51b578135f6395176d0af1477d4a2206b2dd26bac4bc4b127",
+    "window_test/summary.json": "96e7d1b5cbcf5fd65038e3f2eef554c61bdac97fe22421bb700932e7f8f9aa7b",
+    "serial_benchmark/summary.json": "539a5ebf44b897f2cab2bd012929496428e0b5139135632e50bae9849d608a30",
+    "verification.json": "7031a5f896509bf0c93915d6ee2c6c33ff61f402bb3b2a426d6ee63c3acaac02",
+    "validation_lock.json": "0e24e45e40ee05f204dd645b36ca1e204b8c148cceb8c1ef030b828696e6a519"
+  },
+  "report_sha256": "4e97b78a134161c8ff0b87d2aa972293f24fb74d243b7896107e169d207395ac"
+}

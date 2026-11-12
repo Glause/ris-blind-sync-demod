@@ -1,0 +1,6 @@
+{
+  "correct_gradient_quarter_turn_max_change": 7.105427357601002e-15,
+  "historical_gradient_quarter_turn_sign_flip_residual": 7.105427357601002e-15,
+  "score_unchanged": true,
+  "scope": "Analytical correctness diagnostic only; no new test receiver or parameter choice."
+}

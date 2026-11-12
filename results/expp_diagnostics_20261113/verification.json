@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "protected_files_sha256_checked": 120,
+  "source_pdfs": 2,
+  "source_hashes_unchanged": true,
+  "protocol_and_validation_lock_intact": true,
+  "oracle_symbol_estimates_checked": 50400,
+  "oracle_trace_entries_checked": 1672800,
+  "blind_symbol_estimates_checked": 7200,
+  "window_matrices_checked_losslessly": 9600,
+  "common_decoder_and_soft_decoder_reproduced_for_every_W": true,
+  "W_geometry_and_order_checked_for_every_matrix": true,
+  "W_stage_entries_checked": 1216800,
+  "historical_fixed_stage_objective_increases": {
+    "W_ORIGINAL_MATCHED": 8256,
+    "W_ORIGINAL_NATIVE_PORT": 12068
+  },
+  "pooled_paired_seed_cluster_intervals_recomputed_independently": true,
+  "default_source_results_checkpoints_and_manuscript_unchanged": true
+}

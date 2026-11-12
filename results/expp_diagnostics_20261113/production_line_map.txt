@@ -1,0 +1,21 @@
+src/ris_blind_sync/solver/candidate_search.py:9:A2_FINAL_PRESET = {"alpha_tv": 6.0, "am_iter": 3, "expp_inner": 60,
+src/ris_blind_sync/solver/candidate_search.py:14:def _refine_candidates(windows, reference, current_modulation, raw_delay,
+src/ris_blind_sync/solver/candidate_search.py:43:def solve_joint(received, reference, *, alpha_tv=6.0, am_iter=3,
+src/ris_blind_sync/solver/candidate_search.py:98:def evaluate_batch(cases: List[Dict], solver_kwargs=None, verbose=False):
+src/ris_blind_sync/solver/core.py:9:def build_sliding_matrix(y: np.ndarray, pulse_length: int) -> np.ndarray:
+src/ris_blind_sync/solver/core.py:19:def proj_simplex(values: np.ndarray) -> np.ndarray:
+src/ris_blind_sync/solver/core.py:33:def hard_quantize(values: np.ndarray) -> np.ndarray:
+src/ris_blind_sync/solver/core.py:47:def best_phase_acc(estimate: np.ndarray, truth: np.ndarray) -> Tuple[float, np.ndarray]:
+src/ris_blind_sync/solver/core.py:58:def m_sign_init(window: np.ndarray, reference: np.ndarray) -> np.ndarray:
+src/ris_blind_sync/solver/core.py:69:def stci_coarse(windows: np.ndarray, reference: np.ndarray, *, return_statistic=False):
+src/ris_blind_sync/solver/core.py:86:def expp_1d(windows: np.ndarray, reference: np.ndarray, modulation: np.ndarray,
+src/ris_blind_sync/solver/core.py:106:    penalty = 1e-4 * norm_squared if extreme_point else 0.0
+src/ris_blind_sync/solver/core.py:123:            penalty = min(penalty * 1.2, 2.0 * norm_squared)
+src/ris_blind_sync/solver/core.py:128:def _difference_gram_product(values: np.ndarray) -> np.ndarray:
+src/ris_blind_sync/solver/core.py:139:def ls_expp_i(window: np.ndarray, reference: np.ndarray, initial: np.ndarray,
+src/ris_blind_sync/solver/core.py:152:    homotopy = np.linspace(-1.0, 5.0, inner_iterations)
+src/ris_blind_sync/solver/core.py:153:    base_curvature = float(np.max(abs_reference_squared))
+src/ris_blind_sync/solver/core.py:157:    fixed_penalty = 2.5 * (float(np.abs(gain) ** 2) * base_curvature + 4.0 * alpha_tv + 1e-8) - 1.0
+src/ris_blind_sync/solver/core.py:161:        curvature = gain_squared * base_curvature + 4.0 * alpha_tv + 1e-8
+src/ris_blind_sync/solver/core.py:163:            penalty = (value * curvature / 2.0 - 1.0 if penalty_mode == "homotopy"
+src/ris_blind_sync/solver/core.py:180:def score_window(window: np.ndarray, reference: np.ndarray, modulation: np.ndarray) -> float:

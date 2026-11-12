@@ -1,0 +1,119 @@
+EXPP diagnostics: reproduction order and output semantics
+=======================================================
+
+Repository root: /home/gzh/project/ris-blind-sync-demod
+Research baseline: 4fdc976; branch: research/expp-i-ii-window-search
+Pre-test validation lock commit: 417911c
+Python used: /home/gzh/miniconda3/envs/radardiffusion/bin/python
+Run from the repository root. The new environment_freeze.txt records the
+actual final environment; summary.json provenance records CPU/GPU/software.
+CUDA device is deliberately cuda:1 (RTX 4090), as frozen in the protocol.
+Do not change the grid or select settings after observing final-test scores.
+
+Setup (for a NEW independent reproduction directory):
+
+  conda activate radardiffusion
+  export PYTHONPATH="$PWD:$PWD/src"
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+  export MPLCONFIGDIR=/tmp/expp_diagnostics_mpl
+  export EXPP_DIAGNOSTICS_OUTPUT=results/expp_diagnostics_independent_replay
+
+The canonical run used results/expp_diagnostics_20261113. Do not run writers
+there again: existing folders and final output files are refused. Diagnostic
+JSONL.gz files are gzip-compressed ordinary UTF-8 JSONL, not partial samples.
+
+Verify the acquired exact author PDFs:
+
+  sha256sum -c research/references/SHA256SUMS
+
+The recorded filenames are relative to the repository root.
+
+Prepare the protected-file manifest in a fresh output directory. This is an
+immutable baseline fixture, not a newly computed experiment or parameter lock:
+
+  python - <<'PY'
+  import os, pathlib
+  out = pathlib.Path(os.environ['EXPP_DIAGNOSTICS_OUTPUT'])
+  out.mkdir(parents=True, exist_ok=False)
+  original = pathlib.Path('results/expp_diagnostics_20261113')
+  for name in ('default_snapshot.json',):
+      with (out/name).open('xb') as f:
+          f.write((original/name).read_bytes())
+  PY
+
+Correctness gates, BEFORE any validation/final evaluation:
+
+  python -m pytest -q
+  python -m research.expp_diagnostics.symbolic
+  python -u -m research.expp_diagnostics.sanity
+
+Oracle-only validation, then independent W/delay validation and matrix replay:
+
+  python -u -m research.expp_diagnostics.runner oracle_validation --workers 8
+  python -u -m research.expp_diagnostics.window_runner validation
+  python -u -m research.expp_diagnostics.window_runner export_validation
+  python -u -m research.expp_diagnostics.selection
+  python -u -m research.expp_diagnostics.lock
+
+Commit the NEW validation artifacts and lock before proceeding to final tests.
+The original run did so in 417911c. The old benchmark is historically observed
+by this project; the new choices use only disjoint validation seeds.
+
+Final matched 1200 records (6 SNR x 200), in this order:
+
+  python -u -m research.expp_diagnostics.runner oracle_test --workers 8
+  python -u -m research.expp_diagnostics.blind
+  python -u -m research.expp_diagnostics.window_test
+  python -u -m research.expp_diagnostics.delay_test
+
+window_test uses 4 independent processes on the SAME cuda:1 GPU, including
+device/kernel warm-up using validation records. Oracle/blind/delay use 8 CPU
+workers, each with one numerical-library thread. Every final W is saved as a
+lossless sparse CSC NPZ; sparsity is storage only (no threshold/pruning).
+
+After all throughput jobs have finished, run the isolated latency pilot on
+the first TWO validation seeds at each SNR (12 inputs), then postprocessing:
+
+  python -u -m research.expp_diagnostics.benchmark
+  python -u -m research.expp_diagnostics.closed_form_audit
+  python -u -m research.expp_diagnostics.plots
+  python -u -m research.expp_diagnostics.verify
+  python -u -m research.expp_diagnostics.verify_delay
+  python -u -m research.expp_diagnostics.report
+  python -u -m research.expp_diagnostics.finalize
+
+benchmark primary timings exclude stage logs and auxiliary soft/common decoder
+diagnostics. They retain final algorithm outputs and synchronize CUDA.
+ONE_D_LEAN avoids building a W solely for diagnostic reporting. The separate
+ONE_D_MATERIALIZED_DIAGNOSTIC timing explicitly includes that overhead.
+The 12-input pilot is not a full-test P95 or hard-real-time guarantee.
+
+The archived validation_inputs.npz additionally preserves all 300 generated
+validation signals. Fresh validation is deterministically generated using
+the same SimulationConfig and fixed protocol seeds (30000..30049); final
+tests always read the original protected evaluation.signals.npz bytes.
+
+Artifact semantics:
+- oracle_*/METHOD.jsonl: every record; .stages.jsonl.gz: every penalty stage
+  and gain update; .iterates.npz: final complex modulation vectors.
+- blind_test: every candidate's final diagnostics, all selected-candidate
+  stage trajectories, and final selected complex vectors. Aliases are explicit.
+- delay_test: every known/estimated-phase case, full simplex distributions,
+  stage objectives/gradient mappings, and common phase readout.
+- window_*/records.jsonl: physical, common physical and relaxed decoding;
+  stages.jsonl.gz: every stage of every AM round; matrices/: all final W;
+  *.iterates.npz: primary/common/soft final modulation readouts.
+- W_PPM_HARD is deterministic nearest-contiguous projection of the selected
+  TV+ORDER output, not an independently optimized receiver.
+- historical MATLAB controls are explicitly Python algorithmic ports and
+  retain documented defects; no claim of bitwise MATLAB execution is made.
+- figures/manifest.json hashes all 15 PDF/EPS/PNG groups. Heatmap layers are
+  rasterized inside PDF/EPS; text and curves are vector and raw W is lossless.
+- Bootstrap is paired, 10000 replicates, seed 1729; pooled results resample
+  the 200 seed clusters, preserving correlation across all six SNRs.
+
+Small initial failed CUDA initialization and subsequent correction are retained
+in sanity_attempt0.txt; they preceded the passed gate and final-test lock.
+The 840 validation matrices were deterministic replays of already-saved
+decisions; replay audit proves identical decisions and accuracy.
+Postprocessing does not select new parameters or change existing outputs.

@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "delay_distributions_and_phase_readouts_checked": 14400,
+  "serial_benchmark_groups_checked": 3,
+  "figure_groups_hash_checked": 15,
+  "known_phase_is_oracle_assistance_not_blind_receiver": true
+}
