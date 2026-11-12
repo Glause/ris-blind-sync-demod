@@ -1,0 +1,12 @@
+{
+  "evaluation_sha256": "8de5049dc2605b7f5df2cd6b1b824e8931667fcb446536e92de565db41c43680",
+  "training_summary_sha256": "1653cb95fafb19e0f683e7d53dd643cd73d909dede9bb82fbc8fae76e67305df",
+  "checkpoint_sha256": "97476c8e8387e3c578d3c21d32857c454b4efa9877bdc63b4fa51f8170fe2ff7",
+  "generated_files": {
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_abstract_results.tex": "c41a1b36b6183a1454d6b6dc7d331c833ed577776b361fb9cbfc73ad8b8fa4fa",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_training.tex": "b975d52f000386cfdcef8a6e9fc08060217cf764ad12c017aa3e64c4e8e239f2",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_tables.tex": "9a2a4b9fe07e5e60bcb3f76071100b28d1b9059ccaafb1bbc8bbc75d36ebb296",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_result_text.tex": "047f50578ca80f57dc696cc3c654b794712837bf875884a9c035229910debd9f",
+    "manuscript/\u4e2d\u6587\u8bba\u6587.md": "78ec33eea9c457774ef662fb41604293a88e71a9cb15bb41a6230de60569b8c5"
+  }
+}

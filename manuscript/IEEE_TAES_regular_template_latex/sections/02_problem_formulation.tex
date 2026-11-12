@@ -10,7 +10,7 @@ The RIS modulation alphabet is $\mathcal Q=\{1,j,-1,-j\}$. Let $N$ be the receiv
 y[n]=g x[n-k_0]m[n-k_0]\mathbf1_{\{k_0\le n<k_0+M\}}+w[n],
 \label{eq:obs}
 \end{equation}
-where $g\in\mathbb C$ and $w[n]\sim\mathcal{CN}(0,\sigma_w^2)$. In the reported experiments, intra-pulse Doppler is zero. For candidate delay $k$, define $\bm y_k=[y[k],\ldots,y[k+M-1]]^T$ and $\bm X=\operatorname{diag}(\bm x)$, giving $\bm y_k=g\bm X\bm m+\bm n_k$.
+where $g\in\mathbb C$ and $w[n]\sim\mathcal{CN}(0,\sigma_w^2)$. In the reported experiments, intra-pulse Doppler is zero. For candidate delay $k$, define $\bm y_k=[y[k],\ldots,y[k+M-1]]^T$ and $\bm X=\operatorname{diag}(\bm x)$, At the true delay, $\bm y_{k_0}=g\bm X\bm m+\bm n_{k_0}$. For an incorrect candidate window, truncation and reference misalignment introduce model mismatch in addition to receiver noise.
 
 \subsection{Relation to phase-modulation recovery formulations}
 The composite optimization approach in \cite{xu2025coa} studies phase-sequence recovery from an aligned echo using least-squares deconvolution, a total-variation term, and an imaginary-part constraint, with alternating minimization and ADMM used for the complex propagation coefficient and modulation variables. The manifold-based homotopy approach in \cite{guo2025hmo} instead exploits the constant-modulus geometry and progressively enforces discrete phase states. These works motivate the present use of structured optimization and continuation, but the unknown integer delay introduces an additional synchronization variable that must be resolved before the aligned-window modulation problem can be applied.
@@ -18,14 +18,14 @@ The composite optimization approach in \cite{xu2025coa} studies phase-sequence r
 The regularizer used here is deliberately written as a quadratic variation term $\|\bm D\bm m\|_2^2$, matching the present solver, rather than being described as the $\ell_1$ total variation used in the COA formulation. Likewise, the QPSK alphabet is handled through its diamond convex hull and an explicit negative quadratic extreme-point penalty; this is not the same as projecting directly onto a constant-modulus manifold. Keeping these formulations distinct is important for an accurate account of the objective and its optimization properties.
 
 \subsection{Exact problem and convex-hull relaxation}
-The ideal estimator is
+The ideal aligned-window estimator is
 \begin{equation}
 \min_{\substack{k\in\mathcal K,\ \bm m\in\mathcal Q^M,\ g\in\mathbb C}}
 \frac12\|\bm y_k-g\bm X\bm m\|_2^2+
 \frac{\alpha}{2}\|\bm D\bm m\|_2^2,
 \label{eq:exact}
 \end{equation}
-where $\mathcal K=\{0,\ldots,N-M\}$ and $\bm D$ is the first-difference operator. The quadratic variation term is a smoothness prior; it does not impose discrete alphabet membership. Since $\mathcal Q^M$ contains $4^M$ sequences, direct enumeration is impractical.
+where $\mathcal K=\{0,\ldots,N-M\}$ and $\bm D$ is the first-difference operator. This candidate-window criterion is a modeling objective, rather than a full-record likelihood. The practical search below ranks reconstructed candidates by correlation and is a heuristic for this coupled problem. The quadratic variation term is a smoothness prior; it does not impose discrete alphabet membership. Since $\mathcal Q^M$ contains $4^M$ sequences, direct enumeration is impractical.
 
 The convex hull of the four alphabet points is
 \begin{equation}
@@ -37,10 +37,12 @@ Because $\mathcal Q\subset\mathcal D$, replacing $\mathcal Q^M$ by $\mathcal D^M
 
 To bias relaxed solutions toward alphabet vertices, we use
 \begin{equation}
-F_k(\bm m,g;\lambda)=
-\frac12\|\bm y_k-g\bm X\bm m\|_2^2+
-\frac{\alpha}{2}\|\bm D\bm m\|_2^2-
+\begin{aligned}
+F_k(\bm m,g;\lambda)={}&
+\frac12\|\bm y_k-g\bm X\bm m\|_2^2\\
+&+\frac{\alpha}{2}\|\bm D\bm m\|_2^2-
 \frac{\lambda}{2}\|\bm m\|_2^2,\quad \bm m\in\mathcal D^M.
+\end{aligned}
 \label{eq:penalty}
 \end{equation}
 For every $z\in\mathcal D$, $|z|\le1$, with equality at the four vertices $\mathcal Q$. Hence $\|\bm m\|_2^2\le M$, and the negative norm term rewards larger component magnitudes, encouraging extreme points. It does not certify exact alphabet membership: the coupled nonconvex problem can still have non-discrete stationary points. A final hard quantizer is required. A homotopy schedule progressively increases $\lambda$, allowing data fitting and smoothness to establish an initialization before stronger extreme-point promotion. Thus, convexification provides a tractable superset, while the negative quadratic term counteracts interior-valued solutions; neither step alone proves equivalence to the original discrete problem.

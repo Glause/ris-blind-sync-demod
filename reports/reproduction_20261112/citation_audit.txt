@@ -1,0 +1,26 @@
+Bibliography audit, 2026-11-12
+
+Metadata extracted through DOI content negotiation using the citation-management
+skill's doi_to_bibtex.py. Raw exports are retained in coa_crossref.bib and
+hmo_crossref.bib. Manuscript keys are preserved; page ranges use TeX double hyphens.
+
+https://doi.org/10.1109/TAP.2025.3567818
+Published authors: Hong Xu, Yunhao Zhang, Zhibin Chen, Qin Pan, Yinghui Quan.
+Local author manuscript lists four authors without Zhibin Chen; published DOI
+metadata lists five. The bibliography follows published metadata. Volume 73,
+issue 8, pp. 5993--6007, August 2025 are confirmed by the published record.
+
+https://doi.org/10.1109/JSEN.2025.3582073
+Published authors: Ziheng Guo, Hong Xu, Yunhao Zhang, Yinghui Quan.
+Local published PDF confirms these names, volume 25, issue 15, first page 28585.
+DOI metadata gives pp. 28585--28596, August 2025.
+
+Reproduction tooling attribution (outside the scientific manuscript):
+The statistical-analysis and citation-management skills informed the paired
+sampling audit and bibliography validation. Their procedural library is described
+by Timothy Kassis, Vinayak Agarwal, Yuhuan He, Darshil Patel, and Aubrey M. Brueckner
+(2026), Scientific Agent Skills: A Library of Procedural Knowledge for Research
+Agents, arXiv:2609.00065, https://doi.org/10.48550/arXiv.2609.00065 .
+Metadata verified at https://arxiv.org/abs/2609.00065 on 2026-11-12; current record
+last revised 2026-09-02. This is a tooling attribution, not evidence for the radar
+method or its performance.

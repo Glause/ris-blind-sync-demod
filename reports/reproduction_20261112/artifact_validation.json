@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "training_records": 2400,
+  "features_reconstructed": 4800,
+  "test_records_regenerated": 1200,
+  "symbol_estimates_checked": 2400,
+  "per_snr_metrics_and_accuracy_intervals_checked": 6,
+  "pooled_seed_cluster_accuracy_interval_checked": true,
+  "figure_hashes_checked": 9
+}

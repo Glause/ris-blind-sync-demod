@@ -26,7 +26,7 @@ Candidates are screened using
 S_{\rm fast}(k)=|\bm y_k^H(\bm x\odot\bm m)|^2,
 \label{eq:score}
 \end{equation}
-and the top $K$ are retained. The final configuration uses $H=8$ and $K=8$. A normalized coherence term was tested but removed because it did not provide useful independent ranking information under the present constant-modulus, fixed-window model.
+and the top $K$ are retained. The final configuration uses $H=8$ and $K=8$. The same correlation score selects among the refined candidates. This ranking need not minimize the ideal objective in~\eqref{eq:exact}.
 
 \subsection{Alternating modulation and gain refinement}
 For fixed $\bm m$, the least-squares gain update is
@@ -55,4 +55,4 @@ The homotopy coefficient follows
 \lambda_r=\rho_r L_{\max}/2-1,\quad
 \rho_r\in\operatorname{linspace}(-1,5,I_L),
 \end{equation}
-and the step size is $\beta_r=(L_{\max}+|\lambda_r|+\epsilon)^{-1}$. After refinement, each component is quantized to its nearest axis point in $\mathcal Q$. The outer solver alternates between delay localization, candidate screening, modulation refinement, and candidate selection. It is a local search over a restricted candidate set, not an exact solution of~\eqref{eq:exact}.
+where $L_{\max}=|g|^2\max_i|x[i]|^2+4\alpha+\epsilon$ bounds the curvature of the data and quadratic variation terms. The schedule begins with a negative $\lambda_r$, which initially shrinks the relaxed sequence, before promoting extreme points in its positive part. The step size is $\beta_r=(L_{\max}+|\lambda_r|+\epsilon)^{-1}$. After refinement, each component is quantized to its nearest axis point in $\mathcal Q$. The initial modulation uses fourth-power phase compensation followed by signs of its real and imaginary parts; it can lie outside the diamond before the first projected step. The outer solver alternates between delay localization, candidate screening, modulation refinement, and candidate selection. It is a local search over a restricted candidate set, not an exact solution of~\eqref{eq:exact}.

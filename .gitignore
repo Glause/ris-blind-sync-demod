@@ -12,3 +12,6 @@ build/
 dist/
 *.log
 *.tmp
+manuscript/IEEE_TAES_regular_template_latex/*.aux
+manuscript/IEEE_TAES_regular_template_latex/*.out
+manuscript/IEEE_TAES_regular_template_latex/*.blg
