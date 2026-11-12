@@ -32,10 +32,6 @@ def cases():
     print('saved fixed examples',[(x['name'],x['seed']) for x in cases],flush=True)
 
 
-def timed_call():
-    pass
-
-
 def timing():
     base.initialize(); protocol=base._PROTOCOL
     before_affinity=sorted(os.sched_getaffinity(0)); cpu=before_affinity[0]; os.sched_setaffinity(0,{cpu})
