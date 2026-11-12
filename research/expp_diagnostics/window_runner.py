@@ -67,7 +67,10 @@ def pipeline(case,config,*,trace=False):
             safety_floors+=floors; mod_count+=300
         else:
             mod,g=demod(y,x,k); mod_count+=120
-        objective=modulation.values(y[k:k+m],x,mod,g,4. if native else 6.,0.,truth)
+        objective=modulation.values(y[k:k+m],x,mod,g,4. if native else 6.,0.,truth,10**(case['snr']/20))
+        if native:
+            objective['historical_terminal_regularizer']=float(2*abs(mod[-1])**2)
+            objective['historical_unpenalized_objective']=objective['unpenalized_objective']+objective['historical_terminal_regularizer']
     structure=info['geometry']
     # Preserve a common-demodulator hard-contiguous output even for historical controls.
     kc=structure['k_contiguous']; hard_mod,hard_gain=demod(y,x,kc)
@@ -84,7 +87,38 @@ def pipeline(case,config,*,trace=False):
        runtime_seconds=perf_counter()-started,peak_cuda_allocated_bytes=int(peak),
        process_peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
        **structure,modulation_diagnostics=objective,historical_denominator_floor_hits=int(safety_floors))
+    if info['trace']:
+        final_stage=info['trace'][-1]
+        row['window_subproblem_final']=final_stage
+        if 'normalized_objective' in final_stage:
+            row['window_raw_penalized_objective']=final_stage['normalized_objective']*info['data_scale']
+        elif 'raw_penalized_objective' in final_stage:
+            row['window_raw_penalized_objective']=final_stage['raw_penalized_objective']
+    row['post_am_raw_correlation_score']=float(abs(np.vdot(y,w@(x*mod)))**2)
     return row,w,histories
+
+
+def replay_validation_matrices():
+    """Audit/export W without replacing already-completed validation records."""
+    folder=OUT/'window_validation'
+    assert (folder/'summary.json').exists()
+    target=folder/'matrices'; target.mkdir(exist_ok=False)
+    records=[json.loads(line) for line in (folder/'records.jsonl').read_text().splitlines()]
+    expected={(r['config'],r['snr'],r['seed']):r for r in records}
+    p=json.loads(PROTOCOL.read_text()); cases=[c for c in data('validation') if c['seed']<p['validation_seed_start']+p['window_validation_samples_per_snr']]
+    start=perf_counter()
+    with (folder/'matrix_replay_audit.jsonl').open('x') as stream:
+        for index,case in enumerate(cases):
+            for name,config in configurations().items():
+                row,w,_=pipeline(case,config,trace=False)
+                ref=expected[(name,case['snr'],case['seed'])]
+                assert row['hard_contiguous_k']==ref['hard_contiguous_k']
+                assert row['hard_contiguous_accuracy_percent']==ref['hard_contiguous_accuracy_percent']
+                path=target/f'{name}_snr{case["snr"]}_seed{case["seed"]}.npz'
+                sparse.save_npz(path,sparse.csc_matrix(w),compressed=True)
+                stream.write(json.dumps({'config':name,'snr':case['snr'],'seed':case['seed'],
+                    'matrix_sha256':sha256(path),'identical_decision_and_accuracy':True})+'\n')
+            if (index+1)%10==0: print('validation matrix replay',index+1,'/',len(cases),f'{perf_counter()-start:.1f}s',flush=True)
 
 
 def point_stats(rows):
@@ -123,5 +157,5 @@ def validation():
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('task',choices=['validation'])
-    args=parser.parse_args(); validation()
+    parser=argparse.ArgumentParser(); parser.add_argument('task',choices=['validation','export_validation'])
+    args=parser.parse_args(); validation() if args.task=='validation' else replay_validation_matrices()
