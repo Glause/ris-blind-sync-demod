@@ -189,3 +189,37 @@ This sufficient bound need not be tight: N=M=2,y=(1,0),t=(1,1) gives a collided
 column-simplex vertex with data objective -4 and h=2, versus -1 and h=0 for
 valid permutations. At raw lambda=0.1 collision wins; at lambda=2 it loses.
 These are model/penalty diagnostics, not test-driven changes to the grid.
+
+## 9. Fixed-correlation delay subproblem has a closed-form global vertex solution
+
+For gamma>=0 and u on the simplex, the triangle inequality gives
+
+    abs(v^H u)^2 <= max_k abs(v_k)^2,  norm(u)^2 <= 1.
+
+Consequently the exact maximum is max_k abs(v_k)^2+gamma, attained at a best
+correlation vertex. Iterative EXPP is not required to solve this *fixed-m*
+subproblem globally. This does not solve the coupled unknown-modulation problem,
+nor replace the V3 candidate refinement. A post-test objective-gap audit records
+whether finite iterations reach that index/concentration; it does not retune a
+method or introduce a new selected receiver. Also, gamma<=-lambda_max(A) is the
+ambient-Hessian PSD condition (sufficient on the simplex), not necessarily the
+weakest condition restricted to its affine tangent space.
+
+## 10. Dimensions and attribution
+
+The original note's Theta_N label for m cannot be carried literally into the
+present N-received/M-pulse convention: W^H y, t=Xm and m all have length M.
+The implemented physical case uses kappa=ones(M); a generic capped-simplex SAM
+projection and small kappa=(2,1) error-bound check are separately tested. Neither
+generic PPM nor SAM is asserted to impose a contiguous, ordered pulse interval.
+
+The W gradient discrepancy also breaks a symmetry of the objective: replacing
+t by j*t leaves |y^H Wt|^2 and its correct W gradient unchanged, whereas the
+prototype expression changes sign. `gauge_invariance_check.json` records this
+small algebraic/numerical diagnostic. It is not a new tuned receiver.
+
+The original gain denominator stabilizer 1e-8 is retained. It limits the literal
+numerical gain update and is equivalent to a tiny per-update ridge term if
+interpreted variationally. Section 7 concerns the *unregularized mathematical
+objective*, not a prediction that every finite stabilized run diverges. No new
+gain bound or regularizer was inserted to improve test scores.

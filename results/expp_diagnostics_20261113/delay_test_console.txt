@@ -1,0 +1,13 @@
+delay diagnostics 100 /1200 6.0s
+delay diagnostics 200 /1200 10.6s
+delay diagnostics 300 /1200 15.1s
+delay diagnostics 400 /1200 19.6s
+delay diagnostics 500 /1200 24.1s
+delay diagnostics 600 /1200 28.7s
+delay diagnostics 700 /1200 33.1s
+delay diagnostics 800 /1200 37.6s
+delay diagnostics 900 /1200 42.4s
+delay diagnostics 1000 /1200 46.8s
+delay diagnostics 1100 /1200 51.5s
+delay diagnostics 1200 /1200 55.8s
+saved /home/gzh/project/ris-blind-sync-demod/results/expp_diagnostics_20261113/delay_test/summary.json

@@ -1,0 +1,89 @@
+{
+  "provenance": {
+    "utc": "2026-11-12T18:17:23.920612+00:00",
+    "git_commit": "7951f4845cd9b253f893d265bcde7168a49423d2",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+  "scope": "Analytical/postprocessing audit only. For gamma>=0, max over simplex is max_k |v_k|^2+gamma, attained by a best vertex. No defaults, selection or receiver outputs change.",
+  "methods": {
+    "native_known": {
+      "n": 1200,
+      "fraction_same_index": 0.365,
+      "relative_objective_gap_mean": 0.01700918100585675,
+      "relative_objective_gap_max": 0.0789376806372825
+    },
+    "positive_known": {
+      "n": 1200,
+      "fraction_same_index": 0.345,
+      "relative_objective_gap_mean": 0.022985860226633795,
+      "relative_objective_gap_max": 0.08159867228524595
+    },
+    "convex_negative_known": {
+      "n": 1200,
+      "fraction_same_index": 0.8675,
+      "relative_objective_gap_mean": 0.0028365727643367734,
+      "relative_objective_gap_max": 0.061275454748581835
+    },
+    "none_known": {
+      "n": 1200,
+      "fraction_same_index": 0.3641666666666667,
+      "relative_objective_gap_mean": 0.3190595952604478,
+      "relative_objective_gap_max": 0.9996427836225419
+    },
+    "fixed_known": {
+      "n": 1200,
+      "fraction_same_index": 0.3225,
+      "relative_objective_gap_mean": 0.02459098485561155,
+      "relative_objective_gap_max": 0.08340837371888862
+    },
+    "convex_negative_restricted_known": {
+      "n": 1200,
+      "fraction_same_index": 0.8825,
+      "relative_objective_gap_mean": 0.0029426109892807806,
+      "relative_objective_gap_max": 0.06289748428155043
+    },
+    "native_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": 4.081682732892383e-19,
+      "relative_objective_gap_max": 2.1897454055042588e-16
+    },
+    "positive_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": 4.081682732892383e-19,
+      "relative_objective_gap_max": 2.1897454055042588e-16
+    },
+    "convex_negative_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": 4.081682732892383e-19,
+      "relative_objective_gap_max": 2.1897454055042588e-16
+    },
+    "none_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": -1.4157512241752172e-18,
+      "relative_objective_gap_max": 7.109800869064743e-16
+    },
+    "fixed_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": 4.081682732892383e-19,
+      "relative_objective_gap_max": 2.1897454055042588e-16
+    },
+    "convex_negative_restricted_estimated": {
+      "n": 1200,
+      "fraction_same_index": 1.0,
+      "relative_objective_gap_mean": 4.081682732892383e-19,
+      "relative_objective_gap_max": 2.1897454055042588e-16
+    }
+  },
+  "elapsed_seconds": 8.7156438161619
+}
