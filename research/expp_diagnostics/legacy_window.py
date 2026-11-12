@@ -32,7 +32,7 @@ def modulation_native(y,x,initial):
             z=np.exp(1j*np.pi/4)*m; b=np.sqrt(2.)/2
             m=np.exp(-1j*np.pi/4)*(np.clip(z.real,-b,b)+1j*np.clip(z.imag,-b,b))
         g=np.vdot(m,xy)/(np.vdot(m,ax*m)+1e-8)
-    return m,g,floor_hits
+    return m,g,floor_hits,float(penalty)
 
 
 def optimize(y,t,k,initial=None,device='cuda:1',trace=False):
@@ -47,6 +47,9 @@ def optimize(y,t,k,initial=None,device='cuda:1',trace=False):
     penalty=1e-4*yn; gamma=1.5*yn
     denominator=2*yn*float(np.vdot(t,t).real)+2*gamma*4*m+1e-8
     indices=torch.arange(1,n+1,device=dev,dtype=torch.float64); history=[]
+    if trace:
+        row=wt.sum(0); cr=(wt*re).sum(); ci=(wt*im).sum()
+        initial_components=torch.stack((-(cr*cr+ci*ci),m+(row*row).sum()-2*(wt*wt).sum(),((row[1:]-row[:-1])**2).sum()))
     for iteration in range(60):
         row=z.sum(0); cr=(z*re).sum(); ci=(z*im).sum()
         # Intentionally retain the conjugation discrepancy in the archived script.
@@ -70,12 +73,14 @@ def optimize(y,t,k,initial=None,device='cuda:1',trace=False):
     peak=torch.cuda.max_memory_allocated(dev)
     logs=[]
     if trace:
-        values=torch.stack(history).cpu().numpy(); lam=1e-4*yn
+        values=torch.stack(history).cpu().numpy(); previous=initial_components.cpu().numpy(); lam=1e-4*yn
         for i,(f,h,tv) in enumerate(values):
             logs.append({'stage':i+1,'lambda_raw':lam,'gamma_raw':gamma,'raw_data_objective':float(f),
                          'ppm_penalty':float(h),'row_tv_interior':float(tv),
                          'raw_penalized_objective':float(f+lam*h+gamma*tv),
+                         'raw_penalized_objective_before':float(previous[0]+lam*previous[1]+gamma*previous[2]),
                          'gradient_evaluations':i+1,'gradient_is_historical_inconsistent':True})
             lam=min(lam*1.5,10*yn)
+            previous=np.asarray([f,h,tv])
     return wt.T.cpu().numpy(),{'runtime_seconds':elapsed,'gradient_evaluations':60,
          'peak_cuda_allocated_bytes':int(peak),'trace':logs,'device':str(dev),'geometry':structure}

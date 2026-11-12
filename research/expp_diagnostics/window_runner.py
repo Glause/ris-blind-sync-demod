@@ -39,7 +39,7 @@ def w_of_u(u,n,m):
     return w
 
 
-def pipeline(case,config,*,trace=False):
+def pipeline(case,config,*,trace=False,return_iterates=False):
     started=perf_counter(); y,x,truth=case['y'],case['x'],case['truth']; n,m=len(y),len(x)
     family=config['family']; native=family=='ORIGINAL_NATIVE_PORT'
     coarse=legacy_window.coarse_matlab(y,x) if native else stci_coarse(build_sliding_matrix(y,m),x)
@@ -63,14 +63,17 @@ def pipeline(case,config,*,trace=False):
         if trace:
             for stage in info['trace']: histories.append({'outer_am':outer+1,**stage})
         if native:
-            mod,g,floors=legacy_window.modulation_native(y[k:k+m],x,mod)
+            mod,g,floors,final_lambda=legacy_window.modulation_native(y[k:k+m],x,mod)
             safety_floors+=floors; mod_count+=300
         else:
-            mod,g=demod(y,x,k); mod_count+=120
-        objective=modulation.values(y[k:k+m],x,mod,g,4. if native else 6.,0.,truth,10**(case['snr']/20))
+            detailed=modulation.solve(y[k:k+m],x,json.loads(PROTOCOL.read_text())['oracle_configurations']['legacy_current_120'],trace=False)
+            mod,g=detailed['m_cont'],detailed['gain']; final_lambda=detailed['final_lambda_repo']; mod_count+=120
+        objective=modulation.values(y[k:k+m],x,mod,g,4. if native else 6.,final_lambda,truth,10**(case['snr']/20))
         if native:
             objective['historical_terminal_regularizer']=float(2*abs(mod[-1])**2)
             objective['historical_unpenalized_objective']=objective['unpenalized_objective']+objective['historical_terminal_regularizer']
+            objective['historical_penalized_objective']=objective['penalized_objective']+objective['historical_terminal_regularizer']
+        objective['final_lambda_repo']=final_lambda
     structure=info['geometry']
     # Preserve a common-demodulator hard-contiguous output even for historical controls.
     kc=structure['k_contiguous']; hard_mod,hard_gain=demod(y,x,kc)
@@ -96,6 +99,10 @@ def pipeline(case,config,*,trace=False):
         elif 'raw_penalized_objective' in final_stage:
             row['window_raw_penalized_objective']=final_stage['raw_penalized_objective']
     row['post_am_raw_correlation_score']=float(abs(np.vdot(y,w@(x*mod)))**2)
+    row['post_am_data_scale']=float(np.vdot(y,y).real*np.vdot(x*mod,x*mod).real)
+    row['post_am_normalized_score']=row['post_am_raw_correlation_score']/max(row['post_am_data_scale'],1e-20)
+    if return_iterates:
+        row['_iterates']={'m_primary':mod,'m_common':hard_mod,'m_soft':soft_mod}
     return row,w,histories
 
 
@@ -160,3 +167,76 @@ def validation():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(); parser.add_argument('task',choices=['validation','export_validation'])
     args=parser.parse_args(); validation() if args.task=='validation' else replay_validation_matrices()
+
+
+def test():
+    """All physical outputs share the same decoder; relaxed outputs stay separate."""
+    from .blind import summarize
+    lock_path=OUT/'validation_lock.json'; assert lock_path.exists()
+    lock=json.loads(lock_path.read_text()); available=configurations()
+    selected={family:available[name] for family,name in lock['window']['selected'].items()}
+    configs={'W_PPM':selected['PPM'],'W_PPM_TV':selected['PPM_TV'],'W_PPM_TV_ORDER':selected['PPM_TV_ORDER'],
+        'W_ORIGINAL_MATCHED':{'family':'ORIGINAL_MATCHED'},'W_ORIGINAL_NATIVE_PORT':{'family':'ORIGINAL_NATIVE_PORT'},
+        'ONE_D_MATCHED':{'family':'ONE_D_MATCHED'}}
+    methods=['v3_reference',*configs,'W_PPM_HARD']
+    folder=OUT/'window_test'; folder.mkdir(exist_ok=False)
+    cases=data('test'); records={name:[] for name in methods}; iterates={name:[] for name in methods}
+    paths={name:folder/'matrices'/name for name in methods}
+    for path in paths.values(): path.mkdir(parents=True)
+    provenance=environment(); start=perf_counter()
+    reference=json.loads((ROOT/json.loads(PROTOCOL.read_text())['test_reference_json']).read_text())['records']
+    # Warm kernels on validation only; no warm-up record enters reported test metrics.
+    warm=data('validation')[0]; wm=m_sign_init(warm['y'][warm['k_true']:warm['k_true']+320],warm['x'])
+    for _ in range(3): window.optimize(warm['y'],warm['x']*wm,warm['k_true'],end_lambda=.1,tv=.001,order=.1,stages=1,inner=1)
+    with (folder/'records.jsonl').open('x') as points,gzip.open(folder/'stages.jsonl.gz','xt',compresslevel=3) as stages:
+        for index,case in enumerate(cases):
+            stamp=f'snr{case["snr"]}_seed{case["seed"]}'
+            t0=perf_counter(); baseline=solve_joint(case['y'],case['x'])
+            k=baseline['k_est']; m=baseline['m_est_cont']; n=len(case['y']); pulse=len(case['x'])
+            w=sparse.csc_matrix((np.ones(pulse),(k+np.arange(pulse),np.arange(pulse))),shape=(n,pulse))
+            point={key:case[key] for key in ('snr','seed','k_true','sample_sha256')}
+            point.update(k_est=k,accuracy_percent=best_phase_acc(baseline['m_est_hard'],case['truth'])[0],
+                hard_contiguous_k=k,hard_contiguous_accuracy_percent=best_phase_acc(baseline['m_est_hard'],case['truth'])[0],
+                soft_assignment_accuracy_percent=best_phase_acc(baseline['m_est_hard'],case['truth'])[0],
+                runtime_seconds=perf_counter()-t0,window_gradient_evaluations=180,modulation_gradient_evaluations=2880,
+                gradient_evaluations=3060,optimization_gradient_evaluations=3060,auxiliary_diagnostic_modulation_gradients=0,
+                peak_cuda_allocated_bytes=0,process_peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
+                ppm_penalty=0.,collision_rate=0.,support_runs=1,hard_adjacent_order_violations=0,soft_order_penalty=0.,row_tv=2.,
+                column_sum_max_error=0.,distance_to_contiguous=0.,k_row_peak=k,k_contiguous=k)
+            assert k==reference[index]['k_math'] and point['accuracy_percent']==reference[index]['acc_math']
+            matrix_path=paths['v3_reference']/f'{stamp}.npz'; sparse.save_npz(matrix_path,w)
+            point['matrix_sha256']=sha256(matrix_path); records['v3_reference'].append(point)
+            iterates['v3_reference'].append({'m_primary':m,'m_common':m,'m_soft':m})
+            points.write(json.dumps({'method':'v3_reference',**point})+'\n')
+            hard_source=None
+            for name,config in configs.items():
+                row,matrix,history=pipeline(case,config,trace=True,return_iterates=True)
+                saved=row.pop('_iterates'); iterates[name].append(saved)
+                matrix_path=paths[name]/f'{stamp}.npz'
+                sparse.save_npz(matrix_path,sparse.csc_matrix(matrix),compressed=True)
+                row['matrix_sha256']=sha256(matrix_path); records[name].append(row)
+                points.write(json.dumps({'method':name,**row},allow_nan=False)+'\n'); points.flush()
+                stages.write(''.join(json.dumps({'method':name,'snr':case['snr'],'seed':case['seed'],**stage},allow_nan=False)+'\n' for stage in history))
+                if name=='W_PPM_TV_ORDER': hard_source=(row.copy(),saved)
+            row,saved=hard_source; t0=perf_counter(); kh=row['hard_contiguous_k']
+            hard=sparse.csc_matrix((np.ones(pulse),(kh+np.arange(pulse),np.arange(pulse))),shape=(n,pulse))
+            matrix_path=paths['W_PPM_HARD']/f'{stamp}.npz'; sparse.save_npz(matrix_path,hard)
+            row.update(k_est=kh,accuracy_percent=row['hard_contiguous_accuracy_percent'],
+                ppm_penalty=0.,collision_rate=0.,support_runs=1,hard_adjacent_order_violations=0,
+                soft_order_penalty=0.,row_tv=2.,column_sum_max_error=0.,distance_to_contiguous=0.,
+                matrix_sha256=sha256(matrix_path),alias_of='W_PPM_TV_ORDER common-contiguous output',
+                incremental_window_gradients=0,incremental_hardening_seconds=perf_counter()-t0)
+            records['W_PPM_HARD'].append(row); iterates['W_PPM_HARD'].append({key:saved['m_common'] for key in ('m_primary','m_common','m_soft')})
+            points.write(json.dumps({'method':'W_PPM_HARD',**row},allow_nan=False)+'\n'); points.flush()
+            if (index+1)%10==0: print('W final test',index+1,'/1200',f'{perf_counter()-start:.1f}s',flush=True)
+    for name,items in iterates.items():
+        np.savez_compressed(folder/f'{name}.iterates.npz',**{key:np.stack([r[key] for r in items]) for key in ('m_primary','m_common','m_soft')})
+    primary=summarize(records)
+    common={name:[dict(r,k_est=r['hard_contiguous_k'],accuracy_percent=r['hard_contiguous_accuracy_percent']) for r in rows] for name,rows in records.items()}
+    summary={'provenance':provenance,'protocol_sha256':sha256(PROTOCOL),'validation_lock_sha256':sha256(lock_path),
+       'selected_configs':configs,'primary':primary,'common_physical_decoder':summarize(common),
+       'aliases':{'W_PPM_HARD':'Hardens selected structured W; physical decoding is already common in primary research controls.'},
+       'elapsed_seconds':perf_counter()-start,'runtime_scope':'serial GPU W optimization + CPU LS + diagnostics; disk compression excluded in per-record latency',
+       'cpu_gpu_note':'W methods cuda:1 RTX4090 float64; ONE_D/V3 use single-thread NumPy. Native port has historical unequal AM/phase budgets; common-decoder table holds final phase recovery fixed.'}
+    with (folder/'summary.json').open('x') as stream: json.dump(summary,stream,indent=2,allow_nan=False)
+    print('saved',folder/'summary.json',flush=True)

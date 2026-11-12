@@ -73,6 +73,7 @@ def solve(y,x,config,*,truth=None,true_gain=None,trace=False):
                 'gradient_evaluations':0,'cumulative_gradient_evaluations':evaluations,
                 **values(y,x,m,g,alpha,final_penalty,truth,true_gain)})
     result={'m_cont':m,'m_hard':hard_quantize(m),'gain':g,'gradient_evaluations':evaluations,
+            'final_lambda_repo':final_penalty,
             'runtime_seconds':perf_counter()-start,'trace':history,
             **values(y,x,m,g,alpha,final_penalty,truth,true_gain)}
     return result
