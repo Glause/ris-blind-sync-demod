@@ -1,0 +1,43 @@
+\section{Signal Model and Problem Formulation}
+\subsection{LFM and two-bit modulation}
+For a pulse of duration $T_p$, bandwidth $B$, and sampling interval $T_s$, let $M=\lfloor T_p/T_s\rfloor$. The known complex-baseband LFM reference is
+\begin{equation}
+x[i]=\exp(j\pi\mu t_i^2),\quad t_i=iT_s,\quad \mu=B/T_p.
+\label{eq:lfm}
+\end{equation}
+The RIS modulation alphabet is $\mathcal Q=\{1,j,-1,-j\}$. Let $N$ be the received-record length and $k_0\in\{0,\ldots,N-M\}$ the unknown integer delay. Under the single-pulse, single-complex-gain model,
+\begin{equation}
+y[n]=g x[n-k_0]m[n-k_0]\mathbf1_{\{k_0\le n<k_0+M\}}+w[n],
+\label{eq:obs}
+\end{equation}
+where $g\in\mathbb C$ and $w[n]\sim\mathcal{CN}(0,\sigma_w^2)$. In the reported experiments, intra-pulse Doppler is zero. For candidate delay $k$, define $\bm y_k=[y[k],\ldots,y[k+M-1]]^T$ and $\bm X=\operatorname{diag}(\bm x)$, giving $\bm y_k=g\bm X\bm m+\bm n_k$.
+
+\subsection{Exact problem and convex-hull relaxation}
+The ideal estimator is
+\begin{equation}
+\min_{\substack{k\in\mathcal K,\ \bm m\in\mathcal Q^M,\ g\in\mathbb C}}
+\frac12\|\bm y_k-g\bm X\bm m\|_2^2+
+\frac{\alpha}{2}\|\bm D\bm m\|_2^2,
+\label{eq:exact}
+\end{equation}
+where $\mathcal K=\{0,\ldots,N-M\}$ and $\bm D$ is the first-difference operator. The quadratic variation term is a smoothness prior; it does not impose discrete alphabet membership. Since $\mathcal Q^M$ contains $4^M$ sequences, direct enumeration is impractical.
+
+The convex hull of the four alphabet points is
+\begin{equation}
+\mathcal D=\operatorname{conv}(\mathcal Q)=
+\{z\in\mathbb C:|\Re z|+|\Im z|\le1\}.
+\label{eq:diamond}
+\end{equation}
+Because $\mathcal Q\subset\mathcal D$, replacing $\mathcal Q^M$ by $\mathcal D^M$ enlarges the feasible set and makes Euclidean projection tractable. It is only a relaxation: points on the diamond edges between adjacent vertices are feasible in $\mathcal D$ but are not valid two-bit symbols. Convexification alone therefore does not solve the discrete problem.
+
+To bias relaxed solutions toward alphabet vertices, we use
+\begin{equation}
+F_k(\bm m,g;\lambda)=
+\frac12\|\bm y_k-g\bm X\bm m\|_2^2+
+\frac{\alpha}{2}\|\bm D\bm m\|_2^2-
+\frac{\lambda}{2}\|\bm m\|_2^2,\quad \bm m\in\mathcal D^M.
+\label{eq:penalty}
+\end{equation}
+For every $z\in\mathcal D$, $|z|\le1$, with equality at the four vertices $\mathcal Q$. Hence $\|\bm m\|_2^2\le M$, and the negative norm term rewards larger component magnitudes, encouraging extreme points. It does not certify exact alphabet membership: the coupled nonconvex problem can still have non-discrete stationary points. A final hard quantizer is required. A homotopy schedule progressively increases $\lambda$, allowing data fitting and smoothness to establish an initialization before stronger extreme-point promotion. Thus, convexification provides a tractable superset, while the negative quadratic term counteracts interior-valued solutions; neither step alone proves equivalence to the original discrete problem.
+
+There is also a four-fold global phase ambiguity: $(g,\bm m)$ and $(g/q,q\bm m)$ generate the same noiseless observation for any $q\in\mathcal Q$. Modulation accuracy is evaluated after maximizing over the four common rotations.

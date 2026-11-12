@@ -1,0 +1,15 @@
+\section{CNN Residual Delay Correction}
+The CNN predicts $\Delta k\in\{-8,\ldots,8\}$ rather than estimating the modulation sequence. For candidate centre $k_c$, a shifted LFM reference is placed at $k_c$ and conjugately multiplied with the received record. A 321-sample dechirped context centred at the pulse centre is extracted, zero padded at record boundaries, separated into I/Q channels, and normalized. The network has three convolutional blocks with 32, 64, and 128 channels, adaptive temporal pooling, and a 17-class classifier. Its output is
+\begin{equation}
+\hat k_{\rm CNN}=\operatorname{clip}(k_{\rm math}+
+\arg\max_{d\in\{-8,\ldots,8\}}p_\theta(d|\bm r),0,L-1),
+\label{eq:cnn}
+\end{equation}
+where $k_{\rm math}$ is the final mathematical solver estimate. The corrected window is passed back to LS-EXPP-I; the CNN never directly predicts the phase sequence.
+
+Each original training record contributes two candidate-centre views: the fast EXPP estimate and the final mathematical estimate. Labels are the true delay minus the selected centre, clipped to $[-8,8]$. Since both views originate from the same signal, splitting must be performed at the original-record level before expanding views. Inference is centred at $k_{\rm math}$, not at the raw EXPP estimate. This distinction is reflected in the corrected training and inference interfaces.
+
+\section{Convergence and Computational Considerations}
+For fixed $k$, $g$, and $\lambda$, the modulation objective is quadratic. Its Hessian contains $|g|^2\bm X^H\bm X+\alpha\bm D^H\bm D-\lambda\bm I$. For sufficiently small $\lambda$, it may be positive semidefinite and the fixed-gain subproblem is convex over $\mathcal D^M$. As $\lambda$ increases, the negative quadratic term can make it nonconvex. Thus, a global convex convergence guarantee does not apply to the entire homotopy path. Standard projected-gradient descent statements apply only to a fixed-parameter convex subproblem, not to the complete algorithm with changing penalty, alternating gain updates, nonconvex localization, and local candidate search.
+
+Let $L=N-M+1$, $H$ be the local half-width, $K$ the retained candidate count, and $I_E,I_A,I_L,I_O$ denote the localization and modulation iteration counts. Sliding-window construction and vectorized coarse statistics require $O(NM)$ arithmetic. Each one-dimensional EXPP iteration is linear in $L$ after correlation formation. Local screening requires $O(HM)$ per outer iteration. Modulation refinement costs $O(I_OI_LM)$ per candidate because the difference operator is tridiagonal. The CNN adds a fixed-size forward pass and one additional modulation refinement.

@@ -1,0 +1,73 @@
+\section{Experimental Results}
+\subsection{Simulation and metrics}
+The experiments use a single-pulse synthetic model with $T_p=8\,\mu$s, $B=10$ MHz, $f_s=40$ MHz, $M=320$, and $N=3200$. Delay is generated from the configured range interval, phase modulation is piecewise constant with a nominal 1-MHz rate, and noise is circular complex Gaussian. Intra-pulse radial velocity is zero. The tested SNRs are $-4,-2,0,2,4,6$ dB. These assumptions define the scope of the experiments and do not represent a complete propagation or clutter model.
+
+We report delay MAE, exact-window hit rate, and modulation accuracy after resolving the four-fold global phase ambiguity. We also report conditional modulation accuracy for trials with exactly correct delay, separating aligned-window demodulation from synchronization errors.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{modulation_accuracy_vs_snr}
+\caption{End-to-end modulation accuracy of the mathematical solver and CNN-assisted pipeline over the tested SNR range.}
+\label{fig:accuracy}
+\end{figure*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{synchronization_diagnostics}
+\caption{Synchronization diagnostics of the mathematical solver: exact-window hit rate and delay MAE.}
+\label{fig:sync}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{marginal_bootstrap_intervals}
+\caption{Marginal 95\% bootstrap intervals for modulation accuracy. These intervals are not a paired confidence interval for the per-record method difference.}
+\label{fig:ci}
+\end{figure}
+
+\subsection{Baseline comparison}
+The candidate-search solver is compared with unmodulated matched filtering, STCI-only localization, STCI followed by single-window LS-EXPP-I, the earlier matrix-based solver, and an oracle-window diagnostic. The oracle is given the true delay and is not an implementable receiver baseline.
+
+\begin{table}[t]\centering\small
+\caption{Synchronization and demodulation comparison (40 matched trials per SNR).}
+\begin{tabular}{llrrr}\toprule
+SNR & Method & MAE & Hit (\%) & Mod. Acc. (\%)\\\midrule
+-4 dB & Matched filter & 12.550 & 10.0 & --\\
+& STCI & 2.900 & 12.5 & --\\
+& STCI + LS & 2.900 & 12.5 & 52.09\\
+& Matrix solver & 2.900 & 12.5 & 51.73\\
+& Candidate search & 3.475 & 32.5 & 55.88\\
+& Oracle window & 0 & 100 & 80.27\\\midrule
+0 dB & Matched filter & 12.250 & 5.0 & --\\
+& STCI & 1.750 & 17.5 & --\\
+& STCI + LS & 1.750 & 17.5 & 60.91\\
+& Matrix solver & 1.750 & 17.5 & 61.05\\
+& Candidate search & 0.625 & 90.0 & 89.89\\
+& Oracle window & 0 & 100 & 96.38\\\midrule
+6 dB & Matched filter & 11.700 & 5.0 & --\\
+& STCI & 0.725 & 42.5 & --\\
+& STCI + LS & 0.725 & 42.5 & 81.07\\
+& Matrix solver & 0.725 & 42.5 & 81.41\\
+& Candidate search & 0.125 & 97.5 & 98.12\\
+& Oracle window & 0 & 100 & 99.72\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Mathematical and CNN-assisted results}
+Each SNR uses 200 test records.
+\begin{table}[t]\centering\small
+\caption{Modulation accuracy over 200 trials per SNR.}
+\begin{tabular}{crrr}\toprule
+SNR (dB) & Math-only (\%) & Math + CNN (\%) & Gain (points)\\\midrule
+-4 & 47.32 & 67.98 & +20.66\\
+-2 & 62.46 & 81.81 & +19.35\\
+0 & 88.40 & 94.48 & +6.08\\
+2 & 97.02 & 97.40 & +0.38\\
+4 & 98.38 & 99.05 & +0.67\\
+6 & 99.35 & 99.67 & +0.32\\\bottomrule
+\end{tabular}
+\end{table}
+
+Across 1200 test records, pooled mean accuracy is 82.15\% for the mathematical solver and 90.06\% for the CNN-assisted pipeline. Their marginal 95\% bootstrap intervals are [80.78,83.67]\% and [89.10,91.04]\%, respectively. At -4 dB, the marginal intervals are [44.51,50.17]\% and [64.70,70.94]\%. These are marginal intervals, not a paired confidence interval for per-record improvement. A paired bootstrap over matched per-record differences is required before making a formal significance claim.
+
+For the mathematical solver at -4 dB, modulation accuracy conditioned on an exactly correct delay is approximately 85.4\%, compared with 47.3\% overall. This gap indicates that the modulation estimator can recover much of the sequence when supplied with an aligned window. The principal low-SNR challenge is therefore identifying the correct window.
+
+The parameter studies indicate that local candidate count and search width affect the result. Increasing the number of initial STCI starts did not provide a reproducible gain in the tested configuration. The normalized coherence term did not provide useful independent ranking information and was removed. Transferred burn-in and final cross-correlation heuristics did not consistently improve candidate search. For the CNN, mixture-centre supervision is preferred to training exclusively around either the raw EXPP estimate or the final mathematical estimate. The two views from each original record must remain in the same partition. The archived checkpoint predates the record-level split correction; the revised training pipeline must be run before its validation statistic is used as a final claim.

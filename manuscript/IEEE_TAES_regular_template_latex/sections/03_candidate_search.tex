@@ -1,0 +1,58 @@
+\section{Physics-Guided Candidate Search}
+\subsection{Coarse localization}
+Let $L=N-M+1$ and $\bm Y=[\bm y_0,\ldots,\bm y_{L-1}]\in\mathbb C^{M\times L}$. For each window, dechirp the known reference, $z_k[i]=Y[i,k]\overline{x[i]}$. A short moving integration of length $W$ gives
+\begin{equation}
+J[k]=\sum_i\left|\sum_{r=0}^{W-1}z_k[i+r]\right|^2,\quad
+k_{\rm init}=\arg\max_k J[k].
+\label{eq:stci}
+\end{equation}
+This statistic is an inexpensive initialization, not a final low-SNR decision.
+
+\subsection{One-dimensional EXPP localization}
+Given a current modulation estimate, form $\bm v=\bm Y^H(\bm x\odot\bm m)$. Let $\Delta_L=\{\bm u\in\mathbb R^L:\bm u\ge0,\bm1^T\bm u=1\}$. The EXPP-style delay objective is
+\begin{equation}
+\max_{\bm u\in\Delta_L}|\bm v^H\bm u|^2+\gamma\|\bm u\|_2^2,
+\label{eq:expp}
+\end{equation}
+with $\bm v$ restricted to a local gate. On the simplex, $\|\bm u\|_2^2\le1$, with equality at a one-hot vector; the second term promotes concentrated delay hypotheses. The objective is generally nonconcave as a maximization problem. We use accelerated projected-gradient iterations as a practical extreme-point search, not as a globally convergent convex method. Simplex projection is applied at every iteration, and $k_{\rm raw}=\arg\max_k u_k$.
+
+\subsection{Candidate screening}
+To avoid committing to one potentially incorrect peak, define
+\begin{equation}
+\mathcal K_{\rm loc}=\{k:|k-k_{\rm raw}|\le H\}\cap\{0,\ldots,L-1\}.
+\end{equation}
+Candidates are screened using
+\begin{equation}
+S_{\rm fast}(k)=|\bm y_k^H(\bm x\odot\bm m)|^2,
+\label{eq:score}
+\end{equation}
+and the top $K$ are retained. The final configuration uses $H=8$ and $K=8$. A normalized coherence term was tested but removed because it did not provide useful independent ranking information under the present constant-modulus, fixed-window model.
+
+\subsection{Alternating modulation and gain refinement}
+For fixed $\bm m$, the least-squares gain update is
+\begin{equation}
+g(\bm m)=\frac{\bm m^H\bm X^H\bm y_k}
+{\bm m^H\bm X^H\bm X\bm m+\epsilon}.
+\label{eq:g}
+\end{equation}
+For fixed $g$, the modulation gradient of~\eqref{eq:penalty} is
+\begin{equation}
+\nabla_{\bm m}F_k=
+|g|^2\bm X^H\bm X\bm m-\overline g\bm X^H\bm y_k+
+\alpha\bm D^H\bm D\bm m-\lambda\bm m.
+\label{eq:grad}
+\end{equation}
+The update is
+\begin{equation}
+\bm m^{(r+1)}=\operatorname{Proj}_{\mathcal D^M}
+(\bm m^{(r)}-\beta_r\nabla_{\bm m}F_k).
+\label{eq:update}
+\end{equation}
+Projection is separable. Multiplication by $e^{j\pi/4}$ maps the diamond $|a|+|b|\le1$ to the square with coordinates bounded by $1/\sqrt2$. Projection is implemented by rotation, coordinate clipping, and inverse rotation. The matrix $\bm D^H\bm D$ is tridiagonal, with diagonal entries one at the boundaries and two in the interior, and adjacent off-diagonal entries $-1$. Its action is evaluated in $O(M)$ time.
+
+The homotopy coefficient follows
+\begin{equation}
+\lambda_r=\rho_r L_{\max}/2-1,\quad
+\rho_r\in\operatorname{linspace}(-1,5,I_L),
+\end{equation}
+and the step size is $\beta_r=(L_{\max}+|\lambda_r|+\epsilon)^{-1}$. After refinement, each component is quantized to its nearest axis point in $\mathcal Q$. The outer solver alternates between delay localization, candidate screening, modulation refinement, and candidate selection. It is a local search over a restricted candidate set, not an exact solution of~\eqref{eq:exact}.
