@@ -65,6 +65,14 @@ Train the residual CNN:
 python main.py train-cnn --output checkpoints/cnn_delay_corrector.pth --epochs 15
 ```
 
+Training defaults to deterministic CPU execution. The reproduced run uses the
+original 2400-record dataset, a record-level 85/15 split, seed 0, and 15 epochs.
+Its checkpoint is `checkpoints/cnn_record_split_seed0.pth`; complete features,
+split identities, epoch logs, and validation predictions are retained beside it.
+Use `--device cpu` explicitly when reproducing the run. The audited GPU attempt
+failed before its first optimizer step because the adaptive max-pooling backward
+operator has no deterministic CUDA implementation in the recorded PyTorch version.
+
 Evaluate both methods:
 
 ```bash
@@ -87,3 +95,20 @@ python -m pytest -q
 ## Manuscript
 
 The English manuscript uses the IEEE TAES class and is split into section files under `manuscript/IEEE_TAES_regular_template_latex/sections/`. The Chinese counterpart is `manuscript/中文论文.md`. Figure source is `manuscript/IEEE_TAES_regular_template_latex/make_figures.py`.
+
+## Reproduced results
+
+The 2026-11-12 run is retained under `results/reproduction_20261112/` and
+`reports/reproduction_20261112/`. It uses all six prescribed SNRs and 200 matched
+records per SNR, with test seeds 9999--10198. The JSON reports all four metrics,
+conditional denominators, marginal intervals, and paired 95% Bootstrap intervals.
+The pooled interval resamples independent seed clusters jointly over SNRs.
+The signal archive preserves the actual test inputs and both symbol estimates.
+
+Run `make_figures.py` and `update_results.py` in the manuscript directory from
+the repository root to regenerate vector figures and synchronize manuscript
+numbers. `update_results.py --check` detects stale generated results. The final
+PDF is `manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf`.
+Exact commands, dependency versions, validation records, and remaining limitations
+are recorded in the reproduction report. Author affiliations and submission
+metadata still require completion before submission.

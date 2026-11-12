@@ -71,7 +71,7 @@ def train(output, epochs=15, seed=0, *, n_per_snr=600, snrs=TRAIN_SNRS,
     np.random.seed(seed)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+    device = torch.device(device or "cpu")
     provenance = environment()
     if dataset:
         dataset = Path(dataset)

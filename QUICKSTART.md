@@ -2,7 +2,7 @@
 
 ## Environment
 
-Python 3.10+ is recommended. Install the pinned dependencies with:
+Python 3.10+ is recommended. Install the declared dependencies with:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -25,7 +25,7 @@ The evaluator runs 200 deterministic records at each SNR in `{-4,-2,0,2,4,6}` dB
 ## Train the residual CNN
 
 ```bash
-python main.py train-cnn --output checkpoints/cnn_delay_corrector.pth --epochs 15
+python main.py train-cnn --output checkpoints/cnn_record_split_seed0.pth --epochs 15 --seed 0 --device cpu
 ```
 
 Training uses two candidate-centre views per original signal. The split is performed before view expansion so paired views cannot leak across train and validation sets.
@@ -33,7 +33,7 @@ Training uses two candidate-centre views per original signal. The split is perfo
 ## Evaluate the CNN-assisted method
 
 ```bash
-python main.py evaluate --samples 200 --checkpoint checkpoints/cnn_delay_corrector.pth
+python main.py evaluate --samples 200 --seed-start 9999 --checkpoint checkpoints/cnn_record_split_seed0.pth
 ```
 
 ## Tests
