@@ -1,0 +1,19 @@
+{
+  "sympy": "1.14.0",
+  "real_W_complex_data_gradient_errors": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "ppm_hessian_eigenvalues": {
+    "-4": 2,
+    "0": 2
+  },
+  "order_hessian_eigenvalues": {
+    "0": 2,
+    "-1": 1,
+    "1": 1
+  },
+  "passed": true
+}

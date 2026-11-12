@@ -22,18 +22,19 @@ def method_configs():
     return {name:p['oracle_configurations'][key] for name,key in names.items()},names,lock['delay']['selected']
 
 
-def solve_variant(case,config,delay_family):
+def solve_variant(case,config,delay_family,diagnostics=True):
     start=perf_counter(); y,x=case['y'],case['x']; windows=build_sliding_matrix(y,len(x))
     k=stci_coarse(windows,x); mod=m_sign_init(windows[:,k],x)
     total_grad=0; histories=[]; candidate_rows=[]; modulation_grad=0
     for outer in range(3):
-        located=delay.solve(y,x,mod,k,delay_family,trace=True); total_grad+=located['gradient_evaluations']
+        located=delay.solve(y,x,mod,k,delay_family,trace=diagnostics); total_grad+=located['gradient_evaluations']
         raw=located['k']; candidates=np.arange(max(0,raw-8),min(windows.shape[1],raw+9))
         fast=np.asarray([score_window(windows[:,j],x,mod) for j in candidates])
         selected=candidates[np.argsort(fast)[::-1][:8]]
         best_score=-np.inf; best=None
         for j in selected:
-            r=modulation.solve(windows[:,j],x,config,truth=case['truth'],true_gain=10**(case['snr']/20),trace=True)
+            r=modulation.solve(windows[:,j],x,config,truth=case['truth'] if diagnostics else None,
+                true_gain=10**(case['snr']/20) if diagnostics else None,trace=diagnostics)
             score=score_window(windows[:,j],x,r['m_cont']); total_grad+=r['gradient_evaluations']; modulation_grad+=r['gradient_evaluations']
             diagnostics={key:value for key,value in r.items() if key not in ['m_cont','m_hard','gain','trace']}
             candidate_rows.append({'outer_am':outer+1,'candidate':int(j),'score':float(score),**diagnostics})

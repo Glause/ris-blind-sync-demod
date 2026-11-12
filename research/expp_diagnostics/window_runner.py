@@ -74,6 +74,7 @@ def pipeline(case,config,*,trace=False,return_iterates=False):
             objective['historical_unpenalized_objective']=objective['unpenalized_objective']+objective['historical_terminal_regularizer']
             objective['historical_penalized_objective']=objective['penalized_objective']+objective['historical_terminal_regularizer']
         objective['final_lambda_repo']=final_lambda
+    primary_elapsed=perf_counter()-started
     structure=info['geometry']
     # Preserve a common-demodulator hard-contiguous output even for historical controls.
     kc=structure['k_contiguous']; hard_mod,hard_gain=demod(y,x,kc)
@@ -88,7 +89,7 @@ def pipeline(case,config,*,trace=False,return_iterates=False):
        window_gradient_evaluations=int(count),modulation_gradient_evaluations=int(mod_count),
        auxiliary_diagnostic_modulation_gradients=240,optimization_gradient_evaluations=int(count+mod_count),
        gradient_evaluations=int(count+mod_count+240),
-       runtime_seconds=perf_counter()-started,peak_cuda_allocated_bytes=int(peak),
+       runtime_seconds=perf_counter()-started,primary_runtime_seconds=primary_elapsed,peak_cuda_allocated_bytes=int(peak),
        process_peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
        **structure,modulation_diagnostics=objective,historical_denominator_floor_hits=int(safety_floors))
     if info['trace']:

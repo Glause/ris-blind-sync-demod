@@ -128,3 +128,19 @@ def test_native_delay_trace_is_exact_production_update():
     u,k=expp_1d(build_sliding_matrix(y,17),x,m,24,8,60)
     result=delay.solve(y,x,m,24,'native',trace=True)
     np.testing.assert_array_equal(u,result['u']); assert k==result['k']
+
+
+def test_general_sam_projection_and_error_bound():
+    from scipy.optimize import linear_sum_assignment
+    from research.expp_diagnostics.window import project_sam_columns,sam_penalty
+    rng=np.random.default_rng(10); z=rng.normal(size=(7,2)); kappa=np.array([2,1])
+    w=project_sam_columns(z,kappa)
+    np.testing.assert_allclose(w.sum(0),kappa,atol=1e-13)
+    assert np.min(w)>=0 and np.max(w)<=1
+    clone=np.repeat(np.arange(2),kappa); rows,cols=linear_sum_assignment(-w[:,clone])
+    hard=np.zeros_like(w); hard[rows,clone[cols]]=1
+    assert sam_penalty(hard,kappa)==0
+    nu=3*np.sqrt(kappa.sum())*np.sum((1+2*kappa)*(1+np.sqrt(kappa)))
+    assert np.linalg.norm(w-hard)<=nu*sam_penalty(w,kappa)+1e-12
+    one=project_sam_columns(z,np.ones(2))
+    np.testing.assert_allclose(one,project_columns(z),atol=1e-13)

@@ -9,6 +9,22 @@ def project_columns(w):
     return np.column_stack([proj_simplex(w[:,j]) for j in range(w.shape[1])])
 
 
+def project_sam_columns(w,kappa):
+    """General Part-II capped column-simplex projection (radar uses kappa=1)."""
+    w=np.asarray(w,float); kappa=np.asarray(kappa,float)
+    if kappa.shape!=(w.shape[1],) or np.any(kappa<1) or np.any(kappa>w.shape[0]) or kappa.sum()>w.shape[0]:
+        raise ValueError('Invalid SAM cardinalities')
+    low=w.min(0)-1.; high=w.max(0)
+    for _ in range(80):
+        mid=(low+high)/2; mass=np.clip(w-mid,0,1).sum(0)
+        low=np.where(mass>kappa,mid,low); high=np.where(mass>kappa,high,mid)
+    return np.clip(w-(low+high)/2,0,1)
+
+
+def sam_penalty(w,kappa):
+    return float(np.sum(kappa)+np.sum(w.sum(1)**2)-2*np.sum(w*w))
+
+
 def tv_value_gradient(row, boundary=True):
     if boundary:
         d=np.diff(np.r_[0.,row,0.]); return float(d@d),2*(2*row-np.r_[0.,row[:-1]]-np.r_[row[1:],0.])
