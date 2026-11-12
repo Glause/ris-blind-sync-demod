@@ -36,3 +36,13 @@ No solver, simulation, seed, SNR, or training hyperparameter tuning is performed
 - Uncertainty: 10,000 percentile Bootstrap replicates, seed 1729. Within each SNR, resample matched records jointly. Across SNRs the generator reuses each seed, hence resample the 200 seed clusters jointly across all six SNRs; 1200 records are not 1200 independent simulation draws. Differences are CNN minus mathematical (negative delay MAE differences indicate improvement). These are pointwise 95% intervals, without a simultaneous-coverage claim.
 - Conditional accuracy: each method's mean modulation accuracy over its own exact-delay subset. Recompute the two conditional denominators inside each paired replicate; report undefined replicates rather than substituting zero. The common exact-delay subset is an additional descriptive diagnostic, not the primary conditional estimand.
 - Preserve generated training features, split membership, view centres, per-epoch logs, selected-epoch validation predictions, checkpoint/hash, test signals and symbol estimates, per-record results, all four metrics, marginal and paired intervals, software versions, source commit, command logs, and artifact hashes.
+
+## TAES extension experiments (2026-11-12)
+
+The prespecified baseline, ablation, centre-supervision, example-selection, and
+runtime rules are frozen in `TAES_EXTENSION_PROTOCOL.json` before executing the
+extension. This is an explanatory comparison on the previously observed fixed
+test set, not a new untouched confirmatory dataset. No diagnostic configuration
+will replace the original preset based on test scores. MF and STCI-only use a
+common direct phase slicer to define modulation accuracy; the oracle receives
+only the true window and uses the same finite modulation solver.

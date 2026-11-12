@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "frozen_before_new_runs": true,
+  "source_base": "6783c58",
+  "snrs": [
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6
+  ],
+  "samples_per_snr": 200,
+  "test_seed_start": 9999,
+  "test_seed_end": 10198,
+  "source_test_archive": "results/reproduction_20261112/evaluation.signals.npz",
+  "reference_evaluation": "results/reproduction_20261112/evaluation.json",
+  "checkpoint": "checkpoints/cnn_record_split_seed0.pth",
+  "solver": {
+    "alpha_tv": 6.0,
+    "am_iter": 3,
+    "expp_inner": 60,
+    "gate_ratio": 0.5,
+    "search_half": 8,
+    "ls_outer": 2,
+    "ls_inner": 60,
+    "top_k": 8
+  },
+  "baseline_methods": [
+    "unmodulated_mf",
+    "stci_only",
+    "stci_ls",
+    "v3",
+    "v3_cnn",
+    "oracle"
+  ],
+  "direct_slicer": "MF and STCI-only use fourth-power phase compensation followed by nearest-axis QPSK slicing, without LS refinement; this defines their modulation metrics.",
+  "oracle": "True delay plus exactly the same 2x60 LS-EXPP-I refinement; diagnostic only, not an implementable receiver or a mathematical bound.",
+  "ablation_variants": {
+    "v3": {},
+    "no_delay_extreme": {
+      "delay_extreme_point": false
+    },
+    "no_modulation_penalty": {
+      "modulation_penalty": "none"
+    },
+    "fixed_modulation_penalty": {
+      "modulation_penalty": "fixed_terminal"
+    },
+    "top_k_1": {
+      "top_k": 1
+    },
+    "top_k_4": {
+      "top_k": 4
+    },
+    "top_k_17": {
+      "top_k": 17
+    },
+    "radius_2": {
+      "search_half": 2
+    },
+    "radius_4": {
+      "search_half": 4
+    },
+    "radius_16": {
+      "search_half": 16
+    }
+  },
+  "fixed_penalty_definition": "For each candidate, compute lambda=2.5*C_g(initial)-1 once and hold it over both refinement passes. The gain and step size still update normally. Homotopy uses the original schedule.",
+  "top_k_rule": "Use min(K,2H+1,available candidates). Sweeps change one factor; H=2 admits only 5 windows.",
+  "cnn_ablation": {
+    "modes": [
+      "raw",
+      "mathematical",
+      "mixture"
+    ],
+    "seed": 0,
+    "epochs": 15,
+    "training_records": 2400,
+    "training_seed_start": 20000,
+    "training_seed_end": 22399,
+    "split": [
+      2040,
+      360
+    ],
+    "batch_size": 64,
+    "lr": 0.001,
+    "device": "cpu",
+    "training_views": 4080,
+    "validation_views": 720,
+    "single_centre_budget": "Repeat the selected single-centre view twice per original training record to equalize optimizer-update counts. Validation always uses the same mixed 720 views for all three models.",
+    "checkpoint_selection": "first maximum accuracy on the common validation views",
+    "primary_inference_centre": "mathematical",
+    "secondary_inference_centre": "raw EXPP, 30 iterations, identical to training raw-centre construction"
+  },
+  "examples": [
+    {
+      "name": "success",
+      "snr": -4,
+      "seed": 10001
+    },
+    {
+      "name": "failure",
+      "snr": -4,
+      "seed": 9999
+    },
+    {
+      "name": "harm",
+      "snr": -2,
+      "seed": 10106
+    }
+  ],
+  "example_selection": "Illustrative cases fixed from the already-known reproduction results before the extension runs: first ascending seed meeting success, unresolved-error, and harm categories. Outcome-conditioned illustrations, not random representative examples or evidence used to select parameters.",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 1729,
+    "confidence": 0.95,
+    "unit_per_snr": "paired record",
+    "pooled_unit": "seed cluster over six SNRs",
+    "conditional": "own exact-delay subset, recomputed for every replicate",
+    "coverage": "pointwise, descriptive; no multiple-testing significance claim"
+  },
+  "timing": {
+    "records": 1200,
+    "warmup": 12,
+    "cpu_threads": 1,
+    "cpu_affinity": "one allowed logical CPU, recorded at runtime",
+    "gpu_inference_device": 2,
+    "gpu_warmup": 30,
+    "gpu_measurement": "synchronized host latency including H2D and forward; supplementary to CPU end-to-end measurements",
+    "statistics": [
+      "mean",
+      "p50",
+      "p95"
+    ],
+    "exclude": [
+      "model loading",
+      "disk I/O",
+      "signal generation",
+      "bootstrap",
+      "plotting"
+    ],
+    "cpu_stages": [
+      "window_matrix",
+      "stci",
+      "expp",
+      "candidate_screening",
+      "ls_expp_i",
+      "cnn_feature",
+      "cnn_inference",
+      "corrected_demodulation",
+      "mathematical_e2e",
+      "cnn_e2e"
+    ]
+  },
+  "parameter_selection": "All grids are diagnostic comparisons, fixed in advance of extension results. Do not use the testing outcomes to change the deployed solver, checkpoint-selection rule, test seeds, or records."
+}
