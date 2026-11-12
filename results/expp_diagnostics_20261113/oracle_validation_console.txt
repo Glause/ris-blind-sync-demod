@@ -1,0 +1,14 @@
+oracle validation 25 / 300 3.3s
+oracle validation 50 / 300 4.9s
+oracle validation 75 / 300 6.3s
+oracle validation 100 / 300 7.8s
+oracle validation 125 / 300 9.4s
+oracle validation 150 / 300 10.9s
+oracle validation 175 / 300 12.3s
+oracle validation 200 / 300 13.9s
+oracle validation 225 / 300 15.5s
+oracle validation 250 / 300 17.0s
+oracle validation 275 / 300 18.5s
+oracle validation 300 / 300 19.9s
+validation-selected {'choices': {'zero': 'zero_budget100_inner25', 'negative': 'negative_budget100_inner1', 'none': 'none_budget100_inner1', 'below': 'below_budget100_inner1', 'above': 'above_budget100_inner1'}, 'best': 'zero_budget100_inner25', 'validation_summary_sha256': '26b49c87ef5c1b2b4165e83db140a75135eedf5653a999b329f2ad23a069badd', 'protocol_sha256': '7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab', 'rule': 'For each family maximize validation mean accuracy; ties minimize actual gradient count, then lexical name. Global best uses the same rule over family winners. No test result enters the decision.'}
+saved /home/gzh/project/ris-blind-sync-demod/results/expp_diagnostics_20261113/oracle_validation/summary.json

@@ -1,0 +1,13 @@
+{
+  "choices": {
+    "zero": "zero_budget100_inner25",
+    "negative": "negative_budget100_inner1",
+    "none": "none_budget100_inner1",
+    "below": "below_budget100_inner1",
+    "above": "above_budget100_inner1"
+  },
+  "best": "zero_budget100_inner25",
+  "validation_summary_sha256": "26b49c87ef5c1b2b4165e83db140a75135eedf5653a999b329f2ad23a069badd",
+  "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+  "rule": "For each family maximize validation mean accuracy; ties minimize actual gradient count, then lexical name. Global best uses the same rule over family winners. No test result enters the decision."
+}
