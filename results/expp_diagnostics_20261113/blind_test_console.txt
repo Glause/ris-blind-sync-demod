@@ -1,0 +1,13 @@
+blind 100 /1200 17.5s
+blind 200 /1200 32.7s
+blind 300 /1200 47.7s
+blind 400 /1200 62.8s
+blind 500 /1200 77.3s
+blind 600 /1200 92.3s
+blind 700 /1200 107.2s
+blind 800 /1200 122.1s
+blind 900 /1200 137.7s
+blind 1000 /1200 153.0s
+blind 1100 /1200 167.5s
+blind 1200 /1200 182.7s
+saved /home/gzh/project/ris-blind-sync-demod/results/expp_diagnostics_20261113/blind_test/summary.json
