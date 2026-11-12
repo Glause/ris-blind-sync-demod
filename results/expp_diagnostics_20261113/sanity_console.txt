@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "gradient_errors": {
+    "data": 2.714917100076042e-09,
+    "ppm": 6.446802886202155e-10,
+    "tv": 1.4409318183083997e-10,
+    "order": 4.8084952686267e-11
+  },
+  "noiseless_oracle_accuracy": 100.0
+}

@@ -1,0 +1,6 @@
+Small CUDA sanity attempt stopped before any large experiment:
+reset_peak_memory_stats(cuda:1) was called before lazy CUDA initialization and
+raised RuntimeError: Invalid device argument: did you call init?
+Fixed by explicitly initializing the requested device before resetting statistics.
+This was a device-initialization issue, not a failed mathematical gradient test.
+No sanity_report.json or experiment result was produced/overwritten by this attempt.

@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "base_commit": "4fdc976",
+  "output_root": "results/expp_diagnostics_20261113",
+  "snrs": [
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6
+  ],
+  "test_samples_per_snr": 200,
+  "test_seeds": [
+    9999,
+    10198
+  ],
+  "test_input_archive": "results/reproduction_20261112/evaluation.signals.npz",
+  "test_reference_json": "results/reproduction_20261112/evaluation.json",
+  "validation_seed_start": 30000,
+  "oracle_validation_samples_per_snr": 50,
+  "window_validation_samples_per_snr": 10,
+  "delay_validation_samples_per_snr": 10,
+  "validation_note": "Disjoint from training 20000..22399 and final test 9999..10198. Same seed reused across SNR; resample seed clusters.",
+  "oracle_configurations": {
+    "legacy_current_120": {
+      "family": "legacy",
+      "stages": 60,
+      "inner_steps": 1,
+      "initialization": "legacy",
+      "comparison": "published reference; 120 gradients"
+    },
+    "legacy_current_120_feasible": {
+      "family": "legacy",
+      "stages": 60,
+      "inner_steps": 1,
+      "initialization": "projected",
+      "comparison": "initial-feasibility control; 120 gradients"
+    },
+    "zero_budget100_inner1": {
+      "family": "zero",
+      "stages": 50,
+      "inner_steps": 1,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "zero_budget100_inner5": {
+      "family": "zero",
+      "stages": 10,
+      "inner_steps": 5,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "zero_budget100_inner10": {
+      "family": "zero",
+      "stages": 5,
+      "inner_steps": 10,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "zero_budget100_inner25": {
+      "family": "zero",
+      "stages": 2,
+      "inner_steps": 25,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "zero_stages10_inner1": {
+      "family": "zero",
+      "stages": 10,
+      "inner_steps": 1,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "zero_stages10_inner10": {
+      "family": "zero",
+      "stages": 10,
+      "inner_steps": 10,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "zero_stages10_inner25": {
+      "family": "zero",
+      "stages": 10,
+      "inner_steps": 25,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "zero_stages10_tol": {
+      "family": "zero",
+      "stages": 10,
+      "inner_steps": 25,
+      "tolerance": 0.0001,
+      "comparison": "10 stages per pass; at most 500 gradients"
+    },
+    "negative_budget100_inner1": {
+      "family": "negative",
+      "stages": 50,
+      "inner_steps": 1,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "negative_budget100_inner5": {
+      "family": "negative",
+      "stages": 10,
+      "inner_steps": 5,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "negative_budget100_inner10": {
+      "family": "negative",
+      "stages": 5,
+      "inner_steps": 10,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "negative_budget100_inner25": {
+      "family": "negative",
+      "stages": 2,
+      "inner_steps": 25,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "negative_stages10_inner1": {
+      "family": "negative",
+      "stages": 10,
+      "inner_steps": 1,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "negative_stages10_inner10": {
+      "family": "negative",
+      "stages": 10,
+      "inner_steps": 10,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "negative_stages10_inner25": {
+      "family": "negative",
+      "stages": 10,
+      "inner_steps": 25,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "negative_stages10_tol": {
+      "family": "negative",
+      "stages": 10,
+      "inner_steps": 25,
+      "tolerance": 0.0001,
+      "comparison": "10 stages per pass; at most 500 gradients"
+    },
+    "none_budget100_inner1": {
+      "family": "none",
+      "stages": 50,
+      "inner_steps": 1,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "none_budget100_inner5": {
+      "family": "none",
+      "stages": 10,
+      "inner_steps": 5,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "none_budget100_inner10": {
+      "family": "none",
+      "stages": 5,
+      "inner_steps": 10,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "none_budget100_inner25": {
+      "family": "none",
+      "stages": 2,
+      "inner_steps": 25,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "none_stages10_inner1": {
+      "family": "none",
+      "stages": 10,
+      "inner_steps": 1,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "none_stages10_inner10": {
+      "family": "none",
+      "stages": 10,
+      "inner_steps": 10,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "none_stages10_inner25": {
+      "family": "none",
+      "stages": 10,
+      "inner_steps": 25,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "none_stages10_tol": {
+      "family": "none",
+      "stages": 10,
+      "inner_steps": 25,
+      "tolerance": 0.0001,
+      "comparison": "10 stages per pass; at most 500 gradients"
+    },
+    "below_budget100_inner1": {
+      "family": "below",
+      "stages": 50,
+      "inner_steps": 1,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "below_budget100_inner5": {
+      "family": "below",
+      "stages": 10,
+      "inner_steps": 5,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "below_budget100_inner10": {
+      "family": "below",
+      "stages": 5,
+      "inner_steps": 10,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "below_budget100_inner25": {
+      "family": "below",
+      "stages": 2,
+      "inner_steps": 25,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "below_stages10_inner1": {
+      "family": "below",
+      "stages": 10,
+      "inner_steps": 1,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "below_stages10_inner10": {
+      "family": "below",
+      "stages": 10,
+      "inner_steps": 10,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "below_stages10_inner25": {
+      "family": "below",
+      "stages": 10,
+      "inner_steps": 25,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "below_stages10_tol": {
+      "family": "below",
+      "stages": 10,
+      "inner_steps": 25,
+      "tolerance": 0.0001,
+      "comparison": "10 stages per pass; at most 500 gradients"
+    },
+    "above_budget100_inner1": {
+      "family": "above",
+      "stages": 50,
+      "inner_steps": 1,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "above_budget100_inner5": {
+      "family": "above",
+      "stages": 10,
+      "inner_steps": 5,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "above_budget100_inner10": {
+      "family": "above",
+      "stages": 5,
+      "inner_steps": 10,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "above_budget100_inner25": {
+      "family": "above",
+      "stages": 2,
+      "inner_steps": 25,
+      "comparison": "100 optimization gradients, two gain passes"
+    },
+    "above_stages10_inner1": {
+      "family": "above",
+      "stages": 10,
+      "inner_steps": 1,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "above_stages10_inner10": {
+      "family": "above",
+      "stages": 10,
+      "inner_steps": 10,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "above_stages10_inner25": {
+      "family": "above",
+      "stages": 10,
+      "inner_steps": 25,
+      "comparison": "10 stages per gain pass; unequal total gradients"
+    },
+    "above_stages10_tol": {
+      "family": "above",
+      "stages": 10,
+      "inner_steps": 25,
+      "tolerance": 0.0001,
+      "comparison": "10 stages per pass; at most 500 gradients"
+    }
+  },
+  "oracle_selection_eligible": "Only names containing budget100. Same projected initialization and associated LS gain for all eligible settings. Legacy raw/feasible 120-gradient controls and unequal-budget 10-stage controls are diagnostic only.",
+  "oracle_selection_rule": "For each family maximize validation mean accuracy; ties minimize actual gradient count, then lexical name. Global best uses the same rule over family winners. No test result enters the decision.",
+  "delay": {
+    "gradient_budget": 60,
+    "stages": 6,
+    "inner_steps": 10,
+    "families": [
+      "positive",
+      "convex_negative",
+      "none",
+      "fixed"
+    ],
+    "known_and_estimated_modulation": true,
+    "negative_start": -1.1,
+    "positive_start": 0.0001,
+    "terminal_ratio": 2.0,
+    "correlation_mask_half_width": 160,
+    "projection": "full simplex; gate-restricted convex_negative is an additional labelled diagnostic",
+    "selection_rule": "estimated-modulation validation only: maximize hit rate, then minimize MAE, then lexical family"
+  },
+  "w": {
+    "shape": [
+      3200,
+      320
+    ],
+    "dtype": "float64",
+    "device": "cuda:1",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "domain": "All N received rows, no implicit gate; internally transposed for contiguous column projection.",
+    "normalization": "Phi=f/s+lambda*h/M+gamma*TV/2+eta*order/(M-1), s=||y||^2||t||^2. Raw equivalent weights are logged.",
+    "lambda_end_grid": [
+      0.01,
+      0.1
+    ],
+    "tv_grid": [
+      0.001,
+      0.01
+    ],
+    "order_grid": [
+      0.1,
+      1.0
+    ],
+    "lambda_start": 0.0001,
+    "stages": 6,
+    "inner_steps": 10,
+    "outer_am": 3,
+    "variants": [
+      "PPM",
+      "PPM_TV",
+      "PPM_TV_ORDER",
+      "PPM_HARD",
+      "ORIGINAL_MATCHED",
+      "ORIGINAL_NATIVE_PORT"
+    ],
+    "selection_rule": "Per structural family maximize validation hard-contiguous modulation accuracy, then hit rate, then smaller MAE, then lexical config id. PPM_HARD hardens the validation-selected TV+ORDER W; not an independently optimized method.",
+    "update": "Projected gradient on the exact penalty with a proven one-sided quadratic upper-curvature bound; fixed-stage descent is checked. No claim of global convergence.",
+    "hardening": "Nearest P_k in Frobenius norm: maximize sum_j W[k+j,j]. Same alpha=6, 2x60 LS-EXPP-I for all physical receiver outputs.",
+    "soft_outputs": "W^H y demodulation and row-support peak are separate unphysical-relaxation diagnostics, never called a legal pulse window.",
+    "matlab_native_port": {
+      "outer_am": 10,
+      "window_inner": 60,
+      "modulation_outer": 5,
+      "modulation_inner": 60,
+      "alpha": 4.0,
+      "initialization": "centered/shrinking movsum as in archived script",
+      "w_gradient": "Retain documented conjugation discrepancy",
+      "gain_step": "retain abs(largest algebraic eigenvalue), with 1e-12 numerical denominator floor",
+      "tv": "interior differences; modulation difference includes terminal penalty",
+      "interpretation": "Algorithmic Python port on matched arrays, not a claim of bitwise MATLAB execution. Different historical budgets/regularizer are explicitly not a fair isolated-window comparison."
+    },
+    "matlab_matched_control": {
+      "outer_am": 3,
+      "window_inner": 60,
+      "alpha": 6.0,
+      "modulation_outer": 2,
+      "modulation_inner": 60,
+      "initialization": "common STCI",
+      "w_gradient": "retain historical expression",
+      "demodulator": "same production LS with reset initialization"
+    },
+    "one_dimensional_matched": "3 AM rounds; native 60-step delay EXPP without candidate sweep; same initial STCI and same 2x60 modulation refinement. Frozen V3 candidate search is an additional reference."
+  },
+  "blind": {
+    "reference": "unchanged production V3",
+    "methods": [
+      "current_feasible_budget100",
+      "zero_selected",
+      "negative_selected",
+      "no_penalty_selected",
+      "best_validation_selected"
+    ],
+    "delay": "selected by estimated-m validation only",
+    "am_iter": 3,
+    "search_half": 8,
+    "top_k": 8,
+    "alpha": 6.0,
+    "modulation_gradient_budget_per_candidate": 100,
+    "frozen_reference_budget_per_candidate": 120,
+    "duplicate_selection": "Report aliases explicitly instead of treating identical chosen configurations as independent methods."
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 1729,
+    "confidence": 0.95,
+    "per_snr_unit": "paired record",
+    "pooled_unit": "paired seed cluster over six SNRs",
+    "coverage": "pointwise/descriptive"
+  },
+  "logging": {
+    "oracle": "Every penalty stage and gain update for every record, compressed JSONL per configuration; complete final complex iterates in compressed arrays.",
+    "blind": "All per-record outputs and candidate final diagnostics; selected-candidate complete stage traces.",
+    "w": "All stage diagnostics, all final W matrices saved losslessly as sparse CSC per record, representative full trajectories/heatmaps fixed at first seed per SNR.",
+    "runtime": "Observed solver+diagnostic latency excludes file compression/disk I/O; also serial no-trace microbenchmark on fixed validation representatives. CPU/GPU and worker concurrency are explicit.",
+    "memory": "Process RSS high-water mark is labelled process-scoped; per-call CUDA peak allocated bytes is separately reset/measured."
+  },
+  "safety": "Correctness gate before Oracle validation; committed validation lock before any final-test method evaluation. No edits to production defaults, old artifacts, or manuscript claims."
+}
