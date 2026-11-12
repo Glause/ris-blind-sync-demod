@@ -112,3 +112,26 @@ PDF is `manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf`.
 Exact commands, dependency versions, validation records, and remaining limitations
 are recorded in the reproduction report. Author affiliations and submission
 metadata still require completion before submission.
+
+## Expanded TAES experiments
+
+The expanded manuscript starts from `6783c58`. Its six baselines, mathematical
+ablations, centre-supervision controls, three fixed-record traces and serial
+latency measurements are retained in `results/taes_extension_20261112/`.
+The parameter grids and selection rules were frozen before the extension in
+`docs/TAES_EXTENSION_PROTOCOL.json`. None of the test outcomes replaces the
+original receiver preset or checkpoint.
+
+`reports/taes_extension_20261112/EXTENSION_REPORT.txt` summarizes the findings
+and limitations; `commands.txt` gives all reproduction commands. The current
+`validation_report.json` checks 27600 symbol estimates, common training partitions,
+paired seed-cluster intervals, unchanged default predictions and paper integrity.
+Reports under `reproduction_20261112/` describe the earlier six-page snapshot;
+the current expanded PDF and validation report supersede that layout snapshot.
+
+Run the new experiment modules with `PYTHONPATH=src`, then generate the comparison
+plots with `make_extension_figures.py` in the manuscript directory. The existing
+`update_results.py` entry point now synchronizes both expanded manuscripts and
+supports `--check`. Complete equations and the fixed reference remain explicit;
+the newly measured penalty ablations include results that outperform the frozen
+reference and are reported without choosing a new test-set-tuned default.

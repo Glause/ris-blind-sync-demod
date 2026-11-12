@@ -1,0 +1,53 @@
+TAES extension reproduction, branch refactor/taes-paper-and-cleanup
+Base manuscript: 6783c58. Protocol frozen in commit 67a574c before new runs.
+Runtime Python: /home/gzh/miniconda3/envs/radardiffusion/bin/python (3.11.15).
+Use the existing NumPy 2.2.6 / PyTorch 2.10.0+cu128 / Matplotlib 3.10.1 stack.
+The original full environment freeze is retained in reports/reproduction_20261112/.
+
+From repository root, with Python environment activated:
+export PYTHONPATH=src
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export MPLCONFIGDIR=/tmp/ris-matplotlib
+python -m pytest -q
+python -m ris_blind_sync.experiments.taes_extension baselines --workers 8
+python -m ris_blind_sync.experiments.taes_extension ablation --workers 8
+python -m ris_blind_sync.experiments.train_centres raw
+python -m ris_blind_sync.experiments.train_centres mathematical
+python -m ris_blind_sync.experiments.train_centres mixture
+python -m ris_blind_sync.experiments.evaluate_centres
+python -m ris_blind_sync.experiments.diagnostics cases
+
+Run latency measurements after training and throughput evaluations finish:
+python -m ris_blind_sync.experiments.diagnostics timing
+This pins the CPU path to one allowed logical CPU, uses one thread, excludes
+12 warmup records, and measures all 1200 records serially. GPU 2 (NVIDIA A30)
+is used only for the synchronized supplementary CNN timing (30 warmups).
+
+python manuscript/IEEE_TAES_regular_template_latex/make_extension_figures.py
+python manuscript/IEEE_TAES_regular_template_latex/update_results.py
+python manuscript/IEEE_TAES_regular_template_latex/update_results.py --check
+
+From manuscript/IEEE_TAES_regular_template_latex/:
+tectonic --keep-logs --keep-intermediates pc_drlu_draft.tex
+tectonic figures/overall_framework_standalone.tex
+tectonic figures/qpsk_convex_hull_standalone.tex
+pdftops -eps figures/overall_framework_standalone.pdf figures/overall_framework_standalone.eps
+pdftops -eps figures/qpsk_convex_hull_standalone.pdf figures/qpsk_convex_hull_standalone.eps
+Equivalent conventional toolchain: pdflatex, bibtex, pdflatex, pdflatex.
+This host used Tectonic 0.17.0 with the official 2022.0r0 bundle, as in the original
+reproduction. Cached offline invocation from the manuscript directory:
+XDG_CACHE_HOME=/tmp/ris-tex-cache /tmp/ris-tectonic/tectonic -C -b http://127.0.0.1:18763/tex.tar -Z search-path=/tmp/ris-tex-check --keep-logs --keep-intermediates pc_drlu_draft.tex
+Missing packages were fetched through the same temporary loopback TLS adapter
+from the official bundle. Its implementation is recorded in the prior report;
+IEEEtaes.cls, IEEEtaes.bst, and the official example .tex were never edited.
+
+From repository root:
+python reports/taes_extension_20261112/validate_extension.py
+
+JSON schema note: each named method uses the existing paired summary utility.
+The inner key 'cnn' holds that named candidate's metrics, and 'math' holds the
+frozen V3 reference; paired_difference is candidate minus V3. This applies even
+when the candidate is MF, an ablation, or the oracle. Outer method names identify
+the receiver. n_exact_delay and bootstrap-defined counts are retained.

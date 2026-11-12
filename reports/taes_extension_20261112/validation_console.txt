@@ -1,0 +1,32 @@
+Extension numbers verified.
+{
+  "passed": true,
+  "test_records": 1200,
+  "independent_seed_clusters": 200,
+  "methods_by_task": {
+    "baselines": 6,
+    "ablation": 10,
+    "cnn_centres": 7
+  },
+  "symbol_estimates_recomputed": 27600,
+  "all_per_snr_and_pooled_point_metrics_verified": true,
+  "all_pooled_paired_accuracy_intervals_independently_verified": true,
+  "default_v3_and_cnn_exact_reproduction": true,
+  "no_delay_penalty_predictions_identical": true,
+  "training_splits_common_and_disjoint": true,
+  "mixture_checkpoint_tensors_exactly_reproduced": true,
+  "fixed_cases_replayed": 3,
+  "cpu_timing_samples": 1200,
+  "gpu_timing_samples": 1200,
+  "paper_pages": 13,
+  "algorithms": 2,
+  "propositions": 1,
+  "unresolved_references": 0,
+  "overfull_boxes": 0,
+  "ieee_class_and_bst_unchanged": true,
+  "pdf_sha256": "d48e1eabe62f72d7024fb891cc086374a9863acd6cb4623cb7aafe94da10a619",
+  "remaining_warnings": [
+    "Supplied IEEEtaes.cls internally names IEEEphot.",
+    "Upstream algorithm.sty has a non-UTF-8 comment; ignored in rendered content."
+  ]
+}

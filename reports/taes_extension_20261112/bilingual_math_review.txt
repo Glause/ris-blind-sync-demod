@@ -1,0 +1,19 @@
+English/Chinese mathematical consistency checklist (manual review + source checks)
+- Full-record insertion model, true-delay candidate window and mismatch scope.
+- Profile gain stabilization distinguished from exact epsilon=0 profile identity.
+- Alphabet/diamond geometry and norm equality at the four vertices.
+- Quadratic variation, negative norm penalty, real complex-gradient convention.
+- Fixed-gain strict-concavity proposition and proof; no global solver guarantee.
+- C_g bound, rho schedule, signed lambda and step denominator.
+- STCI statistic (W=6), gated EXPP gradient and full-simplex projection.
+- One accelerated projected EXPP step per iteration, followed by momentum/gamma.
+- Candidate score, top-K/capped candidate counts and local window feasibility.
+- LS gain update, diamond rotation/clipping, tridiagonal regularizer and quantizer.
+- Clipped centre-specific residual target, joint-IQ normalization and clipped delay.
+- Feature construction O(N), fixed forward input and corrected-window LS cost.
+- Accuracy is sample-level with four-fold global rotation; own-hit conditional mean.
+- Identical experiment numbers are generated from the same JSONs in both languages.
+- Pointwise paired/seed-cluster Bootstrap, not independent 1200-record inference.
+The Chinese source contains no form-feed/backspace escapes; current primary
+per-SNR table values are checked in the rendered PDF as well as in source.
+Official class, bibliography style and supplied example template are unchanged.

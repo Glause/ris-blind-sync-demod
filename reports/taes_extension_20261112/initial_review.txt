@@ -14,3 +14,14 @@ State this explicitly in both languages rather than altering the numerical
 solver. The QPSK-promoting arrow pointed outside the diamond; route it toward
 a feasible vertex. These are exposition/graphics corrections, not method changes.
 Official IEEEtaes.cls and IEEEtaes.bst must remain byte-for-byte unchanged.
+
+Further mathematical consistency checks:
+- The displayed residual target must be clipped, as in training. Express it as
+  Delta_k_label=clip(k0-kc,-R,R), not an unbounded true residual asserted to lie
+  within [-R,R]. This is an exposition correction to the existing training rule.
+- Gain updates with finite epsilon are stabilized approximations, including the
+  convergence discussion; only the zero-stabilizer analytical update is exact.
+- Actual feature construction forms length-N arrays and costs O(N). The fixed-size
+  CNN forward is independent of N after extraction; the feature cost is not.
+- At simplex vertices the delay penalty is an additive constant gamma. The
+  best-vertex ranking is unchanged, consistent with the observed no-gamma control.

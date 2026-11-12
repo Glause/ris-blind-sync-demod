@@ -15,3 +15,6 @@ dist/
 manuscript/IEEE_TAES_regular_template_latex/*.aux
 manuscript/IEEE_TAES_regular_template_latex/*.out
 manuscript/IEEE_TAES_regular_template_latex/*.blg
+reports/taes_extension_20261112/initial_compile/*.aux
+reports/taes_extension_20261112/initial_compile/*.out
+reports/taes_extension_20261112/initial_compile/*.blg
