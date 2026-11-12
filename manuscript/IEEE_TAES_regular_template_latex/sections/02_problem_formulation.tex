@@ -12,6 +12,11 @@ y[n]=g x[n-k_0]m[n-k_0]\mathbf1_{\{k_0\le n<k_0+M\}}+w[n],
 \end{equation}
 where $g\in\mathbb C$ and $w[n]\sim\mathcal{CN}(0,\sigma_w^2)$. In the reported experiments, intra-pulse Doppler is zero. For candidate delay $k$, define $\bm y_k=[y[k],\ldots,y[k+M-1]]^T$ and $\bm X=\operatorname{diag}(\bm x)$, giving $\bm y_k=g\bm X\bm m+\bm n_k$.
 
+\subsection{Relation to phase-modulation recovery formulations}
+The composite optimization approach in \cite{xu2025coa} studies phase-sequence recovery from an aligned echo using least-squares deconvolution, a total-variation term, and an imaginary-part constraint, with alternating minimization and ADMM used for the complex propagation coefficient and modulation variables. The manifold-based homotopy approach in \cite{guo2025hmo} instead exploits the constant-modulus geometry and progressively enforces discrete phase states. These works motivate the present use of structured optimization and continuation, but the unknown integer delay introduces an additional synchronization variable that must be resolved before the aligned-window modulation problem can be applied.
+
+The regularizer used here is deliberately written as a quadratic variation term $\|\bm D\bm m\|_2^2$, matching the present solver, rather than being described as the $\ell_1$ total variation used in the COA formulation. Likewise, the QPSK alphabet is handled through its diamond convex hull and an explicit negative quadratic extreme-point penalty; this is not the same as projecting directly onto a constant-modulus manifold. Keeping these formulations distinct is important for an accurate account of the objective and its optimization properties.
+
 \subsection{Exact problem and convex-hull relaxation}
 The ideal estimator is
 \begin{equation}
