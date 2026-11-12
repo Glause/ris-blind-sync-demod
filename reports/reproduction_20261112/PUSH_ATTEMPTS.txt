@@ -14,3 +14,12 @@ The connected GitHub tool can inspect the repository but does not offer a direct
 local Git-object push or a credential bridge. All required local work is committed.
 An authenticated Git push remains necessary; see the final delivery response for
 whether authentication was subsequently restored and the push completed.
+
+Successful SSH retry, 2026-11-12:
+The existing private key was unlocked interactively using the user-provided
+passphrase. No passphrase was written to a file or Git configuration.
+The push used the existing local HTTP CONNECT proxy for the SSH connection.
+GitHub accepted the fast-forward update 93d4aee..2bc2b15 on
+refactor/taes-paper-and-cleanup, including all eight local commits and artifacts.
+The earlier authentication/delivery block is resolved. GitHub emitted a nonfatal
+recommended-size warning for the retained 56.41 MB test signal archive.

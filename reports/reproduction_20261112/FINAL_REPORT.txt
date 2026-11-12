@@ -62,3 +62,5 @@ pc_drlu_draft.pdf 共 6 页；现有 IEEEtaes.cls / IEEEtaes.bst 保持原样。
 复现：commands.txt、environment_freeze.txt、source_manifest.json、toolchain.json。
 验证：artifact_validation.json、latex_validation.json、citation_validation.json。
 本报告和所有产物随独立任务提交；最终 commit 列表及 push 状态在交付回复中给出。
+
+交付补充（2026-11-12）：通过 SSH 密钥交互解锁和本机代理，已成功推送全部八个任务提交与实验产物到指定分支。此前 Git 交付阻塞已解除；凭据未写入文件或 Git 配置。
