@@ -25,6 +25,8 @@ def main():
     training.add_argument("--output", type=Path, default=Path("checkpoints/cnn_delay_corrector.pth"))
     training.add_argument("--epochs", type=int, default=15)
     training.add_argument("--seed", type=int, default=0)
+    training.add_argument("--dataset", type=Path)
+    training.add_argument("--device", choices=("cpu", "cuda"))
 
     args = parser.parse_args()
     if args.command == "demo":
@@ -40,7 +42,7 @@ def main():
         run(args.samples, args.checkpoint, args.seed_start, args.output)
     elif args.command == "train-cnn":
         from ris_blind_sync.learning.train import train
-        train(args.output, args.epochs, args.seed)
+        train(args.output, args.epochs, args.seed, dataset=args.dataset, device=args.device)
 
 
 if __name__ == "__main__":

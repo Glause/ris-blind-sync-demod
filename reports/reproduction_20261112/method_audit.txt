@@ -43,3 +43,11 @@ populations with different difficulty; no causal interpretation is claimed.
 All planned metrics and SNRs must be reported, including decreases in accuracy.
 Historical 40-trial baselines/ablation claims cannot be promoted as reproduced
 results without running their original pipelines; V1/V2 code will not be restored.
+
+Runtime adaptation after fixed dataset generation:
+The GPU attempt generated all 2400 records, then failed on its first backward
+pass because adaptive_max_pool2d_backward_cuda has no deterministic kernel in
+PyTorch 2.10.0. No checkpoint or test result was produced by that attempt.
+The same saved dataset and exact record partition will be reused on CPU with
+strict deterministic algorithms, seed 0 and all original hyperparameters.
+Only execution device and a checked dataset-resume interface change.

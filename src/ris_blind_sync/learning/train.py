@@ -58,7 +58,8 @@ def split_record_indices(n_records, seed=0):
     return order[:split], order[split:]
 
 
-def train(output, epochs=15, seed=0, *, n_per_snr=600, snrs=TRAIN_SNRS):
+def train(output, epochs=15, seed=0, *, n_per_snr=600, snrs=TRAIN_SNRS,
+          dataset=None, device=None):
     if epochs < 1 or n_per_snr < 1:
         raise ValueError("epochs and n_per_snr must be positive")
     started = time.monotonic()
@@ -70,15 +71,32 @@ def train(output, epochs=15, seed=0, *, n_per_snr=600, snrs=TRAIN_SNRS):
     np.random.seed(seed)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     provenance = environment()
-    groups, metadata = build_groups(n_per_snr, snrs, return_metadata=True)
-    train_ids, val_ids = split_record_indices(len(groups), seed)
-    # Expand only after selecting disjoint original-record partitions.
-    features = np.stack([[view[0] for view in group] for group in groups])
-    labels = np.asarray([[view[1] for view in group] for group in groups], dtype=np.int64)
-    np.savez_compressed(audit_dir / "dataset.npz", features=features, labels=labels,
-                        train_record_ids=train_ids, validation_record_ids=val_ids)
+    if dataset:
+        dataset = Path(dataset)
+        metadata = json.loads((dataset.parent / "records.json").read_text())
+        with np.load(dataset) as cache:
+            features, labels = cache["features"], cache["labels"]
+            train_ids, val_ids = split_record_indices(len(metadata), seed)
+            np.testing.assert_array_equal(train_ids, cache["train_record_ids"])
+            np.testing.assert_array_equal(val_ids, cache["validation_record_ids"])
+        if len(metadata) != n_per_snr * len(snrs) or features.shape != (len(metadata), 2, 2, 321):
+            raise ValueError("Cached dataset does not match the fixed training protocol.")
+        for index, row in enumerate(metadata):
+            if row["seed"] != TRAIN_SEED_START + index or row["snr"] != snrs[index // n_per_snr]:
+                raise ValueError("Cached record identities do not match training protocol.")
+        if dataset.resolve() != (audit_dir / "dataset.npz").resolve():
+            raise ValueError("Resume from the dataset in the checkpoint's own audit directory.")
+        print(f"reusing_dataset={dataset} sha256={sha256(dataset)}", flush=True)
+    else:
+        groups, metadata = build_groups(n_per_snr, snrs, return_metadata=True)
+        train_ids, val_ids = split_record_indices(len(groups), seed)
+        # Expand only after selecting disjoint original-record partitions.
+        features = np.stack([[view[0] for view in group] for group in groups])
+        labels = np.asarray([[view[1] for view in group] for group in groups], dtype=np.int64)
+        np.savez_compressed(audit_dir / "dataset.npz", features=features, labels=labels,
+                            train_record_ids=train_ids, validation_record_ids=val_ids)
     train_members = set(train_ids.tolist())
     for row in metadata:
         row["partition"] = "train" if row["record_id"] in train_members else "validation"
@@ -134,7 +152,7 @@ def train(output, epochs=15, seed=0, *, n_per_snr=600, snrs=TRAIN_SNRS):
               "train_records": len(train_ids), "validation_records": len(val_ids),
               "train_views": len(train_set), "validation_views": len(val_set),
               "snrs": list(snrs), "records_per_snr": n_per_snr,
-              "seed_start": TRAIN_SEED_START, "seed_end": TRAIN_SEED_START + len(groups) - 1,
+              "seed_start": TRAIN_SEED_START, "seed_end": TRAIN_SEED_START + len(metadata) - 1,
               "simulation_config": asdict(SimulationConfig()), "solver_preset": A2_FINAL_PRESET,
               "raw_expp_iterations": 30, "feature_shape": [2, 321],
               "feature_normalization": "joint IQ mean and population standard deviation; epsilon=1e-12",
@@ -153,8 +171,10 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("checkpoints/cnn_delay_corrector.pth"))
     parser.add_argument("--epochs", type=int, default=15)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--dataset", type=Path)
+    parser.add_argument("--device", choices=("cpu", "cuda"))
     args = parser.parse_args()
-    train(args.output, args.epochs, args.seed)
+    train(args.output, args.epochs, args.seed, dataset=args.dataset, device=args.device)
 
 
 if __name__ == "__main__":

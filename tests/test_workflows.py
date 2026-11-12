@@ -34,6 +34,10 @@ def test_training_checkpoint_roundtrip(tmp_path):
     assert 0 <= corrected <= len(case["y"]) - len(case["x"])
     assert -8 <= delta <= 8
     assert report["train_records"] == report["validation_records"] == 1
+    resumed = train(path, epochs=1, n_per_snr=1, snrs=(-4., 0.), device="cpu",
+                    dataset=tmp_path / "trained_training/dataset.npz")
+    assert report["history"] == resumed["history"]
+    assert report["dataset_sha256"] == resumed["dataset_sha256"]
 
 
 def test_full_evaluation_noop_correction(tmp_path):
