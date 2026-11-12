@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "protected_files": 120,
+  "both_full_verifications_passed": true,
+  "report_and_inputs_sha256_intact": true,
+  "csv_rows": {
+    "blind_per_snr.csv": 36,
+    "delay_per_snr.csv": 72,
+    "oracle_all_settings_per_snr.csv": 252,
+    "serial_timings.csv": 55,
+    "window_all_views_per_snr.csv": 144,
+    "window_geometry_objectives_resources_per_snr.csv": 48
+  }
+}
