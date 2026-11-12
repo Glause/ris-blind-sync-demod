@@ -1,0 +1,37 @@
+{
+  "retrieved_utc": "2026-11-12T16:21:35.618060+00:00",
+  "documents": [
+    {
+      "url": "https://www1.se.cuhk.edu.hk/~manchoso/papers/expp_pt1-TSP.pdf",
+      "filename": "expp_pt1-TSP.pdf",
+      "sha256": "a0a11ee25d968901a5faf12ed857f6ce748a34cc24b9cedfb408585f14a06bfb",
+      "file_output": "research/references/expp_pt1-TSP.pdf: PDF document, version 1.6",
+      "pdfinfo": "Creator:        TeX\nProducer:       pdfTeX-1.40.26\nCreationDate:   Thu Sep  5 13:46:44 2024 CST\nModDate:        Thu Sep  5 13:47:20 2024 CST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           AcroForm\nJavaScript:     no\nPages:          16\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      5690400 bytes\nOptimized:      no\nPDF version:    1.6\n",
+      "text_sha256": "d585c6aec07e99830b4768a85383ac862e217c98b53cdbc180d228ac00d9c236",
+      "authors_from_first_page": [
+        "Junbin Liu",
+        "Ya Liu",
+        "Wing-Kin Ma",
+        "Mingjie Shao",
+        "Anthony Man-Cho So"
+      ],
+      "journal_volume_issue_pages_doi": "Not printed on these upstream author-manuscript first pages; no inference from filenames."
+    },
+    {
+      "url": "https://www1.se.cuhk.edu.hk/~manchoso/papers/expp_pt2-TSP.pdf",
+      "filename": "expp_pt2-TSP.pdf",
+      "sha256": "68b966fce594db0b14272543f80fd2c629a9654720b9e76849911153b5d41b41",
+      "file_output": "research/references/expp_pt2-TSP.pdf: PDF document, version 1.5",
+      "pdfinfo": "Creator:        TeX\nProducer:       pdfTeX-1.40.26\nCreationDate:   Sun Sep  8 21:15:15 2024 CST\nModDate:        Sun Sep  8 21:15:15 2024 CST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          16\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      16829326 bytes\nOptimized:      yes\nPDF version:    1.5\n",
+      "text_sha256": "745dd2a863dd21e8c833ec76bdeb9e27f9e2b0338b07cafec11258cb5a3711ae",
+      "authors_from_first_page": [
+        "Junbin Liu",
+        "Ya Liu",
+        "Wing-Kin Ma",
+        "Mingjie Shao",
+        "Anthony Man-Cho So"
+      ],
+      "journal_volume_issue_pages_doi": "Not printed on these upstream author-manuscript first pages; no inference from filenames."
+    }
+  ]
+}
