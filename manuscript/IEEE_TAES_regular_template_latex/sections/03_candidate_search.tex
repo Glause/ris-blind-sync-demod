@@ -14,7 +14,7 @@ Given a current modulation estimate, form $\bm v=\bm Y^H(\bm x\odot\bm m)$. Let 
 \max_{\bm u\in\Delta_L}|\bm v^H\bm u|^2+\gamma\|\bm u\|_2^2,
 \label{eq:expp}
 \end{equation}
-with $\bm v$ restricted to a local gate. On the simplex, $\|\bm u\|_2^2\le1$, with equality at a one-hot vector; the second term promotes concentrated delay hypotheses. The objective is generally nonconcave as a maximization problem. We use accelerated projected-gradient iterations as a practical extreme-point search, not as a globally convergent convex method. Simplex projection is applied at every iteration, and $k_{\rm raw}=\arg\max_k u_k$.
+with $\bm v$ restricted to a local gate. On the simplex, $\|\bm u\|_2^2\le1$, with equality at a one-hot vector; the second term promotes concentrated delay hypotheses. In the implemented continuation, $\gamma$ is initialized to $10^{-4}\|\bm v\|_2^2$, multiplied by 1.2 after each iteration, and capped at $2\|\bm v\|_2^2$. The objective is generally nonconcave as a maximization problem. We use accelerated projected-gradient iterations as a practical extreme-point search, not as a globally convergent convex method. Simplex projection is applied at every iteration, and $k_{\rm raw}=\arg\max_k u_k$.
 
 \subsection{Candidate screening}
 To avoid committing to one potentially incorrect peak, define
