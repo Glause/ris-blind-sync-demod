@@ -105,7 +105,7 @@ F_k=
 We use the real-gradient convention
 $\nabla_{\bm m}F\triangleq2\,\partial F/\partial\bm m^*$.
 
-\begin{proposition}[Sufficient condition for a discrete global minimizer]
+\begin{proposition}[Sufficient condition for a discrete global minimizer]\label{prop:vertices}
 For fixed $k$ and $g$, if
 \begin{equation}
 \lambda>\lambda_{\max}(\bm H_g),
@@ -113,10 +113,10 @@ For fixed $k$ and $g$, if
 \end{equation}
 then $F_k(\bm m,g;\lambda)$ is strictly concave over $\mathcal D^M$. Every global minimizer of this fixed-gain problem is an extreme point of $\mathcal D^M$, and hence belongs to $\mathcal Q^M$.
 \end{proposition}
-\begin{proof}
+\begin{IEEEproof}
 Condition~\eqref{eq:strict_concavity_condition} makes
 $\bm H_g-\lambda\bm I$ negative definite, so the quadratic function is strictly concave. The set $\mathcal D^M$ is a compact polytope whose extreme points are exactly $\mathcal Q^M$. If a global minimizer were not an extreme point, it could be written as a nontrivial convex combination of two distinct feasible points. Strict concavity would make its objective strictly greater than the weighted average of the endpoint objectives, which cannot be smaller than the global minimum. This is a contradiction; hence every global minimizer is an extreme point.
-\end{proof}
+\end{IEEEproof}
 
 The proposition explains why the convex-hull relaxation can remain effective: the relaxed set makes projection tractable, while a sufficiently strong negative quadratic penalty makes the global minimizer of the fixed-gain subproblem occur at a vertex. It does not establish that the joint problem in $(g,\bm m)$ is globally solved, nor that a finite number of projected-gradient steps reaches the global minimizer. For weaker penalties, the relaxed minimizer may remain non-discrete. The final hard quantizer is therefore retained as an explicit feasibility-restoration step.
 

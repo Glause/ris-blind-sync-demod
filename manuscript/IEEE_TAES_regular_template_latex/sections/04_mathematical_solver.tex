@@ -103,7 +103,7 @@ where $\bm m_{\mathrm{cur}}$ is the current modulation estimate. The $K$ candida
 The score in~\eqref{eq:fast_candidate_score} is motivated by the profiled correlation criterion in~\eqref{eq:profile_correlation}. For a discrete constant-modulus sequence, the gain-eliminated data-fit score is proportional to this correlation energy. During the algorithm, however, the current modulation vector can be relaxed and its norm can vary. Therefore, the score is used as a computationally efficient screening heuristic rather than an exact evaluation of the joint MAP objective.
 
 \subsection{Candidate-Wise LS-EXPP-I Modulation Recovery}
-For each retained candidate delay $k$, the solver estimates the complex gain and relaxed modulation vector by alternating minimization of~\eqref{eq:expp_penalized_objective}. For fixed $\bm m$, differentiating the quadratic data-fit term with respect to $g^*$ gives the closed-form least-squares update
+For each retained candidate delay $k$, the solver estimates the complex gain and relaxed modulation vector by alternating minimization of~\eqref{eq:expp_penalized_objective}. Holding $\bm m$ fixed, differentiation of the data term in $g^*$ gives the stabilized gain update
 \begin{equation}
 g^{(s+1)}
 =
@@ -111,9 +111,7 @@ g^{(s+1)}
 {\bm m^H\bm X^H\bm X\bm m+\epsilon}.
 \label{eq:gain_update}
 \end{equation}
-For fixed $g$, the real-gradient convention
-$\nabla_{\bm m}F=2\,\partial F/\partial\bm m^*$
-gives
+With $g$ held fixed, the gradient in the previously specified convention is
 \begin{equation}
 \begin{aligned}
 \nabla_{\bm m}F_k

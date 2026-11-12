@@ -12,6 +12,9 @@ TRAINING = ROOT / "checkpoints/cnn_record_split_seed0_training/summary.json"
 
 
 def main():
+    if (HERE / "sections/07_experiments.tex").exists():
+        from update_extension_results import main as update_extension
+        return update_extension()
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()

@@ -1,0 +1,12 @@
+{
+  "source_diagrams": {
+    "overall_framework": "6cf48a22d5132d76238a658163144d24cfc14e80b70390d7dbd75a35745eb031",
+    "qpsk_convex_hull": "091697ade2949f34cc99c94ef64b780025d399568e4feff07a1c34005f89fe4e"
+  },
+  "vectors": {
+    "overall_framework_standalone.pdf": "ec1dce2bae10fc8431dc6b0c0af851b1a66074bfec6f505d33473d9661dd89e1",
+    "overall_framework_standalone.eps": "bb04fe7c729cd10a887db65d50780797d86a9aff16b2c2fd00cc5cfeaad9ee1f",
+    "qpsk_convex_hull_standalone.pdf": "6d48182804e90f5bf70638aec2f2c9697fe4cfc5a001c5d7662c563345e666b7",
+    "qpsk_convex_hull_standalone.eps": "79d2fb8dc4999c6b70698ba61f3147ba3f3da1fe21e3f8124829629112749670"
+  }
+}

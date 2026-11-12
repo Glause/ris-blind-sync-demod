@@ -1,78 +1,77 @@
 \section{Experimental Results}\label{sec:experiments}
-\subsection{Simulation Model and Reproducibility Protocol}
-The experiments use the single-pulse observation model in~\eqref{eq:full_observation}. The LFM pulse duration is $T_p=8~\mu$s, bandwidth is $B=10$ MHz, sampling rate is $f_s=40$ MHz, pulse length is $M=320$, and received-record length is $N=3200$. The target range is sampled uniformly from $[5,6)$ km and mapped to an integer delay. The nominal $1$-MHz RIS modulation setting produces 16 constant-phase blocks of 20 samples each, with each phase independently selected from $\mathcal Q$. The additive noise is circular complex Gaussian with unit variance, and the complex gain magnitude is set to $10^{\mathrm{SNR}/20}$. Intra-pulse Doppler is zero.
+\subsection{Matched Data and Prespecified Comparisons}
+We use the single-pulse model~\eqref{eq:full_observation}, with $T_p=8~\mu$s, $B=10$ MHz, $f_s=40$ MHz, $M=320$, and $N=3200$. Range is uniform on $[5,6)$ km, mapped to integer delay. The nominal 1-MHz setting yields 16 independent four-state blocks of 20 samples. Noise has unit complex variance, gain is $10^{\mathrm{SNR}/20}$ with zero simulated gain phase, and intra-pulse Doppler is zero. Thus, the experiments do not test arbitrary channel phases or propagation impairments.
 
-The tested SNR values are $-4,-2,0,2,4,$ and $6$ dB. Each SNR uses 200 test records, with seeds 9999--10198. The same seed identifies the same underlying delay and phase sequence across SNR levels, while the two compared methods process exactly the same received array at each SNR. Training uses a disjoint seed range, 20000--22399. No test record is excluded, and neither the checkpoint nor the test seeds are selected using test performance.
+Each SNR in $\{-4,-2,0,2,4,6\}$ dB has 200 records, with seeds 9999--10198. Every method consumes the same saved arrays. The seeds are reused across SNRs and are disjoint from training seeds 20000--22399. The additional comparisons were specified before executing the extension, on this previously observed test set. They are explanatory diagnostics, not a new untouched confirmatory test. No record is excluded, and no diagnostic result changes the reference configuration.
 
-The mathematical solver uses $\alpha=6$, three outer search iterations, 60 EXPP iterations per outer iteration, a delay gate half-width of $M/2$, local candidate half-width $H=8$, and $K=8$ retained candidates. Each candidate is refined using two modulation outer passes and 60 inner projected updates per pass. The CNN uses the record-level training split described in Section~\ref{sec:cnn}.
+The reference uses $\alpha=6$, three search iterations, 60 EXPP updates, gate half-width $M/2$, $K=8$, $H=8$, and two modulation passes of 60 updates. Unmodulated matched filtering maximizes $|\bm y_k^H\bm x|^2$. STCI-only uses~\eqref{eq:stci_statistic}. To define their modulation metrics, both use fourth-power phase compensation and direct nearest-axis slicing without iterative refinement. STCI+LS applies the same LS-EXPP-I demodulator at the STCI window. V3 performs candidate search; V3+CNN adds the frozen residual corrector. The oracle supplies the true delay to the same finite modulation solver and is a diagnostic reference, not a realizable receiver or a strict mathematical accuracy bound.
 
-\subsection{Evaluation Metrics}
-The delay error for record $i$ is
+\subsection{Metrics and Paired Uncertainty}
+For record $i$, let $e_k^{(i)}=|\widehat k^{(i)}-k_0^{(i)}|$. We report
 \begin{equation}
-e_k^{(i)}=|\widehat k^{(i)}-k_0^{(i)}|.
+\operatorname{MAE}_k=\frac1T\sum_{i=1}^T e_k^{(i)},\qquad
+\operatorname{Hit}_k=\frac{100}{T}\sum_i\mathbb I\{e_k^{(i)}=0\}.
 \end{equation}
-We report the delay mean absolute error (MAE),
+Modulation accuracy resolves the four-state global ambiguity:
 \begin{equation}
-\operatorname{MAE}_k=\frac{1}{T}\sum_{i=1}^{T}e_k^{(i)},
-\end{equation}
-and the exact-delay hit rate,
-\begin{equation}
-\operatorname{Hit}_k=
-\frac{100}{T}\sum_{i=1}^{T}\mathbb I\{\widehat k^{(i)}=k_0^{(i)}\}.
-\end{equation}
-The modulation accuracy accounts for the four-fold global phase ambiguity:
-\begin{equation}
-\operatorname{Acc}_m=
-\frac{100}{T}\sum_{i=1}^{T}
-\max_{q\in\mathcal Q}
-\frac{1}{M}\sum_{t=0}^{M-1}
-\mathbb I\{q\widehat m^{(i)}[t]=m^{(i)}[t]\}.
+\operatorname{Acc}_m=\frac{100}{T}\sum_i\max_{q\in\mathcal Q}
+\frac1M\sum_{t=0}^{M-1}\mathbb I\{q\widehat m^{(i)}[t]=m^{(i)}[t]\}.
 \label{eq:modulation_accuracy}
 \end{equation}
-This is a symbol-state accuracy, not a decoded message-bit error rate. We also report conditional modulation accuracy over each method's own exact-delay subset. Since the two methods can have different hit sets, these conditional means are descriptive diagnostics rather than a paired causal comparison. To isolate aligned-window demodulation, we additionally report accuracy on the intersection of records for which both methods estimate the exact delay.
+This measures sample-level phase states, not decoded message bits. Conditional accuracy averages over each method's own exact-delay subset and is undefined for an empty subset. Its denominator is not shared across methods.
 
-For statistical uncertainty, 10,000 percentile-bootstrap replicates are used. Within each SNR, records are resampled jointly across the two methods to preserve pairing. For the pooled six-SNR result, the 200 seed identities are resampled as clusters, retaining the dependence induced by reusing a seed across SNR levels. Differences are reported as CNN minus mathematical solver, with pointwise 95\% confidence intervals. Conditional means are recomputed using each method's own exact-delay subset within each replicate.
+We use 10000 percentile Bootstrap replicates, seed 1729. Within an SNR, records are resampled jointly across methods; pooled intervals resample 200 seed clusters retaining all six SNRs. Conditional denominators are recomputed in each replicate. Intervals are pointwise; no simultaneous significance claim across the many diagnostics is made.
 
-\subsection{CNN Training and Checkpoint Selection}
-The CNN training set contains 2400 original synthetic records, with 600 records at each of $-4,-2,0,$ and $2$ dB. Each record contributes two candidate-centre views, giving 4800 total views. The original records are split into 2040 training records and 360 validation records before view expansion, resulting in 4080 training views and 720 validation views. This record-level split prevents correlated views from the same received signal from appearing in both partitions.
-
-The network is trained with Adam, a learning rate of $10^{-3}$, batch size 64, and 15 epochs. The checkpoint is selected by the highest validation view accuracy, using the first maximum in the event of a tie. The selected checkpoint is from epoch 14, with 90.14\% validation classification accuracy and a residual-class MAE of 0.307 samples. The latter two quantities describe the clipped 17-class residual task; they should not be interpreted as end-to-end delay hit rate or test-set performance.
-
-\subsection{Matched Mathematical and CNN-Assisted Results}
-Table~\ref{tab:results} reports all four metrics for both methods. The CNN-assisted method improves delay estimation most strongly at low SNR. At $-4$ dB, it increases the exact-delay hit rate from 16.5\% to 63.5\% and reduces delay MAE from 3.930 to 1.625 samples. The modulation accuracy increases from 47.32\% to 68.05\%. At $-2$ dB, the hit rate increases from 38.5\% to 78.5\%, and modulation accuracy increases from 62.46\% to 81.35\%. At 2 dB and above, the mathematical solver is already close to saturation, so the absolute gains are smaller.
-
+\subsection{Baseline and Frozen CNN Results}
 \input{sections/generated_tables}
+\input{sections/generated_extension_tables}
+Table~\ref{tab:baseline} gives equal-SNR pooled metrics; Fig.~\ref{fig:baselines} gives all six SNRs. Unmodulated matched filtering has poor delay discrimination under phase modulation. STCI+LS improves phase recovery over direct slicing while leaving the STCI delay unchanged. Candidate refinement further improves hit rate, but its $-4$-dB MAE exceeds STCI's, so it does not dominate every metric at every SNR. The oracle separates synchronization losses from aligned-window demodulation limitations.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{modulation_accuracy_vs_snr}
-\caption{Matched-test modulation accuracy over the six SNR values. Error bars denote marginal pointwise 95\% bootstrap intervals.}
-\label{fig:accuracy}
-\end{figure}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{synchronization_diagnostics}
-\caption{Exact-delay hit rate and delay MAE for the mathematical solver and its CNN-assisted extension.}
-\label{fig:sync}
-\end{figure}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{paired_bootstrap_differences}
-\caption{Paired modulation-accuracy differences (CNN minus mathematical solver), with pointwise 95\% bootstrap intervals.}
-\label{fig:paired}
-\end{figure}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.98\textwidth]{baseline_comparison}
+\caption{All six matched baselines on 200 records per SNR. MF and STCI-only use direct phase slicing; the oracle is given the true window. Conditional curves use each method's own hits.}
+\label{fig:baselines}
+\end{figure*}
 
-\subsection{Paired Uncertainty and Conditional Demodulation Analysis}
-Across all 1200 test records, the mathematical solver obtains a mean modulation accuracy of 82.15\%, while the CNN-assisted pipeline obtains 89.84\%. The paired pooled improvement is 7.69 percentage points, with a 95\% seed-cluster bootstrap interval of [6.71, 8.73]. The pooled delay MAE decreases by 0.741 samples, with a paired interval of [-0.855, -0.632], and the exact-delay hit rate increases by 16.17 percentage points, with an interval of [14.08, 18.33].
+The frozen CNN has 2400 original training records: 600 at each of $-4,-2,0,2$ dB. A record-level split gives 2040 training and 360 validation records, or 4080 and 720 mixed-centre views. Adam uses learning rate $10^{-3}$, batch size 64, seed 0, and 15 epochs. The first maximum of validation view accuracy selects epoch 14, with 90.14\% accuracy and offset MAE 0.307 samples. Its tensors are exactly reproduced by the mixture-control run below.
 
-The conditional modulation accuracy is 97.37\% for the mathematical solver over 877 exact-delay records and 95.26\% for the CNN-assisted method over 1071 exact-delay records. These are different selected subsets. The pooled paired difference of -2.10 percentage points should therefore not be interpreted as a direct degradation of the demodulator. On the 874 records for which both methods estimate the exact delay, both methods obtain exactly the same modulation accuracy, 97.38\%. This result is consistent with the design of the CNN module: it changes the synchronization window, while the aligned-window modulation recovery remains the same model-based procedure.
+The pooled modulation accuracy rises from 82.15\% to 89.84\%, a paired difference of 7.69 percentage points with 95\% interval [6.71, 8.73]. Delay MAE decreases from 1.205 to 0.464 samples and hit rate rises from 73.08\% to 89.25\%. Conditional accuracy decreases from 97.37\% over 877 hits to 95.26\% over 1071 hits. These are different subsets; the 874 common exact-delay records have identical 97.38\% phase accuracy. The correction changes alignment rather than the aligned-window demodulator.
 
-\subsection{Current Experimental Scope and Additional Evaluations}
-The complete, matched, 1200-record evaluation currently supports a comparison between the mathematical candidate-search solver and its CNN-assisted extension. Historical small-sample comparisons and parameter ablations have not yet been reproduced under the current frozen implementation and are therefore not presented as current experimental evidence. In particular, the following experiments are required before the paper can make broader claims about the contribution of each mathematical stage:
-\begin{itemize}
-\item a matched comparison against unmodulated matched filtering, STCI-only localization, single-window STCI+LS-EXPP-I, and an oracle-window diagnostic;
-\item ablations of the delay EXPP term, the modulation extreme-point penalty and homotopy schedule, candidate count $K$, and local search radius $H$;
-\item a single-record visualization of the STCI peak, EXPP delay distribution, local candidate scores, final mathematical estimate, CNN correction, and recovered phase sequence;
-\item end-to-end runtime measurements, including the mathematical solver, CNN feature construction, CNN inference, and the corrected-window modulation refinement.
-\end{itemize}
-These results should be generated on matched test records and added to the tables and figures before submission. The oracle-window result is an upper-bound diagnostic, not an implementable receiver baseline. All conclusions in the present manuscript are restricted to the single-pulse synthetic model described above.
+\subsection{Mathematical Ablations}
+Table~\ref{tab:ablation} and Figs.~\ref{fig:penalty_centre}--\ref{fig:sensitivity} report the frozen comparisons. Removing the delay penalty sets $\gamma=0$ in both the gradient and step bound. Removing the modulation penalty sets $\lambda=0$ throughout. The fixed-penalty control computes $\lambda=2.5C_{g^{(0)}}-1$ once per candidate and holds it over both passes, whereas homotopy varies it over the prescribed path. All controls keep the same iteration budgets.
+
+Removing the delay penalty leaves every final delay and quantized sequence unchanged on these 1200 records. Thus, the geometric extreme-point property does not establish an empirical need for positive $\gamma$ under this initialization and budget. More consequentially, removing the modulation penalty raises pooled accuracy to 87.17\%, while the fixed penalty obtains 74.01\%. The strong-penalty vertex property concerns global minimizers for fixed gain; it does not guarantee that finite homotopy iterations produce a better estimator. These results limit, rather than support, a claim that extreme-point promotion is uniformly beneficial. The reference schedule remains unchanged.
+
+The candidate counts are $K\in\{1,4,8,17\}$ at $H=8$; radii are $H\in\{2,4,8,16\}$ at $K=8$. At $H=2$, only five local windows exist, so the retained count is capped at five. Larger candidate sets do not uniformly improve accuracy: extra windows can also create competing fits. The $H=4$ result is reported without promoting it to a test-selected default.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.98\textwidth]{penalty_and_centre_ablation}
+\caption{Left: penalty ablations. The V3 and no-delay-penalty curves coincide. Right: centre-supervision controls with mathematical-estimate inference for all three models. All settings were fixed before the extension runs.}
+\label{fig:penalty_centre}
+\end{figure*}
+\begin{figure*}[t]
+\centering\includegraphics[width=0.98\textwidth]{candidate_sensitivity}
+\caption{Candidate-count and search-radius diagnostics at representative SNRs. Complete four-metric results for every tested SNR are retained. No sweep outcome replaces the reference $K=8,H=8$.}
+\label{fig:sensitivity}
+\end{figure*}
+
+\subsection{CNN Centre Controls}
+Table~\ref{tab:centres} separates training supervision from inference centre. The raw centre is the 30-step EXPP estimate used in training; the mathematical centre is the final V3 estimate. Raw-only and math-only supervision each repeat the selected view twice per training record to match the mixture's 4080-view budget and optimizer-step count. All three models share the original record split, initialization seed, 15 epochs, and the same 720 mixed validation views for checkpoint selection. Their selected epochs are 15, 12, 14, with validation accuracies 86.67\%, 79.17\%, 90.14\%, respectively.
+
+With mathematical-centre inference, mixture supervision has the largest mean accuracy of these three fixed-budget runs. Changing the inference centre is a separate factor: the mixture model at the raw centre reaches 91.44\% pooled accuracy and 92.83\% hit rate. This observation demonstrates centre sensitivity, but does not authorize switching the reference receiver after inspecting the test results. Only one training initialization is evaluated, so these comparisons do not quantify training-seed variability.
+
+\subsection{Single-Record Diagnostics}
+Fig.~\ref{fig:cases} traces the complete chain for fixed seeds 10001 and 9999 at $-4$ dB. These are outcome-conditioned illustrations fixed from the earlier evaluation, not random representative examples or tuning records. For seed 10001 the mathematical estimate is one sample late and the CNN restores the exact delay. For seed 9999 the mathematical error is $-1$ sample and the CNN increases its magnitude to $-3$. A separate retained diagnostic at seed 10106, $-2$ dB, moves an exact mathematical estimate one sample early. The CNN is therefore neither a guaranteed correction nor a substitute for monitoring synchronization errors.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.98\textwidth]{single_record_success_failure}
+\caption{Success and failure traces. (a) Received real component, with true support shaded. (b) Normalized STCI and its coarse peak (dashed). (c) Final EXPP distribution. (d) Fast and refined top-$K$ scores with a common normalization. Dotted vertical lines show true delay. (e,f) Real dechirped mathematical and CNN windows. (g) True and globally aligned recovered states, indexed $0,1,2,3$.}
+\label{fig:cases}
+\end{figure*}
+
+\subsection{Runtime and Scope}
+Table~\ref{tab:runtime} reports warm serial CPU timings over all 1200 records, pinned to one logical CPU on an Intel Xeon Gold 5317 at 3.00 GHz, with one NumPy BLAS and PyTorch thread. Twelve warmup records are excluded. Model loading, disk access, synthetic generation, Bootstrap analysis and plotting are outside inference. EXPP, screening and candidate LS timings sum all three outer searches. The unlisted control work is retained as other overhead; end-to-end timings are measured independently around the complete calls.
+
+Candidate LS refinement contributes 61.8\% of the mathematical mean latency. V3 averages 132.156 ms and V3+CNN averages 136.567 ms, adding 4.411 ms. Supplementary batch-one GPU timing uses an NVIDIA A30, 30 warmups and explicit CUDA synchronization over 1200 forwards. It includes host-to-device transfer and readout, with mean 2.255 ms, P50 0.461 ms and P95 4.893 ms; CPU feature construction is excluded. This is a GPU CNN measurement, not GPU acceleration of the NumPy solver, and it does not imply an end-to-end speedup. Host load and launch overhead remain part of the observed latency.
+
+All results concern one isolated synthetic pulse, a real positive simulated gain, zero intra-pulse Doppler and Gaussian noise. They do not verify multipath, clutter, oscillator errors, nonideal RIS states or measured data. The matched ablations expose limitations of the current penalty schedule and centre choice; additional untouched data and training initializations are needed before retuning or making broader robustness claims.

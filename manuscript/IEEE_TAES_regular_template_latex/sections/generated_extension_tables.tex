@@ -1,0 +1,70 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Equal-SNR pooled baseline results over 1200 matched records. MAE is in samples; all accuracy and hit metrics are percentages. MF and STCI-only include the common direct phase slicer. Oracle is diagnostic.}
+\label{tab:baseline}
+\begin{tabular}{lrrrr}\toprule
+Method & MAE & Hit & Acc. & Cond.\\\midrule
+Unmodulated MF & 12.410 & 2.9 & 33.50 & 70.56\\
+STCI-only & 1.411 & 32.2 & 57.49 & 80.36\\
+STCI + LS & 1.411 & 32.2 & 68.13 & 95.81\\
+V3 & 1.205 & 73.1 & 82.15 & 97.37\\
+V3 + CNN & 0.464 & 89.2 & 89.84 & 95.26\\
+Oracle window & 0.000 & 100.0 & 94.00 & 94.00\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Prespecified mathematical ablations, pooled over the same 1200 records. The reference remains $K=8,H=8$; other rows change one factor only.}
+\label{tab:ablation}
+\begin{tabular}{lrrrr}\toprule
+Variant & MAE & Hit & Acc. & Cond.\\\midrule
+V3 reference & 1.205 & 73.1 & 82.15 & 97.37\\
+No delay $\gamma$ & 1.205 & 73.1 & 82.15 & 97.37\\
+No modulation $\lambda$ & 0.677 & 82.9 & 87.17 & 96.30\\
+Fixed $\lambda$ (initial) & 1.363 & 68.7 & 74.01 & 90.73\\
+$K=1$ & 1.408 & 32.5 & 68.15 & 95.84\\
+$K=4$ & 1.129 & 68.3 & 79.53 & 97.17\\
+$K=17$ & 1.378 & 73.6 & 82.35 & 97.50\\
+$H=2$ & 1.019 & 72.6 & 82.04 & 97.06\\
+$H=4$ & 0.965 & 75.2 & 83.56 & 97.19\\
+$H=16$ & 1.381 & 73.1 & 82.00 & 97.31\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering\footnotesize
+\caption{CNN centre-factor comparison: fixed training budget, common record split and validation criterion. Primary comparisons use the mathematical inference centre; raw-centre inference is a separate factor.}
+\label{tab:centres}
+\begin{tabular}{llrrrr}\toprule
+Training & Centre & MAE & Hit & Acc. & Cond.\\\midrule
+None & -- & 1.205 & 73.1 & 82.15 & 97.37\\
+Raw & Math & 0.606 & 87.1 & 88.55 & 95.32\\
+Raw & Raw & 0.294 & 91.1 & 90.43 & 94.86\\
+Math & Math & 0.523 & 85.5 & 88.37 & 95.65\\
+Math & Raw & 0.527 & 80.2 & 85.89 & 94.98\\
+Mixture & Math & 0.464 & 89.2 & 89.84 & 95.26\\
+Mixture & Raw & 0.204 & 92.8 & 91.44 & 94.72\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[t]
+\centering\footnotesize
+\caption{Serial single-thread CPU latency in milliseconds over all 1200 records. Components are accumulated across the three outer searches; end-to-end rows are totals, not extra components.}
+\label{tab:runtime}
+\begin{tabular}{lrrr}\toprule
+Stage & Mean & P50 & P95\\\midrule
+Window representation & 3.058 & 3.004 & 3.460\\
+STCI & 25.103 & 24.889 & 26.728\\
+Delay EXPP (3 calls) & 21.557 & 21.365 & 22.948\\
+Candidate screening & 0.292 & 0.287 & 0.326\\
+Candidate LS-EXPP-I & 81.659 & 80.861 & 88.889\\
+CNN feature & 0.147 & 0.145 & 0.161\\
+CNN forward/readout & 0.770 & 0.743 & 0.896\\
+Corrected-window LS & 3.494 & 3.471 & 3.802\\
+Other overhead & 0.489 & 0.473 & 0.592\\
+V3 end to end & 132.156 & 130.997 & 142.954\\
+V3 + CNN end to end & 136.567 & 135.376 & 147.638\\
+\bottomrule
+\end{tabular}
+\end{table}

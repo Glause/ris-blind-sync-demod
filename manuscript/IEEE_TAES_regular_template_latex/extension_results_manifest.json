@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "baselines": "934b60197fa9b30f8ba66d59ebf3db48c8c5207b3e965e29fbd91540584eb3fa",
+    "ablation": "85df4469155ab5a41af45799092debb79d6016a2bfa61a54906faaba4ea084b6",
+    "cnn_centres": "6186105fa10e5d260be0774eb7625aaed292b68d7e2e56d60739934c3a7da949",
+    "timing": "e234e9f771262abe249ec876765a8ebb6965c30bedab6028443c58848e0e5e08",
+    "cases": "7fe89a3a372f5ec84a9f492792649fb0418f3fe1965587d6c90ac9b2effcb7aa"
+  },
+  "outputs": {
+    "manuscript/IEEE_TAES_regular_template_latex/sections/07_experiments.tex": "bb760e73f8a2b34b69dede3e8977fe3921f8a676b9680ad63de626af49922fee",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_extension_tables.tex": "ca0ea3b85fabbf4f8b8ee7eecb48504a1b226e9b4c827e87dfdc7be0c683cb73",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_tables.tex": "801dadf783488dbd5b0c84424b481b65abe535486f8f822965586fcf27750224",
+    "manuscript/\u4e2d\u6587\u8bba\u6587.md": "35063c91906c6efa637d8f1bf17818778df5e34d869ede62e3d75e3392b03131"
+  }
+}

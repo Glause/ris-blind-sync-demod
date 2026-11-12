@@ -2,11 +2,12 @@
 The mathematical solver explicitly exploits the known LFM waveform and the two-bit phase alphabet. Its remaining errors at low SNR are dominated by incorrect delay selection rather than by the modulation estimator on an exactly aligned window. We therefore introduce a lightweight CNN to predict a bounded residual delay correction. The CNN is applied after the mathematical solver and does not replace the model-based phase estimator.
 
 \subsection{Residual Classification Formulation}
-Let $\widehat k_{\mathrm{math}}$ denote the delay estimate produced by Algorithm~\ref{alg:math_solver}. The CNN predicts the integer residual
+Let $\widehat k_{\mathrm{math}}$ denote the delay estimate produced by Algorithm~\ref{alg:math_solver}. For a training view centred at $k_c$, the bounded classification target is
 \begin{equation}
-\Delta k=k_0-\widehat k_{\mathrm{math}},
-\qquad
-\Delta k\in\{-R,\ldots,R\},
+\begin{aligned}
+\Delta k_{\rm label}&=\operatorname{clip}(k_0-k_c,-R,R),\\
+\Delta k_{\rm label}&\in\{-R,\ldots,R\},
+\end{aligned}
 \label{eq:residual_label}
 \end{equation}
 where the correction radius is $R=8$. Residuals outside this interval are clipped to the nearest boundary class during training. The network therefore performs a $(2R+1)$-class classification task rather than unrestricted delay regression.
@@ -48,9 +49,7 @@ p_\theta(d\mid\bm r).
 \label{eq:cnn_classifier}
 \end{equation}
 
-Training uses 2400 original synthetic records over SNR values $-4,-2,0,$ and $2$ dB, with 600 records per SNR. Each original record contributes two views: one centred at the fast EXPP raw estimate and one centred at the final mathematical estimate. The label for each view is the corresponding true-delay residual, clipped to $[-8,8]$. Crucially, the train/validation partition is performed at the original-record level before expanding the two views. The 2400 records are split into 2040 training records and 360 validation records, corresponding to 4080 and 720 views, respectively. This prevents two correlated views of the same received signal from crossing the train/validation boundary.
-
-The model is trained using Adam with learning rate $10^{-3}$, batch size 64, and 15 epochs. The checkpoint is selected by the highest validation view accuracy, with the first maximum used to break ties. The reported training run selects epoch 14, with validation classification accuracy 90.14\% and residual-class MAE 0.307 samples. These are validation statistics for the clipped 17-class residual task, not end-to-end delay hit rates.
+Each original record contributes a raw-centre and a final-estimate-centre view. Records are partitioned before expanding views so correlated views cannot cross training and validation. The common budgets and checkpoint-selection rules are specified in Section~\ref{sec:experiments}.
 
 \subsection{Corrected Delay and Model-Based Demodulation}
 At inference, the feature context is centred at the final mathematical estimate $\widehat k_{\mathrm{math}}$, not at the raw EXPP estimate. The corrected delay is
