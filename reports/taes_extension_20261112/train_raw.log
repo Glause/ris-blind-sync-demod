@@ -1,0 +1,16 @@
+raw {"epoch": 1, "training_loss": 2.3125304895288803, "validation_accuracy": 0.4444444444444444, "validation_offset_mae": 1.5430555555555556, "validation_math_accuracy": 0.6388888888888888}
+raw {"epoch": 2, "training_loss": 2.0541286113215427, "validation_accuracy": 0.5416666666666666, "validation_offset_mae": 1.5541666666666667, "validation_math_accuracy": 0.6222222222222222}
+raw {"epoch": 3, "training_loss": 1.232686238896613, "validation_accuracy": 0.7694444444444445, "validation_offset_mae": 0.9638888888888889, "validation_math_accuracy": 0.7638888888888888}
+raw {"epoch": 4, "training_loss": 0.6049736380577088, "validation_accuracy": 0.8097222222222222, "validation_offset_mae": 0.7763888888888889, "validation_math_accuracy": 0.7944444444444444}
+raw {"epoch": 5, "training_loss": 0.35005363728485855, "validation_accuracy": 0.8486111111111111, "validation_offset_mae": 0.6013888888888889, "validation_math_accuracy": 0.8138888888888889}
+raw {"epoch": 6, "training_loss": 0.2128778015865999, "validation_accuracy": 0.8444444444444444, "validation_offset_mae": 0.7041666666666667, "validation_math_accuracy": 0.8166666666666667}
+raw {"epoch": 7, "training_loss": 0.15112421214580535, "validation_accuracy": 0.8291666666666667, "validation_offset_mae": 0.7, "validation_math_accuracy": 0.8138888888888889}
+raw {"epoch": 8, "training_loss": 0.10763902725542293, "validation_accuracy": 0.8527777777777777, "validation_offset_mae": 0.5833333333333334, "validation_math_accuracy": 0.8277777777777777}
+raw {"epoch": 9, "training_loss": 0.07175667306371764, "validation_accuracy": 0.8472222222222222, "validation_offset_mae": 0.5791666666666667, "validation_math_accuracy": 0.8138888888888889}
+raw {"epoch": 10, "training_loss": 0.056732597713376964, "validation_accuracy": 0.8555555555555555, "validation_offset_mae": 0.5666666666666667, "validation_math_accuracy": 0.8416666666666667}
+raw {"epoch": 11, "training_loss": 0.052219131906681204, "validation_accuracy": 0.8569444444444444, "validation_offset_mae": 0.6, "validation_math_accuracy": 0.8305555555555556}
+raw {"epoch": 12, "training_loss": 0.04077889642440805, "validation_accuracy": 0.8583333333333333, "validation_offset_mae": 0.525, "validation_math_accuracy": 0.8388888888888889}
+raw {"epoch": 13, "training_loss": 0.03275463756027759, "validation_accuracy": 0.8611111111111112, "validation_offset_mae": 0.5333333333333333, "validation_math_accuracy": 0.8416666666666667}
+raw {"epoch": 14, "training_loss": 0.03081311134292799, "validation_accuracy": 0.8555555555555555, "validation_offset_mae": 0.5097222222222222, "validation_math_accuracy": 0.8333333333333334}
+raw {"epoch": 15, "training_loss": 0.03343654370994544, "validation_accuracy": 0.8666666666666667, "validation_offset_mae": 0.5805555555555556, "validation_math_accuracy": 0.8444444444444444}
+saved /home/gzh/project/ris-blind-sync-demod/checkpoints/centre_ablation_raw/best.pth
