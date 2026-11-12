@@ -54,6 +54,26 @@ def geometry(w):
        'distance_to_contiguous':float(np.sqrt(max(0.,np.sum(w*w)+m-2*np.max(diagonal))))}
 
 
+def geometry_torch(wt):
+    """The same diagnostics without transferring a dense matrix to the CPU."""
+    m,n=wt.shape; dev=wt.device; row=wt.sum(0); selected=wt.argmax(1).cpu().numpy()
+    support=np.zeros(n,dtype=int); support[np.unique(selected)]=1
+    idx=torch.arange(m,device=dev)[:,None]+torch.arange(n-m+1,device=dev)[None,:]
+    scores=wt.gather(1,idx).sum(0)
+    norm=(wt*wt).sum(); prefix=wt[1:].cumsum(1)-wt[1:]
+    order=(wt[:-1]*prefix).sum()
+    difference=row-torch.cat((torch.zeros(1,device=dev,dtype=wt.dtype),row[:-1]))
+    return {'ppm_penalty':float(m+(row*row).sum()-2*norm),
+        'column_sum_max_error':float((wt.sum(1)-1).abs().max()),
+        'collision_rate':float(1-len(np.unique(selected))/m),
+        'support_runs':int(np.count_nonzero(np.diff(np.r_[0,support,0])==1)),
+        'hard_adjacent_order_violations':int(np.count_nonzero(np.diff(selected)<0)),
+        'soft_order_penalty':float(order),'row_tv':float((difference*difference).sum()+row[-1]**2),
+        'k_row_peak':int(torch.clamp(row.argmax(),0,n-m)),
+        'k_contiguous':int(scores.argmax()),
+        'distance_to_contiguous':float(torch.sqrt(torch.clamp(norm+m-2*scores.max(),min=0)))}
+
+
 def optimize(y,t,k_init,*,end_lambda=.1,tv=0.,order=0.,stages=6,inner=10,device='cuda:1',trace=False,initial=None):
     """Phi=f/s+lambda*h/M+gamma*TV/2+eta*p_order/(M-1).
 
@@ -109,8 +129,9 @@ def optimize(y,t,k_init,*,end_lambda=.1,tv=0.,order=0.,stages=6,inner=10,device=
               'ppm_penalty':h,'row_tv':tvv,'soft_order_penalty':po,'upper_curvature':upper,
               'gradient_lipschitz_bound':2+lam*max(4,abs(2*m-4))/m+4*tv*m+2*order*n/max(m-1,1),
               'cumulative_gradient_evaluations':evals})
+    structure=geometry_torch(wt)
     if dev.type=='cuda': torch.cuda.synchronize(dev)
     elapsed=perf_counter()-start
     peak=int(torch.cuda.max_memory_allocated(dev)) if dev.type=='cuda' else 0
     return wt.T.cpu().numpy(),{'runtime_seconds':elapsed,'gradient_evaluations':evals,
-            'peak_cuda_allocated_bytes':peak,'trace':history,'data_scale':scale,'device':str(dev)}
+            'peak_cuda_allocated_bytes':peak,'trace':history,'data_scale':scale,'device':str(dev),'geometry':structure}

@@ -72,3 +72,22 @@ def test_normalized_w_solver_descent_and_feasibility():
     np.testing.assert_allclose(w.sum(0),1,atol=1e-12); assert np.min(w)>=0
     assert info['gradient_evaluations']==12
     assert all(s['normalized_objective']<=s['normalized_objective_before']+1e-10 for s in info['trace'])
+
+
+def test_contiguous_convex_hull_identity_and_curvature():
+    from research.expp_diagnostics.window_runner import w_of_u
+    from ris_blind_sync.solver.core import build_sliding_matrix
+    rng=np.random.default_rng(3); n,m=14,5
+    y=rng.normal(size=n)+1j*rng.normal(size=n); t=rng.normal(size=m)+1j*rng.normal(size=m)
+    u=project_columns(rng.normal(size=(n-m+1,1)))[:,0]
+    w=w_of_u(u,n,m); Y=build_sliding_matrix(y,m)
+    np.testing.assert_allclose(w.T@y,Y@u,atol=1e-12)
+    np.testing.assert_allclose(abs(np.vdot(y,w@t))**2,abs(np.vdot(Y.conj().T@t,u))**2,atol=1e-12)
+
+
+def test_torch_geometry_matches_numpy():
+    import torch
+    from research.expp_diagnostics.window import geometry_torch
+    rng=np.random.default_rng(9); w=project_columns(rng.normal(size=(12,4)))
+    a,b=geometry(w),geometry_torch(torch.tensor(w.T.copy()))
+    for key in a: np.testing.assert_allclose(a[key],b[key],atol=1e-11)

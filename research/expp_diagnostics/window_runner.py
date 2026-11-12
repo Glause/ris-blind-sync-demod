@@ -1,0 +1,127 @@
+"""Validation-first full W experiments; all old data and production code are read-only."""
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import resource
+from time import perf_counter
+import numpy as np
+from scipy import sparse
+import torch
+from ris_blind_sync.solver.core import (build_sliding_matrix,stci_coarse,m_sign_init,
+    ls_expp_i,hard_quantize,best_phase_acc)
+from ris_blind_sync.solver.candidate_search import solve_joint
+from ris_blind_sync.provenance import environment,sha256
+from . import window,legacy_window,delay,modulation
+from .runner import ROOT,OUT,PROTOCOL,data
+
+
+def configurations():
+    p=json.loads(PROTOCOL.read_text())['w']; configs={}
+    for lam in p['lambda_end_grid']:
+        configs[f'PPM_l{lam}']={'family':'PPM','end_lambda':lam,'tv':0.,'order':0.}
+        for gamma in p['tv_grid']:
+            configs[f'TV_l{lam}_g{gamma}']={'family':'PPM_TV','end_lambda':lam,'tv':gamma,'order':0.}
+            for eta in p['order_grid']:
+                configs[f'ORDER_l{lam}_g{gamma}_e{eta}']={'family':'PPM_TV_ORDER','end_lambda':lam,'tv':gamma,'order':eta}
+    return configs
+
+
+def demod(y,x,k):
+    z=y[k:k+len(x)]
+    return ls_expp_i(z,x,m_sign_init(z,x),6.,2,60)
+
+
+def w_of_u(u,n,m):
+    w=np.zeros((n,m)); starts=np.arange(len(u))
+    for j in range(m): w[starts+j,j]=u
+    return w
+
+
+def pipeline(case,config,*,trace=False):
+    started=perf_counter(); y,x,truth=case['y'],case['x'],case['truth']; n,m=len(y),len(x)
+    family=config['family']; native=family=='ORIGINAL_NATIVE_PORT'
+    coarse=legacy_window.coarse_matlab(y,x) if native else stci_coarse(build_sliding_matrix(y,m),x)
+    k=coarse; mod=m_sign_init(y[k:k+m],x); w=None; histories=[]
+    peak=0; count=0; mod_count=0; safety_floors=0; objective=None
+    rounds=10 if native else 3
+    for outer in range(rounds):
+        if family in ('ORIGINAL_MATCHED','ORIGINAL_NATIVE_PORT'):
+            w,info=legacy_window.optimize(y,x*mod,k,initial=w,trace=trace)
+            k=info['geometry']['k_row_peak']
+        elif family=='ONE_D_MATCHED':
+            r=delay.solve(y,x,mod,k,'native',trace=trace)
+            k=r['k']; w=w_of_u(r['u'],n,m)
+            info={'trace':r['trace'],'gradient_evaluations':r['gradient_evaluations'],
+                  'peak_cuda_allocated_bytes':0,'geometry':window.geometry(w)}
+        else:
+            w,info=window.optimize(y,x*mod,k,initial=w,trace=trace,
+                end_lambda=config['end_lambda'],tv=config['tv'],order=config['order'])
+            k=info['geometry']['k_contiguous']
+        count+=info['gradient_evaluations']; peak=max(peak,info['peak_cuda_allocated_bytes'])
+        if trace:
+            for stage in info['trace']: histories.append({'outer_am':outer+1,**stage})
+        if native:
+            mod,g,floors=legacy_window.modulation_native(y[k:k+m],x,mod)
+            safety_floors+=floors; mod_count+=300
+        else:
+            mod,g=demod(y,x,k); mod_count+=120
+        objective=modulation.values(y[k:k+m],x,mod,g,4. if native else 6.,0.,truth)
+    structure=info['geometry']
+    # Preserve a common-demodulator hard-contiguous output even for historical controls.
+    kc=structure['k_contiguous']; hard_mod,hard_gain=demod(y,x,kc)
+    hard_accuracy=best_phase_acc(hard_quantize(hard_mod),truth)[0]
+    soft_observation=w.T@y
+    soft_mod,soft_gain=ls_expp_i(soft_observation,x,m_sign_init(soft_observation,x),6.,2,60)
+    soft_accuracy=best_phase_acc(hard_quantize(soft_mod),truth)[0]
+    row={key:case[key] for key in ('snr','seed','k_true','sample_sha256')}
+    row.update(k_est=int(k),accuracy_percent=best_phase_acc(hard_quantize(mod),truth)[0],
+       hard_contiguous_k=int(kc),hard_contiguous_accuracy_percent=hard_accuracy,
+       soft_assignment_accuracy_percent=soft_accuracy,k_coarse=int(coarse),
+       window_gradient_evaluations=int(count),modulation_gradient_evaluations=int(mod_count),
+       auxiliary_diagnostic_modulation_gradients=240,gradient_evaluations=int(count+mod_count),
+       runtime_seconds=perf_counter()-started,peak_cuda_allocated_bytes=int(peak),
+       process_peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
+       **structure,modulation_diagnostics=objective,historical_denominator_floor_hits=int(safety_floors))
+    return row,w,histories
+
+
+def point_stats(rows):
+    error=np.asarray([abs(r['hard_contiguous_k']-r['k_true']) for r in rows]); acc=np.asarray([r['hard_contiguous_accuracy_percent'] for r in rows]); hit=error==0
+    return {'n':len(rows),'delay_mae':float(error.mean()),'hit_rate_percent':float(100*hit.mean()),
+            'modulation_accuracy_percent':float(acc.mean()),'conditional_accuracy_percent':float(acc[hit].mean()) if hit.any() else None,
+            'runtime_mean_seconds':float(np.mean([r['runtime_seconds'] for r in rows]))}
+
+
+def validation():
+    assert json.loads((OUT/'sanity_report.json').read_text())['passed']
+    assert (OUT/'oracle_validation/selection.json').exists(),'Oracle stage must precede window validation'
+    folder=OUT/'window_validation'; folder.mkdir(exist_ok=False)
+    protocol=json.loads(PROTOCOL.read_text()); cases=[c for c in data('validation') if c['seed']<protocol['validation_seed_start']+protocol['window_validation_samples_per_snr']]
+    configs=configurations(); records={name:[] for name in configs}
+    # Warm GPU/kernel setup on validation inputs only.
+    warm=cases[0]; m=m_sign_init(warm['y'][warm['k_true']:warm['k_true']+320],warm['x'])
+    window.optimize(warm['y'],warm['x']*m,warm['k_true'],end_lambda=.1,tv=.001,order=.1,stages=1,inner=1)
+    start=perf_counter(); provenance=environment()
+    with (folder/'records.jsonl').open('x') as points,gzip.open(folder/'stages.jsonl.gz','xt',compresslevel=3) as stages:
+        for index,c in enumerate(cases):
+            for name,config in configs.items():
+                r,w,history=pipeline(c,config,trace=True); records[name].append(r)
+                points.write(json.dumps({'config':name,**r})+'\n'); points.flush()
+                stages.write(''.join(json.dumps({'config':name,'snr':c['snr'],'seed':c['seed'],**h})+'\n' for h in history))
+            if (index+1)%5==0: print('W validation',index+1,'/',len(cases),f'{perf_counter()-start:.1f}s',flush=True)
+    stats={name:point_stats(rows) for name,rows in records.items()}; selected={}
+    for family in ('PPM','PPM_TV','PPM_TV_ORDER'):
+        eligible=[name for name,c in configs.items() if c['family']==family]
+        selected[family]=min(eligible,key=lambda n:(-stats[n]['modulation_accuracy_percent'],-stats[n]['hit_rate_percent'],stats[n]['delay_mae'],n))
+    summary={'provenance':provenance,'protocol_sha256':sha256(PROTOCOL),'configs':configs,
+             'stats':stats,'selected':selected,'selection_scope':'hard-contiguous physical output; validation only',
+             'elapsed_seconds':perf_counter()-start}
+    with (folder/'summary.json').open('x') as stream: json.dump(summary,stream,indent=2)
+    print('W selected',selected,flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(); parser.add_argument('task',choices=['validation'])
+    args=parser.parse_args(); validation()
