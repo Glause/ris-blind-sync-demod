@@ -1,0 +1,30 @@
+{
+  "captured_utc": "2026-11-12T19:06:35.375755+00:00",
+  "scope": "Hardware snapshot on the same research host after experiments; per-run software and thread provenance remains in each summary.json.",
+  "cpu": {
+    "vendor_id": "GenuineIntel",
+    "model name": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+    "siblings": "24",
+    "cpu cores": "12"
+  },
+  "os_logical_cpus": 48,
+  "process_cpu_affinity_count": 48,
+  "gpu_query_columns": [
+    "index",
+    "name",
+    "uuid",
+    "driver_version",
+    "memory.total (MiB)"
+  ],
+  "gpu_query_rows": [
+    "0, NVIDIA A30, GPU-8d664c65-5f76-a14d-20d5-ef9a13c00230, 570.169, 24576",
+    "1, NVIDIA GeForce RTX 4090, GPU-e31bf623-3232-1658-d649-8131dacf6654, 570.169, 24564",
+    "2, NVIDIA A30, GPU-15d822de-e2e0-370f-6bde-75f8e8a11726, 570.169, 24576",
+    "3, NVIDIA GeForce RTX 4090, GPU-1f424b72-5907-7d59-1a62-f32d3b90183d, 570.169, 24564"
+  ],
+  "measured_device": "cuda:1",
+  "CPU_workers": 8,
+  "W_GPU_processes_on_same_device": 4,
+  "serial_pilot_processes": 1,
+  "numerical_threads_per_worker": 1
+}

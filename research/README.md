@@ -28,6 +28,7 @@ Base snapshot: open PR #1 head at the time this handoff was created.
 - [Frozen diagnostic protocol](diagnostic_protocol.json): validation-only selection and matched test records. The final-test lock was committed in `417911c` before evaluation.
 - [Full experiment report](../results/expp_diagnostics_20261113/REPORT.md): Oracle modulation, delay initialization, blind synchronization, full-size W comparisons, uncertainty, runtime, and limitations.
 - [Reproduction commands](../results/expp_diagnostics_20261113/COMMANDS.txt), [verification](../results/expp_diagnostics_20261113/verification.json), and [delay/resource verification](../results/expp_diagnostics_20261113/delay_and_resource_verification.json).
+- [CPU/GPU hardware and concurrency](environment_expp_20261113.json): Xeon Gold 5317, RTX 4090 on `cuda:1`, and the distinction between concurrent throughput runs and the serial latency pilot.
 - [PDF/EPS/PNG figures](../results/expp_diagnostics_20261113/figures/manifest.json); all final W matrices are retained losslessly in `window_test/matrices/` under the result directory.
 
 All new implementations are isolated in `expp_diagnostics/`. The 120 protected source/result/checkpoint/manuscript files remain byte-identical. These experiments do not support replacing the default V3 with the tested W methods. The report separates finite-budget observations, source exact-penalty theorems, and the additional radar continuity/order constraints. No paper claims or production defaults have been updated.
