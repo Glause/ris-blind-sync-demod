@@ -1,0 +1,212 @@
+{
+  "oracle_accuracy_and_paired_intervals": {
+    "pdf": {
+      "sha256": "cdd91886430b489760c07f6632fd75edf52ceb12746cd58bb10b480f91d88a9c",
+      "bytes": 19630
+    },
+    "eps": {
+      "sha256": "bd0fff06d84350f7aaa6871308f6002d769ddd25ee5138a10b60f383715a4309",
+      "bytes": 71957
+    },
+    "png": {
+      "sha256": "180d98a1125b1ceb18a6a5b2803e7c2b60772b186833aba18b9142e76418434c",
+      "bytes": 127548
+    }
+  },
+  "stage_depth_and_budget": {
+    "pdf": {
+      "sha256": "eb8002b76ed98c4c8e70734b0a63b65a684bb3f3b9fc02c261d8d8c4057960da",
+      "bytes": 16037
+    },
+    "eps": {
+      "sha256": "7c74266b79e5f49de7a4c100aaab9d241137180f9f2b22037e5ba9c44565906d",
+      "bytes": 52910
+    },
+    "png": {
+      "sha256": "19fe1d804d16ab41c4e75eb4122ea2c88357fa72e45f163277d2147856ceb659",
+      "bytes": 78011
+    }
+  },
+  "oracle_continuation_trace": {
+    "pdf": {
+      "sha256": "5211c8d1099d8e985a9010df0feb0e1870a9a9c826f7aa5d7ae1e3ade534ef8a",
+      "bytes": 47414
+    },
+    "eps": {
+      "sha256": "5d9fcf63f11fabe7400302a8c48f5b0fa622979ca1bcb5b0514721f9b56788c2",
+      "bytes": 191872
+    },
+    "png": {
+      "sha256": "27e410e2181fad6bcb226560a1e3e6f10603adf2ab16f5dd6e4da2c49fb85669",
+      "bytes": 334001
+    }
+  },
+  "blind_expp_i_metrics": {
+    "pdf": {
+      "sha256": "cef0446efb4ac16e195f15bda3053b48eed4bfcb5436e68bd5c90ba20be85564",
+      "bytes": 22011
+    },
+    "eps": {
+      "sha256": "0baeaba704d6728e19a4acf939d789021337136441d953c26a092cd07ee59a85",
+      "bytes": 79947
+    },
+    "png": {
+      "sha256": "11c9a68ade1973945f0827d1740b5ec26aa7e287ae705501e226ecb4297de882",
+      "bytes": 200907
+    }
+  },
+  "delay_convexification_and_gate": {
+    "pdf": {
+      "sha256": "7bec98de770899c2300d8a1cb20a6eed72d40bff74c557da83bf08dbecc34867",
+      "bytes": 20917
+    },
+    "eps": {
+      "sha256": "c13209424082f96caacaf30bbfccd885f18fb6d4bd1a9a70f86e62fc3c080cda",
+      "bytes": 81007
+    },
+    "png": {
+      "sha256": "f358e9fffdf618308fada1488191584172e08a070c2c0bc30036724c81f835f1",
+      "bytes": 89197
+    }
+  },
+  "window_primary_metrics": {
+    "pdf": {
+      "sha256": "a260ea9d675a95568dbf924501d8b96941fbed33fa25620f821e62d1c191c19d",
+      "bytes": 25348
+    },
+    "eps": {
+      "sha256": "4a7e749334cbe6e0f712d581a3f06392bfc078b0c6a4188074561131090df69f",
+      "bytes": 89986
+    },
+    "png": {
+      "sha256": "85e83690dcf3d3dbc0f887da273a747a988f0bf78aee95f8a8000e9059b19697",
+      "bytes": 181043
+    }
+  },
+  "window_common_physical_metrics": {
+    "pdf": {
+      "sha256": "0db87e4f836759afdfffcabf0370246901c3d08aea261723f904920cd3096b99",
+      "bytes": 25344
+    },
+    "eps": {
+      "sha256": "3f293593bee08a1d6a2258449e48d169403b7e94905142f087131b3cc0e01ce9",
+      "bytes": 89992
+    },
+    "png": {
+      "sha256": "488d6b72a2884cc578e5e3b20845107714864aa678ba8435206f62584db850e2",
+      "bytes": 182727
+    }
+  },
+  "window_structure_diagnostics": {
+    "pdf": {
+      "sha256": "b46c64b5a0bdf101d0d7339c3c8988d065c8ab13b17729c1617df7bd1319f524",
+      "bytes": 12830
+    },
+    "eps": {
+      "sha256": "eab2303031dfb0025ef26bc73d2ef1d87b8bca49719c1d1ec2c7c36e419163e5",
+      "bytes": 46581
+    },
+    "png": {
+      "sha256": "80f39f51aa0028e4a299dd39f7b52183f2cc22808d21e60fba4a837e3c59426e",
+      "bytes": 46457
+    }
+  },
+  "W_matrices_snr-4": {
+    "pdf": {
+      "sha256": "2b9f01b32b565192cc068163fe43841de8b7e043fc16e5f64719dc5b1a93dd26",
+      "bytes": 150235
+    },
+    "eps": {
+      "sha256": "f1aadf92e0f33af344d7bb583179125e7e73c1c8d9a56b7c9695766275d38a97",
+      "bytes": 37867790
+    },
+    "png": {
+      "sha256": "0e3ba4677aeb477083b0c00e6c30ce8ea94edcb652a0f9cdb29e34a8b0ccf8d2",
+      "bytes": 426017
+    }
+  },
+  "W_matrices_snr-2": {
+    "pdf": {
+      "sha256": "c92794c63f0c0249252cbea898c572088d112233f5e6c450d6093f496e86dc8a",
+      "bytes": 146097
+    },
+    "eps": {
+      "sha256": "512f4f9ee8ebfea4994fcbee95fc72c34ef06e24584d6dd087699cd6fb88ed35",
+      "bytes": 37865502
+    },
+    "png": {
+      "sha256": "241feb2ede998c380da0d378841f7eb4f4658c5ebb0f69090cac55c5c1c574e2",
+      "bytes": 425953
+    }
+  },
+  "W_matrices_snr0": {
+    "pdf": {
+      "sha256": "56ec4ae7f527cc2d70eaf4d271e3ea55cb3c41be6d48ee219841b7b2b989f974",
+      "bytes": 141921
+    },
+    "eps": {
+      "sha256": "3aec42635d0d30a54f63f015585be7481abc7f748f9633b5f51a178227ed4ecd",
+      "bytes": 37860992
+    },
+    "png": {
+      "sha256": "631ac07ad1db44dc1e051efbd4d0536cf7e0e6994c0ce2e5bff49cef61b1a10c",
+      "bytes": 422631
+    }
+  },
+  "W_matrices_snr2": {
+    "pdf": {
+      "sha256": "96fe52682623661a4c9d05b41acccf65b48be29a6f53aa0d0fe490270f590cf3",
+      "bytes": 127449
+    },
+    "eps": {
+      "sha256": "208822e1558af79927b658e19fc90aad90a554b57f28f756924d6ae17285bd55",
+      "bytes": 37851990
+    },
+    "png": {
+      "sha256": "115f79ae0311e1162a975d0f700581e6c9d9087cb984c6096828417da9fa6951",
+      "bytes": 414160
+    }
+  },
+  "W_matrices_snr4": {
+    "pdf": {
+      "sha256": "8704ef233948f1759f501c781968414cc3aeec639461016aa04b6c19dd4f2c96",
+      "bytes": 114663
+    },
+    "eps": {
+      "sha256": "680f06bc3f3dce1d1558e8c63aaabf9a72ea9ec3db393d621c36dc8a3f94696b",
+      "bytes": 37841015
+    },
+    "png": {
+      "sha256": "ea58ca6b6e73db03a4d6a60d3c2a4344b495990767ad36815a4a41bf07a6d4ed",
+      "bytes": 408260
+    }
+  },
+  "W_matrices_snr6": {
+    "pdf": {
+      "sha256": "6b201509696d221f8ba5e45fa032259a0c94a5f532830a361277b17dc8f3f3b3",
+      "bytes": 105319
+    },
+    "eps": {
+      "sha256": "39726d208b3329bd4ba76bb8c8ac8698108c972373c48bdf940d569851938db5",
+      "bytes": 37830714
+    },
+    "png": {
+      "sha256": "e3a9e5376067f08c1e0b10f64560096aae5b6f6b464bef750b155111baec1e60",
+      "bytes": 404578
+    }
+  },
+  "ppm_geometry_counterexamples": {
+    "pdf": {
+      "sha256": "b99b21659c716138523f25c89ec1bd7d91e966c11e2018ffc69ef35f8a61280c",
+      "bytes": 12139
+    },
+    "eps": {
+      "sha256": "2e8c1b0b389af94857a9ce15808238ba91b1618172cef098360a295eb2804221",
+      "bytes": 50602
+    },
+    "png": {
+      "sha256": "171ee85b236372db7a658504e2d1343f386a5cae1b53c8f5bf75d67b04196e0e",
+      "bytes": 28025
+    }
+  }
+}
