@@ -1,0 +1,13 @@
+W validation 5 / 60 24.3s
+W validation 10 / 60 48.3s
+W validation 15 / 60 72.5s
+W validation 20 / 60 95.9s
+W validation 25 / 60 119.8s
+W validation 30 / 60 142.9s
+W validation 35 / 60 166.8s
+W validation 40 / 60 189.6s
+W validation 45 / 60 213.9s
+W validation 50 / 60 237.7s
+W validation 55 / 60 261.1s
+W validation 60 / 60 284.9s
+W selected {'PPM': 'PPM_l0.1', 'PPM_TV': 'TV_l0.01_g0.001', 'PPM_TV_ORDER': 'ORDER_l0.01_g0.001_e0.1'}

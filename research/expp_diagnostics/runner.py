@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import multiprocessing as mp
+import os
 from pathlib import Path
 import resource
 from time import perf_counter
@@ -19,7 +20,8 @@ from ris_blind_sync.evaluation.metrics import paired_bootstrap_difference
 from . import modulation
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'results/expp_diagnostics_20261113'
+_output=Path(os.environ.get('EXPP_DIAGNOSTICS_OUTPUT','results/expp_diagnostics_20261113'))
+OUT=_output if _output.is_absolute() else ROOT/_output
 PROTOCOL=ROOT/'research/diagnostic_protocol.json'
 
 

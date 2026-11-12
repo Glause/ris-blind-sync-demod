@@ -1,0 +1,220 @@
+{
+  "provenance": {
+    "utc": "2026-11-12T16:56:40.833626+00:00",
+    "git_commit": "6bfa5cea337adc9e654b5253c926f925d57bd67e",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+  "configs": {
+    "PPM_l0.01": {
+      "family": "PPM",
+      "end_lambda": 0.01,
+      "tv": 0.0,
+      "order": 0.0
+    },
+    "TV_l0.01_g0.001": {
+      "family": "PPM_TV",
+      "end_lambda": 0.01,
+      "tv": 0.001,
+      "order": 0.0
+    },
+    "ORDER_l0.01_g0.001_e0.1": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.01,
+      "tv": 0.001,
+      "order": 0.1
+    },
+    "ORDER_l0.01_g0.001_e1.0": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.01,
+      "tv": 0.001,
+      "order": 1.0
+    },
+    "TV_l0.01_g0.01": {
+      "family": "PPM_TV",
+      "end_lambda": 0.01,
+      "tv": 0.01,
+      "order": 0.0
+    },
+    "ORDER_l0.01_g0.01_e0.1": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.01,
+      "tv": 0.01,
+      "order": 0.1
+    },
+    "ORDER_l0.01_g0.01_e1.0": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.01,
+      "tv": 0.01,
+      "order": 1.0
+    },
+    "PPM_l0.1": {
+      "family": "PPM",
+      "end_lambda": 0.1,
+      "tv": 0.0,
+      "order": 0.0
+    },
+    "TV_l0.1_g0.001": {
+      "family": "PPM_TV",
+      "end_lambda": 0.1,
+      "tv": 0.001,
+      "order": 0.0
+    },
+    "ORDER_l0.1_g0.001_e0.1": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.1,
+      "tv": 0.001,
+      "order": 0.1
+    },
+    "ORDER_l0.1_g0.001_e1.0": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.1,
+      "tv": 0.001,
+      "order": 1.0
+    },
+    "TV_l0.1_g0.01": {
+      "family": "PPM_TV",
+      "end_lambda": 0.1,
+      "tv": 0.01,
+      "order": 0.0
+    },
+    "ORDER_l0.1_g0.01_e0.1": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.1,
+      "tv": 0.01,
+      "order": 0.1
+    },
+    "ORDER_l0.1_g0.01_e1.0": {
+      "family": "PPM_TV_ORDER",
+      "end_lambda": 0.1,
+      "tv": 0.01,
+      "order": 1.0
+    }
+  },
+  "stats": {
+    "PPM_l0.01": {
+      "n": 60,
+      "delay_mae": 121.08333333333333,
+      "hit_rate_percent": 8.333333333333332,
+      "modulation_accuracy_percent": 38.90625,
+      "conditional_accuracy_percent": 97.4375,
+      "runtime_mean_seconds": 0.29181172254029664
+    },
+    "TV_l0.01_g0.001": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.31118262469147645
+    },
+    "ORDER_l0.01_g0.001_e0.1": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.364721192435051
+    },
+    "ORDER_l0.01_g0.001_e1.0": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3612395746090139
+    },
+    "TV_l0.01_g0.01": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.311992875734965
+    },
+    "ORDER_l0.01_g0.01_e0.1": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3624168568678821
+    },
+    "ORDER_l0.01_g0.01_e1.0": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3659480879548937
+    },
+    "PPM_l0.1": {
+      "n": 60,
+      "delay_mae": 141.51666666666668,
+      "hit_rate_percent": 18.333333333333332,
+      "modulation_accuracy_percent": 48.421875,
+      "conditional_accuracy_percent": 98.01136363636364,
+      "runtime_mean_seconds": 0.2977255639852956
+    },
+    "TV_l0.1_g0.001": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.30577528887273125
+    },
+    "ORDER_l0.1_g0.001_e0.1": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3597356566150362
+    },
+    "ORDER_l0.1_g0.001_e1.0": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3634013940657799
+    },
+    "TV_l0.1_g0.01": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.31281799046943587
+    },
+    "ORDER_l0.1_g0.01_e0.1": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3664362607446189
+    },
+    "ORDER_l0.1_g0.01_e1.0": {
+      "n": 60,
+      "delay_mae": 0.9166666666666666,
+      "hit_rate_percent": 60.0,
+      "modulation_accuracy_percent": 79.44270833333333,
+      "conditional_accuracy_percent": 94.78298611111111,
+      "runtime_mean_seconds": 0.3634650042125334
+    }
+  },
+  "selected": {
+    "PPM": "PPM_l0.1",
+    "PPM_TV": "TV_l0.01_g0.001",
+    "PPM_TV_ORDER": "ORDER_l0.01_g0.001_e0.1"
+  },
+  "selection_scope": "hard-contiguous physical output; validation only",
+  "elapsed_seconds": 284.90577542595565
+}

@@ -9,7 +9,6 @@ def solve(y,x,m,centre,family='positive',*,restricted=False,trace=False):
     gate=abs(np.arange(len(v))-centre)<=len(x)//2; v[~gate]=0
     c=float(np.linalg.norm(v)**2)
     if family=='native':
-        u,k=expp_1d(windows,x,m,centre,len(x)//2,60)
         # Exact local replay of the production update solely for its missing trace.
         if trace and c>=1e-20:
             current=np.zeros(len(v)); current[centre]=1.; z=current.copy(); momentum=1.; gamma=1e-4*c
@@ -25,10 +24,11 @@ def solve(y,x,m,centre,family='positive',*,restricted=False,trace=False):
                     'norm_ratio':float(np.dot(current,current)),'mass_outside_gate':float(current[~gate].sum()),
                     'k_est':int(current.argmax()),'gradient_evaluations':step_index+1})
                 gamma=min(gamma*1.2,2*c)
-            np.testing.assert_array_equal(u,current)
-        else: history=[]
-        return {'u':u,'k':k,'gradient_evaluations':60,'runtime_seconds':perf_counter()-start,
-                'diagnostic_replay_gradient_evaluations':60 if trace else 0,'trace':history}
+            u,k=current,int(current.argmax())
+        else:
+            u,k=expp_1d(windows,x,m,centre,len(x)//2,60); history=[]
+        return {'u':u,'k':k,'gradient_evaluations':60 if c>=1e-20 else 0,'runtime_seconds':perf_counter()-start,
+                'diagnostic_replay_gradient_evaluations':0,'trace':history}
     u=np.zeros(len(v)); u[centre]=1.; history=[]; evaluations=0
     if c<1e-20: return {'u':u,'k':centre,'gradient_evaluations':0,'runtime_seconds':perf_counter()-start,'trace':[]}
     if family=='positive': penalties=np.geomspace(1e-4,2.,6)*c

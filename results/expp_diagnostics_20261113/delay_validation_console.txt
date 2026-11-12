@@ -1,0 +1,1 @@
+delay validation selected convex_negative {'native': {'hit': 0.6, 'mae': 0.9166666666666666}, 'positive': {'hit': 0.6, 'mae': 0.9166666666666666}, 'convex_negative': {'hit': 0.6, 'mae': 0.9166666666666666}, 'none': {'hit': 0.6, 'mae': 0.9166666666666666}, 'fixed': {'hit': 0.6, 'mae': 0.9166666666666666}, 'convex_negative_restricted': {'hit': 0.6, 'mae': 0.9166666666666666}}

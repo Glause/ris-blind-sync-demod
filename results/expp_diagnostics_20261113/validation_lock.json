@@ -1,0 +1,302 @@
+{
+  "provenance": {
+    "utc": "2026-11-12T17:20:34.890154+00:00",
+    "git_commit": "65db7f2f4bb60c167b3693c6615b0e685c786673",
+    "git_dirty": true,
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+  "oracle": {
+    "choices": {
+      "zero": "zero_budget100_inner25",
+      "negative": "negative_budget100_inner1",
+      "none": "none_budget100_inner1",
+      "below": "below_budget100_inner1",
+      "above": "above_budget100_inner1"
+    },
+    "best": "zero_budget100_inner25",
+    "validation_summary_sha256": "26b49c87ef5c1b2b4165e83db140a75135eedf5653a999b329f2ad23a069badd",
+    "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+    "rule": "For each family maximize validation mean accuracy; ties minimize actual gradient count, then lexical name. Global best uses the same rule over family winners. No test result enters the decision."
+  },
+  "delay": {
+    "provenance": {
+      "utc": "2026-11-12T17:01:35.212107+00:00",
+      "git_commit": "65db7f2f4bb60c167b3693c6615b0e685c786673",
+      "git_dirty": false,
+      "python": "3.11.15",
+      "numpy": "2.2.6",
+      "torch": "2.10.0+cu128",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "torch_threads": 1
+    },
+    "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+    "selected": "convex_negative",
+    "stats_estimated_only": {
+      "native": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      },
+      "positive": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      },
+      "convex_negative": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      },
+      "none": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      },
+      "fixed": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      },
+      "convex_negative_restricted": {
+        "hit": 0.6,
+        "mae": 0.9166666666666666
+      }
+    },
+    "elapsed_seconds": 11.728347402997315
+  },
+  "window": {
+    "provenance": {
+      "utc": "2026-11-12T16:56:40.833626+00:00",
+      "git_commit": "6bfa5cea337adc9e654b5253c926f925d57bd67e",
+      "git_dirty": false,
+      "python": "3.11.15",
+      "numpy": "2.2.6",
+      "torch": "2.10.0+cu128",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "torch_threads": 1
+    },
+    "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+    "configs": {
+      "PPM_l0.01": {
+        "family": "PPM",
+        "end_lambda": 0.01,
+        "tv": 0.0,
+        "order": 0.0
+      },
+      "TV_l0.01_g0.001": {
+        "family": "PPM_TV",
+        "end_lambda": 0.01,
+        "tv": 0.001,
+        "order": 0.0
+      },
+      "ORDER_l0.01_g0.001_e0.1": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.01,
+        "tv": 0.001,
+        "order": 0.1
+      },
+      "ORDER_l0.01_g0.001_e1.0": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.01,
+        "tv": 0.001,
+        "order": 1.0
+      },
+      "TV_l0.01_g0.01": {
+        "family": "PPM_TV",
+        "end_lambda": 0.01,
+        "tv": 0.01,
+        "order": 0.0
+      },
+      "ORDER_l0.01_g0.01_e0.1": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.01,
+        "tv": 0.01,
+        "order": 0.1
+      },
+      "ORDER_l0.01_g0.01_e1.0": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.01,
+        "tv": 0.01,
+        "order": 1.0
+      },
+      "PPM_l0.1": {
+        "family": "PPM",
+        "end_lambda": 0.1,
+        "tv": 0.0,
+        "order": 0.0
+      },
+      "TV_l0.1_g0.001": {
+        "family": "PPM_TV",
+        "end_lambda": 0.1,
+        "tv": 0.001,
+        "order": 0.0
+      },
+      "ORDER_l0.1_g0.001_e0.1": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.1,
+        "tv": 0.001,
+        "order": 0.1
+      },
+      "ORDER_l0.1_g0.001_e1.0": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.1,
+        "tv": 0.001,
+        "order": 1.0
+      },
+      "TV_l0.1_g0.01": {
+        "family": "PPM_TV",
+        "end_lambda": 0.1,
+        "tv": 0.01,
+        "order": 0.0
+      },
+      "ORDER_l0.1_g0.01_e0.1": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.1,
+        "tv": 0.01,
+        "order": 0.1
+      },
+      "ORDER_l0.1_g0.01_e1.0": {
+        "family": "PPM_TV_ORDER",
+        "end_lambda": 0.1,
+        "tv": 0.01,
+        "order": 1.0
+      }
+    },
+    "stats": {
+      "PPM_l0.01": {
+        "n": 60,
+        "delay_mae": 121.08333333333333,
+        "hit_rate_percent": 8.333333333333332,
+        "modulation_accuracy_percent": 38.90625,
+        "conditional_accuracy_percent": 97.4375,
+        "runtime_mean_seconds": 0.29181172254029664
+      },
+      "TV_l0.01_g0.001": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.31118262469147645
+      },
+      "ORDER_l0.01_g0.001_e0.1": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.364721192435051
+      },
+      "ORDER_l0.01_g0.001_e1.0": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3612395746090139
+      },
+      "TV_l0.01_g0.01": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.311992875734965
+      },
+      "ORDER_l0.01_g0.01_e0.1": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3624168568678821
+      },
+      "ORDER_l0.01_g0.01_e1.0": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3659480879548937
+      },
+      "PPM_l0.1": {
+        "n": 60,
+        "delay_mae": 141.51666666666668,
+        "hit_rate_percent": 18.333333333333332,
+        "modulation_accuracy_percent": 48.421875,
+        "conditional_accuracy_percent": 98.01136363636364,
+        "runtime_mean_seconds": 0.2977255639852956
+      },
+      "TV_l0.1_g0.001": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.30577528887273125
+      },
+      "ORDER_l0.1_g0.001_e0.1": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3597356566150362
+      },
+      "ORDER_l0.1_g0.001_e1.0": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3634013940657799
+      },
+      "TV_l0.1_g0.01": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.31281799046943587
+      },
+      "ORDER_l0.1_g0.01_e0.1": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3664362607446189
+      },
+      "ORDER_l0.1_g0.01_e1.0": {
+        "n": 60,
+        "delay_mae": 0.9166666666666666,
+        "hit_rate_percent": 60.0,
+        "modulation_accuracy_percent": 79.44270833333333,
+        "conditional_accuracy_percent": 94.78298611111111,
+        "runtime_mean_seconds": 0.3634650042125334
+      }
+    },
+    "selected": {
+      "PPM": "PPM_l0.1",
+      "PPM_TV": "TV_l0.01_g0.001",
+      "PPM_TV_ORDER": "ORDER_l0.01_g0.001_e0.1"
+    },
+    "selection_scope": "hard-contiguous physical output; validation only",
+    "elapsed_seconds": 284.90577542595565
+  },
+  "validation_sha256": {
+    "results/expp_diagnostics_20261113/oracle_validation/selection.json": "9a3d0596e5ac7a34d0a40ad89c1f1d648632a7a700f45d5c9c4cdec636c46826",
+    "results/expp_diagnostics_20261113/delay_validation/summary.json": "8c55d9b55ec73ef34cc1541f9cff6d5f5cf17267924514756245d4d30dd68206",
+    "results/expp_diagnostics_20261113/window_validation/summary.json": "06fc8f8371fdbd7eb186b0c05ac853808995d9d989f12babd793609974adbe1e",
+    "results/expp_diagnostics_20261113/window_validation/matrix_replay_audit.jsonl": "f04850afaba19149476aecea75d7f2f5fff283a3b74e4be989a97d80d9bbfda5"
+  },
+  "protected_snapshot_sha256": "5410430e2eb652ea88d09ba1bb19fa8c189b5d18ff4cec34f7242e2d57c0a4ae",
+  "test_seeds": [
+    9999,
+    10198
+  ],
+  "no_new_method_test_evaluation_before_this_lock": true,
+  "selection_uses_validation_only": true,
+  "replay_note": "Validation matrix export is a deterministic replay of the same configurations; all decisions and accuracies were checked unchanged. Original validation outputs were not replaced.",
+  "scope_note": "Frozen benchmark was previously observed for V3; it is not claimed globally untouched. No new-method final-test outcomes determine parameters."
+}

@@ -1,0 +1,6 @@
+validation matrix replay 10 / 60 43.7s
+validation matrix replay 20 / 60 86.2s
+validation matrix replay 30 / 60 129.4s
+validation matrix replay 40 / 60 171.4s
+validation matrix replay 50 / 60 213.8s
+validation matrix replay 60 / 60 256.6s

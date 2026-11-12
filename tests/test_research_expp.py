@@ -91,3 +91,40 @@ def test_torch_geometry_matches_numpy():
     rng=np.random.default_rng(9); w=project_columns(rng.normal(size=(12,4)))
     a,b=geometry(w),geometry_torch(torch.tensor(w.T.copy()))
     for key in a: np.testing.assert_allclose(a[key],b[key],atol=1e-11)
+
+
+def test_order_penalty_is_not_zero_on_every_legal_window_mixture():
+    from research.expp_diagnostics.window_runner import w_of_u
+    from research.expp_diagnostics.window import order_value_gradient
+    u=np.array([.5,0,0,.5]); w=w_of_u(u,5,2)
+    # Both mixture components are legal globally ordered windows. Cross-products
+    # of independent column marginals nevertheless incur the proposed penalty.
+    assert order_value_gradient(w)[0]==.25
+
+
+def test_unpenalized_free_gain_scaling_and_collision_counterexample():
+    z=np.array([.1,.2j,-.1,-.2j])
+    f=[]
+    for eps in [.1,.01,.001]:
+        m=eps*z; g=1/eps
+        assert np.max(abs(m.real)+abs(m.imag))<=1
+        np.testing.assert_allclose(g*m,z,atol=1e-15)
+        f.append(float(np.linalg.norm(np.diff(m))**2))
+    np.testing.assert_allclose(np.asarray(f[:-1])/np.asarray(f[1:]),100)
+    y=np.array([1,0],complex); t=np.ones(2,complex)
+    collided=np.array([[1.,1.],[0.,0.]])
+    valid=np.eye(2)
+    c=components(collided,y,t); v=components(valid,y,t)
+    assert c['data'][0]+.1*c['ppm'][0]<v['data'][0]
+    assert c['data'][0]+2*c['ppm'][0]>v['data'][0]
+
+
+def test_native_delay_trace_is_exact_production_update():
+    from research.expp_diagnostics import delay
+    from ris_blind_sync.solver.core import build_sliding_matrix,expp_1d
+    rng=np.random.default_rng(16)
+    y=rng.normal(size=85)+1j*rng.normal(size=85); x=np.exp(1j*np.arange(17)**2*.04)
+    m=np.tile([1,1j,-1,-1j],5)[:17]
+    u,k=expp_1d(build_sliding_matrix(y,17),x,m,24,8,60)
+    result=delay.solve(y,x,m,24,'native',trace=True)
+    np.testing.assert_array_equal(u,result['u']); assert k==result['k']

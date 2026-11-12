@@ -147,3 +147,45 @@ are different outcomes. Every stage records the objective and geometry; accuracy
 is diagnostic only except for prespecified validation selection. Full experiments
 follow small correctness checks, Oracle validation/selection and a committed lock.
 No production method or manuscript claim is changed by this research task.
+
+## 7. Additional analytical scope issue: free gain and the unpenalized relaxation
+
+The zero-start recommendation concerns a **fixed-gain** convex subproblem. The
+joint relaxed problem without a norm penalty has a scaling degeneracy when g is
+unbounded: for x_i!=0 let z=y_k/x, choose m=epsilon*z (feasible for sufficiently
+small positive epsilon), and g=1/epsilon. The data residual is zero and the
+quadratic variation cost is alpha*epsilon^2*norm(Dz)^2/2, tending to zero.
+Generically this infimum is not attained at finite gain for a nonconstant z.
+Thus low f, small norm and growing gain in alternating no-penalty runs are not
+proof of superior discrete recovery. The research protocol retains two matched
+gain passes, logs gain/norm changes and does not silently bound or regularize g.
+
+The historical centered moving-sum convention was checked against the primary
+MathWorks movsum documentation (https://www.mathworks.com/help/matlab/ref/movsum.html):
+an even window is centered between current/previous positions and shrinks at the
+ends. The Python port uses before=W/2 and after=W/2-1 for even W; the production
+valid-window STCI remains unchanged.
+
+## 8. Two further structural caveats tested on small exact examples
+
+The proposed adjacent inversion penalty is not zero everywhere on the convex
+hull of legal windows. With N=5,M=2,u=(1/2,0,0,1/2), W(u) mixes two fully legal
+ordered windows, but p_order(W(u))=1/4. Its cross-products treat adjacent-column
+marginals independently, unlike the correlated single global-shift mixture.
+Thus it is an experimental nonconvex preference, not an exact characterization
+of the legal-window convex hull.
+
+The normalized data score |y^H Wt|^2/(norm(y)^2 norm(t)^2) is bounded by one
+for valid PPM matrices, but can exceed one on the column-simplex relaxation
+because row collisions allow operator norm up to sqrt(M). No such upper-one
+claim is used in the code. A bound for the normalized data objective's gradient
+Lipschitz norm is 2, and an objective Lipschitz constant on that relaxation is
+K<=2sqrt(M). With h/M weighted by lambda_normalized and the Part-II PPM
+constant 11sqrt(M), a conservative *sufficient* exactness threshold is
+lambda_normalized>22 M^2 for the data-only problem. The validation grid is far
+below this conservative bound, so it carries no theorem-based exactness
+certificate. Extra TV/order terms require their own contribution to K.
+This sufficient bound need not be tight: N=M=2,y=(1,0),t=(1,1) gives a collided
+column-simplex vertex with data objective -4 and h=2, versus -1 and h=0 for
+valid permutations. At raw lambda=0.1 collision wins; at lambda=2 it loses.
+These are model/penalty diagnostics, not test-driven changes to the grid.

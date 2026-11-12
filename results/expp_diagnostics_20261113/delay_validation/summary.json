@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "utc": "2026-11-12T17:01:35.212107+00:00",
+    "git_commit": "65db7f2f4bb60c167b3693c6615b0e685c786673",
+    "git_dirty": false,
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "torch": "2.10.0+cu128",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "torch_threads": 1
+  },
+  "protocol_sha256": "7f34937859a9ea755c0dfca10f24de13793f0a5bb935fce808d0b9ee36cb2eab",
+  "selected": "convex_negative",
+  "stats_estimated_only": {
+    "native": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    },
+    "positive": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    },
+    "convex_negative": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    },
+    "none": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    },
+    "fixed": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    },
+    "convex_negative_restricted": {
+      "hit": 0.6,
+      "mae": 0.9166666666666666
+    }
+  },
+  "elapsed_seconds": 11.728347402997315
+}

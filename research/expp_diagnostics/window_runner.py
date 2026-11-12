@@ -83,7 +83,8 @@ def pipeline(case,config,*,trace=False):
        hard_contiguous_k=int(kc),hard_contiguous_accuracy_percent=hard_accuracy,
        soft_assignment_accuracy_percent=soft_accuracy,k_coarse=int(coarse),
        window_gradient_evaluations=int(count),modulation_gradient_evaluations=int(mod_count),
-       auxiliary_diagnostic_modulation_gradients=240,gradient_evaluations=int(count+mod_count),
+       auxiliary_diagnostic_modulation_gradients=240,optimization_gradient_evaluations=int(count+mod_count),
+       gradient_evaluations=int(count+mod_count+240),
        runtime_seconds=perf_counter()-started,peak_cuda_allocated_bytes=int(peak),
        process_peak_rss_kib=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
        **structure,modulation_diagnostics=objective,historical_denominator_floor_hits=int(safety_floors))

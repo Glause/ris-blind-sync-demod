@@ -6,11 +6,11 @@ import numpy as np
 from .window import components,project_columns,optimize,geometry,tv_value_gradient
 from .modulation import configurations,solve
 
-ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'results/expp_diagnostics_20261113'
+from .runner import ROOT,OUT
 
 
 def main():
+    OUT.mkdir(parents=True,exist_ok=True)
     rng=np.random.default_rng(37); evidence={}; max_errors={k:0. for k in ['data','ppm','tv','order']}
     for n,m in [(6,3),(9,4)]:
         y=rng.normal(size=n)+1j*rng.normal(size=n); t=rng.normal(size=m)+1j*rng.normal(size=m)
