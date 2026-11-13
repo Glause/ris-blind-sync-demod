@@ -1,0 +1,745 @@
+{
+  "per_snr": {
+    "-4": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 79.59375,
+            "ci95": [
+              75.38515625,
+              83.36458333333333
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 79.59375,
+            "ci95": [
+              75.38515625,
+              83.36458333333333
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.004253993571425477,
+            "p50": 0.00393890799023211,
+            "p95": 0.0057164461119100455
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    },
+    "-2": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 89.03125,
+            "ci95": [
+              86.11458333333333,
+              91.57291666666667
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 89.03125,
+            "ci95": [
+              86.11458333333333,
+              91.57291666666667
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.004731176591788729,
+            "p50": 0.0038517755456268787,
+            "p95": 0.010230890871025614
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    },
+    "0": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 95.94791666666667,
+            "ci95": [
+              95.27057291666667,
+              96.57291666666667
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 95.94791666666667,
+            "ci95": [
+              95.27057291666667,
+              96.57291666666666
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.004334955398614208,
+            "p50": 0.003791653085500002,
+            "p95": 0.007676825858652591
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    },
+    "2": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 98.01041666666667,
+            "ci95": [
+              97.75000000000001,
+              98.28125
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 98.01041666666667,
+            "ci95": [
+              97.75000000000001,
+              98.28125
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.0044667628438522415,
+            "p50": 0.0038112967740744352,
+            "p95": 0.007894176035188138
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    },
+    "4": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 99.10416666666667,
+            "ci95": [
+              98.94791666666667,
+              99.26041666666666
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 99.10416666666667,
+            "ci95": [
+              98.94791666666667,
+              99.26041666666666
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.0045306706490616,
+            "p50": 0.0037619699724018574,
+            "p95": 0.007745614228770136
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    },
+    "6": {
+      "common_oracle": {
+        "n_records": 30,
+        "n_seed_clusters": 30,
+        "reference": "common_oracle",
+        "metrics": {
+          "delay_mae": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "mean": 100.0,
+            "ci95": [
+              99.99999999999999,
+              100.00000000000001
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "mean": 99.71875,
+            "ci95": [
+              99.61458333333334,
+              99.8125
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "mean": 99.71875,
+            "ci95": [
+              99.61458333333334,
+              99.8125
+            ]
+          }
+        },
+        "paired": {
+          "delay_mae": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "hit_rate_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "modulation_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "conditional_accuracy_percent": {
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "paired_common_hit_accuracy": {
+          "n": 30,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "n_exact_delay": 30,
+        "resources": {
+          "runtime_seconds": {
+            "mean": 0.004723587197562059,
+            "p50": 0.003814957570284605,
+            "p95": 0.008619302022270854
+          },
+          "process_peak_rss_kib": {
+            "mean": 87216.0,
+            "p50": 87216.0,
+            "p95": 87216.0
+          },
+          "window_gradient_evaluations": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0
+          },
+          "phase_gradient_evaluations": {
+            "mean": 120.0,
+            "p50": 120.0,
+            "p95": 120.0
+          },
+          "explicit_workspace_bound_bytes": {
+            "mean": 102400.0,
+            "p50": 102400.0,
+            "p95": 102400.0
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "common_oracle": {
+      "n_records": 180,
+      "n_seed_clusters": 30,
+      "reference": "common_oracle",
+      "metrics": {
+        "delay_mae": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hit_rate_percent": {
+          "mean": 100.0,
+          "ci95": [
+            99.99999999999999,
+            100.00000000000001
+          ]
+        },
+        "modulation_accuracy_percent": {
+          "mean": 93.56770833333331,
+          "ci95": [
+            92.36979166666666,
+            94.63715277777779
+          ]
+        },
+        "conditional_accuracy_percent": {
+          "mean": 93.56770833333331,
+          "ci95": [
+            92.36979166666666,
+            94.63715277777779
+          ]
+        }
+      },
+      "paired": {
+        "delay_mae": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hit_rate_percent": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "modulation_accuracy_percent": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "conditional_accuracy_percent": {
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paired_common_hit_accuracy": {
+        "n": 180,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "n_exact_delay": 180,
+      "resources": {
+        "runtime_seconds": {
+          "mean": 0.0045068577087173855,
+          "p50": 0.003832206130027771,
+          "p95": 0.007869793428108094
+        },
+        "process_peak_rss_kib": {
+          "mean": 87216.0,
+          "p50": 87216.0,
+          "p95": 87216.0
+        },
+        "window_gradient_evaluations": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "phase_gradient_evaluations": {
+          "mean": 120.0,
+          "p50": 120.0,
+          "p95": 120.0
+        },
+        "explicit_workspace_bound_bytes": {
+          "mean": 102400.0,
+          "p50": 102400.0,
+          "p95": 102400.0
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 1729,
+    "confidence": 0.95,
+    "pooled": "paired seed-cluster bootstrap preserving all SNRs",
+    "per_snr": "paired records",
+    "coverage": "pointwise descriptive; no multiple-comparison discovery claims"
+  },
+  "provenance": {
+    "git_commit": "1213d96a1623a0bb1390703bfecc0fd5948147e9",
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cpu": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+    "numerical_threads": 1,
+    "device": "CPU",
+    "protocol_sha256": "0ca4681db39a24d37dea4bdb025935e9f7ecc1794b3b6dc41f3a858407785cbe"
+  },
+  "elapsed_seconds": 0.5236708740703762,
+  "scope": "Window fixed to truth, identical demodulator shared by all methods; no parameter selection and no location claim."
+}

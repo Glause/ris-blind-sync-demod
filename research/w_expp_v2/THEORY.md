@@ -80,6 +80,15 @@ dist(T(u),S)=sqrt(M/2). This proof concerns *the structured domain and target*,
 not distance to an arbitrary PPM. For p_W=h/M, the u-space constant is
 sqrt(2) M/c_min. For M=1, p_W=1-||u||^2 exactly.
 
+One can additionally prove applicability of the old PPM bound, rather than
+assume it: every column of T(u) contains the same values of u at shifted rows.
+Unconstrained nearest one-hot rounding therefore picks a maximal u_k in each
+column. Choosing the SAME maximizing k in all columns attains every independent
+column minimum and gives P_k, which is a valid PPM. Consequently, specifically
+on C, dist(W,PPM)=dist(W,S)=sqrt(M)dist(u,E). Part II's 11sqrt(M) bound
+would apply after this argument, but the independently proved sharp structured
+constant above is substantially stronger. This identity is special to C.
+
 ## 4. Exactness: generic bound and stronger radar closed form
 
 For any K_u-Lipschitz objective f on Delta, the preceding error bound proves
