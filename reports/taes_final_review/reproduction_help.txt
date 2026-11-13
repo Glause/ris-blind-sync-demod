@@ -1,0 +1,11 @@
+usage: reproduce.py [-h] --output OUTPUT
+                    {run,cnn_study,evaluate_cnn,lock,summarize,mean_seed_statistics,paper_data}
+
+Run unchanged frozen experiment modules in a fresh sibling result directory.
+
+positional arguments:
+  {run,cnn_study,evaluate_cnn,lock,summarize,mean_seed_statistics,paper_data}
+
+options:
+  -h, --help            show this help message and exit
+  --output OUTPUT

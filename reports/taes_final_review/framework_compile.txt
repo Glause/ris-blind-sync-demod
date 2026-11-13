@@ -1,0 +1,16 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+note: Rerunning TeX because "overall_framework_standalone.aux" changed ...
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+note: Running xdvipdfmx ...
+note: Writing `overall_framework_standalone.log` (13.5 KiB)
+note: Writing `overall_framework_standalone.pdf` (15.400390625 KiB)
+note: Writing `overall_framework_standalone.aux` (32 B)

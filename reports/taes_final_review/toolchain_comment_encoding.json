@@ -1,0 +1,7 @@
+{
+  "source": "/tmp/ris-tex-cache/tectonic/bundles/data/6ffe055852f8faf66c0acbe1a7fb27f87b869a90bad1204f3bf4d9683f597c7c/algorithm.sty",
+  "source_sha256": "d63fdf24879f0efd535bc6d06bc2a008b79ae77f6d6d2bc96156ff1f35e96bd7",
+  "override": "/tmp/ris-tex-check/algorithm.sty",
+  "override_sha256": "b75e7b673bc8ff6c038d1a54bebd3a8d1c76efddce02c10bdad88df66a061422",
+  "change": "Latin-1 comment bytes to UTF-8 only; all non-comment bytes identical. IEEEtaes.cls and IEEEtaes.bst untouched."
+}
