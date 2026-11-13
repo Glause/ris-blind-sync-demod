@@ -117,31 +117,51 @@ def main():
     plt.rcParams.update({"font.size":8, "axes.labelsize":8, "axes.titlesize":8,
                          "legend.fontsize":6.6, "xtick.labelsize":7, "ytick.labelsize":7,
                          "pdf.fonttype":42, "ps.fonttype":42, "savefig.dpi":300})
-    fig, axes = plt.subplots(3, 2, figsize=(7.16, 5.7), layout="constrained")
+    FIGURES.mkdir(exist_ok=True)
     state = lambda m: np.rint(np.angle(m) / (np.pi / 2)).astype(int) % 4
     t = np.arange(len(truth))
     amplitude = np.abs(y)
     k0 = chosen["rows"][0]["k_true"]
-    for i, ((recovered, errors), row) in enumerate(zip(predictions, details)):
-        ax, window = axes[i]
-        ax.step(t, state(truth), where="post", color="#202020", lw=1.0, label="True")
-        ax.step(t, state(recovered), where="post", color="#0072B2", ls="--", lw=.8, label="Recovered")
-        ax.scatter(t[errors], state(recovered)[errors], marker="x", color="#C33C23", s=7, linewidths=.6, label="Error", zorder=4)
-        ax.set(xlim=(0, len(truth)), ylim=(-.25, 3.6), yticks=[0,1,2,3],
-               ylabel="Phase state", title=f"({chr(97+2*i)}) {row['method']}: accuracy {row['accuracy']:.3f}%")
-        ax.legend(loc="upper right", ncol=3, frameon=False, handlelength=1.5, columnspacing=.8)
-        ax.grid(color=".9", lw=.4)
-        k = row["estimated_delay"]
-        window.axvspan(k0, k0+len(x), color="#E5F3FA", zorder=0)
-        window.plot(np.arange(len(y)), amplitude, color=".5", lw=.35, zorder=1)
+    figure_names = {}
+    def save_panel(fig, name):
+        paths_out = {}
+        for ext in ("pdf", "eps", "png"):
+            path_out = FIGURES / f"{name}.{ext}"
+            kwargs = {"metadata":{"CreationDate":None, "ModDate":None}} if ext=="pdf" else {}
+            fig.savefig(path_out, bbox_inches="tight", **kwargs)
+            paths_out[ext] = digest(path_out)
+        plt.close(fig)
+        figure_names[name] = paths_out
+
+    for (recovered, errors), row, tag in zip(
+            predictions, details, ("frozen", "math", "cnn")):
+        phase_fig, phase_ax = plt.subplots(figsize=(3.45, 2.15), layout="constrained")
+        phase_ax.step(t, state(truth), where="post", color="#202020", lw=1.0, label="True")
+        phase_ax.step(t, state(recovered), where="post", color="#0072B2", ls="--", lw=.8, label="Recovered")
+        phase_ax.scatter(t[errors], state(recovered)[errors], marker="x", color="#C33C23",
+                         s=7, linewidths=.6, label="Error", zorder=4)
+        phase_ax.set(xlim=(0, len(truth)), ylim=(-.25, 3.6), yticks=[0,1,2,3],
+                     ylabel="Phase state", xlabel="Sample within pulse",
+                     title=f"{row['method']}: accuracy {row['accuracy']:.3f}%")
+        phase_ax.legend(loc="upper right", ncol=3, frameon=False, handlelength=1.5, columnspacing=.8)
+        phase_ax.grid(color=".9", lw=.4)
+        save_panel(phase_fig, f"single_record_{tag}_phase")
+
+        window_fig, window_ax = plt.subplots(figsize=(3.45, 2.15), layout="constrained")
+        window_ax.axvspan(k0, k0+len(x), color="#E5F3FA", zorder=0)
+        window_ax.plot(np.arange(len(y)), amplitude, color=".5", lw=.35, zorder=1)
         ymax = float(amplitude.max()) * 1.08
-        for start, color, style, label in [(k0, "#0072B2", "-", "True window"), (k, "#D55E00", "--", "Estimated")]:
-            window.plot([start, start, start+len(x), start+len(x)], [0, ymax*.88, ymax*.88, 0], color=color, ls=style, lw=1, label=label, zorder=3)
-        window.set(xlim=(0,len(y)), ylim=(0,ymax), ylabel=r"$|y[n]|$",
-                   title=f"({chr(98+2*i)}) True $k_0$={k0}; estimate={k} ({row['signed_delay_error']:+d})")
-        window.legend(loc="upper left", frameon=False, fontsize=6.5)
-        # Full record is always shown. This inset makes a 1--4 sample offset visible.
-        inset = window.inset_axes([.71,.51,.27,.43])
+        k = row["estimated_delay"]
+        for start, color, style, label in [(k0, "#0072B2", "-", "True window"),
+                                           (k, "#D55E00", "--", "Estimated")]:
+            window_ax.plot([start, start, start+len(x), start+len(x)],
+                           [0, ymax*.88, ymax*.88, 0], color=color, ls=style, lw=1,
+                           label=label, zorder=3)
+        window_ax.set(xlim=(0,len(y)), ylim=(0,ymax), ylabel=r"$|y[n]|$",
+                      xlabel="Record sample n (zero-based)",
+                      title=f"True $k_0$={k0}; estimate={k} ({row['signed_delay_error']:+d})")
+        window_ax.legend(loc="upper left", frameon=False, fontsize=6.5)
+        inset = window_ax.inset_axes([.70,.51,.28,.43])
         lo, hi = k0-7, k0+9
         inset.plot(np.arange(lo,hi+1), amplitude[lo:hi+1], color=".55", lw=.55)
         inset.axvline(k0, color="#0072B2", lw=1)
@@ -149,16 +169,10 @@ def main():
         inset.set(xlim=(lo,hi), xticks=[k0-5,k0,k0+5], xticklabels=["−5","0","5"], yticks=[])
         inset.tick_params(labelsize=6, pad=1)
         inset.set_title("Start offset", fontsize=6, pad=2)
-        ax.set_xlabel("Sample within estimated pulse")
-        window.set_xlabel("Record sample n (zero-based)")
-    FIGURES.mkdir(exist_ok=True)
-    for ext in ("pdf", "eps", "png"):
-        kwargs = {"metadata":{"CreationDate":None, "ModDate":None}} if ext=="pdf" else {}
-        fig.savefig(FIGURES/f"{NAME}.{ext}", bbox_inches="tight", **kwargs)
-    plt.close(fig)
+        save_panel(window_fig, f"single_record_{tag}_window")
     sources = [inputs, DATA/"test/positive_real.records.jsonl", DATA/f"cnn_test/{CNN}.jsonl", *paths]
     selection["sources"] = {str(p.relative_to(ROOT)):digest(p) for p in sources}
-    selection["figure_sha256"] = {ext:digest(FIGURES/f"{NAME}.{ext}") for ext in ("pdf","eps","png")}
+    selection["figure_sha256"] = figure_names
     (AUDIT/"selection.json").write_text(json.dumps(selection, indent=2)+"\n")
     print(json.dumps({k:selection[k] for k in ("selected_seed","selected_snr","methods")}, indent=2))
 
