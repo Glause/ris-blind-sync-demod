@@ -19,7 +19,7 @@ k\in\mathcal K,\quad g\in\mathbb C,\quad
 \end{aligned}
 \label{eq:joint_discrete_problem}
 \end{equation}
-The noise scaling is absorbed into the regularization parameter for notational simplicity. Problem~\eqref{eq:joint_discrete_problem} is a mixed discrete--continuous nonconvex problem. The sequence variable is samplewise and permits any of the $4^M$ alphabet sequences at a fixed delay; no transition count, dwell duration, or boundary alignment is prescribed. The quadratic variation term is a soft regularizer, not a hard piecewise-constant constraint. For comparison only, an auxiliary oracle control is given the particular 16-block, 20-sample-aligned structure used to generate the synthetic records, reducing that control's latent alphabet sequence to 16 variables. This additional information is not available to the proposed receiver. Jointly searching the delay adds $N-M+1$ candidate positions and couples the two estimation tasks.
+The noise scaling is absorbed into the regularization parameter for notational simplicity. Problem~\eqref{eq:joint_discrete_problem} is a mixed discrete--continuous nonconvex problem. The quadratic variation term provides a soft preference for temporal consistency while retaining the discrete alphabet constraint. Jointly searching the delay adds $N-M+1$ candidate positions and couples the two estimation tasks.
 
 For fixed $k$ and $\bm m$, the gain can be eliminated analytically. Since the discrete sequence and the LFM reference are unit modulus, the data-fit term is equivalent, up to constants, to maximizing
 \begin{equation}
