@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "provenance": {
+    "git_commit": "2e55e8eb94fa35358162ad94ec480f47665be921",
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cpu": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+    "numerical_threads": 1,
+    "device": "CPU",
+    "protocol_sha256": "0ca4681db39a24d37dea4bdb025935e9f7ecc1794b3b6dc41f3a858407785cbe"
+  },
+  "finite_difference_max_relative_errors": {
+    "none": 7.100520171832159e-11,
+    "one_d": 1.1888705100564334e-10,
+    "double_one_d": 9.58177426291229e-11,
+    "structured": 1.44143870450808e-10,
+    "half_structured": 8.826053320712082e-11
+  },
+  "exact_sympy_pullback_and_hessian": true,
+  "sympy": "1.14.0",
+  "tangent_indefiniteness_example": {
+    "M": 3,
+    "L": 12,
+    "d": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0,
+      -1.0
+    ],
+    "d_Q_d": 12.0
+  },
+  "references": {
+    "expp_pt1-TSP.pdf": "a0a11ee25d968901a5faf12ed857f6ce748a34cc24b9cedfb408585f14a06bfb",
+    "expp_pt2-TSP.pdf": "68b966fce594db0b14272543f80fd2c629a9654720b9e76849911153b5d41b41"
+  }
+}

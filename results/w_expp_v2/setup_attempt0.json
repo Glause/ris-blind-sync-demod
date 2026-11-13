@@ -1,0 +1,1 @@
+{"stage":"before validation","numerical_gate":"8 passed","error":"SymPy structural equality was used to compare two equivalent factorizations; replaced by simplify(difference)==0.","model_or_data_changed":false,"existing_files_overwritten":false}
