@@ -19,6 +19,9 @@ def main():
         ('delay_mae','Delay MAE (samples)','final_confirmation_delay_mae'),
         ('hit_rate_percent','Exact-delay hit (%)','final_confirmation_hit'),
         ('modulation_accuracy_percent','Modulation accuracy (%)','final_confirmation_accuracy')]
+    # These standalone panels occupy one third of the final two-column width.
+    # Compensate for LaTeX scaling without changing their data or arrangement.
+    plt.rcParams.update({'font.size':11,'axes.labelsize':11,'legend.fontsize':10})
     for key,label,name in metric_specs:
         fig,ax=plt.subplots(figsize=(3.45,2.45))
         for method,title,marker in [('samplewise__native_expp__raw','Frozen','s'),('samplewise__direct_argmax__regularized','Confirmed math','o')]:
@@ -28,6 +31,7 @@ def main():
         ax.errorbar(snrs,v,yerr=[np.maximum(v-ci[0],0),np.maximum(ci[1]-v,0)],marker='^',capsize=2,label='CNN mean (3 seeds)',lw=1)
         ax.set(xlabel='SNR (dB)',ylabel=label,xticks=snrs);ax.grid(color='.88');ax.legend(frameon=False)
         save(fig,name)
+    plt.rcParams.update({'font.size':8,'axes.labelsize':8,'legend.fontsize':7})
     rows=list(csv.DictReader((OUT/'candidate_recall.csv').open()))
     for outer,name in [(0,'final_candidate_recall_round1'),(2,'final_candidate_recall_round3')]:
         fig,ax=plt.subplots(figsize=(3.45,2.5))
