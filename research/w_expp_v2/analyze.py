@@ -1,5 +1,6 @@
 """Prespecified matched-penalty and search-factor contrasts, without selection."""
 import json
+import numpy as np
 from .common import OUT,write_json
 from .statistics import summarize
 
@@ -26,6 +27,18 @@ def main():
     search=summarize({n:records[n] for n in primary},refs)
     search['scope']='K=8 versus K=1 within each window generator; explicitly unequal demodulation budget, not a penalty effect.'
     write_json(OUT/'search_budget_comparisons.json',search)
+    validity={}
+    first=next(iter(records.values()))
+    for snr in [None,-4,-2,0,2,4,6]:
+        ids=[i for i,r in enumerate(first) if snr is None or r['snr']==snr]
+        seeds=sorted({first[i]['seed'] for i in ids});groups=[[i for i in ids if first[i]['seed']==s] for s in seeds]
+        weights=np.random.default_rng(1729).multinomial(len(seeds),np.ones(len(seeds))/len(seeds),size=10000)
+        validity['pooled' if snr is None else str(snr)]={}
+        for name,rows in records.items():
+            counts=np.array([sum(rows[i]['k_est']==rows[i]['k_true'] for i in g) for g in groups])
+            validity['pooled' if snr is None else str(snr)][name]=int(np.count_nonzero(weights@counts))
+    write_json(OUT/'conditional_bootstrap_validity.json',dict(total_replicates=10000,
+        scope='Number of bootstrap resamples with any exact-delay hits; own conditional-accuracy intervals omit undefined zero-hit resamples. Paired conditional intervals require both methods to be defined. Common-hit intervals use the shared hit set.',valid_replicates=validity))
     print('matched penalty and search contrasts saved')
 
 

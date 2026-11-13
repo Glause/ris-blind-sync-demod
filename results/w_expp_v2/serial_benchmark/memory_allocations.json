@@ -1,0 +1,329 @@
+{
+  "scope": "Separate instrumented run; Python/NumPy traced allocations only, excludes prior interpreter/native-library arenas. These calls do not enter latency timings.",
+  "records": [
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323376,
+      "tracemalloc_final_bytes": 30356
+    },
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354877,
+      "tracemalloc_final_bytes": 30539
+    },
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 355054,
+      "tracemalloc_final_bytes": 30594
+    },
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330772,
+      "tracemalloc_final_bytes": 30888
+    },
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361920,
+      "tracemalloc_final_bytes": 30659
+    },
+    {
+      "snr": -4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b6e00081ce3bf37e568be34b61ecceb3411421fa80fc813caeb719d2cdafa04e",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 362078,
+      "tracemalloc_final_bytes": 30738
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323435,
+      "tracemalloc_final_bytes": 30415
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354877,
+      "tracemalloc_final_bytes": 30480
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 354940,
+      "tracemalloc_final_bytes": 30480
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330484,
+      "tracemalloc_final_bytes": 30600
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361920,
+      "tracemalloc_final_bytes": 30659
+    },
+    {
+      "snr": -2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "b9855a1f950642c27e538a49b06425479af295d15abe4401719a350f0a6d1c1a",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 362054,
+      "tracemalloc_final_bytes": 30714
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323490,
+      "tracemalloc_final_bytes": 30470
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354818,
+      "tracemalloc_final_bytes": 30366
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 354885,
+      "tracemalloc_final_bytes": 30425
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330256,
+      "tracemalloc_final_bytes": 30372
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361920,
+      "tracemalloc_final_bytes": 30604
+    },
+    {
+      "snr": 0,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "ff7cc5b5e5bf3045c05416d3f0af719bc37b5dc6f8b6d41719257c44f638d454",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 361940,
+      "tracemalloc_final_bytes": 30600
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323435,
+      "tracemalloc_final_bytes": 30415
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354877,
+      "tracemalloc_final_bytes": 30539
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 355054,
+      "tracemalloc_final_bytes": 30594
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330484,
+      "tracemalloc_final_bytes": 30600
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361865,
+      "tracemalloc_final_bytes": 30604
+    },
+    {
+      "snr": 2,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "30798125c84bca8cee1107e1a28edd2b86ad708156d90da9ef8be5a5342e48d8",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 361999,
+      "tracemalloc_final_bytes": 30659
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323376,
+      "tracemalloc_final_bytes": 30356
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354877,
+      "tracemalloc_final_bytes": 30480
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 354940,
+      "tracemalloc_final_bytes": 30480
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330429,
+      "tracemalloc_final_bytes": 30545
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361920,
+      "tracemalloc_final_bytes": 30659
+    },
+    {
+      "snr": 4,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "48f058bf2c9ac85f2fe2f52e0c230fa2dc8a18cde794fd895c335a4cdc3100c4",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 362054,
+      "tracemalloc_final_bytes": 30714
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "direct_K1",
+      "tracemalloc_peak_bytes": 323549,
+      "tracemalloc_final_bytes": 30529
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "one_d_selected_K1",
+      "tracemalloc_peak_bytes": 354877,
+      "tracemalloc_final_bytes": 30539
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "structured_selected_K1",
+      "tracemalloc_peak_bytes": 355054,
+      "tracemalloc_final_bytes": 30594
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "direct_K8",
+      "tracemalloc_peak_bytes": 330484,
+      "tracemalloc_final_bytes": 30600
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "one_d_selected_K8",
+      "tracemalloc_peak_bytes": 361979,
+      "tracemalloc_final_bytes": 30718
+    },
+    {
+      "snr": 6,
+      "seed": 70000,
+      "k_true": 1420,
+      "sample_sha256": "15f626593c435765adb2ef50c7ae6e419138e61b0e17b31259f4b27d6c2601ca",
+      "method": "structured_selected_K8",
+      "tracemalloc_peak_bytes": 362054,
+      "tracemalloc_final_bytes": 30714
+    }
+  ]
+}

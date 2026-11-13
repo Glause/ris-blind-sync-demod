@@ -1,6 +1,7 @@
 """Independent saved-output audit and replay of every locked blind receiver."""
 from concurrent.futures import ProcessPoolExecutor
 import gzip,json,multiprocessing as mp
+import hashlib
 from pathlib import Path
 import subprocess
 import numpy as np
@@ -63,7 +64,17 @@ def main():
     for name,digest in json.loads((OUT/'sanity.json').read_text())['references'].items():assert sha(ROOT/'research/references'/name)==digest
     cases=data('test');val=data('validation');assert len(cases)==1200 and len(val)==180
     assert not {c['seed'] for c in cases}&{c['seed'] for c in val}
-    assert min(c['seed'] for c in cases)>max(30049,22399,10198)
+    legacy_mc=json.loads((ROOT/'sandbox/results/exp_c_large_mc.json').read_text())
+    legacy_mc_end=legacy_mc['seed_start']+legacy_mc['n_samples']-1
+    assert min(c['seed'] for c in cases)>max(30049,22399,10198,legacy_mc_end)
+    assert min(c['seed'] for c in val)>max(30049,22399,10198,legacy_mc_end)
+    from ris_blind_sync import SimulationConfig,generate_synthetic_case
+    for c in cases+val:
+        digest=hashlib.sha256(c['y'].tobytes()+c['x'].tobytes()+c['truth'].tobytes()).hexdigest()
+        assert digest==c['sample_sha256']
+        regenerated=generate_synthetic_case(SimulationConfig(seed=c['seed'],snr_db=c['snr']))
+        np.testing.assert_array_equal(c['y'],regenerated['y'])
+        np.testing.assert_array_equal(c['truth'],regenerated['m_true'])
     oracle=[json.loads(x) for x in (OUT/'oracle_test/records.jsonl').read_text().splitlines()]
     with np.load(OUT/'oracle_test/modulation.npz') as z:om=z['m_cont']
     for i,c in enumerate(cases):assert acc(om[i],c['truth'])==oracle[i]['accuracy_percent']
