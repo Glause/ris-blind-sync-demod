@@ -14,7 +14,12 @@ def main():
     def functions(s):return {n.name:ast.dump(n,include_attributes=False) for n in ast.parse(s).body if isinstance(n,ast.FunctionDef)}
     a,b=functions(old),functions(current)
     assert all(a[name]==b[name] for name in a),'A frozen numerical primitive changed'
-    xml=subprocess.check_output(['pdftotext','-bbox',str(tex/'pc_drlu_draft.pdf'),'-']);doc=ET.fromstring(xml);pages=[p for p in doc.iter() if p.tag.rsplit('}',1)[-1]=='page'];assert len(pages)==13
+    xml=subprocess.check_output(['pdftotext','-bbox',str(tex/'pc_drlu_draft.pdf'),'-']).decode('utf8')
+    # Legacy math-font character codes are not legal XML1.0 characters. Filter
+    # only the XML transport text; keep every word's position and the PDF intact.
+    controls=[c for c in xml if ord(c)<32 and c not in '\n\r\t']
+    xml=''.join(c for c in xml if ord(c)>=32 or c in '\n\r\t')
+    doc=ET.fromstring(xml);pages=[p for p in doc.iter() if p.tag.rsplit('}',1)[-1]=='page'];assert len(pages)==13
     for page in pages:
         width,height=float(page.attrib['width']),float(page.attrib['height'])
         for w in page.iter():
@@ -27,7 +32,7 @@ def main():
     assert len(images.strip().splitlines())==2,'Unexpected raster figure in final PDF'
     for name in ['overall_framework_standalone','qpsk_convex_hull_standalone']:
         subprocess.run(['gs','-q','-dBATCH','-dNOPAUSE','-sDEVICE=nullpage',str(tex/f'figures/{name}.eps')],check=True,capture_output=True)
-    write(OUT/'final_integrity_checks.json',dict(passed=True,final_pages=13,all_page_text_bounds_valid=True,
+    write(OUT/'final_integrity_checks.json',dict(passed=True,final_pages=13,all_page_text_bounds_valid=True,bbox_transport_math_control_codes_filtered=len(controls),
         final_figures_vector=True,unchanged_simulation_config_learning_files=unchanged,
         all_original_core_primitive_ASTs_identical=True,pdf_sha256=sha(tex/'pc_drlu_draft.pdf'),
         code_commit_before_seal=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
