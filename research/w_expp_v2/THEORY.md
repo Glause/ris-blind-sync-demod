@@ -127,6 +127,14 @@ those are the only possible empirical benefits tested here. This result does not
 solve the joint unknown-modulation problem or turn a surrogate AM loop into a
 globally optimal blind estimator.
 
+At hard windows the correlation criterion corresponds, up to a constant scale,
+to profiling an unconstrained complex scalar gain in the full-record LS model
+with fixed t, because ||P_k t||=||t|| is independent of k. Its fractional
+extension used here keeps the same denominator; it is not the alternative
+gain-profiled ratio |y^H Wt|^2/||Wt||^2. The latter is a different relaxed
+model and is not covered by the closed-form proof. The actual modulation/gain
+routine is deliberately kept common and unchanged throughout the experiment.
+
 ## 5. What the extra term actually does
 
     p_W = (1-q) + (u^T G u/M - q)

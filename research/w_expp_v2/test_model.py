@@ -110,3 +110,27 @@ def test_projection_and_degenerate_equivalence():
     v=rng.normal(size=7)+1j*rng.normal(size=7)
     # Ambient formulas are identical; the conservative step bounds also agree at M=1.
     assert_allclose(hessian_product(z,v,1,.2,'structured'),hessian_product(z,v,1,.2,'one_d'))
+
+
+def test_nearest_ppm_is_a_legal_window_on_this_domain():
+    from itertools import permutations
+    rng=np.random.default_rng(78);n,m=5,3;p=dense_basis(n,m)
+    for _ in range(10):
+        u=rng.dirichlet(np.ones(len(p)));w=np.einsum('k,kij->ij',u,p)
+        d_window=min(np.linalg.norm(w-a) for a in p)
+        d_ppm=np.inf
+        for selected in permutations(range(n),m):
+            q=np.zeros((n,m));q[list(selected),np.arange(m)]=1
+            d_ppm=min(d_ppm,np.linalg.norm(w-q))
+        assert_allclose(d_window,d_ppm)
+        assert_allclose(d_window,np.sqrt(m)*np.sqrt(1+u@u-2*u.max()))
+
+
+def test_strength_controls_have_identical_updates_when_coefficients_match():
+    rng=np.random.default_rng(80);v=rng.normal(size=30)+1j*rng.normal(size=30)
+    a,_,_=locate(v,5,9,dict(kind='structured',lambda_end=.1))
+    b,_,_=locate(v,5,9,dict(kind='half_structured',lambda_end=.2))
+    assert_allclose(a,b,atol=1e-13)
+    a,_,_=locate(v,5,9,dict(kind='one_d',lambda_end=.1))
+    b,_,_=locate(v,5,9,dict(kind='double_one_d',lambda_end=.05))
+    assert_allclose(a,b,atol=1e-13)
