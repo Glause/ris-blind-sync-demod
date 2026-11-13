@@ -31,7 +31,7 @@ def main():
         ax.set(title=f'Confirmed round {outer+1}',xlabel='SNR (dB)',ylabel='Recall / hit (%)',xticks=snrs);ax.grid(color='.88');ax.legend(frameon=False)
     save(fig,'final_candidate_recall')
     fig,axes=plt.subplots(1,2,figsize=(7.16,2.5))
-    for n,title in [('oracle_samplewise','Oracle samplewise'),('oracle_blockwise','Oracle known-block'),('blockwise__direct_argmax__raw','Oracle block/raw'),('blockwise__direct_argmax__regularized','Oracle block/reg'),('samplewise__direct_argmax__regularized','Blind sample/reg')]:axes[0].plot(snrs,[summary['positive_real'][n]['per_snr'][str(s)]['candidate']['modulation_accuracy_percent'] for s in snrs],marker='o',lw=1,label=title)
+    for n,title in [('oracle_samplewise','Oracle samplewise'),('oracle_blockwise','Oracle known-block'),('blockwise__direct_argmax__raw','Oracle block/raw'),('blockwise__direct_argmax__regularized','Oracle block/reg'),('samplewise__direct_argmax__regularized','Samplewise/reg')]:axes[0].plot(snrs,[summary['positive_real'][n]['per_snr'][str(s)]['candidate']['modulation_accuracy_percent'] for s in snrs],marker='o',lw=1,label=title)
     axes[0].set(xlabel='SNR (dB)',ylabel='Modulation accuracy (%)',title='Structure control, positive gain',xticks=snrs)
     for family,title in [('positive_real','Positive-only training'),('uniform_phase','Phase-augmented training')]:axes[1].plot(snrs,[means['uniform_phase'][family][str(s)]['modulation_accuracy_percent']['mean'] for s in snrs],marker='o',label=title,lw=1)
     axes[1].plot(snrs,[summary['uniform_phase']['samplewise__direct_argmax__regularized']['per_snr'][str(s)]['candidate']['modulation_accuracy_percent'] for s in snrs],marker='s',label='Math, random phase',lw=1)
