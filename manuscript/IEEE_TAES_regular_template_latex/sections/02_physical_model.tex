@@ -16,7 +16,7 @@ m[i]\in\mathcal Q,\qquad
 \mathcal Q=\{1,j,-1,-j\},
 \label{eq:qpsk_alphabet}
 \end{equation}
-where each sample takes one of the four prescribed phase states. The sequence is modeled at the sample level as an arbitrary length-$M$ discrete sequence. In physical operation, a state may persist for multiple samples, but the receiver is not assumed to know the number of state transitions, any state-holding duration, or the transition locations. Thus, piecewise-constant runs of arbitrary lengths are included without imposing a fixed segmentation or a block-boundary prior. In the synthetic experiments, one particular data-generation setting draws 16 block symbols independently from $\mathcal Q$ and repeats each symbol over 20 consecutive samples ($M=320$ at $f_s=40$ MHz). This is solely an experimental signal-generation choice; neither the 16-block count nor the 20-sample hold duration is used by the proposed model or main solver.
+where each sample takes one of the four prescribed phase states, and $\bm m=[m[0],\ldots,m[M-1]]^T$ denotes the length-$M$ modulation vector.
 
 \subsection{Full-Record Observation Model}
 Let $\bm y\in\mathbb C^N$ denote the complete received record, with $N\geq M$. The unknown pulse delay is an integer
