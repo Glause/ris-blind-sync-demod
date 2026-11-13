@@ -55,6 +55,13 @@ At round 3 the reference loses 34 records through local generation, 111 through 
 \caption{Per-SNR candidate recall and selection diagnosis. Shared first-round fits isolate scoring; later rounds also include changes to the continuous state.}\label{fig:final_recall}
 \end{figure*}
 
+\subsection{Single-Record Qualitative Comparison}
+The preceding statistics characterize candidate retention and ranking across records. Figure~\ref{fig:single_record_comparison} shows an archived positive-gain record at $-2$ dB (seed 130117), selected near the componentwise median of low-SNR records with a reference delay error and subsequent delay improvement. The frozen reference, confirmed math, and CNN correction have signed delay errors of $+4$, $+1$, and $0$ samples and accuracies of $30.625\%$, $76.250\%$, and $88.125\%$, respectively. Improved alignment accompanies better phase recovery under the common demodulator, although decision errors remain at exact alignment. This outcome-conditioned illustration uses CNN initialization 0; aggregate statistics, retaining all three initializations, characterize improvement frequency.
+\begin{figure*}[t]
+\centering\includegraphics[width=.98\textwidth]{final_single_record_comparison}
+\caption{Representative single-record comparison, conditional on delay improvement ($-2$ dB, seed 130117). Rows compare the frozen reference, confirmed math, and CNN-corrected output. Left: true and hard-decision phase states $q$, with $m=j^q$, after a global QPSK rotation; crosses mark erroneous samples. Right: the same full-record magnitude with true and estimated windows; insets show offsets from the true window start. CNN corrects only the delay hypothesis, followed by the same physical-model demodulator.}\label{fig:single_record_comparison}
+\end{figure*}
+
 \subsection{Oracle Block-Structure Control}
 The samplewise estimator optimizes one variable per pulse sample. For the blockwise oracle control, the generator's block structure is encoded as $\bm m=\bm R\bm q$, $\bm q\in\mathcal D^{16}$, where $\bm R$ repeats each block variable over its 20 samples. The corresponding transition prior satisfies
 \begin{equation}
