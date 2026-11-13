@@ -703,6 +703,16 @@ O(LM+LB\log B)
 
 对当前配置，\(L=2881,\ M=320,\ B=16\)。这很可能比每个候选窗口执行几十到上百步的连续调制优化更有吸引力，但必须实测，不能仅凭渐近复杂度下结论。
 
+当前旧生成器使用正实增益 \(g\ge0\)，应单独作为受限模型处理。此时
+
+\\[
+g^\\star=\\frac{[\\operatorname{Re}(b^Hc_k)]_+}{E_x},\\qquad
+\\max_{b\\in\\mathcal Q^B}\\operatorname{Re}(b^Hc_k)
+=\\sum_i\\max(|\\operatorname{Re}c_{k,i}|,|\\operatorname{Im}c_{k,i}|).
+\\]
+
+该调制子问题逐坐标可分，不需要未知公共相位的 phase-sweep；由于增益相位被限制为零，也不能使用 \(b_1=1\) 的复增益 gauge。新复增益实验和旧正实增益实验必须分别报告。
+
 ### 6.4 对 \(\alpha\|\mathbf Dm\|^2\) 的处理
 
 当前默认生成器的 16 个块相位独立均匀抽样，因此 \(\alpha=0\) 才是其自然 ML/MAP 主模型。
