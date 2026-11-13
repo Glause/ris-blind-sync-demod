@@ -73,10 +73,10 @@ Correction is not uniformly beneficial. At 6 dB the mathematical hit rate is 100
 For aligned noiseless QPSK, $(gm)^4=g^4$ still estimates gain phase modulo$\pi/2$. This does not establish invariance of the IQ CNN. Under paired random phase the mathematical receiver obtains 88.17\% accuracy and 85.08\% hit, a 4.54-point gain over the frozen reference,[3.17, 5.88]. Thus constant complex gain is experimentally exercised, not inferred from positive-real simulations.
 
 Positive-gain-only CNN training fails to generalize: random-phase mean 74.05\%, training standard deviation 2.31 points. The prespecified phase-augmented family, selected using independent random-phase validation, obtains 90.16\% mean, 0.26-point training deviation and fixed-network record interval [89.38, 90.95]\%. Individual accuracies are 90.14\%, 90.44\%, 89.92\%. Both families are evaluated under both conditions; there is no per-record family switching or test-selected checkpoint. These conclusions concern the tested uniform constant-phase distribution, not time-varying channel phase.
-\begin{figure*}[t]
-\centering\includegraphics[width=.98\textwidth]{final_structure_phase_controls}
+\begin{figure}[t]
+\centering\includegraphics[width=.95\columnwidth]{final_structure_phase_controls}
 \caption{Random complex-gain phase results. CNN means use three initializations; the training family is selected from validation, not the plotted test.}\label{fig:final_controls}
-\end{figure*}
+\end{figure}
 
 \subsection{Historical Evidence, Timing and Limitations}
 Earlier tests on seeds 9999--10198 form a separate diagnostic set that has already been observed. They reported 82.15\% reference and 89.84\% single-seed CNN accuracy, with 87.17\% for the no-modulation-penalty control. They motivated this audit but did not select a new setting. They are not pooled with confirmation, nor used to claim that a penalty always improves finite-iteration accuracy.
