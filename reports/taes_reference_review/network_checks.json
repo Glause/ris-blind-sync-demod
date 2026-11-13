@@ -1,0 +1,409 @@
+{
+  "crossref_first_pass": [
+    {
+      "key": "xu2025coa",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "guo2025hmo",
+      "status": 429,
+      "errors": [
+        "HTTP 429",
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "liu2024exppI",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "liu2024exppII",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "zhang2025ncdcft",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "klauder1960chirp",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "basar2019wireless",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "diRenzo2020smart",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "wuZhang2019joint",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "huang2019energy",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "wu2020towards",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "bidabadi2025survey",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "haider2023risisac",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "liu2013ambient",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "huynh2018ambient",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "wang2016ambient",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "yang2018modulation",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "long2020symbiotic",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "boyer2014backscatter",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "kellogg2014wifibackscatter",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "bharadia2015backfi",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "levanon2004radarsignals",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "richards2014radar",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "roberton2003chirped",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "sturm2011waveform",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "nasir2016timing",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "proakis2008digital",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "gardner1986timing",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "mueller1976timing",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "oerder1988digital",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "boyd2004convex",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "boyd2011admm",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "absil2008optimization",
+      "status": 200,
+      "errors": [
+        "HTTP 429"
+      ]
+    },
+    {
+      "key": "oshea2016radio",
+      "status": 200,
+      "errors": []
+    },
+    {
+      "key": "oshea2017deepwireless",
+      "status": 200,
+      "errors": []
+    }
+  ],
+  "supplemental_checks": [
+    {
+      "name": "guo_retry",
+      "url": "https://api.crossref.org/works/10.1109%2FJSEN.2025.3582073",
+      "final_url": "https://api.crossref.org/works/10.1109%2FJSEN.2025.3582073",
+      "status": 200,
+      "bytes": 7784
+    },
+    {
+      "name": "oerder_title_search",
+      "url": "https://api.crossref.org/works?query.bibliographic=Digital%20Filter%20and%20Square%20Timing%20Recovery%20Oerder%20Meyr&rows=3",
+      "final_url": "https://api.crossref.org/works?query.bibliographic=Digital%20Filter%20and%20Square%20Timing%20Recovery%20Oerder%20Meyr&rows=3",
+      "status": 200,
+      "bytes": 8883
+    },
+    {
+      "name": "frontiers_haider",
+      "url": "https://www.frontiersin.org/journals/signal-processing/articles/10.3389/frsip.2023.1197240/full",
+      "final_url": "https://www.frontiersin.org/journals/signal-processing/articles/10.3389/frsip.2023.1197240/full",
+      "status": 200,
+      "bytes": 655389
+    },
+    {
+      "name": "huynh_arxiv",
+      "url": "https://arxiv.org/abs/1712.04804",
+      "final_url": "https://arxiv.org/abs/1712.04804",
+      "status": 200,
+      "bytes": 41690
+    },
+    {
+      "name": "springer_oshea",
+      "url": "https://link.springer.com/chapter/10.1007/978-3-319-44188-7_16",
+      "final_url": "https://link.springer.com/chapter/10.1007/978-3-319-44188-7_16",
+      "status": 200,
+      "bytes": 3038
+    },
+    {
+      "name": "richards_author",
+      "url": "https://mrichards.ece.gatech.edu/radar-book/",
+      "final_url": "https://mrichards.ece.gatech.edu/radar-book/",
+      "status": 404,
+      "bytes": 39941
+    },
+    {
+      "name": "richards_publisher",
+      "url": "https://www.accessengineeringlibrary.com/content/book/9780071798327",
+      "final_url": "https://www.accessengineeringlibrary.com/content/book/9780071798327",
+      "status": 200,
+      "bytes": 133573
+    },
+    {
+      "name": "proakis_publisher",
+      "url": "https://www.mheducation.com/highered/product/digital-communications-proakis-salehi/M9780072957167.html",
+      "final_url": "https://www.mheducation.com/search.html?searchQuery=9780072957167",
+      "status": 200,
+      "bytes": 239864
+    },
+    {
+      "name": "boyd_author",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "final_url": "https://web.stanford.edu/~boyd/cvxbook/",
+      "status": 200,
+      "bytes": 4416
+    },
+    {
+      "name": "absil_author",
+      "url": "https://sites.uclouvain.be/absil/amsbook/",
+      "final_url": "https://sites.uclouvain.be/absil/amsbook/",
+      "status": 200,
+      "bytes": 10902
+    },
+    {
+      "name": "levanon_publisher",
+      "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/0471663085",
+      "final_url": "https://onlinelibrary.wiley.com/doi/book/10.1002/0471663085",
+      "status": 403,
+      "bytes": 5612
+    },
+    {
+      "name": "skill_paper",
+      "url": "https://arxiv.org/abs/2609.00065",
+      "final_url": "https://arxiv.org/abs/2609.00065",
+      "status": 200,
+      "bytes": 41709
+    },
+    {
+      "name": "oshea_arxiv",
+      "url": "https://arxiv.org/abs/1602.04105",
+      "final_url": "https://arxiv.org/abs/1602.04105",
+      "status": 200,
+      "bytes": 40678,
+      "location": null
+    },
+    {
+      "name": "smart_arxiv",
+      "url": "https://arxiv.org/abs/2004.09352",
+      "error": "HTTPSConnectionPool(host='arxiv.org', port=443): Max retries exceeded with url: /abs/2004.09352 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)')))"
+    },
+    {
+      "name": "proakis_official_legacy",
+      "url": "https://highered.mheducation.com/sites/0072957166/information_center_view0/",
+      "final_url": "https://highered.mheducation.com/sites/0072957166/information_center_view0/",
+      "status": 200,
+      "bytes": 8147,
+      "location": null
+    },
+    {
+      "name": "proakis_official_current",
+      "url": "https://www.mheducation.com/highered/product/digital-communications-proakis-salehi/9780072957167.html",
+      "final_url": "https://www.mheducation.com/search.html?searchQuery=9780072957167",
+      "status": 200,
+      "bytes": 239864,
+      "location": null
+    },
+    {
+      "name": "levanon_wiley",
+      "url": "https://www.wiley.com/en-us/Radar+Signals-p-9780471473787",
+      "final_url": "https://www.wiley.com/en-us/Radar+Signals-p-9780471473787",
+      "status": 200,
+      "bytes": 266925,
+      "location": null
+    },
+    {
+      "name": "correct_oerder",
+      "url": "https://api.crossref.org/works/10.1109%2F26.1476",
+      "final_url": "https://api.crossref.org/works/10.1109%2F26.1476",
+      "status": 200,
+      "bytes": 2873,
+      "location": null
+    },
+    {
+      "name": "roberton_doi",
+      "url": "https://doi.org/10.1109/MWSYM.2003.1211013",
+      "final_url": "https://doi.org/10.1109/MWSYM.2003.1211013",
+      "status": 302,
+      "bytes": 173,
+      "location": "http://ieeexplore.ieee.org/document/1211013/"
+    },
+    {
+      "name": "proakis_openlibrary",
+      "url": "https://openlibrary.org/api/books?bibkeys=ISBN:9780072957167&format=json&jscmd=data",
+      "status": 200,
+      "final_url": "https://openlibrary.org/api/books?bibkeys=ISBN:9780072957167&format=json&jscmd=data"
+    },
+    {
+      "name": "proakis_preface",
+      "url": "https://highered.mheducation.com/sites/0072957166/information_center_view0/book_preface.html",
+      "status": 200,
+      "final_url": "https://highered.mheducation.com/sites/0072957166/information_center_view0/book_preface.html"
+    }
+  ],
+  "limitations": [
+    "Both built-in web search transports failed; direct HTTP/API verification used instead.",
+    "Some publisher pages returned a challenge/403; these were not treated as invalid identifiers."
+  ],
+  "original_response_sha256": {
+    "absil_author.html": "ab4820cf847499c769042732bffcca9221a2d840c802754a42df4cc75798ae72",
+    "boyer2014backscatter.json": "d9ca563613fe2690d35559bf56b25513e43edeca3a88d156235b1b898d4595b9",
+    "sturm2011waveform.json": "26e75a8defbb66e7e2f00bb3e68574922ab584f7260ee0b1cff9fc18d46496c9",
+    "springer_oshea.html": "32ed63159c77e21ee19ca1b9aa3213ccf0218eb59539560b132a8e68ef0e18ea",
+    "proakis_official_legacy.html": "31bd9b3d9f2f8df75b206969b57156a0746c506144f3374e48db11b95427df65",
+    "huynh_arxiv.html": "4d444480291b1ddffa538415a258d1ecdbcd622ba7c438e2e6555c405060e15b",
+    "frontiers_haider.html": "67b2b795794f77df3d11552377874b7ed28ccb61b7a3d18b691e040f7f9fbc11",
+    "huynh2018ambient.json": "37727fbab29cfdb60ce64e1937e483305df4abe36c9f490d4e77714dcfa6b460",
+    "zhang2025ncdcft.json": "df0c039af95e7ddfeffee3951c1926a40145c2dddc3b0f63a591fde294063deb",
+    "xu2025coa.json": "2928430814f2b1dbd6dd02f5472e8f46e4c9e3e59660286451f545f30302ff2e",
+    "liu2024exppII.json": "fc9f5443017cf8e12fcbe132ca17a57cd2b97acf45dd4c11413f11138faa9b37",
+    "liu2024exppI.json": "c27b6de2c308fb1db8777fc8f06548edf75e8740f1bb2c28bce0851cca82c7ad",
+    "oshea_arxiv.html": "d7240f4336619f8137d793994ce4a3252593242f31355900680a81596512a116",
+    "wuZhang2019joint.json": "f381d2b400a968985bbc6fae99a6e6c4a4b88d3f0b964f547080e72578c83111",
+    "haider2023risisac.json": "6b4b44bc216ebe6f4c87ee924909749b2a8080c6caa7a67eaff8d7eeef67f2c2",
+    "boyd2004convex.json": "a4f38c96e01b6fa786a296d788deac9ecffe3ced73ec9ee1ed6226ad4abeb06f",
+    "wu2020towards.json": "15667e55cd6e1e59393934d1d5c83e46185b0f97193d4fef468c2231964b6ea0",
+    "yang2018modulation.json": "252558b3ffaadc574767089cc64c35edc8f39b8edb866c63c8184d1d63196e0c",
+    "klauder1960chirp.json": "a3219807a36caf774c0b76f3d13b73e8fb4f49e3290bb04eb2b00dec149e82f5",
+    "oshea_parent.json": "26fa4b6ac49a2855a7a5c89374ea20cd06f003569bc8f99bd0d2df934c632cb2",
+    "absil2008optimization.json": "9e24951d3d314f4eb9b79cbe24a16a1c14db7c1230a29d8b705b15d9459096aa",
+    "levanon_publisher.html": "dccab9667d57b97585cf7e509bfc889710b8bfe85736a23cc9dd320003a4de22",
+    "roberton2003chirped.json": "9ddea21432f9d67dd86b5b68dfa885c41578f96d0a2bcb595588903d12e56b9b",
+    "wang2016ambient.json": "fb5f6cb75f023cf72c047bcaf185067681f70deefb956f9d706a7caf16ef5f47",
+    "bidabadi2025survey.json": "656a72bdfe5623ed8125dbc8afbb7ca749f14b95f24fb2111973422077f21dac",
+    "kellogg2014wifibackscatter.json": "a5159352171f2e8e200fa1925a107e9c4414ea914783e9fc832b6cc65bd67cf8",
+    "diRenzo2020smart.json": "f08148d9732f1ce9e376ea08e76f87c7659bba89697799fc9578720d91560c2a",
+    "long2020symbiotic.json": "f54340d385e4bcfd61fd99eecb33068e8e56979ba2bc69fb9491e7ac2367eb9c",
+    "oerder1988digital.json": "332fdd062c1363a411d57a67fdf2187a0824a3a9199e1613335541b64c16862b",
+    "huang2019energy.json": "aabbb26cee0c86442f66bac8887461dd77be8870c49013d31b66896596ccc802",
+    "skill_paper.html": "67cc1bf1d1a285943f563765900dcd3bd12c7ecf884903c05468e261b94068ce",
+    "basar2019wireless.json": "54eb811a271dc7ff29cd801c3fd726dc439a8d09972c02efaeb9e9057f789188",
+    "proakis_publisher.html": "b37ba5696e779f11f2c307b456093810a4c73cacf4370aae4ade9a5ffd7fc6cb",
+    "proakis_openlibrary.json": "515668f06c9be3cfad43945ccbebc96d7ce95b7cd8c331f1e3b0ab403d4a8a55",
+    "bharadia2015backfi.json": "f7a85e892cfe3746ff9d5183ff78f4f1050e36e14c76e99ecdb5ce67a12b0c2f",
+    "liu2013ambient.json": "6ebf262bf1670667639ee122fd9fe187f99944f8b6807f232263977212a003ca",
+    "guo_retry.json": "a9f6ce10296932745557cee4385b070bcb0be2bb1fdbbe69df1fa9c265996300",
+    "mueller1976timing.json": "3ac5a394f0cf9f8bb157906602370da3965784f0aa574d255be5ed2119465483",
+    "proakis_official_current.html": "b37ba5696e779f11f2c307b456093810a4c73cacf4370aae4ade9a5ffd7fc6cb",
+    "oerder_title_search.json": "8cdee2947ca22b43fc370a9a8ff67a4cea7a1331b88097a8f501a438b73bab73",
+    "correct_oerder.json": "b26d6df63e65ba7aa36420363b18c542be1076785e99cc052ec4a87e59f7df19",
+    "levanon_wiley.html": "89c73e9f71f2152bdbc4964ca88db6f8f1d2b3a438f2f49d8ca663b1c372852a",
+    "proakis_preface.html": "523adc961b12778cf745ff9af0076a96e687c7705738515added99e56e9ac33e",
+    "boyd2011admm.json": "765d5530fb87903c2d408030a4049591861c14c07b4051250574505ac94dcc82",
+    "proakis2008digital.json": "5e353ab0a86bc4d409cae203aaf916d7bf0d241aef0f005cf9e85f3b732cd2c1",
+    "gardner1986timing.json": "c2b3fa496cf7cc9cc416e2d5db789969ff3e8dc34f40d3a469e10f6b9af5cb7b",
+    "guo2025hmo.json": "9db86a68ad23fb5a80ba8dbf54725370ea6c366aecefd9bb47b42dbf6266a753",
+    "oshea2017deepwireless.json": "ec04907e10f479d1fbef0fe4253b948842952628a008ea4e2b50374d37570beb",
+    "richards_publisher.html": "639ee337ce9951d2ec12bf9c33b8c187d21b6d9ec91b1446433c77394a89dbc4",
+    "nasir2016timing.json": "707d4d41814075f768119d30bc0bff6ec6219773908eaff87074202ddd2c3dc6",
+    "richards_author.html": "e1209f1b1643d67dcb8b915ea149504e8af38c2b9246a775b378cd3379e33a2c",
+    "boyd_author.html": "cf9e52d528a53c7e713d92afcb85fbbdabde252f8e08d7cd655413ed147a81ab",
+    "roberton_doi.html": "600917b941ea89d605c825ad7fdd3916b059003d57469184e7b24912180572d6",
+    "richards2014radar.json": "fae8ca2c8c0c20563c54e0e33f2ff65cd620daca1a70435ceb133f2c5d2d0b74",
+    "oshea2016radio.json": "8f8c632450b52e17db11574ddad09925eff62b8faf6804bd8725fe2b3a91e611",
+    "levanon2004radarsignals.json": "300d8d7e90ad93207c7fa1172c3e90188a79ed0c42c0707590199aaa940a3984"
+  }
+}
