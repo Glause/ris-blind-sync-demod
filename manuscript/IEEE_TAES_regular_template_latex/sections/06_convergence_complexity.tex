@@ -1,6 +1,6 @@
 \section{Convergence and Computational Complexity}\label{sec:analysis}
 \subsection{Properties of the Delay-Simplex EXPP Objective}
-The delay objective in~\eqref{eq:delay_expp} is strictly convex on $\Delta_L$ for $\gamma>0$. Its global maximizer is therefore an extreme point of the simplex, as established by the same convex-combination argument used in Section~\ref{sec:solver}. At any vertex $\bm e_k$, the objective is $|v_k|^2+\gamma$, so the additive penalty does not change the ordering of vertices. Its effect is on the continuous search path, not on the exact best-vertex ranking. However, maximizing a convex function over a simplex is nonconcave; the projected accelerated-gradient iterations are not guaranteed to find that global maximizer. The theoretical statement concerns the geometry of the global optimum, not the convergence of the implemented heuristic.
+The historical delay objective in~\eqref{eq:delay_expp} is strictly convex on $\Delta_L$ for $\gamma>0$. Its global maximizer is therefore an extreme point of the simplex, as established by the same convex-combination argument used in Section~\ref{sec:solver}. At any vertex $\bm e_k$, the objective is $|v_k|^2+\gamma$, so the additive penalty does not change the ordering of vertices. Its effect is on the continuous search path, not on the exact best-vertex ranking. However, maximizing a convex function over a simplex is nonconcave; the projected accelerated-gradient iterations are not guaranteed to find that global maximizer. The confirmed algorithm uses the exact gated argmax instead, so no iterative delay convergence claim is required. This remains a statement about fixed modulation, not global convergence of the coupled search.
 
 \subsection{Fixed-Parameter Modulation Updates}
 For a fixed candidate window, fixed complex gain, and fixed penalty parameter, the modulation objective is quadratic with Hessian $\bm H_g-\lambda\bm I$. When
@@ -22,9 +22,9 @@ The relaxed modulation iterates are constrained to $\mathcal D^M$ after the firs
 The delay estimate is selected from the finite admissible set $\mathcal K$. Thus, the algorithm always returns a physically valid discrete delay and two-bit sequence, although this feasibility statement does not imply global optimality.
 
 \subsection{Computational Complexity}
-Let $L=N-M+1$ denote the number of sliding windows, $A$ the number of outer delay-search iterations, $I_E$ the number of EXPP iterations, $H$ the local search half-width, $K$ the number of retained candidates, $I_O$ the number of modulation outer passes, and $I_L$ the number of inner modulation iterations.
+Let $L=N-M+1$ denote the number of sliding windows, $A$ the number of outer delay-search iterations, $H$ the local search half-width, $K$ the number of retained candidates, $I_O$ the number of modulation outer passes, and $I_L$ the number of inner modulation iterations.
 
-Constructing and storing the sliding-window matrix requires $O(NM)$ time and $O(NM)$ memory. The vectorized STCI statistic also requires $O(LM)$ arithmetic. At each outer iteration, forming the correlation vector in~\eqref{eq:delay_correlation} costs $O(LM)$. Each EXPP iteration evaluates a length-$L$ gradient and projects onto the simplex. The current projection implementation uses sorting, so its cost is $O(L\log L)$; the EXPP stage therefore costs $O(I_E L\log L)$ after correlation formation. Screening the $2H+1$ local candidates costs $O(HM)$ for the correlations, plus $O(H\log H)$ for ranking. The candidate-wise modulation solver performs $I_OI_L$ updates on $M$ symbols for each of the $K$ retained windows, giving $O(KI_OI_LM)$ arithmetic.
+Constructing and storing the sliding-window matrix requires $O(NM)$ time and $O(NM)$ memory. The vectorized STCI statistic also requires $O(LM)$ arithmetic. At each outer iteration, forming the correlation vector in~\eqref{eq:delay_correlation} costs $O(LM)$. Selecting the exact gated peak costs $O(L)$ and requires no simplex sorting. Screening the $2H+1$ local candidates costs $O(HM)$ for the correlations, plus $O(H\log H)$ for ranking. The candidate-wise modulation solver performs $I_OI_L$ updates on $M$ symbols for each of the $K$ retained windows, giving $O(KI_OI_LM)$ arithmetic.
 
 The resulting per-record complexity is
 \begin{equation}
@@ -32,7 +32,7 @@ The resulting per-record complexity is
 \mathcal O\Big(
 NM+
 A\big[
-LM+I_E L\log L+HM+H\log H\\
+LM+L+HM+H\log H\\
 +KI_OI_LM
 \big]
 \Big).
@@ -41,4 +41,4 @@ LM+I_E L\log L+HM+H\log H\\
 \end{equation}
 Constructing the shifted reference and dechirped record costs $O(N)$ time and storage. The CNN then requires a fixed-size one-dimensional forward pass on a 2-by-321 input. Its computational cost is independent of the received-record length $N$ once the context is extracted. The corrected window is then processed by one additional LS-EXPP-I refinement, adding $O(I_OI_LM)$ work. The CNN-assisted end-to-end cost is therefore the mathematical solver cost plus $O(N)$ feature extraction, fixed-size network inference, and one corrected-window modulation solve.
 
-The complexity expression reflects the current implementation, including the sorting-based simplex projection and the repeated candidate refinements. It is not an asymptotic claim that the method is linear in all parameters.
+The complexity expression reflects the current implementation, including repeated candidate refinements. The historical iterative-delay comparator additionally requires $O(AI_E L\log L)$; that term is absent from the confirmed main receiver. It is not an asymptotic claim that the method is linear in all parameters.

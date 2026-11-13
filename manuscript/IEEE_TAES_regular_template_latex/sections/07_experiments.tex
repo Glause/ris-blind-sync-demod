@@ -1,77 +1,97 @@
 \section{Experimental Results}\label{sec:experiments}
-\subsection{Matched Data and Prespecified Comparisons}
-We use the single-pulse model~\eqref{eq:full_observation}, with $T_p=8~\mu$s, $B=10$ MHz, $f_s=40$ MHz, $M=320$, and $N=3200$. Range is uniform on $[5,6)$ km, mapped to integer delay. The nominal 1-MHz setting yields 16 independent four-state blocks of 20 samples. Noise has unit complex variance, gain is $10^{\mathrm{SNR}/20}$ with zero simulated gain phase, and intra-pulse Doppler is zero. Thus, the experiments do not test arbitrary channel phases or propagation impairments.
+\subsection{Independent Confirmation and Frozen Controls}
+The signal parameters are $T_p=8~\mu$s, $B=10$ MHz, $f_s=40$ MHz, $M=320$ and $N=3200$. Range is uniform on $[5, 6)$ km and mapped to integer delay. The 16 independent phase states are held for 20 samples. Noise is circular Gaussian with unit complex variance. The primary gain is $10^{\mathrm{SNR}/20}$, so SNR denotes in-pulse power relative to unit noise; a separate condition uses the same magnitude and an independent uniform phase in $(-\pi,\pi]$. Intra-pulse Doppler remains zero.
 
-Each SNR in $\{-4,-2,0,2,4,6\}$ dB has 200 records, with seeds 9999--10198. Every method consumes the same saved arrays. The seeds are reused across SNRs and are disjoint from training seeds 20000--22399. The additional comparisons were specified before executing the extension, on this previously observed test set. They are explanatory diagnostics, not a new untouched confirmatory test. No record is excluded, and no diagnostic result changes the reference configuration.
+Validation uses seeds 120000--120049 at all six SNRs. Configurations, checkpoint hashes and selection rules are committed before generating fresh test seeds 130000--130199: 200 records per SNR at $-4,-2, 0, 2, 4, 6$ dB. Methods consume the same saved arrays. Seeds are reused across SNRs and disjoint from training 20000--22399. The phase control rotates only the clean pulse, preserving range, RIS states and the complex noise realization. Test outcomes do not select a score, radius, candidate count, checkpoint or training family.
 
-The reference uses $\alpha=6$, three search iterations, 60 EXPP updates, gate half-width $M/2$, $K=8$, $H=8$, and two modulation passes of 60 updates. Unmodulated matched filtering maximizes $|\bm y_k^H\bm x|^2$. STCI-only uses~\eqref{eq:stci_statistic}. To define their modulation metrics, both use fourth-power phase compensation and direct nearest-axis slicing without iterative refinement. STCI+LS applies the same LS-EXPP-I demodulator at the STCI window. V3 performs candidate search; V3+CNN adds the frozen residual corrector. The oracle supplies the true delay to the same finite modulation solver and is a diagnostic reference, not a realizable receiver or a strict mathematical accuracy bound.
+The frozen reference uses the historical 60-step delay iteration and raw final correlation. All controlled variants retain STCI, gate half-width 160, $H=8$, $K=8$, three outer rounds, $\alpha=6$, and two modulation passes of 60 updates. Four scores are prespecified: raw correlation, stabilized profile improvement, full-record regularized profile, and hard-quantized exact-gain profile. All 16 delay/score/modulation-structure combinations are retained under both gain conditions. The main samplewise configuration is selected on validation; blockwise estimation is an explicitly privileged prior-knowledge control.
 
-\subsection{Metrics and Paired Uncertainty}
-For record $i$, let $e_k^{(i)}=|\widehat k^{(i)}-k_0^{(i)}|$. We report
+On validation, the direct/regularized method gains 5.07 accuracy points over the direct/raw control, with paired seed-cluster 95\% interval [2.64, 7.51]. Direct delay is chosen only when validation accuracy and hit do not decrease and MAE does not increase; it is preferred on equality because the subproblem has an exact solution. The selected method is then evaluated on the held-out set without retuning. Remaining frozen contrasts are explanatory diagnostics.
+
+\subsection{Metrics and Uncertainty}
+For $e_i=|\widehat k_i-k_{0, i}|$, we report
 \begin{equation}
-\operatorname{MAE}_k=\frac1T\sum_{i=1}^T e_k^{(i)},\qquad
-\operatorname{Hit}_k=\frac{100}{T}\sum_i\mathbb I\{e_k^{(i)}=0\}.
+\mathrm{MAE}_k=T^{-1}\sum_i e_i,\quad
+\mathrm{Hit}_k=100 T^{-1}\sum_i\mathbb I\{e_i=0\}.
 \end{equation}
-Modulation accuracy resolves the four-state global ambiguity:
+Sample-level modulation accuracy resolves four-state ambiguity:
 \begin{equation}
-\operatorname{Acc}_m=\frac{100}{T}\sum_i\max_{q\in\mathcal Q}
-\frac1M\sum_{t=0}^{M-1}\mathbb I\{q\widehat m^{(i)}[t]=m^{(i)}[t]\}.
+\mathrm{Acc}_m=\frac{100}{T}\sum_i\max_{q\in\mathcal Q}
+\frac 1 M\sum_t\mathbb I\{q\widehat m_i[t]=m_i[t]\}.
 \label{eq:modulation_accuracy}
 \end{equation}
-This measures sample-level phase states, not decoded message bits. Conditional accuracy averages over each method's own exact-delay subset and is undefined for an empty subset. Its denominator is not shared across methods.
+This is not decoded message-bit accuracy. Conditional accuracy uses each method's own exact-delay subset; the common-hit subset is separate. Undefined zero-hit Bootstrap ratios are not replaced by zero.
 
-We use 10000 percentile Bootstrap replicates, seed 1729. Within an SNR, records are resampled jointly across methods; pooled intervals resample 200 seed clusters retaining all six SNRs. Conditional denominators are recomputed in each replicate. Intervals are pointwise; no simultaneous significance claim across the many diagnostics is made.
+Paired percentile Bootstrap intervals use 10000 replicates (seed 1729). Individual SNRs resample matched records jointly, while pooled comparisons resample 200 seed clusters retaining all six SNRs. Intervals are pointwise, without simultaneous coverage over all diagnostics. CNN training-seed dispersion is separate: the standard deviation across three initializations is not a test-record confidence interval. For the three-network mean, test intervals resample common record clusters holding the networks fixed. This mean describes repeated training, not an ensemble predictor. Predictions from the three networks are not counted as independent signal draws.
 
-\subsection{Baseline and Frozen CNN Results}
-\input{sections/generated_tables}
-\input{sections/generated_extension_tables}
-Table~\ref{tab:baseline} gives equal-SNR pooled metrics; Fig.~\ref{fig:baselines} gives all six SNRs. Unmodulated matched filtering has poor delay discrimination under phase modulation. STCI+LS improves phase recovery over direct slicing while leaving the STCI delay unchanged. Candidate refinement further improves hit rate, but its $-4$-dB MAE exceeds STCI's, so it does not dominate every metric at every SNR. The oracle separates synchronization losses from aligned-window demodulation limitations.
+\subsection{Delay Update and Candidate Ranking}
+Exact gated correlation and the frozen delay iteration under raw ranking return identical final delays and phase sequences on all 1200 fresh positive-gain records: accuracy 82.51\%, delay MAE 1.199 and hit 74.67\%. Their random-phase decisions also coincide, with 83.63\% accuracy. The tested iteration provides no independent final-performance advantage; it is removed from the confirmed algorithm rather than credited with solving a difficult global subproblem.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=0.98\textwidth]{baseline_comparison}
-\caption{All six matched baselines on 200 records per SNR. MF and STCI-only use direct phase slicing; the oracle is given the true window. Conditional curves use each method's own hits.}
-\label{fig:baselines}
-\end{figure*}
+Pure profile normalization and hard-refit data scoring leave the matched final decisions unchanged here. Candidate template energies are close to saturation, approximately 319.5--320 in the samplewise positive-gain traces. Thus, variable norm is not the principal observed ranking failure in this regime, although raw correlation is not a generally correct profile score.
 
-The frozen CNN has 2400 original training records: 600 at each of $-4,-2,0,2$ dB. A record-level split gives 2040 training and 360 validation records, or 4080 and 720 mixed-centre views. Adam uses learning rate $10^{-3}$, batch size 64, seed 0, and 15 epochs. The first maximum of validation view accuracy selects epoch 14, with 90.14\% accuracy and offset MAE 0.307 samples. Its tensors are exactly reproduced by the mixture-control run below.
-
-The pooled modulation accuracy rises from 82.15\% to 89.84\%, a paired difference of 7.69 percentage points with 95\% interval [6.71, 8.73]. Delay MAE decreases from 1.205 to 0.464 samples and hit rate rises from 73.08\% to 89.25\%. Conditional accuracy decreases from 97.37\% over 877 hits to 95.26\% over 1071 hits. These are different subsets; the 874 common exact-delay records have identical 97.38\% phase accuracy. The correction changes alignment rather than the aligned-window demodulator.
-
-\subsection{Mathematical Ablations}
-Table~\ref{tab:ablation} and Figs.~\ref{fig:penalty_centre}--\ref{fig:sensitivity} report the frozen comparisons. Removing the delay penalty sets $\gamma=0$ in both the gradient and step bound. Removing the modulation penalty sets $\lambda=0$ throughout. The fixed-penalty control computes $\lambda=2.5C_{g^{(0)}}-1$ once per candidate and holds it over both passes, whereas homotopy varies it over the prescribed path. All controls keep the same iteration budgets.
-
-Removing the delay penalty leaves every final delay and quantized sequence unchanged on these 1200 records. Thus, the geometric extreme-point property does not establish an empirical need for positive $\gamma$ under this initialization and budget. More consequentially, removing the modulation penalty raises pooled accuracy to 87.17\%, while the fixed penalty obtains 74.01\%. The strong-penalty vertex property concerns global minimizers for fixed gain; it does not guarantee that finite homotopy iterations produce a better estimator. These results limit, rather than support, a claim that extreme-point promotion is uniformly beneficial. The reference schedule remains unchanged.
-
-The candidate counts are $K\in\{1,4,8,17\}$ at $H=8$; radii are $H\in\{2,4,8,16\}$ at $K=8$. At $H=2$, only five local windows exist, so the retained count is capped at five. Larger candidate sets do not uniformly improve accuracy: extra windows can also create competing fits. The $H=4$ result is reported without promoting it to a test-selected default.
+Including quadratic variation in the full-record profile changes the result: the confirmed receiver obtains 87.26\% accuracy, 83.08\% hit and 0.724-sample MAE. Against the frozen reference the paired accuracy gain is 4.75 points, 95\% interval [3.55, 5.94]. Its own-hit accuracy is 96.92\%, versus 97.17\% on the reference's different hit set. The benefit comes from regularized candidate ranking and its subsequent alternating path, not normalization alone or more EXPP steps.
 
 \begin{figure*}[t]
-\centering\includegraphics[width=0.98\textwidth]{penalty_and_centre_ablation}
-\caption{Left: penalty ablations. The V3 and no-delay-penalty curves coincide. Right: centre-supervision controls with mathematical-estimate inference for all three models. All settings were fixed before the extension runs.}
-\label{fig:penalty_centre}
+\centering\includegraphics[width=.98\textwidth]{final_confirmation_metrics}
+\caption{All six fresh positive-gain SNRs. CNN curves average three independently initialized networks with the same record split; test uncertainty holds these networks fixed. No test-dependent SNR gate is applied.}\label{fig:final_confirmation}
 \end{figure*}
+
+\subsection{Candidate Recall and Failure Decomposition}
+Recall measures whether truth lies in the local set or survives fast screening, not whether refinement ranks it first. Table~\ref{tab:recall} pools all six SNRs. In round 1, Top-1 contains truth on 39.33\% of records, versus 89.25\% for Top-8. The fits are shared at this round, but raw ranking selects truth on 74.00\% and regularized ranking on 80.50\%. Retaining candidates and ranking them correctly are distinct sources of improvement.
+\begin{table*}[t]
+\centering\caption{Candidate recall and refined selection on fresh positive-gain records, pooled over SNR; entries are percentages.}\label{tab:recall}
+\begin{tabular}{lrrrrrr}\toprule
+Method/round &Raw hit&Local recall&Top-1&Top-4&Top-8&Selected hit\\\midrule
+Reference/1&39.33&99.00&39.33&75.50&89.25&74.00\\
+Reference/2&74.00&97.33&74.00&80.33&88.75&74.67\\
+Reference/3&74.67&97.17&74.67&80.00&87.92&74.67\\
+Confirmed/1&39.33&99.00&39.33&75.50&89.25&80.50\\
+Confirmed/2&80.50&98.33&80.50&86.33&91.25&83.00\\
+Confirmed/3&83.00&98.58&83.00&87.42&90.83&83.08\\\bottomrule
+\end{tabular}\end{table*}
+At round 3 the reference loses 34 records through local generation, 111 through screening, and 159 through ranking despite truth surviving. The confirmed method loses 17, 93 and 93, respectively, accounting for all final misses. It cannot recover a hypothesis already discarded. The complete archive retains every SNR/round, gate recall, raw-delay error, shared-fit score winner and conditional ranking success, with uncertainty.
 \begin{figure*}[t]
-\centering\includegraphics[width=0.98\textwidth]{candidate_sensitivity}
-\caption{Candidate-count and search-radius diagnostics at representative SNRs. Complete four-metric results for every tested SNR are retained. No sweep outcome replaces the reference $K=8,H=8$.}
-\label{fig:sensitivity}
+\centering\includegraphics[width=.98\textwidth]{final_candidate_recall}
+\caption{Per-SNR candidate recall and selection diagnosis. Shared first-round fits isolate scoring; later rounds also include changes to the continuous state.}\label{fig:final_recall}
 \end{figure*}
 
-\subsection{CNN Centre Controls}
-Table~\ref{tab:centres} separates training supervision from inference centre. The raw centre is the 30-step EXPP estimate used in training; the mathematical centre is the final V3 estimate. Raw-only and math-only supervision each repeat the selected view twice per training record to match the mixture's 4080-view budget and optimizer-step count. All three models share the original record split, initialization seed, 15 epochs, and the same 720 mixed validation views for checkpoint selection. Their selected epochs are 15, 12, 14, with validation accuracies 86.67\%, 79.17\%, 90.14\%, respectively.
+\subsection{Known-Block-Structure Control}
+The generator has 16 states, whereas the main estimator uses $\mathcal D^{320}$ without assuming known boundaries. The privileged control sets $\bm m=\bm R\bm q$, $\bm q\in\mathcal D^{16}$, with 20 repetitions per state. Its transition prior is comparable because
+\begin{equation}
+\bm R^H\bm D^H\bm D\bm R=\bm D_{16}^H\bm D_{16}.
+\end{equation}
+The fixed-gain curvature and gradient are
+\begin{equation}
+\begin{aligned}
+\bm H_q&=|g|^2\bm R^H\bm X^H\bm X\bm R+
+\alpha\bm D_{16}^H\bm D_{16},\\
+\nabla_qF&=(\bm H_q-\lambda_q\bm I)\bm q-
+\overline g\bm R^H\bm X^H\bm y_k.
+\end{aligned}
+\end{equation}
+The control uses its own curvature-normalized continuation, common diamond projection/gain formula, and the same numbers of gain and gradient updates. Its bound is $C_q=|g|^2\max_j\sum_{i\in j}|x_i|^2+4\alpha+\epsilon$; the fixed-gain vertex threshold is $\lambda_q>\lambda_{\max}(\bm H_q)$. Numerical penalty coefficients are not equated: a literal pullback of the sample penalty would instead require $\lambda_q=20\lambda$. Dimension, prior knowledge and finite path therefore remain explicit factors.
 
-With mathematical-centre inference, mixture supervision has the largest mean accuracy of these three fixed-budget runs. Changing the inference centre is a separate factor: the mixture model at the raw centre reaches 91.44\% pooled accuracy and 92.83\% hit rate. This observation demonstrates centre sensitivity, but does not authorize switching the reference receiver after inspecting the test results. Only one training initialization is evaluated, so these comparisons do not quantify training-seed variability.
+Oracle-window accuracy is 94.15\% for samplewise and 91.86\% for blockwise finite optimization under positive gain; random-phase values are 94.38\% and 92.08\%. Blockwise direct/regularized blind accuracy is 84.10\%, below samplewise 87.26\%. This fixed-budget implementation does not demonstrate a benefit from the privileged structure; it does not prove that all blockwise optimizers are inferior. The main receiver retains samplewise relaxation. Oracle Window is a diagnostic reference, not a strict mathematical accuracy upper bound.
 
-\subsection{Single-Record Diagnostics}
-Fig.~\ref{fig:cases} traces the complete chain for fixed seeds 10001 and 9999 at $-4$ dB. These are outcome-conditioned illustrations fixed from the earlier evaluation, not random representative examples or tuning records. For seed 10001 the mathematical estimate is one sample late and the CNN restores the exact delay. For seed 9999 the mathematical error is $-1$ sample and the CNN increases its magnitude to $-3$. A separate retained diagnostic at seed 10106, $-2$ dB, moves an exact mathematical estimate one sample early. The CNN is therefore neither a guaranteed correction nor a substitute for monitoring synchronization errors.
+\subsection{CNN Training-Seed Stability}
+The 2400-record corpus has 600 records at each of$-4,-2, 0, 2$ dB. A fixed 85/15 record split gives 2040 training and 360 validation records, expanded afterward to 4080 and 720 views. The three runs share exact IDs/tensors. Initialization, shuffle and dropout seeds are 0, 1, 2; Adam uses learning rate$10^{-3}$, batch size 64 and 15 epochs. The first maximum validation view accuracy selects each checkpoint. Offline auxiliary raw proposals and the confirmed mathematical centre provide the views; inference uses the confirmed centre.
+\input{sections/generated_confirmation_tables}
+Three positive-gain CNN runs obtain pooled accuracies 91.33\%, 91.68\%, 91.30\%: mean 91.44\%, training standard deviation 0.21 points. The fixed-network record interval for the mean is[90.63, 92.20]\%; the paired improvement over confirmed mathematics is 4.18 points,[3.46, 4.94]. These intervals do not incorporate unobserved training initializations. Table~\ref{tab:confirmation} retains every SNR.
 
+Correction is not uniformly beneficial. At 6 dB the mathematical hit rate is 100\% and accuracy 99.70\%, versus CNN means 99.83\% and 99.58\%. No post-test SNR gate hides the loss. Own-hit accuracy can decrease when harder low-SNR records enter the hit subset. On shared exact windows, reset demodulation is identical, so network benefit is alignment rather than improved aligned-window phase decoding.
+
+\subsection{Random Complex-Gain Phase}
+For aligned noiseless QPSK, $(gm)^4=g^4$ still estimates gain phase modulo$\pi/2$. This does not establish invariance of the IQ CNN. Under paired random phase the mathematical receiver obtains 88.17\% accuracy and 85.08\% hit, a 4.54-point gain over the frozen reference,[3.17, 5.88]. Thus constant complex gain is experimentally exercised, not inferred from positive-real simulations.
+
+Positive-gain-only CNN training fails to generalize: random-phase mean 74.05\%, training standard deviation 2.31 points. The prespecified phase-augmented family, selected using independent random-phase validation, obtains 90.16\% mean, 0.26-point training deviation and fixed-network record interval [89.38, 90.95]\%. Individual accuracies are 90.14\%, 90.44\%, 89.92\%. Both families are evaluated under both conditions; there is no per-record family switching or test-selected checkpoint. These conclusions concern the tested uniform constant-phase distribution, not time-varying channel phase.
 \begin{figure*}[t]
-\centering\includegraphics[width=0.98\textwidth]{single_record_success_failure}
-\caption{Success and failure traces. (a) Received real component, with true support shaded. (b) Normalized STCI and its coarse peak (dashed). (c) Final EXPP distribution. (d) Fast and refined top-$K$ scores with a common normalization. Dotted vertical lines show true delay. (e,f) Real dechirped mathematical and CNN windows. (g) True and globally aligned recovered states, indexed $0,1,2,3$.}
-\label{fig:cases}
+\centering\includegraphics[width=.98\textwidth]{final_structure_phase_controls}
+\caption{Known-block and complex-phase controls. Blockwise curves require known hold duration/alignment. CNN means use three initializations; training family is selected from validation, not the plotted test.}\label{fig:final_controls}
 \end{figure*}
 
-\subsection{Runtime and Scope}
-Table~\ref{tab:runtime} reports warm serial CPU timings over all 1200 records, pinned to one logical CPU on an Intel Xeon Gold 5317 at 3.00 GHz, with one NumPy BLAS and PyTorch thread. Twelve warmup records are excluded. Model loading, disk access, synthetic generation, Bootstrap analysis and plotting are outside inference. EXPP, screening and candidate LS timings sum all three outer searches. The unlisted control work is retained as other overhead; end-to-end timings are measured independently around the complete calls.
+\subsection{Historical Evidence, Timing and Limitations}
+Earlier tests on seeds 9999--10198 form a separate diagnostic set that has already been observed. They reported82.15\% reference and 89.84\% single-seed CNN accuracy, with 87.17\% for the no-modulation-penalty control. They motivated this audit but did not select a new setting. They are not pooled with confirmation, nor used to claim that a penalty always improves finite-iteration accuracy.
 
-Candidate LS refinement contributes 61.8\% of the mathematical mean latency. V3 averages 132.156 ms and V3+CNN averages 136.567 ms, adding 4.411 ms. Supplementary batch-one GPU timing uses an NVIDIA A30, 30 warmups and explicit CUDA synchronization over 1200 forwards. It includes host-to-device transfer and readout, with mean 2.255 ms, P50 0.461 ms and P95 4.893 ms; CPU feature construction is excluded. This is a GPU CNN measurement, not GPU acceleration of the NumPy solver, and it does not imply an end-to-end speedup. Host load and launch overhead remain part of the observed latency.
+Held-out runs use eight single-thread CPU workers, with observed per-call diagnostics-inclusive timing, excluding synthesis and compression. A separate warmed serial pilot uses 60 fixed validation records per gain condition, pinned to one logical Intel Xeon Gold 5317 CPU at 3.00 GHz and one BLAS/PyTorch thread. Positive-gain mean/P50/P95 times in ms are 133.22/129.81/171.31 for the frozen reference, 121.79/118.63/159.64 for direct/raw, 122.29/118.76/160.77 for the confirmed method, and 126.52/123.15/164.74 for the seed 0 CNN extension. The latter includes features, batch-one CPU inference and corrected demodulation. Loading, generation and disk access are excluded. These pilot P95 values are not hard-real-time guarantees.
 
-All results concern one isolated synthetic pulse, a real positive simulated gain, zero intra-pulse Doppler and Gaussian noise. They do not verify multipath, clutter, oscillator errors, nonideal RIS states or measured data. The matched ablations expose limitations of the current penalty schedule and centre choice; additional untouched data and training initializations are needed before retuning or making broader robustness claims.
+The scope remains one synthetic pulse, ideal four-state modulation, zero intra-pulse Doppler and Gaussian noise. Multipath, clutter, oscillator impairments, nonideal hardware and measured data are untested. The block control assumes known duration/alignment and the complex-phase test assumes constant gain. New seeds confirm results within the same generator, not on an external dataset.

@@ -19,7 +19,7 @@ k\in\mathcal K,\quad g\in\mathbb C,\quad
 \end{aligned}
 \label{eq:joint_discrete_problem}
 \end{equation}
-The noise scaling is absorbed into the regularization parameter for notational simplicity. Problem~\eqref{eq:joint_discrete_problem} is a mixed discrete--continuous nonconvex problem. Even for a fixed delay, exhaustive search over the modulation sequence requires considering $4^M$ states. Jointly searching the delay adds $N-M+1$ candidate positions and couples the two estimation tasks.
+The noise scaling is absorbed into the regularization parameter for notational simplicity. Problem~\eqref{eq:joint_discrete_problem} is a mixed discrete--continuous nonconvex problem. The estimator does not assume known state boundaries: its samplewise alphabet permits $4^M$ sequences at a fixed delay. If the simulation's 16 aligned blocks are supplied as prior knowledge, the latent discrete space instead has $4^{16}$ states; this privileged control is evaluated separately. Jointly searching the delay adds $N-M+1$ candidate positions and couples the two estimation tasks.
 
 For fixed $k$ and $\bm m$, the gain can be eliminated analytically. Since the discrete sequence and the LFM reference are unit modulus, the data-fit term is equivalent, up to constants, to maximizing
 \begin{equation}
@@ -28,7 +28,7 @@ For fixed $k$ and $\bm m$, the gain can be eliminated analytically. Since the di
 \right|^2.
 \label{eq:profile_correlation}
 \end{equation}
-The remaining discrete search is still combinatorial. The proposed solver therefore adopts a structured approximation: obtain a coarse delay estimate, refine a local delay distribution, retain several candidate windows, and solve a continuous modulation-recovery subproblem for each retained candidate. This procedure is not an exact decomposition of~\eqref{eq:joint_discrete_problem}; it is a physics-guided local search designed to reduce the combinatorial burden while preserving the known waveform and alphabet structure.
+The remaining discrete search is still combinatorial. The proposed solver therefore adopts a structured approximation: obtain a coarse delay estimate, refine the gated correlation peak, retain several candidate windows, and solve a continuous modulation-recovery subproblem for each retained candidate. This procedure is not an exact decomposition of~\eqref{eq:joint_discrete_problem}; it is a physics-guided local search designed to reduce the combinatorial burden while preserving the known waveform and alphabet structure.
 
 \subsection{Convex-Hull Geometry of the Two-Bit Alphabet}
 The four points in $\mathcal Q$ are the vertices of a diamond in the complex plane. Their convex hull is

@@ -1,0 +1,17 @@
+\begin{table*}[t]
+\centering\small
+\caption{Matched test results: 200 records per SNR. MAE is in samples; other metrics are percentages. Conditional accuracy uses each method's exact-delay subset.}
+\label{tab:results}
+\begin{tabular}{crrrrrrrr}\toprule
+& \multicolumn{4}{c}{Mathematical solver} & \multicolumn{4}{c}{With CNN}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+SNR (dB) & MAE & Hit & Accuracy & Conditional & MAE & Hit & Accuracy & Conditional\\\midrule
+-4 & 3.930 & 16.5 & 47.32 & 85.40 & 1.625 & 63.5 & 68.05 & 82.52\\
+-2 & 2.450 & 38.5 & 62.46 & 93.15 & 0.860 & 78.5 & 81.35 & 90.79\\
+0 & 0.625 & 86.5 & 88.40 & 96.28 & 0.165 & 95.5 & 94.03 & 96.08\\
+2 & 0.140 & 98.5 & 97.02 & 97.96 & 0.120 & 98.5 & 97.27 & 97.97\\
+4 & 0.060 & 99.0 & 98.38 & 99.04 & 0.015 & 99.5 & 98.70 & 99.05\\
+6 & 0.025 & 99.5 & 99.35 & 99.67 & 0.000 & 100.0 & 99.67 & 99.67\\
+\bottomrule
+\end{tabular}
+\end{table*}

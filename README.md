@@ -11,9 +11,22 @@ This repository studies blind delay synchronization and two-bit phase-sequence r
 
 ## Method overview
 
-`STCI coarse localization -> 1-D EXPP delay distribution -> local top-K screening -> LS-EXPP-I gain/modulation refinement -> hard QPSK quantization`
+`STCI -> exact gated correlation peak -> local top-K -> LS-EXPP-I -> profiled regularized ranking -> final hard QPSK`
 
 An optional 1-D CNN predicts a bounded residual delay offset in `[-8, 8]`. Its corrected window is passed back to the same model-based demodulator; the CNN does not predict the phase sequence.
+
+## Final TAES confirmation
+
+The confirmed preset is `TAES_FINAL_PRESET`: exact gated delay argmax and the full-record profiled residual plus quadratic variation score, selected on independent validation before fresh tests. `A2_FINAL_PRESET` and the Python `solve_joint` defaults retain historical behavior for reproducibility; pass the confirmed preset explicitly. The CLI defaults to `--preset confirmed`; use `--preset historical` for prior A2 runs.
+
+```python
+from ris_blind_sync import solve_joint, TAES_FINAL_PRESET
+result = solve_joint(y, x, **TAES_FINAL_PRESET)
+```
+
+[Final review audit](reports/taes_final_review/IMPLEMENTATION_AUDIT.md), [protocol](reports/taes_final_review/EXPERIMENT_PROTOCOL.json), and [validation decision](reports/taes_final_review/VALIDATION_DECISION.md) document the staged review. New records and all fixed contrasts are in `results/taes_final_review/`. The three initialization checkpoints per training family use one fixed original-record split; their training procedure is `reports/taes_final_review/cnn_study.py`. The older general training entry point is retained as a historical interface.
+
+The English draft and Chinese counterpart now distinguish previously observed test seeds 9999–10198 from new confirmation seeds 130000–130199. Arbitrary constant gain phase is a separate paired synthetic condition; it is not a multipath, clutter or measured-data validation. A phase-augmented CNN is required for the tested random-phase setting.
 
 ## Repository layout
 

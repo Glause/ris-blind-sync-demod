@@ -45,3 +45,7 @@ python -m pytest -q
 ## Reproducibility
 
 Record the Git commit, Python/PyTorch/NumPy versions, checkpoint SHA-256, random-seed range, and solver preset with every reported result. Archived checkpoints and metrics should not be treated as automatically reproduced after a change to the training or inference pipeline.
+
+## Confirmed versus historical receiver
+
+The CLI uses the validation-confirmed direct/regularized preset. For the frozen historical behavior append `--preset historical` to `demo` or `evaluate`. For the new positive-gain CNN use `--checkpoint results/taes_final_review/cnn_training/positive_real_init0/checkpoint.pth`; initialization0 is the fixed representative, not a test-selected winner. Phase-augmented controls and all three initialization results are documented in the final review. Use a fresh `--output` path and never rerun an experiment over an archived result.

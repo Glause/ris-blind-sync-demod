@@ -16,7 +16,7 @@ Received record y and known LFM reference x
        STCI coarse delay estimate
                  |
                  v
-       1-D EXPP simplex localization
+       Exact gated correlation argmax
                  |
                  v
        Local candidate set (H=8)
@@ -34,7 +34,7 @@ Received record y and known LFM reference x
        - homotopy extreme-point penalty
                  |
                  v
-       Select delay/modulation estimate
+       Profiled regularized candidate ranking
                  |
                  +---- optional CNN residual delay correction
                               |
@@ -45,8 +45,8 @@ Received record y and known LFM reference x
 ## 3. Mathematical roles
 
 - `STCI`: inexpensive coarse localization after dechirping.
-- `1-D EXPP`: optimize a simplex delay distribution; the squared-norm term favours one-hot solutions.
-- `Candidate screening`: retain multiple local windows instead of trusting one peak.
+- `Exact delay proposal`: maximum gated correlation solves the fixed-modulation simplex subproblem globally. The iterative EXPP version remains a frozen diagnostic and legacy API default.
+- `Candidate screening`: retain multiple local windows using a common-m correlation; its profile denominator is constant within a round. Refined ranking uses the exact full-record gain profile plus the same quadratic variation prior, with no candidate-specific EXPP penalty.
 - `LS-EXPP-I`: estimate the complex gain in closed form and update the relaxed phase sequence by projected gradient.
 - `Convex-hull constraint`: the QPSK alphabet is the set of four vertices of a diamond. The diamond is a tractable superset; `-lambda * ||m||^2` encourages large magnitudes and extreme points but does not guarantee exact discreteness.
 - `CNN`: predicts only a bounded integer delay residual. It does not replace the physical demodulator.
@@ -64,3 +64,5 @@ Received record y and known LFM reference x
 ## 5. Optimization caveats
 
 The convex-hull relaxation enlarges the original feasible set. The negative quadratic term is a nonconvex extreme-point-promoting penalty. A homotopy schedule can improve practical optimization but is not a proof of global optimality. The complete algorithm includes local gating and discrete candidate selection, so no global convergence claim is made.
+
+The paper configuration is exported as `TAES_FINAL_PRESET` and selected by the CLI. Historical `A2_FINAL_PRESET` and bare Python `solve_joint` defaults remain compatible. The known-block and random-gain-phase controls are isolated in the final-review reports; the main model is samplewise.

@@ -37,7 +37,7 @@ A context of length $2R_c+1=321$, with $R_c=160$, is extracted around the candid
 }.
 \label{eq:iq_feature}
 \end{equation}
-The same feature-construction operation is used in training and inference.
+The same feature-construction operation is used in training and inference; $\sigma_r$ is the population standard deviation and the feature stabilizer is $10^{-12}$, distinct from the $10^{-8}$ gain stabilizer.
 
 \subsection{Network Architecture and Training}
 The network contains three one-dimensional convolutional blocks with channel widths 32, 64, and 128 and kernel sizes 9, 7, and 5, respectively. The first two blocks are followed by max pooling. Adaptive max pooling maps the final temporal representation to 16 bins. The flattened representation is processed by a fully connected layer of width 128, a ReLU activation, dropout with probability 0.2, and a final 17-class output layer. The predicted residual is
@@ -49,7 +49,7 @@ p_\theta(d\mid\bm r).
 \label{eq:cnn_classifier}
 \end{equation}
 
-Each original record contributes a raw-centre and a final-estimate-centre view. Records are partitioned before expanding views so correlated views cannot cross training and validation. The common budgets and checkpoint-selection rules are specified in Section~\ref{sec:experiments}.
+Each original record contributes an auxiliary raw-proposal view and a confirmed mathematical-estimate view. The auxiliary proposal is generated offline by the historical 30-step delay iteration; it is not part of confirmed inference. Records are partitioned before expanding views so correlated views cannot cross training and validation. The common budgets and checkpoint-selection rules are specified in Section~\ref{sec:experiments}. The record split remains fixed while initialization, shuffle and dropout seeds vary over three runs. A separately trained phase-augmented family uses random constant complex-gain phase; it does not change the signal magnitude, noise variance or receiver model. Family selection for the random-phase condition uses independent validation only.
 
 \subsection{Corrected Delay and Model-Based Demodulation}
 At inference, the feature context is centred at the final mathematical estimate $\widehat k_{\mathrm{math}}$, not at the raw EXPP estimate. The corrected delay is

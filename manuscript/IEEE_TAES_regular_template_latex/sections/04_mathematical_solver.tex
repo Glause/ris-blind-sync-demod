@@ -1,5 +1,5 @@
 \section{Physics-Guided Mathematical Solver}\label{sec:solver}
-The joint problem in~\eqref{eq:joint_discrete_problem} contains a global integer delay and a high-dimensional discrete modulation sequence. The proposed solver addresses these variables through a coarse-to-fine procedure. It first constructs all length-$M$ windows, then obtains a coarse delay estimate using short-time coherent integration (STCI). A one-dimensional extreme-point-promoting (EXPP) search refines the delay hypothesis on a probability simplex. Instead of committing to the resulting peak, the method retains a local set of candidate windows, screens them using a low-cost correlation score, and applies the relaxed modulation solver to the top candidates. The candidate with the largest post-refinement correlation score is selected. The stages are detailed below.
+The joint problem in~\eqref{eq:joint_discrete_problem} contains a global integer delay and a high-dimensional discrete modulation sequence. The proposed solver addresses these variables through a coarse-to-fine procedure. It first constructs all length-$M$ windows, then obtains a coarse delay estimate using short-time coherent integration (STCI). Exact correlation maximization within a gate refines the delay hypothesis. Instead of committing to the resulting peak, the method retains a local set of candidate windows, screens them using a low-cost correlation score, and applies the relaxed modulation solver to the top candidates. The candidate with the largest profiled regularized score is selected. The stages are detailed below.
 
 \subsection{Sliding-Window Representation}
 Let $L=N-M+1$ be the number of admissible integer delays. The sliding-window matrix is
@@ -33,50 +33,36 @@ k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
 \end{equation}
 The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$.
 
-\subsection{One-Dimensional EXPP Delay Localization}
-Given a current modulation estimate $\bm m$, define the correlation vector
+\subsection{Exact Gated Correlation Localization}
+Given the current modulation estimate, form
 \begin{equation}
 \bm v=\bm Y^H(\bm x\odot\bm m)\in\mathbb C^L.
 \label{eq:delay_correlation}
 \end{equation}
-A large magnitude $|v_k|$ indicates that the $k$th window is correlated with the current modulated reference. To avoid restricting the search to a single index, introduce a nonnegative delay-weight vector
+The admissible gate is $\mathcal G(k_c)=\{k\in\mathcal K:|k-k_c|\leq G\}$,
+with $G=\lfloor M/2\rfloor=160$. The confirmed receiver directly computes
 \begin{equation}
-\Delta_L=
-\left\{\bm u\in\mathbb R^L:
-\bm u\geq\bm0,\ \bm1^T\bm u=1
-\right\}.
-\label{eq:delay_simplex}
-\end{equation}
-The one-dimensional EXPP objective is
-\begin{equation}
-\max_{\bm u\in\Delta_L}
-\quad
-|\bm v^H\bm u|^2+\gamma\|\bm u\|_2^2,
-\label{eq:delay_expp}
-\end{equation}
-where $\gamma>0$ controls the preference for a concentrated delay distribution. Since $\bm u$ is real,
-$|\bm v^H\bm u|^2$ is a convex quadratic function of $\bm u$. The term $\gamma\|\bm u\|_2^2$ is strictly convex for $\gamma>0$. Thus, the objective is strictly convex on the simplex. A strictly convex function over a compact polytope attains its maximum only at an extreme point: if a maximizer were a nontrivial convex combination of two distinct feasible points, strict convexity would make its value smaller than the corresponding convex combination of the endpoint values, contradicting maximality. The extreme points of $\Delta_L$ are the one-hot vectors $\{\bm e_0,\ldots,\bm e_{L-1}\}$. Consequently, the global maximizer of~\eqref{eq:delay_expp} is one-hot.
-
-This property explains the use of the simplex relaxation: the simplex is a tractable continuous superset of the discrete delay-indicator set, while the squared-norm term makes the global maximizer extreme. However, maximizing a convex function is a nonconcave optimization problem. The accelerated projected-gradient procedure used here is a practical heuristic; it does not guarantee that the global maximizing vertex is found. The implementation restricts the correlation vector to a local gate around the current delay estimate and initializes $\bm u$ at the one-hot vector corresponding to that estimate.
-
-The continuation parameter is initialized as
-$\gamma_0=10^{-4}\|\bm v_{\mathcal G}\|_2^2$, where $\bm v_{\mathcal G}$ is the gated correlation vector. At each iteration it is multiplied by $1.2$ and capped at $2\|\bm v_{\mathcal G}\|_2^2$. A projected accelerated-gradient update is applied:
-\begin{equation}
-\begin{aligned}
-\bm a^{(r)}={}&2\operatorname{Re}\!\left(
-\bm v_{\mathcal G}(\bm v_{\mathcal G}^H\bm q^{(r)})\right)
-+2\gamma_r\bm q^{(r)},\\
-\bm u^{(r+1)}={}&\operatorname{Proj}_{\Delta_L}
-\left(\bm q^{(r)}+\eta_r\bm a^{(r)}\right).
-\end{aligned}
-\label{eq:delay_expp_update}
-\end{equation}
-where $\bm q^{(r)}$ is the accelerated point and $\eta_r=(2\|\bm v_{\mathcal G}\|_2^2+2\gamma_r+\epsilon)^{-1}$. The gate is applied by setting $v_k=0$ outside $\mathcal G(k_c)=\{k:|k-k_c|\leq G\}$; the projection itself remains onto the full simplex $\Delta_L$, as in the implementation. The acceleration follows $t_{r+1}=(1+\sqrt{1+4t_r^2})/2$ and $\bm q^{(r+1)}=\bm u^{(r+1)}+((t_r-1)/t_{r+1})(\bm u^{(r+1)}-\bm u^{(r)})$, initialized with $t_0=1$. The simplex projection is the Euclidean projection onto nonnegative vectors with unit sum. After the prescribed number of iterations, the raw delay estimate is
-\begin{equation}
-k_{\mathrm{raw}}=\arg\max_k u_k.
+k_{\rm raw}=\arg\max_{k\in\mathcal G(k_c)}|v_k|^2.
 \label{eq:raw_delay}
 \end{equation}
-The current implementation uses 60 iterations and a gate half-width of $\lfloor M/2\rfloor$.
+Indices outside the gate are ineligible; a zero-energy gate returns its current centre, and other ties use the smallest index.
+
+To explain this simplification, consider the previously used delay-simplex objective
+\begin{equation}
+\begin{aligned}
+&\max_{\bm u\in\Delta_L}|\bm v_{\mathcal G}^H\bm u|^2+\gamma\|\bm u\|^2,\quad\gamma\geq0,\\
+&\Delta_L=\{\bm u\geq0:\bm1^T\bm u=1\}.
+\end{aligned}
+\label{eq:delay_expp}
+\end{equation}
+For any feasible $\bm u$,
+\begin{equation}
+|\bm v_{\mathcal G}^H\bm u|^2
+\leq\sum_k u_k|v_{\mathcal G,k}|^2
+\leq\max_{k\in\mathcal G}|v_k|^2,\quad\|\bm u\|^2\leq1.
+\label{eq:delay_closed_form_bound}
+\end{equation}
+A best-correlation vertex attains both bounds. Thus~\eqref{eq:raw_delay} gives a global solution of this fixed-modulation subproblem; a positive $\gamma$ does not change the best-vertex ranking. The finite projected accelerated iteration is retained only as a historical comparator. It is unnecessary for exact solution of this subproblem and is absent from the confirmed inference algorithm. This result does not solve the joint unknown-modulation problem: a correlation peak formed from an incorrect $\bm m$ can still be wrong, motivating candidate-wise refinement.
 
 \subsection{Local Candidate Generation and Screening}
 The raw delay estimate is not immediately accepted. Instead, a local candidate set is formed:
@@ -100,7 +86,7 @@ S_{\mathrm{fast}}(k)
 \end{equation}
 where $\bm m_{\mathrm{cur}}$ is the current modulation estimate. The $K$ candidates with the largest scores are retained for expensive modulation refinement. In the final preset, $H=8$ and $K=8$, so no more than eight of the 17 local windows are refined.
 
-The score in~\eqref{eq:fast_candidate_score} is motivated by the profiled correlation criterion in~\eqref{eq:profile_correlation}. For a discrete constant-modulus sequence, the gain-eliminated data-fit score is proportional to this correlation energy. During the algorithm, however, the current modulation vector can be relaxed and its norm can vary. Therefore, the score is used as a computationally efficient screening heuristic rather than an exact evaluation of the joint MAP objective.
+All candidates share $\bm m_{\rm cur}$ during screening. Consequently, $\|\bm X\bm m_{\rm cur}\|^2$ is constant across $k$, even for relaxed values, and~\eqref{eq:fast_candidate_score} has exactly the same within-round ordering as its profiled data-fit improvement. This does not make it an exact joint objective, because candidate-specific modulation vectors have not yet been fitted.
 
 \subsection{Candidate-Wise LS-EXPP-I Modulation Recovery}
 For each retained candidate delay $k$, the solver estimates the complex gain and relaxed modulation vector by alternating minimization of~\eqref{eq:expp_penalized_objective}. Holding $\bm m$ fixed, differentiation of the data term in $g^*$ gives the stabilized gain update
@@ -185,10 +171,16 @@ j\operatorname{sgn}(\operatorname{Im}\{m[i]\}),
 \end{equation}
 with zero signs assigned consistently to a valid state.
 
-\subsection{Outer Alternation and Final Candidate Selection}
-The complete mathematical solver alternates between delay localization and candidate-wise modulation refinement. It initializes the delay using STCI and initializes the modulation sequence from the corresponding coarse window. At each outer iteration, the current modulation estimate is used to update the EXPP delay distribution. The raw delay is expanded into a local candidate set, which is screened using~\eqref{eq:fast_candidate_score}. Each retained candidate is refined independently by LS-EXPP-I. The candidate with the largest post-refinement correlation score is selected, and its delay and continuous modulation estimate initialize the next outer iteration.
+\subsection{Profiled Regularized Candidate Selection}
+After fitting each candidate, its continuous estimate $\bm m_k$ can have a different norm. Define $c_k=\bm m_k^H\bm X^H\bm y_k$ and $d_k=\|\bm X\bm m_k\|^2$. The confirmed ranking is
+\begin{equation}
+S_{\rm reg}(k)=\frac{|c_k|^2}{2d_k}-\frac{\alpha}{2}\|\bm D\bm m_k\|^2,
+\qquad d_k>0.
+\label{eq:refined_candidate_score}
+\end{equation}
+This is the negative full-record gain-profiled residual and quadratic prior, up to the common constant $-\|\bm y\|^2/2$. Its analytical evaluation uses the exact zero-stabilizer profile; a zero template gives zero data improvement. The stabilized gain is still used inside modulation fitting. The EXPP coefficient is not inserted into cross-candidate ranking, since its curvature-based value varies with candidate gain.
 
-The final preset uses three outer search iterations, 60 EXPP iterations per outer iteration, a gate half-width of $M/2$, local search half-width $H=8$, and $K=8$ retained candidates. The final reported modulation sequence is obtained by hard quantization of the continuous estimate associated with the selected candidate.
+Controlled comparisons also retain raw $|c_k|^2$, stabilized profile $|c_k|^2/(d_k+\epsilon)$, and a score computed after hard QPSK quantization and exact gain refitting. They are separately defined criteria, not magnitudes to compare on one common score axis. In the final procedure, the highest $S_{\rm reg}$ candidate supplies $k$ and the continuous $\bm m$ for the next of three outer rounds. Hard quantization is applied after the final round. The search is still approximate: it evaluates a screened subset and finite modulation updates, and does not globally minimize the joint inverse problem.
 
 \subsection{Complete Mathematical Solver}
 Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. It distinguishes the inexpensive delay screening stages from the candidate-wise modulation optimization and makes explicit where the convex-hull projection and final discrete quantization are applied.
@@ -197,20 +189,14 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
 \caption{Physics-Guided Candidate-Search Solver}
 \label{alg:math_solver}
 \begin{algorithmic}[1]
-\Require Received record $\bm y$, reference $\bm x$; $\alpha$, $A$, $I_E$, $H$, $K$, $I_O$, $I_L$
+\Require Received record $\bm y$, reference $\bm x$; $\alpha$, $A$, $G$, $H$, $K$, $I_O$, $I_L$
 \Ensure Estimated delay $\widehat k$ and two-bit sequence $\widehat{\bm m}$
 \State $L\gets N-M+1$; construct $\bm Y=[\bm y_0,\ldots,\bm y_{L-1}]$
 \State $k\gets\arg\max_{\ell\in\mathcal K}J_{\mathrm{STCI}}[\ell]$
 \State $\bm m\gets$ fourth-power phase-compensated initialization from $\bm y_k$
 \For{$a=1,\ldots,A$}
     \State $\bm v\gets\bm Y^H(\bm x\odot\bm m)$; gate $\bm v$ around $k$
-    \State Initialize $\bm u=\bm q=\bm e_k$, $t=1$, and $\gamma=10^{-4}\|\bm v\|^2$
-    \For{$r=1,\ldots,I_E$}
-        \State Apply the single projected step~\eqref{eq:delay_expp_update}
-        \State Update accelerated point $\bm q$ and momentum $t$
-        \State $\gamma\gets\min(1.2\gamma,2\|\bm v\|^2)$
-    \EndFor
-    \State $k_{\mathrm{raw}}\gets\arg\max_\ell u_\ell$
+    \State $k_{\mathrm{raw}}\gets\arg\max_{\ell\in\mathcal G(k)}|v_\ell|^2$ (centre fallback for a zero-energy gate)
     \State Form $\mathcal K_{\mathrm{loc}}=\{\ell\in\mathcal K:|\ell-k_{\mathrm{raw}}|\leq H\}$
     \State Retain the $K$ candidates with largest $S_{\mathrm{fast}}(\ell)$
     \State $S_{\max}\gets-\infty$
@@ -218,6 +204,7 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
         \State Initialize $\bm m_c$ by fourth-power phase compensation on $\bm y_{k_c}$
         \State Initialize $g_c$ by the least-squares gain update
         \For{$s=1,\ldots,I_O$}
+            \State Recompute $C_g$ for the current fixed gain
             \For{$r=1,\ldots,I_L$}
                 \State Set $\lambda_r$ by the homotopy schedule
                 \State Compute $\nabla_{\bm m}F_{k_c}$ using~\eqref{eq:modulation_gradient}
@@ -226,7 +213,7 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
             \EndFor
             \State Update $g_c$ using~\eqref{eq:gain_update}
         \EndFor
-        \State $S_c\gets|\bm y_{k_c}^H(\bm x\odot\bm m_c)|^2$
+        \State $S_c\gets S_{\rm reg}(k_c)$ using~\eqref{eq:refined_candidate_score}
         \If{$S_c>S_{\max}$}
             \State $(S_{\max},k,\bm m)\gets(S_c,k_c,\bm m_c)$
         \EndIf

@@ -16,7 +16,7 @@ m[i]\in\mathcal Q,\qquad
 \mathcal Q=\{1,j,-1,-j\},
 \label{eq:qpsk_alphabet}
 \end{equation}
-where each element represents one of four phase states. The sequence is piecewise constant over the RIS control intervals. In the simulation setting, a nominal modulation rate of $1$ MHz partitions the $8~\mu$s pulse into 16 blocks, each containing 20 samples at $f_s=40$ MHz. The phase state of each block is independently selected from $\mathcal Q$.
+where each element represents one of four phase states. The sequence is piecewise constant over the RIS control intervals. In the simulation setting, a nominal modulation rate of $1$ MHz partitions the $8~\mu$s pulse into 16 blocks, each containing 20 samples at $f_s=40$ MHz. The actual hold interval is $20/f_s=0.5~\mu$s; the nominal setting should not be confused with a 1-Msymbol/s state-update rate. The phase state of each block is independently selected from $\mathcal Q$.
 
 \subsection{Full-Record Observation Model}
 Let $\bm y\in\mathbb C^N$ denote the complete received record, with $N\geq M$. The unknown pulse delay is an integer

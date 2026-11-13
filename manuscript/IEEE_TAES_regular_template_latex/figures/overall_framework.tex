@@ -8,10 +8,10 @@
 ]
 \node[input] (in) at (0,1.8) {Received record $\bm y$\\Known LFM reference $\bm x$};
 \node[box] (stci) at (0,0) {STCI coarse\\localization};
-\node[box] (expp) at (3.2,0) {1-D EXPP\\delay distribution};
+\node[box] (expp) at (3.2,0) {Exact gated\\correlation peak};
 \node[box] (top) at (6.4,0) {Local screening\\radius $H$, top-$K$};
 \node[box] (ls) at (9.6,0) {Gain/modulation\\LS-EXPP-I\\diamond + homotopy};
-\node[output] (mathout) at (12.8,0) {Select and quantize\\$\widehat k_{\rm math}$, $\widehat{\bm m}_{\rm math}$};
+\node[output] (mathout) at (12.8,0) {Candidate selection\\continuous $(k,\bm m)$};
 \draw[arr] (in)--(stci);
 \draw[arr] (stci)--(expp); \draw[arr] (expp)--(top);
 \draw[arr] (top)--(ls); \draw[arr] (ls)--(mathout);

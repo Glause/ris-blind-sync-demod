@@ -40,4 +40,36 @@ Z.~Guo, H.~Xu, Y.~Zhang, and Y.~Quan
   Available: \url{http://dx.doi.org/10.1109/JSEN.2025.3582073}
 \BIBentrySTDinterwordspacing
 
+\bibitem{liu2024exppI}
+\BIBentryALTinterwordspacing
+J.~Liu, Y.~Liu, W.-K. Ma, M.~Shao, and A.~M.-C. So
+\newblock  Extreme point pursuit---part i: A framework for constant modulus
+  optimization \newblock  \emph{IEEE Transactions on Signal Processing},
+  vol.~72, pp. 4541--4556, 2024. [Online]. Available:
+  \url{http://dx.doi.org/10.1109/TSP.2024.3458008}
+\BIBentrySTDinterwordspacing
+
+\bibitem{liu2024exppII}
+\BIBentryALTinterwordspacing
+J.~Liu, Y.~Liu, W.-K. Ma, M.~Shao, and A.~M.-C. So
+\newblock  Extreme point pursuit---part ii: Further error bound analysis and
+  applications \newblock  \emph{IEEE Transactions on Signal Processing},
+  vol.~72, pp. 4557--4572, 2024. [Online]. Available:
+  \url{http://dx.doi.org/10.1109/TSP.2024.3458015}
+\BIBentrySTDinterwordspacing
+
+\bibitem{klauder1960chirp}
+\BIBentryALTinterwordspacing
+J.~R. Klauder, A.~C. Price, S.~Darlington, and W.~J. Albersheim
+\newblock  The theory and design of chirp radars \newblock  \emph{Bell System
+  Technical Journal}, vol.~39, no.~4, pp. 745--808, July 1960. [Online].
+  Available: \url{http://dx.doi.org/10.1002/j.1538-7305.1960.tb03942.x}
+\BIBentrySTDinterwordspacing
+
+\bibitem{zhang2025ncdcft}
+K.~Zhang, F.~K. Coutts, and J.~Thompson
+\newblock  Uninformed parameter estimation for passive reception of data
+  modulated lfm waveforms \newblock  \emph{IEEE Transactions on Aerospace and
+  Electronic Systems}, vol.~61, no.~1, pp. 135--150, 2025.
+
 \end{thebibliography}
