@@ -31,9 +31,12 @@ Pure profile normalization and hard-refit data scoring leave the matched final d
 
 Including quadratic variation in the full-record profile changes the result: the confirmed receiver obtains 87.26\% accuracy, 83.08\% hit and 0.724-sample MAE. Against the frozen reference the paired accuracy gain is 4.75 points, 95\% interval [3.55, 5.94]. Its own-hit accuracy is 96.92\%, versus 97.17\% on the reference's different hit set. The benefit comes from regularized candidate ranking and its subsequent alternating path, not normalization alone or more EXPP steps.
 
-\begin{figure*}[t]
-\centering\includegraphics[width=.98\textwidth]{final_confirmation_metrics}
-\caption{All six fresh positive-gain SNRs. CNN curves average three independently initialized networks with the same record split; test uncertainty holds these networks fixed. No test-dependent SNR gate is applied.}\label{fig:final_confirmation}
+\begin{figure*}[!t]
+\centering
+\subfloat[Delay MAE across SNRs.]{\includegraphics[width=.315\textwidth]{final_confirmation_delay_mae}\label{fig:confirmation_mae}}\hfill
+\subfloat[Exact-delay hit rate across SNRs.]{\includegraphics[width=.315\textwidth]{final_confirmation_hit}\label{fig:confirmation_hit}}\hfill
+\subfloat[Modulation accuracy across SNRs.]{\includegraphics[width=.315\textwidth]{final_confirmation_accuracy}\label{fig:confirmation_accuracy}}
+\caption{Performance of the confirmed mathematical receiver and CNN correction on the six-SNR positive-gain test set. CNN curves average three independently initialized networks; record uncertainty is evaluated with the networks fixed. No test-dependent SNR gate is applied.}\label{fig:final_confirmation}
 \end{figure*}
 
 \subsection{Candidate Recall and Failure Decomposition}
@@ -50,16 +53,24 @@ Confirmed/2&80.50&98.33&80.50&86.33&91.25&83.00\\
 Confirmed/3&83.00&98.58&83.00&87.42&90.83&83.08\\\bottomrule
 \end{tabular}\end{table*}
 At round 3 the reference loses 34 records through local generation, 111 through screening, and 159 through ranking despite truth surviving. The confirmed method loses 17, 93 and 93, respectively, accounting for all final misses. It cannot recover a hypothesis already discarded. The complete archive retains every SNR/round, gate recall, raw-delay error, shared-fit score winner and conditional ranking success, with uncertainty.
-\begin{figure*}[t]
-\centering\includegraphics[width=.98\textwidth]{final_candidate_recall}
-\caption{Per-SNR candidate recall and selection diagnosis. Shared first-round fits isolate scoring; later rounds also include changes to the continuous state.}\label{fig:final_recall}
+\begin{figure*}[!t]
+\centering
+\subfloat[First refinement round.]{\includegraphics[width=.48\textwidth]{final_candidate_recall_round1}\label{fig:recall_round1}}\hfill
+\subfloat[Third refinement round.]{\includegraphics[width=.48\textwidth]{final_candidate_recall_round3}\label{fig:recall_round3}}
+\caption{Per-SNR candidate recall and refined selection. Shared first-round fits isolate the effect of candidate scoring; later rounds also reflect changes to the continuous modulation state.}\label{fig:final_recall}
 \end{figure*}
 
 \subsection{Single-Record Qualitative Comparison}
 The preceding statistics characterize candidate retention and ranking across records. Figure~\ref{fig:single_record_comparison} shows an archived positive-gain record at $-2$ dB (seed 130117), selected near the componentwise median of low-SNR records with a reference delay error and subsequent delay improvement. The frozen reference, confirmed math, and CNN correction have signed delay errors of $+4$, $+1$, and $0$ samples and accuracies of $30.625\%$, $76.250\%$, and $88.125\%$, respectively. Improved alignment accompanies better phase recovery under the common demodulator, although decision errors remain at exact alignment. This outcome-conditioned illustration uses CNN initialization 0; aggregate statistics, retaining all three initializations, characterize improvement frequency.
-\begin{figure*}[t]
-\centering\includegraphics[width=.98\textwidth]{final_single_record_comparison}
-\caption{Representative single-record comparison, conditional on delay improvement ($-2$ dB, seed 130117). Rows compare the frozen reference, confirmed math, and CNN-corrected output. Left: true and hard-decision phase states $q$, with $m=j^q$, after a global QPSK rotation; crosses mark erroneous samples. Right: the same full-record magnitude with true and estimated windows; insets show offsets from the true window start. CNN corrects only the delay hypothesis, followed by the same physical-model demodulator.}\label{fig:single_record_comparison}
+\begin{figure*}[!t]
+\centering
+\subfloat[Frozen reference: phase recovery.]{\includegraphics[width=.48\textwidth]{single_record_frozen_phase}\label{fig:single_frozen_phase}}\hfill
+\subfloat[Frozen reference: window alignment.]{\includegraphics[width=.48\textwidth]{single_record_frozen_window}\label{fig:single_frozen_window}}\\[-1mm]
+\subfloat[Confirmed math: phase recovery.]{\includegraphics[width=.48\textwidth]{single_record_math_phase}\label{fig:single_math_phase}}\hfill
+\subfloat[Confirmed math: window alignment.]{\includegraphics[width=.48\textwidth]{single_record_math_window}\label{fig:single_math_window}}\\[-1mm]
+\subfloat[CNN corrected: phase recovery.]{\includegraphics[width=.48\textwidth]{single_record_cnn_phase}\label{fig:single_cnn_phase}}\hfill
+\subfloat[CNN corrected: window alignment.]{\includegraphics[width=.48\textwidth]{single_record_cnn_window}\label{fig:single_cnn_window}}
+\caption{Illustrative single-record comparison conditional on delay improvement ($-2$ dB, seed 130117). Each row compares the true and recovered phase sequence and the corresponding true and estimated windows for one method. The window insets resolve the small residual offsets. CNN corrects only the delay hypothesis; the corrected window is then processed by the same physical-model demodulator.}\label{fig:single_record_comparison}
 \end{figure*}
 
 \subsection{CNN Training-Seed Stability}
@@ -73,7 +84,7 @@ Correction is not uniformly beneficial. At 6 dB the mathematical hit rate is 100
 For aligned noiseless QPSK, $(gm)^4=g^4$ still estimates gain phase modulo$\pi/2$. This does not establish invariance of the IQ CNN. Under paired random phase the mathematical receiver obtains 88.17\% accuracy and 85.08\% hit, a 4.54-point gain over the frozen reference,[3.17, 5.88]. Thus constant complex gain is experimentally exercised, not inferred from positive-real simulations.
 
 Positive-gain-only CNN training fails to generalize: random-phase mean 74.05\%, training standard deviation 2.31 points. The prespecified phase-augmented family, selected using independent random-phase validation, obtains 90.16\% mean, 0.26-point training deviation and fixed-network record interval [89.38, 90.95]\%. Individual accuracies are 90.14\%, 90.44\%, 89.92\%. Both families are evaluated under both conditions; there is no per-record family switching or test-selected checkpoint. These conclusions concern the tested uniform constant-phase distribution, not time-varying channel phase.
-\begin{figure}[t]
+\begin{figure}[!t]
 \centering\includegraphics[width=.95\columnwidth]{final_structure_phase_controls}
 \caption{Random complex-gain phase results. CNN means use three initializations; the training family is selected from validation, not the plotted test.}\label{fig:final_controls}
 \end{figure}
