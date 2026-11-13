@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "final_symbol_estimates_checked": 57600,
+  "release_and_frozen_reference_bitwise_replayed": 4800,
+  "locked_code_and_checkpoints_intact": true,
+  "all_training_splits_identical_and_disjoint": true,
+  "historical_results_and_checkpoints_unchanged": true,
+  "main_and_W_branch_refs_unchanged": true,
+  "parameter_selection_from_validation_only": true
+}

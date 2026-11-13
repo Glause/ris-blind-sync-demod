@@ -1,0 +1,16 @@
+CNN evaluation test positive_real positive_real_init0 91.33489583333333
+CNN evaluation test positive_real positive_real_init1 91.67942708333334
+CNN evaluation test positive_real positive_real_init2 91.3046875
+CNN evaluation test positive_real uniform_phase_init0 90.98125
+CNN evaluation test positive_real uniform_phase_init1 90.63776041666667
+CNN evaluation test positive_real uniform_phase_init2 90.68697916666666
+CNN evaluation test positive_real historical_on_selected 92.10729166666667
+CNN evaluation test positive_real historical_on_native 90.82057291666666
+CNN evaluation test uniform_phase positive_real_init0 72.74192708333334
+CNN evaluation test uniform_phase positive_real_init1 72.67994791666666
+CNN evaluation test uniform_phase positive_real_init2 76.71927083333334
+CNN evaluation test uniform_phase uniform_phase_init0 90.14427083333334
+CNN evaluation test uniform_phase uniform_phase_init1 90.43515625
+CNN evaluation test uniform_phase uniform_phase_init2 89.91510416666667
+CNN evaluation test uniform_phase historical_on_selected 75.953125
+CNN evaluation test uniform_phase historical_on_native 74.53046875
