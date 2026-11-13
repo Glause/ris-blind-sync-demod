@@ -1,0 +1,173 @@
+{
+  "scope": "All SNRs and fixed first seed, no success-case selection. Curves/text vector; only W heatmap layers rasterized. W arrays are small plotting crops, never receiver variables.",
+  "figures": {
+    "blind_metrics_K1": {
+      "pdf": {
+        "bytes": 21767,
+        "sha256": "cc004ad1d97e5297efe78c525f644478de9715c162caea877d0c349b5e4eb7f7"
+      },
+      "eps": {
+        "bytes": 86678,
+        "sha256": "03406fa881e01f6b1db2b3b97b8a6f23ac260e92e996e6bbf977fcea62f57dcb"
+      },
+      "png": {
+        "bytes": 213390,
+        "sha256": "20cc91d8ddf9cf686625f0e360262b6ad3b48126b324f8f5846316ccc30fc2d7"
+      }
+    },
+    "blind_metrics_K8": {
+      "pdf": {
+        "bytes": 21336,
+        "sha256": "825ca22e87238591bf4184562f7045db912ea8f2ad8c1c0ed648b903833ba821"
+      },
+      "eps": {
+        "bytes": 84451,
+        "sha256": "c3749bc3cfdf8f379d8586d4a0ad199335e7554526663fd3b24ab67e64369f43"
+      },
+      "png": {
+        "bytes": 203428,
+        "sha256": "94f8adaeca1ab09b37cdc6526bcb15ea13d1e4ca16db7a5e084b717cd6e66e41"
+      }
+    },
+    "known_vs_estimated_window_location": {
+      "pdf": {
+        "bytes": 17390,
+        "sha256": "5033efa45e668bdce27cb77ad824fb5330d5a79a284fd62c49adce32c51fb7d8"
+      },
+      "eps": {
+        "bytes": 57587,
+        "sha256": "f6d08c3767768b7adbcd273c02f76bb15b6534fb98e24f9d2c988f11f59397bc"
+      },
+      "png": {
+        "bytes": 115917,
+        "sha256": "c6d7672736fb39a267d21806d1868cabe71b6a9857aa4d255d81c662556d7980"
+      }
+    },
+    "penalty_overlap_geometry": {
+      "pdf": {
+        "bytes": 13695,
+        "sha256": "31e213e53958aa08f74fce54fe38abd35597bb1e3fcb9c61bb11436a77632532"
+      },
+      "eps": {
+        "bytes": 41859,
+        "sha256": "04c4520b22397bc8c68349228612c195409515d8889c2623a830dad01eb95a92"
+      },
+      "png": {
+        "bytes": 80137,
+        "sha256": "279c4462dfeb0efd163f2d06fcb1e48c6621d4c8eda2b76ce1958a5175f43df0"
+      }
+    },
+    "matched_penalty_ablations": {
+      "pdf": {
+        "bytes": 14351,
+        "sha256": "47b4f0d5f373d402d74035af55ce3c57cdf5924419d194e2bcdba4c2572b156e"
+      },
+      "eps": {
+        "bytes": 50428,
+        "sha256": "683a37111e002b51e01526b5c751742cfda0cd3ef0b0e9c50637e458b9b136d4"
+      },
+      "png": {
+        "bytes": 167370,
+        "sha256": "70fad42635ce53f8fa3e6c37d8261bc14b7c52f7431a86b6ed1bb0cafd9e86b5"
+      }
+    },
+    "implicit_W_snr-4": {
+      "pdf": {
+        "bytes": 19423,
+        "sha256": "2763c6483286a9750809c41f57911432ad2e32770b00ddc5d4096fb00b8dc73a"
+      },
+      "eps": {
+        "bytes": 2950937,
+        "sha256": "4a31bc51723661f865527468214d673e626e1e18355517978a4bd6cf294044ef"
+      },
+      "png": {
+        "bytes": 124981,
+        "sha256": "f9e4b41fecb05556afcb2d01f7230a548e80ce112efe7737fc484d53e20b2274"
+      }
+    },
+    "implicit_W_snr-2": {
+      "pdf": {
+        "bytes": 19428,
+        "sha256": "c8f4543081089486c7df6f6ca4ce71995b5f1272feed3235f70a1739fcb3c14f"
+      },
+      "eps": {
+        "bytes": 2950939,
+        "sha256": "d638ffd329a8fe01d091d5a97855c61ff8351444ed2ce74c6284416e477343da"
+      },
+      "png": {
+        "bytes": 124522,
+        "sha256": "2779ea3bfd96f636e63ba20574b1229769bc65858af1130246bf1bf83628cc20"
+      }
+    },
+    "implicit_W_snr0": {
+      "pdf": {
+        "bytes": 19426,
+        "sha256": "6c6d75a7f8423890177936f793443ca7e7c1f458f636410903584f4144238b96"
+      },
+      "eps": {
+        "bytes": 2950906,
+        "sha256": "db406ea803ea49ace965eedf6d28fea5bc111888c25ba0e207307c52c22f9d06"
+      },
+      "png": {
+        "bytes": 124982,
+        "sha256": "2df25c711ac67653dab3e9e5159c0d8c1aaf3a149fa8361b239dc0859919a7a4"
+      }
+    },
+    "implicit_W_snr2": {
+      "pdf": {
+        "bytes": 19414,
+        "sha256": "56b6bc1eddd1c7d18977c542f007caad35d9f17d20a6c2af4f31657211e8d14f"
+      },
+      "eps": {
+        "bytes": 2950902,
+        "sha256": "da4c37ee1dcef3760c6f6aa096ad742dc099c963c2757288292e85be97a2eade"
+      },
+      "png": {
+        "bytes": 124433,
+        "sha256": "bc92efd3a949cc58e5210dba73282110486a84b8577b4f5484af38baaa0315af"
+      }
+    },
+    "implicit_W_snr4": {
+      "pdf": {
+        "bytes": 19414,
+        "sha256": "db48bf7044b3eda7db7887dfeede7024865a8d3fe4c9aac1e21f436b8bc14683"
+      },
+      "eps": {
+        "bytes": 2950903,
+        "sha256": "3331fd07f5ccfc7b611c68047e3ee4288657d2a1e47f3b50d18dafd1896e063b"
+      },
+      "png": {
+        "bytes": 124205,
+        "sha256": "504dcde69b704bb0023e7557c0bd2ecea61d273c6f5058544669efb02e061c23"
+      }
+    },
+    "implicit_W_snr6": {
+      "pdf": {
+        "bytes": 19414,
+        "sha256": "fee42e28462efe11dcd471940a78f18688d69d2960ffe61cf838903a3a286aeb"
+      },
+      "eps": {
+        "bytes": 2950902,
+        "sha256": "a8f365a189556d3c784e3a86e109e754b0c8f0e51e8d3cf5dc896161d5468c7d"
+      },
+      "png": {
+        "bytes": 124746,
+        "sha256": "85de46ae6e8f50efaa81dc9429fd814176a21f4db7af21233f08a52f2d5b07c8"
+      }
+    },
+    "serial_primary_latency": {
+      "pdf": {
+        "bytes": 12489,
+        "sha256": "5905d8f7c42dfb93a40c3fb4bcee3002c801850ddcc4ba298a81860fde8081d3"
+      },
+      "eps": {
+        "bytes": 36110,
+        "sha256": "0e2c88d2cced7e7e6edcb8a11f3169d70867a3b670f0bbaa831f2fda0f0e81e3"
+      },
+      "png": {
+        "bytes": 58495,
+        "sha256": "31cab092224b39ef4d94233e24e34eb4aeea4bf3a7bd2d701f5d3ea4deb2448f"
+      }
+    }
+  }
+}
