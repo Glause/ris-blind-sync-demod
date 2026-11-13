@@ -185,7 +185,7 @@ g=10^{\mathrm{SNR}_{dB}/20}>0,
 
 其中 \(\mathbf r=\mathbf W^H\mathbf y-g\mathbf X\mathbf m\)。若协方差奇异，还必须处理退化高斯分布，不能直接使用普通逆矩阵。
 
-此外，\(\mathbf W^H\mathbf y\) 的软混合不等价于实际接收机截取一个连续窗口。更稳妥的做法是保留完整记录 \(\mathbf y\)，把软 W 仅作为原始前向模型的连续松弛。
+此外，均值模型本身也需要修正。由原始物理模型直接左乘 \(\mathbf W^H\)，应得到\n\n\\[\n\\mathbf W^H\\mathbf y=g\\mathbf W^H\\mathbf P_k\\mathbf X\\mathbf S\\mathbf b+\\mathbf W^H\\mathbf w,\n\\]\n\n而不是一般地得到 \(g\\mathbf X\\mathbf S\\mathbf b+\\mathbf W^H\\mathbf w\)。只有在硬窗口正确匹配，即 \(\\mathbf W=\\mathbf P_k\) 时，才有 \(\\mathbf W^H\\mathbf P_k=\\mathbf I\)。因此，初始广义提取模型同时存在均值映射和噪声协方差两方面的问题。\n\n此外，\(\mathbf W^H\mathbf y\) 的软混合不等价于实际接收机截取一个连续窗口。更稳妥的做法是保留完整记录 \(\mathbf y\)，把软 W 仅作为原始前向模型的连续松弛。
 
 ### 2.3 完整记录似然
 
