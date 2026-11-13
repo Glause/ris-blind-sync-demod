@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "old_artifacts_hashed": 10872,
+  "protected_original_files": 120,
+  "fresh_matched_test_records": 1200,
+  "oracle_outputs": 1200,
+  "window_outputs_checked": 67200,
+  "complete_blind_outputs_bitwise_replayed": 48000,
+  "fixed_stage_descent_entries": 1144800,
+  "pooled_paired_accuracy_intervals_recomputed": true,
+  "core_code_and_validation_lock_intact": true,
+  "no_default_or_manuscript_changes": true,
+  "test_and_validation_seeds_disjoint": true
+}

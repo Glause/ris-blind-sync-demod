@@ -509,7 +509,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 3.97,
@@ -4551,7 +4551,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 2.035,
@@ -8593,7 +8593,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 0.325,
@@ -12635,7 +12635,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 0.02,
@@ -16677,7 +16677,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 0.0,
@@ -20719,7 +20719,7 @@
       "direct_K8": {
         "n_records": 200,
         "n_seed_clusters": 200,
-        "reference": "one_d_grid_l0.1",
+        "reference": "direct_K8",
         "metrics": {
           "delay_mae": {
             "mean": 0.0,
@@ -24762,7 +24762,7 @@
     "direct_K8": {
       "n_records": 1200,
       "n_seed_clusters": 200,
-      "reference": "one_d_grid_l0.1",
+      "reference": "direct_K8",
       "metrics": {
         "delay_mae": {
           "mean": 1.0583333333333333,

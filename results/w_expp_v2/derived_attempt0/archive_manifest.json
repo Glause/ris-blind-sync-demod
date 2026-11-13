@@ -1,0 +1,22 @@
+{
+  "reason": "Correct Direct self-reference in derived penalty comparison only; all inference results and primary W-vs-1D contrasts unchanged. Preserve all preliminary derived bytes; regenerate corrected tables without overwriting them.",
+  "sha256": {
+    "matched_penalty_comparisons.json": "e9d0a32d5053368f8bf040518166bef200976d3d3efcb007436f7544465a79e5",
+    "search_budget_comparisons.json": "5a52fdd232d5884de31e46f345acd17685e66a6ff3e328fc075d933e20e4b21e",
+    "conditional_bootstrap_validity.json": "071f3fa73967e89b01df0dc4585c75275219e6916b96830ee3731763a7557fe2",
+    "analysis_console.txt": "fcc31e29a14c95031f117fb589e500a0864013867a06373df5fface3439f356e",
+    "REPORT.md": "d6e999f86dfba812de69899f6ed976d6c66436e9bfc44569e36e8b67b56c2ed3",
+    "report_manifest.json": "2e3deb8d26fe0651058dfd47ee4fa541b55521823d240549a002404804eb72c4",
+    "report_console.txt": "63f81ce1885a06ac912fe1ee9a06fa0ca009b5a77a69d3354845895e0b4ca817",
+    "primary_decision_differences.json": "a7225dc1bd7093de8c30cbef56e2780451ec259a6f4143a471afde94ec801e6f",
+    "memory_instrumented_trials.csv": "005ce145f575985257f19adab587bcb07ac2f8fbbefb40d55d8a9cb249b9a9ef",
+    "matched_penalty_all_methods_per_snr.csv": "22628cc3b1b9dba3ce15dc0e98b6c047ef3e2269498a9980262838df95fe4b5b",
+    "window_objectives_geometry_per_snr.csv": "91d23ed6f87648e1289f554e42478c4b35b43af7579544263a47ddf78d7011b2",
+    "search_factor_per_snr.csv": "46788be16f1cf3f72844d13cd54018ebe142980967b00d1b8cca7bc0a82504f0",
+    "window_known_per_snr.csv": "4a60cd5e019c2688c41613c4509fa785b1ad6bcbec825a8ae00b8d7f8b86ec22",
+    "oracle_per_snr.csv": "5c4437e2034d5cb74f3d9b983fbb86d8c279cbc0e8292a8764730da87ab85ca5",
+    "blind_all_methods_per_snr.csv": "fcab21f006763a353ff98ff3f22016b5295d7b4a3551a98806885a0e3ad2b89f",
+    "serial_runtime_all_methods.csv": "0f0826fca4094ced9c71d56b2f073259b84c576c6841d57e0415334c92d5c89a",
+    "window_estimated_per_snr.csv": "8ff243b716a0ed3d0e7e73314336b216891f069c8c76825a2bd0eaef26e1faf5"
+  }
+}

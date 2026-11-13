@@ -49,13 +49,18 @@ def main():
     export_summary('search_factor_per_snr.csv',search)
     objective_rows=[]
     for mode in ['known','estimated']:
-        for method in window['configs']:
+        for method,configuration in window['configs'].items():
             records=[json.loads(s) for s in (OUT/f'window_test/{mode}__{method}.jsonl').read_text().splitlines()]
             for snr in P['snrs']:
                 sub=[r for r in records if r['snr']==snr];row=dict(mode=mode,method=method,snr=snr,n=len(sub))
                 for key in ['final_data_objective','global_data_gap','norm_squared','structured_penalty','mass_at_true','runtime_seconds','phase_runtime_seconds']:
                     a=[r[key] for r in sub]
                     for stat,val in [('mean',np.mean(a)),('p50',np.percentile(a,50)),('p95',np.percentile(a,95))]:row[key+'_'+stat]=float(val)
+                kind=configuration['kind'];lam=configuration.get('lambda_end',0.)
+                def terminal_gap(r):
+                    penalty=(1-r['norm_squared']) if kind=='one_d' else 2*(1-r['norm_squared']) if kind=='double_one_d' else r['structured_penalty'] if kind=='structured' else .5*r['structured_penalty'] if kind=='half_structured' else 0.
+                    return r['global_data_gap']+lam*penalty
+                row['normalized_terminal_F_global_gap_mean']=float(np.mean([terminal_gap(r) for r in sub]))
                 objective_rows.append(row)
     csv_write('window_objectives_geometry_per_snr.csv',objective_rows)
     timing=[]
@@ -202,6 +207,8 @@ Oracle Window 使用同一个调制器，所有窗口方法在这个阶段共享
 
 {factor_table}
 
+负起点控制下，1D 为 {fmt(value(blind['pooled']['one_d_negative_start'],'modulation_accuracy_percent'))}%，W 为 {fmt(value(blind['pooled']['structured_negative_start'],'modulation_accuracy_percent'))}%；这是两种负起点路径之间的差异，不能解读为超过验证选出的主配置（W 主配置为 {fmt(value(blind['pooled']['structured_selected_K8'],'modulation_accuracy_percent'))}%）。均匀初值下，1D/W 分别为 {fmt(value(blind['pooled']['one_d_uniform'],'modulation_accuracy_percent'))}%/{fmt(value(blind['pooled']['structured_uniform'],'modulation_accuracy_percent'))}%。这些正、负方向的差异都保留，支持“有限路径会变”的判断，不支持新增表达能力或主配置收益。
+
 强度与形状控制（相同 lambda 和相同安全步长）：
 
 {shape_table}
@@ -243,6 +250,8 @@ Oracle Window 使用同一个调制器，所有窗口方法在这个阶段共享
 准确率采用四向全局相位对齐。95% CI 为10000次配对 Bootstrap（seed1729）；每 SNR 重采样配对记录，汇总重采样200个种子簇，保持六 SNR 的相关性。自己的命中子集与双方共同命中子集分别估计；条件准确率的零命中 Bootstrap 重采样不定义，CI 仅取有定义的重采样，计数见 `conditional_bootstrap_validity.json`。区间逐项覆盖，不是同时显著性保证；本轮不进行从大量消融中挑出显著赢家的推断。
 
 独立核验结果：`{verification}`。核验逐记录重放全部40个盲同步配置，并检查保存的最终 u/m；全部窗口结果、硬读出、目标、PPM惩罚和阶段下降均另行检查。旧实验完整清单与原120个保护文件逐字节哈希一致；默认代码、checkpoint、旧图和稿件均保持原样。
+
+初版派生惩罚对照表将 Direct K8 的空 penalty 配置误按默认 lambda=0.1 匹配到1D参考。最终版改为 Direct 自引用；原始逐样本输出、主 W−1D 对照、全部精度数字均未改变。初版派生 JSON/CSV/报告的完整字节保存在 `derived_attempt0/`，修订没有覆盖或重跑实验。
 
 ## 9. 论文取舍与未解决问题
 

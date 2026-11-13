@@ -1,0 +1,13 @@
+independent full blind replay 100 /1200
+independent full blind replay 200 /1200
+independent full blind replay 300 /1200
+independent full blind replay 400 /1200
+independent full blind replay 500 /1200
+independent full blind replay 600 /1200
+independent full blind replay 700 /1200
+independent full blind replay 800 /1200
+independent full blind replay 900 /1200
+independent full blind replay 1000 /1200
+independent full blind replay 1100 /1200
+independent full blind replay 1200 /1200
+all independent verifications passed

@@ -17,6 +17,9 @@ def main():
     lookup={json.dumps(canonical(c),sort_keys=True):n for n,c in reversed(list(configs.items()))}
     references={}
     for name,c in configs.items():
+        if c['kind']=='direct':
+            references[name]=name
+            continue
         ref=canonical(c);ref['kind']='one_d'
         references[name]=lookup.get(json.dumps(ref,sort_keys=True),name)
     compared=summarize(records,references)

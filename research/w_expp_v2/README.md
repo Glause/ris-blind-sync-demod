@@ -55,6 +55,7 @@ python -m research.w_expp_v2.analyze
 python -m research.w_expp_v2.plots
 python -u -m research.w_expp_v2.verify
 python -m research.w_expp_v2.report
+python -m research.w_expp_v2.finalize
 ```
 
 Validation seeds 70000–70029 and fresh test seeds 100000–100199 are fixed;

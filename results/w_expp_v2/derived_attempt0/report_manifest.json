@@ -1,0 +1,13 @@
+{
+  "report_sha256": "d6e999f86dfba812de69899f6ed976d6c66436e9bfc44569e36e8b67b56c2ed3",
+  "inputs": {
+    "blind_test/summary.json": "9224d3a69f877cd16c8b5a0f07299c471d544676b8b071725a3c2138c58ad79c",
+    "window_test/summary.json": "d88cbe383f36398b24f9d8006b6549575c3b87825ffb98014a59e5465021cd79",
+    "oracle_test/summary.json": "b8f0ea43af6e666efca3570f186691abfa23d1e8a07411b2011786f23cdddd13",
+    "matched_penalty_comparisons.json": "e9d0a32d5053368f8bf040518166bef200976d3d3efcb007436f7544465a79e5",
+    "search_budget_comparisons.json": "5a52fdd232d5884de31e46f345acd17685e66a6ff3e328fc075d933e20e4b21e",
+    "serial_benchmark/summary.json": "677fcff35a0b0123ad621ebcfb75fa875effdef0207b2b959475110a48c06947",
+    "verification.json": "68c6d698bac188f3ffd9c8ca78fe282c8a399e28f91304e07b4b184bfd486533",
+    "validation_lock.json": "5c29af1c57b0496062ac37fb4524de81e088320339a760b2e196ce15711c707f"
+  }
+}
