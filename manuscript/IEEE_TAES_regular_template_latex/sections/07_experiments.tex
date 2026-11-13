@@ -71,7 +71,19 @@ The fixed-gain curvature and gradient are
 \end{equation}
 The control uses its own curvature-normalized continuation, common diamond projection/gain formula, and the same numbers of gain and gradient updates. Its bound is $C_q=|g|^2\max_j\sum_{i\in j}|x_i|^2+4\alpha+\epsilon$; the fixed-gain vertex threshold is $\lambda_q>\lambda_{\max}(\bm H_q)$. Numerical penalty coefficients are not equated: a literal pullback of the sample penalty would instead require $\lambda_q=20\lambda$. Dimension, prior knowledge and finite path therefore remain explicit factors.
 
-Oracle-window accuracy is 94.15\% for samplewise and 91.86\% for blockwise finite optimization under positive gain; random-phase values are 94.38\% and 92.08\%. Blockwise direct/regularized blind accuracy is 84.10\%, below samplewise 87.26\%. This fixed-budget implementation does not demonstrate a benefit from the privileged structure; it does not prove that all blockwise optimizers are inferior. The main receiver retains samplewise relaxation. Oracle Window is a diagnostic reference, not a strict mathematical accuracy upper bound.
+Under positive gain, Oracle accuracy is 94.15\% for the samplewise and 91.86\% for the blockwise finite optimizer. Random gain phase gives 94.38\% and 92.08\%, respectively. Blind performance, however, depends strongly on the ranking rule. The known-block/raw control obtains 90.44\% accuracy, 88.50\% hit and 0.335-sample MAE under positive gain, exceeding both samplewise/raw and the main samplewise/regularized method. The same pattern is already present in validation (block/raw 89.90\% versus sample/reg 87.25\%). Under random phase, block/raw reaches 90.42\% accuracy and 88.50\% hit. This competitive control requires the hold duration and alignment as additional information. It is not a free improvement for an unknown-boundary receiver, nor does it isolate the prior from the finite optimization path.
+
+\begin{table}[t]
+\centering\caption{Matched score/structure interaction on fresh positive-gain records. Blockwise estimation uses additional period/alignment knowledge.}\label{tab:structure_interaction}
+\begin{tabular}{lrrr}\toprule
+Structure/score & MAE & Hit (\%) & Acc (\%)\\\midrule
+Sample/raw &1.199&74.67&82.51\\
+Sample/reg &0.724&83.08&87.26\\
+Block/raw &0.335&88.50&90.44\\
+Block/reg &1.793&76.00&84.10\\\bottomrule
+\end{tabular}\end{table}
+
+Adding the fixed quadratic prior to blockwise final ranking instead reduces accuracy to 84.10\% (83.63\% under random phase). Thus a scoring improvement in one parameterization cannot be generalized to all priors. The equal-update-budget control combines domain knowledge and a different finite continuation path; it does not isolate a universal optimizer advantage. The main samplewise eligibility was fixed before testing to avoid assuming known boundaries, not because block knowledge is ineffective. The CNN is also trained on the fixed hold-duration distribution; robustness to other hold intervals remains untested. Oracle Window is a diagnostic reference, not a strict accuracy bound.
 
 \subsection{CNN Training-Seed Stability}
 The 2400-record corpus has 600 records at each of$-4,-2, 0, 2$ dB. A fixed 85/15 record split gives 2040 training and 360 validation records, expanded afterward to 4080 and 720 views. The three runs share exact IDs/tensors. Initialization, shuffle and dropout seeds are 0, 1, 2; Adam uses learning rate$10^{-3}$, batch size 64 and 15 epochs. The first maximum validation view accuracy selects each checkpoint. Offline auxiliary raw proposals and the confirmed mathematical centre provide the views; inference uses the confirmed centre.
@@ -90,7 +102,7 @@ Positive-gain-only CNN training fails to generalize: random-phase mean 74.05\%, 
 \end{figure*}
 
 \subsection{Historical Evidence, Timing and Limitations}
-Earlier tests on seeds 9999--10198 form a separate diagnostic set that has already been observed. They reported82.15\% reference and 89.84\% single-seed CNN accuracy, with 87.17\% for the no-modulation-penalty control. They motivated this audit but did not select a new setting. They are not pooled with confirmation, nor used to claim that a penalty always improves finite-iteration accuracy.
+Earlier tests on seeds 9999--10198 form a separate diagnostic set that has already been observed. They reported 82.15\% reference and 89.84\% single-seed CNN accuracy, with 87.17\% for the no-modulation-penalty control. They motivated this audit but did not select a new setting. They are not pooled with confirmation, nor used to claim that a penalty always improves finite-iteration accuracy.
 
 Held-out runs use eight single-thread CPU workers, with observed per-call diagnostics-inclusive timing, excluding synthesis and compression. A separate warmed serial pilot uses 60 fixed validation records per gain condition, pinned to one logical Intel Xeon Gold 5317 CPU at 3.00 GHz and one BLAS/PyTorch thread. Positive-gain mean/P50/P95 times in ms are 133.22/129.81/171.31 for the frozen reference, 121.79/118.63/159.64 for direct/raw, 122.29/118.76/160.77 for the confirmed method, and 126.52/123.15/164.74 for the seed 0 CNN extension. The latter includes features, batch-one CPU inference and corrected demodulation. Loading, generation and disk access are excluded. These pilot P95 values are not hard-real-time guarantees.
 

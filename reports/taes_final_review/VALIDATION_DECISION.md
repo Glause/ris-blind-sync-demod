@@ -22,12 +22,15 @@ confirmation uses the explicit preset. Remove only the iterative-delay
 complexity term from the confirmed main algorithm; preserve the old method as
 a diagnostic comparator.
 
-The known-block-structure control has lower Oracle and blind mean accuracy at
-the matched finite budget (positive-real Oracle 91.86458% versus samplewise
-94.15365%; direct/regularized blind 84.10417% versus 87.25781%). Keep samplewise
-as main, explain its more general domain, and do not claim block constraints
-are intrinsically inferior. No test-based block tuning is authorized by this
-decision.
+The known-block control has lower Oracle mean accuracy at the matched finite
+budget (91.86458% versus94.15365%), but its blind outcome INTERACTS with score:
+block/raw90.4375% exceeds sample/raw82.50573% and sample/reg87.25781%, while
+block/reg84.10417% is worse. The earlier summary focused on reg and was too
+broad; see INTERPRETATION_CORRECTION.md. Keep samplewise as the main ONLY
+because unknown boundaries were the prespecified main scope, not because block
+knowledge never helps. Explicitly report the strong block/raw result and its
+required hold-duration/alignment knowledge. No test-based block tuning or
+silent replacement of main-model eligibility is authorized.
 
 All three CNN initialization seeds and both training-phase families remain
 reported. The random-phase family decision used independent uniform-phase
