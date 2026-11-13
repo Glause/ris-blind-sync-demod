@@ -75,6 +75,10 @@ def all_configs(lambdas):
     configs['double_one_d_l0.1']=dict(kind='double_one_d',lambda_end=.1,K=8)
     configs['half_structured_l0.1']=dict(kind='half_structured',lambda_end=.1,K=8)
     for kind in ['one_d','structured']:
+        configs[f'{kind}_shared_bound']=dict(kind=kind,lambda_end=lambdas[kind],K=8,shared_bound=True)
+    for kind in ['one_d','double_one_d','structured','half_structured']:
+        configs[f'{kind}_shape_l0.1_shared']=dict(kind=kind,lambda_end=.1,K=8,shared_bound=True)
+    for kind in ['one_d','structured']:
         base=dict(kind=kind,lambda_end=lambdas[kind],K=8)
         for mode in ['fixed','negative_start']:configs[f'{kind}_{mode}']=base|dict(schedule=mode)
         for init in ['uniform','local_mixture']:configs[f'{kind}_{init}']=base|dict(initial_u=init)

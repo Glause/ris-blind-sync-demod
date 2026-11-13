@@ -75,8 +75,7 @@ def oracle(split,workers):
 
 def load_configs(split,mode):
     if split=='validation':return main_configs()
-    lambdas=json.loads((OUT/'validation_lock.json').read_text())['selected_lambdas']
-    return all_configs(lambdas)
+    return json.loads((OUT/'validation_lock.json').read_text())['test_configurations']
 
 
 def reference_for(name,config,mode):
@@ -145,6 +144,9 @@ def lock():
     selected=json.loads((OUT/'blind_validation/selection.json').read_text())
     record=selected|dict(protocol_sha256=sha(HERE/'protocol.json'),
         validation_sha256={str(p.relative_to(OUT)):sha(p) for p in inputs},provenance=provenance(),
+        validation_protocol_sha256={str(p.relative_to(OUT)):json.loads(p.read_text())['provenance']['protocol_sha256'] for p in inputs},
+        test_configurations=all_configs(selected['selected_lambdas']),
+        code_sha256={name:sha(HERE/name) for name in ['model.py','receiver.py','common.py','statistics.py','run.py']},
         test_seeds=[P['test_seed_start'],P['test_seed_start']+P['test_samples_per_snr']-1],
         note='Commit this file BEFORE any fresh-test generation or evaluation. All ablations are diagnostic only.')
     write_json(OUT/'validation_lock.json',record);print(json.dumps(record,indent=2))

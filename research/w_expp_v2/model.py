@@ -89,6 +89,8 @@ def locate(correlation, m, centre, config, trace=False):
         if steps % stages:
             raise ValueError('Budget must be divisible by stages')
         cpen = 0. if kind == 'none' else 2. if kind == 'one_d' else 4. if kind == 'double_one_d' else (2. if m == 1 else 2*max(2, abs(m-2)))*(.5 if kind == 'half_structured' else 1.)
+        if config.get('shared_bound',False):
+            cpen=max(cpen,2*max(2,abs(m-2)))
         for stage, lam in enumerate(penalties):
             lipschitz = 2*float(np.vdot(v,v).real)+abs(lam)*cpen
             inverse_step = max(1e-12, 1.01*lipschitz)

@@ -1,0 +1,261 @@
+{
+  "selected_lambdas": {
+    "one_d": 0.01,
+    "structured": 0.01
+  },
+  "rule": "Separate 1D and structured lambda_end: maximize validation blind K=8 mean accuracy, then hit rate, then smaller MAE, then smaller lambda. Fixed same full grid and budget. No test selection.",
+  "protocol_sha256": "b229120d66355f854716cac89dffaba0898184437f0eef354a665c71bde6d7b6",
+  "validation_sha256": {
+    "oracle_validation/summary.json": "24ca24376ca55cff86b03c29d2a1dcc136d4a90ce131ad8e9d1f30bc0267e6c3",
+    "window_validation/summary.json": "0c850b8504356e38c161a45177f8dd02ac300c275e580b6551ac7573bbde326b",
+    "blind_validation/summary.json": "00abe715bd5a81aa53cb022302e1bf0d479c94533573bba23e104266422031e9"
+  },
+  "provenance": {
+    "git_commit": "ad39fc9bf7b096e94a2f4b7f80492c19fc75cbd0",
+    "python": "3.11.15",
+    "numpy": "2.2.6",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "cpu": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+    "numerical_threads": 1,
+    "device": "CPU",
+    "protocol_sha256": "b229120d66355f854716cac89dffaba0898184437f0eef354a665c71bde6d7b6"
+  },
+  "validation_protocol_sha256": {
+    "oracle_validation/summary.json": "0ca4681db39a24d37dea4bdb025935e9f7ecc1794b3b6dc41f3a858407785cbe",
+    "window_validation/summary.json": "0ca4681db39a24d37dea4bdb025935e9f7ecc1794b3b6dc41f3a858407785cbe",
+    "blind_validation/summary.json": "0ca4681db39a24d37dea4bdb025935e9f7ecc1794b3b6dc41f3a858407785cbe"
+  },
+  "test_configurations": {
+    "one_d_selected_K1": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 1
+    },
+    "one_d_selected_K8": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8
+    },
+    "structured_selected_K1": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 1
+    },
+    "structured_selected_K8": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8
+    },
+    "direct_K1": {
+      "kind": "direct",
+      "K": 1
+    },
+    "direct_K8": {
+      "kind": "direct",
+      "K": 8
+    },
+    "one_d_grid_l0.1": {
+      "kind": "one_d",
+      "lambda_end": 0.1,
+      "K": 8
+    },
+    "one_d_grid_l1.0": {
+      "kind": "one_d",
+      "lambda_end": 1.0,
+      "K": 8
+    },
+    "structured_grid_l0.1": {
+      "kind": "structured",
+      "lambda_end": 0.1,
+      "K": 8
+    },
+    "structured_grid_l1.0": {
+      "kind": "structured",
+      "lambda_end": 1.0,
+      "K": 8
+    },
+    "no_penalty_K8": {
+      "kind": "none",
+      "lambda_end": 0.0,
+      "K": 8
+    },
+    "double_one_d_l0.1": {
+      "kind": "double_one_d",
+      "lambda_end": 0.1,
+      "K": 8
+    },
+    "half_structured_l0.1": {
+      "kind": "half_structured",
+      "lambda_end": 0.1,
+      "K": 8
+    },
+    "one_d_shared_bound": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "shared_bound": true
+    },
+    "structured_shared_bound": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "shared_bound": true
+    },
+    "one_d_shape_l0.1_shared": {
+      "kind": "one_d",
+      "lambda_end": 0.1,
+      "K": 8,
+      "shared_bound": true
+    },
+    "double_one_d_shape_l0.1_shared": {
+      "kind": "double_one_d",
+      "lambda_end": 0.1,
+      "K": 8,
+      "shared_bound": true
+    },
+    "structured_shape_l0.1_shared": {
+      "kind": "structured",
+      "lambda_end": 0.1,
+      "K": 8,
+      "shared_bound": true
+    },
+    "half_structured_shape_l0.1_shared": {
+      "kind": "half_structured",
+      "lambda_end": 0.1,
+      "K": 8,
+      "shared_bound": true
+    },
+    "one_d_fixed": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "schedule": "fixed"
+    },
+    "one_d_negative_start": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "schedule": "negative_start"
+    },
+    "one_d_uniform": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "initial_u": "uniform"
+    },
+    "one_d_local_mixture": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "initial_u": "local_mixture"
+    },
+    "one_d_steps30": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "steps": 30
+    },
+    "one_d_steps120": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "steps": 120
+    },
+    "one_d_K4": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 4
+    },
+    "one_d_H0": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "H": 0
+    },
+    "one_d_H16": {
+      "kind": "one_d",
+      "lambda_end": 0.01,
+      "K": 8,
+      "H": 16
+    },
+    "structured_fixed": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "schedule": "fixed"
+    },
+    "structured_negative_start": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "schedule": "negative_start"
+    },
+    "structured_uniform": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "initial_u": "uniform"
+    },
+    "structured_local_mixture": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "initial_u": "local_mixture"
+    },
+    "structured_steps30": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "steps": 30
+    },
+    "structured_steps120": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "steps": 120
+    },
+    "structured_K4": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 4
+    },
+    "structured_H0": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "H": 0
+    },
+    "structured_H16": {
+      "kind": "structured",
+      "lambda_end": 0.01,
+      "K": 8,
+      "H": 16
+    },
+    "direct_K4": {
+      "kind": "direct",
+      "K": 4
+    },
+    "direct_H0": {
+      "kind": "direct",
+      "K": 8,
+      "H": 0
+    },
+    "direct_H16": {
+      "kind": "direct",
+      "K": 8,
+      "H": 16
+    }
+  },
+  "code_sha256": {
+    "model.py": "fea9984c948d0eba11a29faac590f397be835a967e402f3e3fc30551c8203f60",
+    "receiver.py": "3f3dc8613b35b2a6fc68ee6134d781f27b3e546babdd7d0118b01a9bcb9da7de",
+    "common.py": "18be0299614f1ac79ee460c7f6d76c2e0f17ba6ec90eb78c29718a81f8a7941a",
+    "statistics.py": "d4d16dfd41c0e0d13832e21485b2bc12c58bb1ce5186791ec9609ecde1cb89ad",
+    "run.py": "907df1c5389fff0e259e05f2ceeadf66b4404fe48b22d7c3bff78ddeb639bbc9"
+  },
+  "test_seeds": [
+    100000,
+    100199
+  ],
+  "note": "Commit this file BEFORE any fresh-test generation or evaluation. All ablations are diagnostic only."
+}

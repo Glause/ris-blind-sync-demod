@@ -1,0 +1,8 @@
+blind validation 30 / 180 4.9s
+blind validation 60 / 180 9.4s
+blind validation 90 / 180 13.1s
+blind validation 120 / 180 17.2s
+blind validation 150 / 180 21.2s
+blind validation 180 / 180 24.8s
+validation choices {'one_d': 0.01, 'structured': 0.01}
+saved /home/gzh/project/ris-blind-sync-demod/results/w_expp_v2/blind_validation/summary.json

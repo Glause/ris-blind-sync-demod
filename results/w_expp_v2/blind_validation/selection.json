@@ -1,0 +1,7 @@
+{
+  "selected_lambdas": {
+    "one_d": 0.01,
+    "structured": 0.01
+  },
+  "rule": "Separate 1D and structured lambda_end: maximize validation blind K=8 mean accuracy, then hit rate, then smaller MAE, then smaller lambda. Fixed same full grid and budget. No test selection."
+}
