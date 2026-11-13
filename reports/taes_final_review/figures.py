@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from .run import OUT,P,write,sha
 
 def main():
-    folder=OUT/'figures';folder.mkdir(exist_ok=False);summary=json.loads((OUT/'uncertainty.json').read_text());means=json.loads((OUT/'cnn_seed_mean_statistics.json').read_text())['conditions'];snrs=P['snrs'];manifest={}
+    folder=OUT/'figures';folder.mkdir(exist_ok=True);summary=json.loads((OUT/'uncertainty.json').read_text());means=json.loads((OUT/'cnn_seed_mean_statistics.json').read_text())['conditions'];snrs=P['snrs'];manifest={}
     plt.rcParams.update({'font.size':8,'axes.labelsize':8,'legend.fontsize':7,'pdf.fonttype':42,'ps.fonttype':42,'savefig.dpi':300})
     def save(fig,name):
         fig.tight_layout();manifest[name]={}
