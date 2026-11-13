@@ -62,6 +62,8 @@ Validation seeds 70000–70029 and fresh test seeds 100000–100199 are fixed;
 all six SNRs are retained. Final inputs are generated only after a lock exists.
 The original run's setup-only failed assertions and corrections are recorded
 in `GATE_NOTES.md` and `results/w_expp_v2/setup_attempt0.json`.
+The final figure checker uses the installed Poppler `pdftotext` command for PDF
+text bounds and Ghostscript when available for EPS parsing; it needs no PyMuPDF.
 
 Archives: each method's JSONL contains every record; `trajectories.jsonl.gz`
 contains every stage (six per AM round); `*.iterates.npz` contains every final

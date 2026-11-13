@@ -1,0 +1,5 @@
+The first final-artifact check stopped at import: PyMuPDF/fitz is not installed
+in the radardiffusion environment. No final checks/inventory files were written.
+The checker now uses the existing Poppler pdftotext -bbox tool and standard XML
+parsing for the same page/text-bound checks; no packages or experiment outputs
+were changed.

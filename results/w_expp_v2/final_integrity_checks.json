@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "figure_groups": 12,
+  "all_pdf_text_inside_page": true,
+  "png_dpi_minimum": 299,
+  "eps_ghostscript_parse_passed": true,
+  "report_input_and_figure_hashes_intact": true,
+  "source_sha256": {
+    "ALGORITHMS.md": "6f2358160ce267564d9e0ce521d11811f0823997b06d5a7e7bbf2d1c503e383f",
+    "GATE_NOTES.md": "76680642ce5ec8f9f7b6dee9a40f0d124b8584f130c72480aca26ad8804710e9",
+    "PRETEST_ADDENDUM.md": "989de10ef605edc8eb1c807e6d11da382a0f5d34dc0ff55c667ba91b4945f17d",
+    "README.md": "b474117ba498391e91f9f12b0ffc44a3d4c113a610b33e511be9da9ac5e9594c",
+    "THEORY.md": "d12c6c4f6f04b8486b9f2d711e66762afbf2c4cdbf1f275a21844e464971f4cb",
+    "__init__.py": "9ae7e01da31863d6f2bd0867e0386127766e8de366b5d8d1cab7f392c2bcbb22",
+    "analyze.py": "bdb1e5c83818d81f47c26d2c0b8bbfe6e381cf165932877e3d44cbef249ca985",
+    "benchmark.py": "6263712707d87ac155f8943d97adbd4a4c32c8753ad6871ad36ed059e75f2fdd",
+    "common.py": "18be0299614f1ac79ee460c7f6d76c2e0f17ba6ec90eb78c29718a81f8a7941a",
+    "finalize.py": "0644a9b3a10a0542f44b3544a7950202cb423b76f6675801055454728fca458c",
+    "model.py": "fea9984c948d0eba11a29faac590f397be835a967e402f3e3fc30551c8203f60",
+    "plots.py": "b08ec84765bb996e3ab82c388f55abed9d3e5d8fe6203c2f82c0123b4aa0dbde",
+    "protocol.json": "b229120d66355f854716cac89dffaba0898184437f0eef354a665c71bde6d7b6",
+    "receiver.py": "3f3dc8613b35b2a6fc68ee6134d781f27b3e546babdd7d0118b01a9bcb9da7de",
+    "report.py": "74c52b387c2c47d0ef992c9eaa83c9474d2455c8874fb2ffb9b12114124b7256",
+    "run.py": "907df1c5389fff0e259e05f2ceeadf66b4404fe48b22d7c3bff78ddeb639bbc9",
+    "sanity.py": "f72c4d0a1296f3a0b82c60b631039e06c8b9ee762153b041612abda4fdc8e384",
+    "statistics.py": "d4d16dfd41c0e0d13832e21485b2bc12c58bb1ce5186791ec9609ecde1cb89ad",
+    "test_model.py": "48199dd153e3565f814c47c528bf02e676c840d4c53e4a79c0ee09cc4b84759c",
+    "test_statistics.py": "6012f6f5c245dd9658312bc7d5f2d519c895bad76f380a8423ab548e294f9828",
+    "verify.py": "1578e88b694495da9be178628ceea77d0f0200024dbf304d708871d9106eb478"
+  },
+  "git_scope_only_requested_directories": true
+}

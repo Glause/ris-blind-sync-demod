@@ -3,7 +3,7 @@ import json
 import shutil
 import subprocess
 from pathlib import Path
-import fitz
+import xml.etree.ElementTree as ET
 from PIL import Image
 from .common import ROOT,HERE,OUT,sha,write_json
 
@@ -27,11 +27,14 @@ def main():
     figures=json.loads((OUT/'figures/manifest.json').read_text())['figures']
     for name,formats in figures.items():
         for extension,info in formats.items():assert sha(OUT/f'figures/{name}.{extension}')==info['sha256']
-        doc=fitz.open(OUT/f'figures/{name}.pdf');assert len(doc)==1
-        page=doc[0];assert page.get_text().strip()
-        for word in page.get_text('words'):
-            assert word[0]>=-1 and word[1]>=-1 and word[2]<=page.rect.width+1 and word[3]<=page.rect.height+1,(name,word)
-        doc.close()
+        xml=subprocess.check_output(['pdftotext','-bbox',str(OUT/f'figures/{name}.pdf'),'-'])
+        document=ET.fromstring(xml)
+        pages=[p for p in document.iter() if p.tag.rsplit('}',1)[-1]=='page'];assert len(pages)==1
+        page=pages[0];width,height=float(page.attrib['width']),float(page.attrib['height'])
+        words=[w for w in page.iter() if w.tag.rsplit('}',1)[-1]=='word'];assert words
+        for word in words:
+            box=word.attrib
+            assert float(box['xMin'])>=-1 and float(box['yMin'])>=-1 and float(box['xMax'])<=width+1 and float(box['yMax'])<=height+1,(name,box)
         with Image.open(OUT/f'figures/{name}.png') as im:
             assert im.width>600 and im.height>400
             assert min(im.info['dpi'])>299
