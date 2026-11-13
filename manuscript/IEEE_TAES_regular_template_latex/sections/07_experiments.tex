@@ -41,7 +41,7 @@ Including quadratic variation in the full-record profile changes the result: the
 
 \subsection{Candidate Recall and Failure Decomposition}
 Recall measures whether truth lies in the local set or survives fast screening, not whether refinement ranks it first. Table~\ref{tab:recall} pools all six SNRs. In round 1, Top-1 contains truth on 39.33\% of records, versus 89.25\% for Top-8. The fits are shared at this round, but raw ranking selects truth on 74.00\% and regularized ranking on 80.50\%. Retaining candidates and ranking them correctly are distinct sources of improvement.
-\begin{table*}[t]
+\begin{table*}[!t]
 \centering\caption{Candidate recall and refined selection on fresh positive-gain records, pooled over SNR; entries are percentages.}\label{tab:recall}
 \begin{tabular}{lrrrrrr}\toprule
 Method/round &Raw hit&Local recall&Top-1&Top-4&Top-8&Selected hit\\\midrule
