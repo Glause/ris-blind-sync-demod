@@ -180,3 +180,33 @@ def ls_expp_i(window: np.ndarray, reference: np.ndarray, initial: np.ndarray,
 def score_window(window: np.ndarray, reference: np.ndarray, modulation: np.ndarray) -> float:
     """Matched-modulation score used to select among refined candidate windows."""
     return float(np.abs(np.vdot(window, reference * modulation)) ** 2)
+
+
+def gated_correlation_argmax(windows, reference, modulation, centre, gate_half_width):
+    """Exact fixed-modulation delay solution inside the current correlation gate."""
+    correlation = windows.conj().T @ (reference * modulation)
+    eligible = np.abs(np.arange(windows.shape[1])-centre) <= gate_half_width
+    if not eligible.any():
+        raise ValueError('Gate contains no legal windows')
+    energy = float(np.vdot(correlation[eligible], correlation[eligible]).real)
+    delay = int(centre) if energy < 1e-20 else int(np.argmax(np.where(eligible, np.abs(correlation)**2, -np.inf)))
+    distribution = np.zeros(windows.shape[1]); distribution[delay] = 1.
+    return distribution, delay
+
+
+def score_candidate(window, reference, modulation, *, mode='raw', alpha_tv=6., record_energy=0.):
+    """Candidate ranking; regularized uses the exact zero-stabilizer full-record profile."""
+    if mode == 'raw':
+        return score_window(window, reference, modulation)
+    if mode == 'hard':
+        template = reference * hard_quantize(modulation)
+        return float(abs(np.vdot(template,window))**2 / np.vdot(template,template).real)
+    template = reference * modulation
+    numerator = float(abs(np.vdot(template,window))**2)
+    denominator = float(np.vdot(template,template).real)
+    if mode == 'profile':
+        return numerator/(denominator+1e-8)
+    if mode == 'regularized':
+        improvement = numerator/denominator if denominator > 1e-30 else 0.
+        return -.5*(record_energy-improvement)-alpha_tv/2*float(np.sum(abs(np.diff(modulation))**2))
+    raise ValueError('Unknown candidate ranking mode')

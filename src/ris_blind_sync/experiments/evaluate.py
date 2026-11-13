@@ -10,7 +10,7 @@ import numpy as np
 from ..config import SimulationConfig
 from ..provenance import environment, sha256
 from ..simulation import generate_synthetic_case
-from ..solver.candidate_search import A2_FINAL_PRESET, solve_joint
+from ..solver.candidate_search import A2_FINAL_PRESET, TAES_FINAL_PRESET, solve_joint
 from ..solver.core import best_phase_acc, hard_quantize, ls_expp_i, m_sign_init
 from ..learning.inference import load_correction_model, correct_window
 from ..evaluation.metrics import summarize_records
@@ -18,10 +18,13 @@ from ..evaluation.metrics import summarize_records
 TEST_SNRS = (-4, -2, 0, 2, 4, 6)
 
 
-def run(samples=200, checkpoint=None, seed_start=9999, output=None):
+def run(samples=200, checkpoint=None, seed_start=9999, output=None, *, preset="historical"):
     if samples < 1:
         raise ValueError("samples must be positive")
     started = time.monotonic()
+    if preset not in ('historical','confirmed'):
+        raise ValueError('Unknown receiver preset')
+    solver_preset = A2_FINAL_PRESET if preset=='historical' else TAES_FINAL_PRESET
     provenance = environment()
     model = device = None
     if checkpoint:
@@ -40,7 +43,7 @@ def run(samples=200, checkpoint=None, seed_start=9999, output=None):
                 case = generate_synthetic_case(SimulationConfig(snr_db=float(snr), seed=seed_start + i))
                 y, x, truth = case["y"], case["x"], case["m_true"]
                 k_true = int(case["n_delay_true_1based"]) - 1
-                result = solve_joint(y, x, **A2_FINAL_PRESET)
+                result = solve_joint(y, x, **solver_preset)
                 acc_math, _ = best_phase_acc(result["m_est_hard"], truth)
                 row = {"snr": snr, "seed": seed_start + i, "k_true": k_true,
                        "k_math": int(result["k_est"]), "acc_math": float(acc_math),
@@ -72,7 +75,7 @@ def run(samples=200, checkpoint=None, seed_start=9999, output=None):
             record_file.close()
     summary = {"provenance": provenance, "samples_per_snr": samples,
                "snrs": list(TEST_SNRS), "seed_start": seed_start, "seed_end": seed_start + samples - 1,
-               "simulation_config": asdict(SimulationConfig()), "solver_preset": A2_FINAL_PRESET,
+               "simulation_config": asdict(SimulationConfig()), "solver_preset": solver_preset,
                "checkpoint": str(checkpoint) if checkpoint else None,
                "checkpoint_sha256": sha256(checkpoint) if checkpoint else None,
                "device": str(device), "records": records,
@@ -95,8 +98,9 @@ def main():
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--seed-start", type=int, default=9999)
     parser.add_argument("--output", type=Path, default=Path("results/evaluation.json"))
+    parser.add_argument("--preset",choices=('historical','confirmed'),default='confirmed')
     args = parser.parse_args()
-    run(args.samples, args.checkpoint, args.seed_start, args.output)
+    run(args.samples, args.checkpoint, args.seed_start, args.output, preset=args.preset)
 
 
 if __name__ == "__main__":
