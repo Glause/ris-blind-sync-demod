@@ -1,0 +1,1118 @@
+{
+  "id": "https://openalex.org/W4411725423",
+  "doi": "https://doi.org/10.1109/jsen.2025.3582073",
+  "title": "Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals",
+  "display_name": "Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals",
+  "publication_year": 2025,
+  "publication_date": "2025-06-27",
+  "ids": {
+    "openalex": "https://openalex.org/W4411725423",
+    "doi": "https://doi.org/10.1109/jsen.2025.3582073"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1109/jsen.2025.3582073",
+    "doi": "https://doi.org/10.1109/jsen.2025.3582073",
+    "is_oa": false,
+    "landing_page_url": "https://doi.org/10.1109/jsen.2025.3582073",
+    "pdf_url": null,
+    "source": {
+      "id": "https://openalex.org/S189694085",
+      "display_name": "IEEE Sensors Journal",
+      "issn_l": "1530-437X",
+      "issn": [
+        "1530-437X",
+        "1558-1748",
+        "2379-9153"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "listed_in": [
+        "cwts-core",
+        "dongbi-c",
+        "jufo-2",
+        "ki-jl-2",
+        "norway-2",
+        "poland-100",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310321027",
+      "host_organization_name": "IEEE Sensors Council",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310321027",
+        "https://openalex.org/P4310319808"
+      ],
+      "host_organization_lineage_names": [
+        "IEEE Sensors Council",
+        "Institute of Electrical and Electronics Engineers"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "IEEE Sensors Journal",
+    "raw_type": "journal-article"
+  },
+  "volume": null,
+  "type": "article",
+  "is_traditional": true,
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": null,
+    "any_repository_has_fulltext": false
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5103715165",
+        "display_name": "Ziheng Guo",
+        "orcid": "https://orcid.org/0009-0003-6848-7361",
+        "observed_orcids": [
+          "https://orcid.org/0009-0003-6848-7361"
+        ]
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I149594827",
+          "display_name": "Xidian University",
+          "ror": "https://ror.org/05s92vm98",
+          "country_code": "CN",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Ziheng Guo",
+      "raw_affiliation_strings": [
+        "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+      ],
+      "raw_orcid": "https://orcid.org/0009-0003-6848-7361",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Hangzhou Research Institute of Xidian University, Hangzhou, China",
+          "institution_ids": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5046345914",
+        "display_name": "Hong Bo Xu",
+        "orcid": "https://orcid.org/0000-0002-4418-8960",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-4418-8960"
+        ]
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I149594827",
+          "display_name": "Xidian University",
+          "ror": "https://ror.org/05s92vm98",
+          "country_code": "CN",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Hong Xu",
+      "raw_affiliation_strings": [
+        "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-4418-8960",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Hangzhou Research Institute of Xidian University, Hangzhou, China",
+          "institution_ids": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5102900748",
+        "display_name": "Yunhao Zhang",
+        "orcid": "https://orcid.org/0009-0001-7507-4552",
+        "observed_orcids": [
+          "https://orcid.org/0009-0001-7507-4552",
+          "https://orcid.org/0009-0009-3680-3976",
+          "https://orcid.org/0000-0003-3575-1122"
+        ]
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I149594827",
+          "display_name": "Xidian University",
+          "ror": "https://ror.org/05s92vm98",
+          "country_code": "CN",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Yunhao Zhang",
+      "raw_affiliation_strings": [
+        "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Hangzhou Research Institute of Xidian University, Hangzhou, China",
+          "institution_ids": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5008256662",
+        "display_name": "Yinghui Quan",
+        "orcid": "https://orcid.org/0000-0001-6541-9441",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-6541-9441"
+        ]
+      },
+      "institutions": [
+        {
+          "id": "https://openalex.org/I149594827",
+          "display_name": "Xidian University",
+          "ror": "https://ror.org/05s92vm98",
+          "country_code": "CN",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ],
+      "countries": [
+        "CN"
+      ],
+      "is_corresponding": false,
+      "raw_author_name": "Yinghui Quan",
+      "raw_affiliation_strings": [
+        "Department of Remote Sensing Science and Technology, School of Information Mechanics and Sensing Engineering, Xi\u2019an Key Laboratory of Advanced Remote Sensing and the Key Laboratory of Collaborative Intelligence Systems, Ministry of Education, Xidian University, Xi\u2019an, China",
+        "School of Information Mechanics and Sensing Engineering, Xi\u2019an Key Laboratory of Advanced Remote Sensing, Xidian University, Xi\u2019an, China"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-6541-9441",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Department of Remote Sensing Science and Technology, School of Information Mechanics and Sensing Engineering, Xi\u2019an Key Laboratory of Advanced Remote Sensing and the Key Laboratory of Collaborative Intelligence Systems, Ministry of Education, Xidian University, Xi\u2019an, China",
+          "institution_ids": [
+            "https://openalex.org/I149594827"
+          ]
+        },
+        {
+          "raw_affiliation_string": "School of Information Mechanics and Sensing Engineering, Xi\u2019an Key Laboratory of Advanced Remote Sensing, Xidian University, Xi\u2019an, China",
+          "institution_ids": [
+            "https://openalex.org/I149594827"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 1,
+  "institutions_distinct_count": 1,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [
+    "https://openalex.org/I149594827"
+  ],
+  "apc_list": {
+    "value": 2645,
+    "currency": "USD",
+    "value_usd": 2645
+  },
+  "apc_paid": null,
+  "fwci": 0.3226,
+  "has_fulltext": false,
+  "cited_by_count": 1,
+  "citation_normalized_percentile": {
+    "value": 0.43677217,
+    "is_in_top_1_percent": false,
+    "is_in_top_10_percent": false
+  },
+  "cited_by_percentile_year": {
+    "min": 89,
+    "max": 93
+  },
+  "biblio": {
+    "volume": "25",
+    "issue": "15",
+    "first_page": "28585",
+    "last_page": "28596"
+  },
+  "is_retracted": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10891",
+    "display_name": "Radar Systems and Signal Processing",
+    "score": 0.9477999806404114,
+    "subfield": {
+      "id": "https://openalex.org/subfields/2202",
+      "display_name": "Aerospace Engineering"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/22",
+      "display_name": "Engineering"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10891",
+      "display_name": "Radar Systems and Signal Processing",
+      "score": 0.9477999806404114,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2202",
+        "display_name": "Aerospace Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11038",
+      "display_name": "Advanced SAR Imaging Techniques",
+      "score": 0.04580000042915344,
+      "subfield": {
+        "id": "https://openalex.org/subfields/2202",
+        "display_name": "Aerospace Engineering"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/22",
+        "display_name": "Engineering"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10500",
+      "display_name": "Sparse and Compressive Sensing Techniques",
+      "score": 0.001500000013038516,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1711",
+        "display_name": "Signal Processing"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/anti-jamming",
+      "display_name": "anti-jamming",
+      "score": 0.6209999918937683
+    },
+    {
+      "id": "https://openalex.org/keywords/manifold-optimization",
+      "display_name": "manifold optimization",
+      "score": 0.7450000047683716
+    },
+    {
+      "id": "https://openalex.org/keywords/deconvolution",
+      "display_name": "deconvolution",
+      "score": 0.6830000281333923
+    },
+    {
+      "id": "https://openalex.org/keywords/total-variation-regularization",
+      "display_name": "total variation regularization",
+      "score": 0.9589999914169312
+    },
+    {
+      "id": "https://openalex.org/keywords/constant-modulus",
+      "display_name": "constant modulus",
+      "score": 0.6830000281333923
+    },
+    {
+      "id": "https://openalex.org/keywords/alternating-optimization",
+      "display_name": "alternating optimization",
+      "score": 0.8679999709129333
+    },
+    {
+      "id": "https://openalex.org/keywords/linear-frequency-modulated-signals",
+      "display_name": "linear frequency modulated signals",
+      "score": 0.8579999804496765
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C42747912",
+      "wikidata": "https://www.wikidata.org/wiki/Q1048447",
+      "display_name": "Multiplicative function",
+      "level": 2,
+      "score": 0.6163259744644165
+    },
+    {
+      "id": "https://openalex.org/C529865628",
+      "wikidata": "https://www.wikidata.org/wiki/Q1790740",
+      "display_name": "Manifold (fluid mechanics)",
+      "level": 2,
+      "score": 0.5632071495056152
+    },
+    {
+      "id": "https://openalex.org/C123079801",
+      "wikidata": "https://www.wikidata.org/wiki/Q750240",
+      "display_name": "Modulation (music)",
+      "level": 2,
+      "score": 0.5459009408950806
+    },
+    {
+      "id": "https://openalex.org/C5961521",
+      "wikidata": "https://www.wikidata.org/wiki/Q746083",
+      "display_name": "Homotopy",
+      "level": 2,
+      "score": 0.5385144352912903
+    },
+    {
+      "id": "https://openalex.org/C44280652",
+      "wikidata": "https://www.wikidata.org/wiki/Q104837",
+      "display_name": "Phase (matter)",
+      "level": 2,
+      "score": 0.4854148328304291
+    },
+    {
+      "id": "https://openalex.org/C33923547",
+      "wikidata": "https://www.wikidata.org/wiki/Q395",
+      "display_name": "Mathematics",
+      "level": 0,
+      "score": 0.4819492995738983
+    },
+    {
+      "id": "https://openalex.org/C96834759",
+      "wikidata": "https://www.wikidata.org/wiki/Q750463",
+      "display_name": "Phase modulation",
+      "level": 3,
+      "score": 0.48016586899757385
+    },
+    {
+      "id": "https://openalex.org/C11413529",
+      "wikidata": "https://www.wikidata.org/wiki/Q8366",
+      "display_name": "Algorithm",
+      "level": 1,
+      "score": 0.4471196234226227
+    },
+    {
+      "id": "https://openalex.org/C184720557",
+      "wikidata": "https://www.wikidata.org/wiki/Q7825049",
+      "display_name": "Topology (electrical circuits)",
+      "level": 2,
+      "score": 0.3811451196670532
+    },
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.3799201250076294
+    },
+    {
+      "id": "https://openalex.org/C126255220",
+      "wikidata": "https://www.wikidata.org/wiki/Q141495",
+      "display_name": "Mathematical optimization",
+      "level": 1,
+      "score": 0.3513043522834778
+    },
+    {
+      "id": "https://openalex.org/C121332964",
+      "wikidata": "https://www.wikidata.org/wiki/Q413",
+      "display_name": "Physics",
+      "level": 0,
+      "score": 0.2804981768131256
+    },
+    {
+      "id": "https://openalex.org/C134306372",
+      "wikidata": "https://www.wikidata.org/wiki/Q7754",
+      "display_name": "Mathematical analysis",
+      "level": 1,
+      "score": 0.20444825291633606
+    },
+    {
+      "id": "https://openalex.org/C127413603",
+      "wikidata": "https://www.wikidata.org/wiki/Q11023",
+      "display_name": "Engineering",
+      "level": 0,
+      "score": 0.19265756011009216
+    },
+    {
+      "id": "https://openalex.org/C24890656",
+      "wikidata": "https://www.wikidata.org/wiki/Q82811",
+      "display_name": "Acoustics",
+      "level": 1,
+      "score": 0.13346561789512634
+    },
+    {
+      "id": "https://openalex.org/C114614502",
+      "wikidata": "https://www.wikidata.org/wiki/Q76592",
+      "display_name": "Combinatorics",
+      "level": 1,
+      "score": 0.1294878125190735
+    },
+    {
+      "id": "https://openalex.org/C202444582",
+      "wikidata": "https://www.wikidata.org/wiki/Q837863",
+      "display_name": "Pure mathematics",
+      "level": 1,
+      "score": 0.10538822412490845
+    },
+    {
+      "id": "https://openalex.org/C78519656",
+      "wikidata": "https://www.wikidata.org/wiki/Q101333",
+      "display_name": "Mechanical engineering",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C62520636",
+      "wikidata": "https://www.wikidata.org/wiki/Q944",
+      "display_name": "Quantum mechanics",
+      "level": 1,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 1,
+  "locations": [
+    {
+      "id": "doi:10.1109/jsen.2025.3582073",
+      "doi": "https://doi.org/10.1109/jsen.2025.3582073",
+      "is_oa": false,
+      "landing_page_url": "https://doi.org/10.1109/jsen.2025.3582073",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S189694085",
+        "display_name": "IEEE Sensors Journal",
+        "issn_l": "1530-437X",
+        "issn": [
+          "1530-437X",
+          "1558-1748",
+          "2379-9153"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "listed_in": [
+          "cwts-core",
+          "dongbi-c",
+          "jufo-2",
+          "ki-jl-2",
+          "norway-2",
+          "poland-100",
+          "russia-white-list-1",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310321027",
+        "host_organization_name": "IEEE Sensors Council",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310321027",
+          "https://openalex.org/P4310319808"
+        ],
+        "host_organization_lineage_names": [
+          "IEEE Sensors Council",
+          "Institute of Electrical and Electronics Engineers"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "IEEE Sensors Journal",
+      "raw_type": "journal-article"
+    }
+  ],
+  "best_oa_location": null,
+  "sustainable_development_goals": [],
+  "study_designs": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G4104709308",
+      "display_name": null,
+      "funder_award_id": "62301408",
+      "funder_id": "https://openalex.org/F4320321001",
+      "funder_display_name": "National Natural Science Foundation of China"
+    },
+    {
+      "id": "https://openalex.org/G4846293031",
+      "display_name": null,
+      "funder_award_id": "YJSJ25006",
+      "funder_id": "https://openalex.org/F4320321001",
+      "funder_display_name": "National Natural Science Foundation of China"
+    },
+    {
+      "id": "https://openalex.org/G620763321",
+      "display_name": null,
+      "funder_award_id": "62331019",
+      "funder_id": "https://openalex.org/F4320321001",
+      "funder_display_name": "National Natural Science Foundation of China"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320321001",
+      "display_name": "National Natural Science Foundation of China",
+      "ror": "https://ror.org/01h0zpd94"
+    },
+    {
+      "id": "https://openalex.org/F4320335787",
+      "display_name": "Fundamental Research Funds for the Central Universities",
+      "ror": null
+    }
+  ],
+  "has_content": {
+    "pdf": false,
+    "grobid_xml": false
+  },
+  "content_urls": null,
+  "referenced_works_count": 39,
+  "referenced_works": [
+    "https://openalex.org/W2031312034",
+    "https://openalex.org/W2082432933",
+    "https://openalex.org/W2161094631",
+    "https://openalex.org/W2167400582",
+    "https://openalex.org/W2171417640",
+    "https://openalex.org/W2266569555",
+    "https://openalex.org/W2782086889",
+    "https://openalex.org/W2796132388",
+    "https://openalex.org/W2896507689",
+    "https://openalex.org/W2946722229",
+    "https://openalex.org/W2990193244",
+    "https://openalex.org/W2990808773",
+    "https://openalex.org/W3014571813",
+    "https://openalex.org/W3018620303",
+    "https://openalex.org/W3179883191",
+    "https://openalex.org/W4284678912",
+    "https://openalex.org/W4285273613",
+    "https://openalex.org/W4312347923",
+    "https://openalex.org/W4312866894",
+    "https://openalex.org/W4319777723",
+    "https://openalex.org/W4319779709",
+    "https://openalex.org/W4324290598",
+    "https://openalex.org/W4377711800",
+    "https://openalex.org/W4385151597",
+    "https://openalex.org/W4386133990",
+    "https://openalex.org/W4386824719",
+    "https://openalex.org/W4388901672",
+    "https://openalex.org/W4391407050",
+    "https://openalex.org/W4394841773",
+    "https://openalex.org/W4395069590",
+    "https://openalex.org/W4396877673",
+    "https://openalex.org/W4401210895",
+    "https://openalex.org/W4402435196",
+    "https://openalex.org/W4402448524",
+    "https://openalex.org/W4405632068",
+    "https://openalex.org/W4406345343",
+    "https://openalex.org/W4406416534",
+    "https://openalex.org/W4407404817",
+    "https://openalex.org/W4407639588"
+  ],
+  "related_works": [
+    "https://openalex.org/W4407404817",
+    "https://openalex.org/W2906855919",
+    "https://openalex.org/W2136237532",
+    "https://openalex.org/W2041021904",
+    "https://openalex.org/W4406321895",
+    "https://openalex.org/W2381883909",
+    "https://openalex.org/W1572739537",
+    "https://openalex.org/W2137501500",
+    "https://openalex.org/W4310214742",
+    "https://openalex.org/W3015774644"
+  ],
+  "abstract_inverted_index": {
+    "Phase": [
+      0
+    ],
+    "modulation": [
+      1,
+      29,
+      42,
+      67,
+      188
+    ],
+    "jamming": [
+      2
+    ],
+    "(PMJ)": [
+      3
+    ],
+    "alters": [
+      4
+    ],
+    "the": [
+      5,
+      18,
+      26,
+      41,
+      46,
+      64,
+      100,
+      119,
+      123,
+      151,
+      169,
+      180,
+      183
+    ],
+    "characteristics": [
+      6,
+      43
+    ],
+    "of": [
+      7,
+      20,
+      35,
+      160,
+      174,
+      182
+    ],
+    "radar": [
+      8,
+      22,
+      32,
+      71
+    ],
+    "echo": [
+      9
+    ],
+    "signals": [
+      10,
+      148
+    ],
+    "through": [
+      11,
+      112
+    ],
+    "multiplicative": [
+      12,
+      27,
+      65
+    ],
+    "time-varying": [
+      13
+    ],
+    "phase": [
+      14,
+      28,
+      66,
+      90
+    ],
+    "modulation,": [
+      15
+    ],
+    "thereby": [
+      16,
+      178
+    ],
+    "degrading": [
+      17
+    ],
+    "performance": [
+      19
+    ],
+    "conventional": [
+      21
+    ],
+    "signal": [
+      23,
+      68
+    ],
+    "processing.": [
+      24
+    ],
+    "Recovering": [
+      25
+    ],
+    "sequence": [
+      30
+    ],
+    "from": [
+      31,
+      69
+    ],
+    "echoes": [
+      33
+    ],
+    "is": [
+      34,
+      60,
+      77,
+      105,
+      126,
+      172
+    ],
+    "critical": [
+      36
+    ],
+    "importance": [
+      37
+    ],
+    "both": [
+      38
+    ],
+    "for": [
+      39,
+      79
+    ],
+    "understanding": [
+      40
+    ],
+    "and": [
+      44,
+      81,
+      88,
+      115,
+      166
+    ],
+    "suppressing": [
+      45
+    ],
+    "interference.": [
+      47
+    ],
+    "To": [
+      48
+    ],
+    "address": [
+      49
+    ],
+    "this": [
+      50
+    ],
+    "issue,": [
+      51
+    ],
+    "a": [
+      52,
+      57,
+      74,
+      95,
+      108
+    ],
+    "manifold": [
+      53,
+      116
+    ],
+    "optimization": [
+      54,
+      103,
+      110,
+      117
+    ],
+    "algorithm": [
+      55,
+      153,
+      185
+    ],
+    "incorporating": [
+      56
+    ],
+    "homotopy": [
+      58,
+      124
+    ],
+    "strategy": [
+      59,
+      125
+    ],
+    "proposed": [
+      61,
+      152,
+      184
+    ],
+    "to": [
+      62,
+      129
+    ],
+    "reconstruct": [
+      63
+    ],
+    "PMJ-affected": [
+      70
+    ],
+    "echoes.": [
+      72
+    ],
+    "Initially,": [
+      73
+    ],
+    "deconvolution": [
+      75
+    ],
+    "model": [
+      76,
+      171
+    ],
+    "constructed": [
+      78
+    ],
+    "1-bit": [
+      80,
+      176
+    ],
+    "2-bit": [
+      82,
+      170
+    ],
+    "PMJ,": [
+      83
+    ],
+    "wherein": [
+      84
+    ],
+    "total": [
+      85
+    ],
+    "variation": [
+      86
+    ],
+    "regularization": [
+      87
+    ],
+    "discrete": [
+      89,
+      131
+    ],
+    "constraints": [
+      91
+    ],
+    "are": [
+      92
+    ],
+    "integrated": [
+      93
+    ],
+    "within": [
+      94
+    ],
+    "constant": [
+      96
+    ],
+    "modulus": [
+      97
+    ],
+    "framework.": [
+      98
+    ],
+    "Subsequently,": [
+      99
+    ],
+    "complex": [
+      101,
+      120
+    ],
+    "combinatorial": [
+      102
+    ],
+    "problem": [
+      104
+    ],
+    "transformed": [
+      106
+    ],
+    "into": [
+      107
+    ],
+    "continuous": [
+      109
+    ],
+    "task": [
+      111
+    ],
+    "alternating": [
+      113
+    ],
+    "minimization": [
+      114
+    ],
+    "on": [
+      118,
+      143
+    ],
+    "circle.": [
+      121
+    ],
+    "Moreover,": [
+      122
+    ],
+    "progressively": [
+      127
+    ],
+    "employed": [
+      128
+    ],
+    "enforce": [
+      130
+    ],
+    "constraints,": [
+      132
+    ],
+    "thus": [
+      133
+    ],
+    "avoiding": [
+      134
+    ],
+    "entrapment": [
+      135
+    ],
+    "in": [
+      136,
+      158
+    ],
+    "local": [
+      137
+    ],
+    "minima.": [
+      138
+    ],
+    "Finally,": [
+      139
+    ],
+    "simulation": [
+      140
+    ],
+    "tests": [
+      141
+    ],
+    "based": [
+      142
+    ],
+    "linear": [
+      144
+    ],
+    "frequency": [
+      145
+    ],
+    "modulated": [
+      146
+    ],
+    "(LFM)": [
+      147
+    ],
+    "demonstrate": [
+      149
+    ],
+    "that": [
+      150
+    ],
+    "outperforms": [
+      154
+    ],
+    "MATLAB\u2019s": [
+      155
+    ],
+    "fmincon": [
+      156
+    ],
+    "solver": [
+      157
+    ],
+    "terms": [
+      159
+    ],
+    "root": [
+      161
+    ],
+    "mean": [
+      162
+    ],
+    "square": [
+      163
+    ],
+    "error": [
+      164
+    ],
+    "(RMSE)": [
+      165
+    ],
+    "efficiency.": [
+      167
+    ],
+    "Additionally,": [
+      168
+    ],
+    "capable": [
+      173
+    ],
+    "extracting": [
+      175
+    ],
+    "sequences,": [
+      177
+    ],
+    "demonstrating": [
+      179
+    ],
+    "versatility": [
+      181
+    ],
+    "across": [
+      186
+    ],
+    "different": [
+      187
+    ],
+    "bit": [
+      189
+    ],
+    "configurations.": [
+      190
+    ]
+  },
+  "counts_by_year": [
+    {
+      "year": 2025,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-11-10T11:39:43.021295",
+  "created_date": "2025-10-10T00:00:00"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "key": "coa",
+    "path": "ref/An_Optimization_based_Deconvolution_Approach_for_Recovering_Time_varying_Phase_Modulation_Signal_of_Metasurface.pdf",
+    "sha256": "6bb00b26e2fe06f99eeadb172035b1050c811fffb3455313b9ebf73c2ecf4e16",
+    "pdfinfo": "Title:          \nSubject:        \nKeywords:       \nAuthor:         \nCreator:        LaTeX with hyperref\nProducer:       pdfTeX-1.40.25\nCreationDate:   Mon Apr 29 08:49:24 2024 CST\nModDate:        Mon Apr 29 08:49:24 2024 CST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          13\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      2219498 bytes\nOptimized:      yes\nPDF version:    1.5\n"
+  },
+  {
+    "key": "hmo",
+    "path": "ref/Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals-\u90ed\u5b50\u6052.pdf",
+    "sha256": "c6d59b3cfe4d519e764ea83266fa062a58f4c4343945fc904a101f8d2a14fa59",
+    "pdfinfo": "Title:          Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals\nSubject:        IEEE Sensors Journal;2025;25;15;10.1109/JSEN.2025.3582073\nCreator:        LaTeX with hyperref\nProducer:       pdfTeX-1.40.24; modified using iText\u00ae Core 7.2.4 (AGPL version) \u00a92000-2022 iText Group NV\nCreationDate:   Mon Jul 21 13:10:31 2025 CST\nModDate:        Thu Jul 31 10:28:28 2025 CST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          12\nEncrypted:      no\nPage size:      612 x 792 pts (letter)\nPage rot:       0\nFile size:      1444439 bytes\nOptimized:      no\nPDF version:    1.4\n"
+  },
+  {
+    "key": "zhang",
+    "path": "reports/taes_final_review/references/zhang2024_accepted.pdf",
+    "sha256": "fe58e4f87068f200d39012f59d935c5d366579a8d992b2b5c1cabab1f53fc01f",
+    "pdfinfo": "Producer:       OpenPDF 1.4.2\nCreationDate:   Fri Nov 13 11:52:34 2026 CST\nTagged:         no\nUserProperties: no\nSuspects:       no\nForm:           none\nJavaScript:     no\nPages:          16\nEncrypted:      no\nPage size:      595 x 842 pts (A4)\nPage rot:       0\nFile size:      11742476 bytes\nOptimized:      no\nPDF version:    1.5\n"
+  }
+]

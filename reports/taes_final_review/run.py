@@ -59,6 +59,7 @@ def main():
     lo,hi=P[args.split+'_seeds'];start=perf_counter();summaries={}
     for phase in P['phase_conditions']:
         records={};vectors={};cases=[case(s,seed,phase) for s in P['snrs'] for seed in range(lo,hi+1)]
+        with (folder/f'{phase}.inputs.npz').open('xb') as f:np.savez_compressed(f,y=np.stack([c['y'] for c in cases]),x=np.stack([c['x'] for c in cases]),truth=np.stack([c['truth'] for c in cases]))
         with (folder/f'{phase}.oracle.jsonl').open('x') as oracle_file,ProcessPoolExecutor(max_workers=8,mp_context=mp.get_context('spawn')) as oracle_pool:
             for rs,vs in oracle_pool.map(oracle_one,cases,chunksize=1):
                 for name,r in rs.items():records.setdefault(name,[]).append(r);vectors.setdefault(name,[]).append(vs[name]);oracle_file.write(json.dumps(dict(method=name,**r))+'\n')

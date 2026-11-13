@@ -1,0 +1,1325 @@
+                                                                                                                                          1
+
+
+
+
+         Extreme Point Pursuit—Part II: Further Error
+              Bound Analysis and Applications
+                      Junbin Liu, Ya Liu, Wing-Kin Ma, Mingjie Shao and Anthony Man-Cho So
+
+
+
+
+   Abstract— In the first part of this study, a convex-constrained        the above three cases. We will consider some efficient-to-
+penalized formulation was studied for a class of constant modulus         project constraint sets for the three cases, and we will show
+(CM) problems. In particular, the error bound techniques were             that, by suitably modifying the penalty function, we can once
+shown to play a vital role in providing exact penalization
+results. In this second part of the study, we continue our error          again achieve exact penalization. These case-specific results
+bound analysis for the cases of partial permutation matrices,             are more powerful versions of their counterparts in Part I of
+size-constrained assignment matrices and non-negative semi-               this paper. In the graph matching application, for example,
+orthogonal matrices. We develop new error bounds and penalized            we will numerically illustrate that the new method has much
+formulations for these three cases, and the new formulations              better computational efficiency than the state of the arts. Also,
+possess good structures for building computationally efficient al-
+gorithms. Moreover, we provide numerical results to demonstrate           our results for NSOMs draw connections to some recently
+our framework in a variety of applications such as the densest k-         emerged results [2]–[4], as we shall see.
+subgraph problem, graph matching, size-constrained clustering,               In addition to error bound analysis, we will numerically
+non-negative orthogonal matrix factorization and sparse fair              demonstrate EXPP in a variety of applications—such as the
+principal component analysis.                                             densest k-subgraph problem, graph matching, size-constrained
+  Index Terms— constant modulus optimization, non-convex                  clustering, ONMF, and PCA with sparsity and/or fairness.
+optimization, error bound, densest subgraph problem, PCA,                 We will see that EXPP is a working method across different
+graph matching, clustering, ONMF
+                                                                          applications, offering reasonable performance and computa-
+                                                                          tional efficiency. The organization is as follows. Section II
+                        I. I NTRODUCTION                                  recapitulates some key concepts in Part I of this study. Section
+                                                                          III provides further error bound analysis and devises new
+   In Part I of this paper [1], we considered a convex-
+                                                                          EXPP formulations. Section IV provides numerical results for
+constrained minimization framework for a class of con-
+                                                                          different applications. Section V concludes this paper.
+stant modulus (CM) problems. Named extreme point pursuit
+(EXPP), this framework gives simple well-structured refor-
+mulations of the CM problems. This allows us to apply                                        II. A R ECAP OF PART I
+basic methods, such as the projected gradient (or subgradient)               We give a summary of Part I of this study, with a focus on
+method, to build algorithms for CM problems; some under-                  the error bound principle. Let D ⊆ Rn be a set which will
+lying assumptions with the objective function are required,               be used to denote the domain of a problem. Let X ⊆ D be a
+but they are considered reasonable in a wide variety of                   set which will often be chosen as a convex compact set. We
+applications. As a requirement, EXPP chooses the constraint               consider a class of CM problems in the form of
+set as the convex hull of the CM set. When the projected
+gradient method is used, the computational efficiency will                                           min f (x),                        (1)
+                                                                                                     x∈V
+depend on whether the projection onto the convex hull of
+the CM set is easy to compute. We examined a number of                    where f : D → R is K-Lipschitz continuous√on X ; V ⊆ X
+CM examples that have such a benign property. But we also                 is a non-empty closed CM set with modulus C. Consider a
+encountered some CM sets, namely, the partial permutation                 general penalized formulation of (1):
+matrix (PPM) set and the size-constrained assignment matrix
+                                                                                          min Fλ (x) := f (x) + λ h(x),                (2)
+(SAM) set, whose convex hull projections may be inefficient                               x∈X
+to compute. Another difficult set is the non-negative semi-               where h : Rn → R is a penalty function; λ > 0 is a given
+orthogonal matrix (NSOM) set, whose convex hull is not even               scalar. We want to find an X and an h such that the penalized
+known.                                                                    formulation (2) is “easy” to build an algorithm and has exact
+   As Part II of this paper, we continue our analysis with                penalization guarantees. By exact penalization, we mean that
+the PPM set, the SAM set, and the NSOM set. Our focus                     the solution set of (2) is equal to that of (1). According to the
+is on the error bound principle for exact penalization, and               error bound principle, formulation (2) is an exact penalization
+we want to see if we can relax the EXPP constraint set for                formulation of (1) if h is effectively an error bound function
+  The work of J. Liu, Y. Liu, W.-K. Ma and M. Shao was supported by the   of V relative to X , i.e.,
+General Research Fund (GRF) of Hong Kong Research Grant Council (RGC)
+under Project ID CUHK 14208819. The work of A. M.-C. So was supported                    dist(x, V) ≤ ν h(x), ∀x ∈ X ,
+by the GRF of Hong Kong RGC under Project ID CUHK 14205421.
+  Junbin Liu and Ya Liu have equal contributions.                                                   0 = h(x), ∀x ∈ V,
+2
+
+
+
+for some constant ν > 0. More specifically, the exact pe-                        III. F URTHER E RROR B OUND A NALYSIS
+nalization result holds when λ is sufficiently large such that            In this section we perform error bound analysis for the
+λ > Kν.                                                                above three sets. The first and second subsections consider
+   We studied a convex-constrained minimization formulation            the PPM case. We will provide an application example to
+of problem (1), called EXPP, which is an instance of the               motivate the study, and then we will derive a new error bound
+formulation (2) with                                                   and EXPP to overcome the computational issue described in
+                                                                       the last section. Following the same genre, the SAM case is
+               X = conv(V),        h(x) = C − ∥x∥22 .            (3)
+                                                                       tackled in the third and fourth subsections, and the NSOM
+We showed that the choice in (3) leads to an error bound,              case studied in the fifth, sixth, and seventh subsections.
+and consequently exact penalization, for many practical CM
+sets of interest. A merit with EXPP is that its penalty function       A. Example: Graph Matching
+h in (3) is simple. If the constraint set X in (3) is friendly           Consider the following problem for a given A, B ∈ Rn×n :
+to handle, then we may build algorithms for EXPP without
+much difficulty. There are various possibilities for one to build                           min ∥A − X ⊤ BX∥2F .
+                                                                                         X∈U n,n
+algorithms for EXPP, and here we focus our attention on the
+                                                                       This problem is called the graph matching (GM) problem in
+projected gradient method or related methods. Assuming that
+                                                                       the context of computer vision. The goal is to match the nodes
+f is differentiable, the projected gradient method for problem
+                                                                       of two equal-size graphs by using the graph edge information.
+(2) is given by
+                                                                       The GM problem does so by finding a set of one-to-one
+        xl+1 = ΠX (xl − ηl ∇Fλ (xl )),       l = 0, 1, . . . ,   (4)   node associations, represented by X, such that the associated
+                                                                       Euclidean error between the two graph’s adjacency matrices,
+where ηl > 0 is the step size. The computational efficiency            represented by A and B, is minimized. Since a feasible X is
+of the projected gradient method depends on whether the pro-           orthogonal, the GM problem can be rewritten as
+jection ΠX is efficient to compute. We examined a collection
+                                                                                       min f (X) := ∥XA − BX∥2F .                    (8)
+of CM sets that have efficient-to-compute projections. But we                        X∈U n,n
+also encounter CM sets whose projections can be expensive,             Following the review in the last section, the EXPP formulation
+or has no known way, to compute.                                       of (8) is
+1. partial permutation matrix (PPM) set:
+                                                                                      min         Fλ (X) = f (X) − λ∥X∥2F .          (9)
+                                                                                 X∈conv(U n,n )
+             n,r               n×r       ⊤
+         U         = {X ∈ {0, 1}      | X 1 = 1, X1 ≤ 1},
+                                                                       It can be expensive to apply the projected gradient method
+    where n ≥ r. The convex hull of U n,r is                           (4) to the EXPP–GM problem (9). The projection operation
+                                                                       Πconv(U n,n ) in the projected gradient method requires us
+      conv(U n,r ) = {X ∈ [0, 1]n×r | X ⊤ 1 = 1, X1 ≤ 1}.              to solve an optimization problem, namely, minimization of
+                                                           (5)         ∥Z −X∥2F over X ∈ conv(U n,n ), where Z is given. As men-
+   There is no known easy way to compute the projection                tioned, there is no easy-to-compute solution for this problem.
+   onto conv(U n,r ). Solving the projection using a numerical         The problem is nevertheless convex, and there is a specialized
+   solver can in practice be expensive for large n and r.              numerical solver for this problem based on gradient ascent of
+2. size-constrained assignment matrix (SAM) set:                       the dual problem [5]. Still, one would anticipate that solving
+                                                                       an optimization problem at each step of the projected gradient
+        Uκn,r = {X ∈ {0, 1}n×r | X ⊤ 1 = κ, X1 ≤ 1}, (6)               method (4) would be computationally burdensome particularly
+                                      Pr                               when the problem size n is large.
+    where n ≥ r, κ ∈ {1, . . . , n}r , j=1 κj ≤ n. The convex
+                                                                          At this point it is worthwhile to review an important prior
+    hull of Uκn,r is
+                                                                       study in GM [6]. The authors in that study developed a
+     conv(Uκn,r ) = {X ∈ [0, 1]n×r | X ⊤ 1 = κ, X1 ≤ 1}.               similar formulation as (8); they essentially put forth the same
+                                                           (7)         fundamental idea as EXPP under the concave minimization
+   The projection onto conv(Uκn,r ) has the same issue as that         principle, though not under the error bound principle. They
+   in the PPM case.                                                    built an algorithm that exploits the problem structure for
+3. non-negative semi-orthogonal matrix (NSOM) set:                     efficient computations. Specifically they considered the Frank-
+                                                                       Wolfe method. The Frank-Wolfe method for (9) is given by
+                          n,r
+                         S+   = S n,r ∩ Rn×r
+                                         + ,
+                                                                            X l+1 = X l + αl (LOconv(U n,n ) (∇Fλ (X l )) − X l ),
+    where n ≥ r, and S n,r = {X ∈ Rn×r | X ⊤ X = I}                    where αl ∈ [0, 1] is a step size; LOX (g) ∈ arg minx∈X g ⊤ x
+    is the semi-orthogonal matrix set. There are no known              is the linear optimization (LO) oracle for X . To efficiently
+                                         n,r
+    expressions with the convex hull of S+   and the associated        compute each Frank-Wolfe iteration, we need an efficient way
+    projection.                                                        to compute LOconv(U n,n ) . The authors of [6] did so by using
+In this second part of the study, we continue to study these           the Hungarian algorithm [7], which is a specialized algorithm
+CM sets.                                                               for solving linear optimization over the set of doubly stochastic
+                                                                                                                                                                         3
+
+
+
+matrices and can efficiently compute LOconv(U n,n ) with a                                        B. A New Error Bound and a New EXPP for PPMs
+complexity of O(n3 ).                                                                               Motivated by the GM problem, we perform error bound
+   We have a different proposition. To put into context, recall                                   analysis for the PPM set U n,r relative to the column-wise
+that ∆n = {x ∈ Rn+ | x⊤ 1 = 1} denotes the unit simplex.                                          unit simplex ∆˜ n×r . Our result is as follows.
+Define
+                                                                                                  Theorem 1 (error bound for partial permutation matrices)
+                                                                                                              ˜ n×r we have the error bound
+                                                                                                  For any X ∈ ∆
+                                     ˜ n×r = {X ∈ [0, 1]n×r | X ⊤ 1 = 1}
+                                     ∆
+                                            = {X ∈ Rn×r | xj ∈ ∆n , ∀j}.                                dist(X, U n,r ) ≤ ν∥X ⊤ X − I∥ℓ1                           (10a)
+                                                                                                                        = ν(r +     ∥X1∥22    −   2∥X∥2F ),        (10b)
+                                                                   n,r                                        √
+This set is a relaxation of conv(U ) in (5) by taking out                                         where ν = 11 r.
+the row constraint X1 ≤ 1. Our idea is to derive an error
+                                            ˜ n×r . If we can do                                  The proof of Theorem 1 uses the same proof approach as that
+bound function h of U n,r relative to ∆
+                                                                                                  for the error bound for Uκn,r in Part I, Section IV.F, of this
+so, then we will have an exact penalization formulation (2)
+                                                                                                  paper. But the latter is considered easier to show because of
+for the GM problem, and more generally, CM problems for
+                                                                                                  the presence of the row constraint X1 ≤ 1. To derive (10)
+the PPM case. Consequently there is a possibility for us to
+                                                                                                  we need to go further, analyzing the singular values of X. In
+apply the projected gradient method (4) in a computationally
+                                                                                                  view of its complexity, the proof of Theorem 1 is relegated to
+efficient fashion. To be specific, we can compute the projection
+                                          n×r                                                     Appendix B.
+Π∆ ˜ n×r (Z) of a given matrix Z ∈ R           with a complexity
+                                                                                                     Theorem 1 gives rise to a new EXPP formulation for U n,r .
+of O(nr log(n)): the projection Π∆   ˜ n×r (Z) corresponds to the
+                                                                                                  By applying the error bound (10b) to the penalized formulation
+unit simplex projections Π∆n (zj )’s for j = 1, . . . , r, and the
+                                                                                                  (2), we have an exact penalization formulation for the PPM
+unit simplex projection can be computed with a complexity
+                                                                                                  case:
+of O(n log(n)) [8]. In the GM application, the complexity
+of the projection Π∆               2
+                     ˜ n×n is O(n log(n))—which seems more                                             min     Fλ (X) = f (X) + λ(∥X1∥22 − 2∥X∥2F ).                (11)
+                                                                                                       ˜ n×r
+                                                                                                     X∈∆
+attractive than its Frank-Wolfe counterpart, O(n3 ).
+   To illustrate the efficiencies of the above described pro-                                     This new EXPP formulation resembles our previous EXPP,
+jection and LO operations, we ran a numerical experiment.                                         with addition of a friendly penalty term ∥X1∥22 . Assuming a
+We tested the runtimes of (i) the projection onto conv(U n,n ),                                   differentiable f , the new EXPP problem (11) can be efficiently
+implemented either by CVX or by the specialized dual gradient                                     handled by the projected gradient method (4). In particular,
+method [5]; (ii) the LO oracle for conv(U n,n ), implemented by                                   without counting the complexity of computing the gradient
+the Hungarian algorithm; and (iii) the projection onto ∆    ˜ n×n ,                               ∇Fλ , the per-iteration complexity of the projected gradient
+done by column-wise unit-simplex projection. The results are                                      method is O(nr log(n)); see the discussion in the last subsec-
+shown in Fig. 1. It is seen that the projection onto ∆    ˜ n×n is                                tion.
+much faster than the other operations.                                                               We should provide insight into the error bound in Theo-
+                                                                                                  rem 1. The PPM set can be characterized as
+                                                                                                                                 ˜ n×r ∩ S n,r .
+                                                                                                                         U n,r = ∆
+                       104
+                                                                                                  The error bound (10a) reveals that, by using ∆     ˜ n×r as the
+                                                                                                  constraint set and ∥X ⊤ X − I∥ℓ1 as the penalty, we can
+                       102                                                                        achieve exact penalization results. Particularly, ∥X ⊤ X − I∥ℓ1
+                                                                                                  appears as a penalty for promoting X to be semi-orthogonal.
+                                                                                                  Moreover, the error bound (10b) is an equivalent form of
+   Runtime (in sec.)
+
+
+
+
+                       100
+                                                                                                  ∥X ⊤ X − I∥ℓ1 . Consider the following result.
+
+                       10-2
+                                                                                                  Lemma 1 Let d ∈ Rr++ be given. Let D = Diag(d). For any
+                                                                                                  X ∈ Rn×r
+                                                                                                       +   with ∥xj ∥22 ≤ dj for all j, it holds that
+                                                  LO                                                      ∥X ⊤ X − D∥ℓ1 = 1⊤ d + ∥X1∥22 − 2∥X∥2F .
+                       10-4
+
+
+                                                                                                     Proof of Lemma 1: For any X ∈ Rn×r  +  with ∥xj ∥22 ≤ dj
+                       10   -6
+                                                                                                  for all j,
+                                 0   100   200   300   400   500   600   700   800   900   1000
+                                                                                                                    Xr                   Xr X
+                                                                                                                                            r
+                                                                                                  ∥X ⊤ X − D∥ℓ1 =      (dj − ∥xj ∥22 ) +       x⊤
+                                                                                                                                                j xk
+Fig. 1: Runtime comparison with the projections and LO                                                                 j=1                     j=1 k=1
+oracle for the full PPM case (n = r). We used 200 randomly                                                                                         j̸=k
+                                                                                                                                                               ⊤ 
+generated trials to evaluate the average runtimes, except for
+                                                                                                                                                                        
+                                                                                                                       r
+                                                                                                                       X                              r
+                                                                                                                                                      X            Xr
+Πconv(U n,n ) via CVX which we tested only 20 trials due to                                                        =         (dj − 2∥xj ∥22 ) +            xj      xj 
+the long runtime.                                                                                                      j=1                            j=1          j=1
+                                                                                                                        ⊤
+                                                                                                                   =1 d−         2∥X∥2F   +   ∥X1∥22 .
+4
+
+
+
+The proof is complete.                                                  ■     of numerically solving Πconv(Uκn,r ) . We want to replace the
+                                                                              EXPP constraint set conv(Uκn,r ) with
+   Applying Lemma 1 to (10a) gives the error bound (10b);
+note that any x ∈ ∆n has ∥x∥2 ≤ ∥x∥1 = 1⊤ x = 1. The                                   Ũκn,r = {X ∈ [0, 1]n×r | X ⊤ 1 = κ}
+error bound (10b) also reveals interesting insight. For any X ∈                              = {X ∈ Rn×r | xj ∈ conv(Uκnj ) ∀j}.
+  n×r
+R+     with ∥xj ∥2 ≤ 1 for all j, we can rewrite (10b) as
+                                                                              Recall that Uκn = {x ∈ {0, 1}n | 1⊤ x = κ} and conv(Uκn ) =
+                                 r                  n
+                                 X                  X                         {x ∈ [0, 1]n | 1⊤ x = κ}, where κ ∈ {1, . . . , n}; and that
+    r + ∥X1∥22 − 2∥X∥2F =              c2 (xj ) +         ρ2 (x̄i ),   (12)
+                                                                              Πconv(Uκn ) can be efficiently computed by a bisection algorithm
+                                 j=1                i=1
+                                                                              with a complexity of O(n log(n)), given a solution precision
+where                                                                         [10, Algorithm 1].
+
+          c2 (x) = 1 − ∥x∥22 ,     ρ2 (x) = ∥x∥21 − ∥x∥22
+                                                                              D. A New Error Bound and a New EXPP for SAMs
+appear as penalties for columns and rows, respectively. Ac-                     We have the following result.
+cording to Part I of this paper, c2 is effectively an error bound
+function for the unit vector set U n = {e1 , . . . , en } relative            Theorem 2 (error bound for size-constrained assignment
+to the unit simplex ∆n ; this means that c2 promotes every                    matrices) For any X ∈ Ũκn,r , we have the error bound
+column xj to lie in U n . As for ρ2 , we note the basic norm
+                                                                                  dist(X, Uκn,r ) ≤ ν∥X ⊤ X − Diag(κ)∥ℓ1                 (15a)
+result that ∥x∥1 ≥ ∥x∥2 for any x, and that ∥x∥1 = ∥x∥2                                                  ⊤
+if and only if x is a scaled unit vector, i.e., x = αei for                                       = ν(1 κ +    ∥X1∥22
+                                                                                                                   −      2∥X∥2F ),
+                                                                                                                                (15b)
+some α and i. This means that ρ2 promotes every row x̄i to                                  Pr              √    √
+                                                                              where ν = 3 i=1 (1 + 2κi )(1 + κi ) 1⊤ κ. Note that ν ≤
+be a scaled unit vector. Putting the column and row penalties                    2    3/2
+                                                                              18κmax r , where κmax = max{κ1 , . . . , κr }.
+together, we have the interpretation that (12) promotes X to
+be a PPM.                                                                     The idea behind the proof of Theorem 2 is the same as that
+                                                                              of the PPM case in Theorem 1. The actual proof of Theorem
+                                                                              2 is however more tedious. The reader can find the proof in
+C. Example: Size-Constrained Clustering
+                                                                              Appendix C. The error bound (15) shares the same insight
+  We turn our    Pinterest to the SAM set Uκn,r in (6). Let κ ∈               as its PPM counterpart (see Section III-B), and we shall not
+              r   r
+{1, . . . , n} ,  j=1 κj = n, be given. Given a matrix Y ∈                    repeat.
+Rm×n , we consider the following problem                                         Applying the error bound (15b) to the penalized formulation
+                                                                              (2) gives rise to the following new EXPP formulation for the
+                       min n,r
+                                   ∥Y − AX ⊤ ∥2F .                     (13)   SAM case:
+                A∈Rm×r ,X∈Uκ
+
+This problem appears in size-constrained clustering and was                         min Fλ (X) = f (X) + λ(∥X1∥22 − 2∥X∥2F ).
+                                                                                      n,r
+                                                                                                                                          (16)
+                                                                                  X∈Ũκ
+used, for instance, in paper-to-session assignment [9]. In size-
+constrained clustering, we want to cluster a given set of data                This new EXPP is identical to the new EXPP for the partial
+points y1 , . . . , yn into r clusters, and the constraint is that each       permutation matrix case in (11). Assuming a differentiable
+cluster has size κj . In the size-constrained clustering problem              f , we can use the projected gradient method (4) to efficiently
+(13), the jth column aj of A describes the cluster center of                  handle problem (16). Specifically, the projection ΠŨκn,r , which
+cluster j. From (6) it is seen that X takes the form                          contributes to the bulk of complexity with the projected gradi-
+                                                                              ent method, can be done with a complexity of O(nr log(n));
+                         X ⊤ = el1 , . . . , eln ,
+                                               
+                                                                              the idea is the same as that of the PPM case (see the last
+                                                                              paragraph of Section III-A).
+for some li ∈ {1, . . . , r}. In particular, ej is constrained to
+appear in the rows of X for κj times.
+                                                                              E. Example: Orthogonal Non-Negative Matrix Factorization
+   A natural way to handle the size-constrained clustering                                                                  n,r
+problem (13) is to apply alternating minimization; see, e.g.,                   As an application example for the NSOM set S+   , consider
+[9]. In this study, we use the following reformulation of the                 the orthogonal non-negative matrix factorization (ONMF)
+size-constrained clustering problem                                           problem
+                                                                                                  min n,r ∥Y − AX ⊤ ∥2F ,
+                                                                                                m×r
+                                                                                                                                      (17)
+               min f (X) := −tr(D −1 X ⊤ RX),
+                n,r
+                                                                       (14)                  A∈R+    ,X∈S+
+             X∈Uκ
+                                                                              where the given matrix Y is non-negative. The ONMF prob-
+where D = Diag(κ); R = Y ⊤ Y . Problem (14) is obtained                       lem is, in essence, a non-negatively scaled clustering problem.
+                                                                                                                                    n,r
+by substituting the solution to A given an X ∈ Uκn,r , specif-                It is known by researchers that any point X in S+         can be
+ically, A = Y (X ⊤ )† = Y XD −1 , to problem (13). Here, †                    characterized as
+denotes the pseudo inverse. We encounter the same difficulty
+                                                                                                 X ⊤ = α1 el1 , . . . , αn eln ,
+                                                                                                                             
+                                                                                                                                          (18)
+as the PPM case in Section III-A: The EXPP formulation can
+                                                                              where αi ≥ 0 for all i, li ∈ {1, . . . , r}, i:li =j αi2 = 1 for
+                                                                                                                              P
+be applied to (14), but the projected gradient method for EXPP
+can be expensive to implement due to the computational cost                   all j; see, e.g., [2]–[4], [11]. From this characterization, we
+                                                                                                                                             5
+
+
+
+see that, fixing an assignment l1 , P
+                                    . . . , ln , each aj is a cluster   define the non-negative column-wise unit ℓ2 -norm ball. Let
+                                                              2
+center, obtained by minimizing          i:li =j ∥yi − αi aj ∥2 over                                                    p1
+the non-negative aj and the non-negative scale-compensating                                  Xr           n
+                                                                                                          X
+scalars αi ’s. We consider the following reformulation of the                      ψp (X) =    c1 (x)p +   ρ1 (x̄i )p                   (23)
+ONMF problem                                                                                     j=1              i=1
+
+                 min f (X) := −tr(X ⊤ RX),
+                   n,r
+                                                                (19)    be a penalty function, where p ∈ {1, 2},
+                X∈S+
+
+where R = Y ⊤ Y . Problem (19) is obtained by putting the                        c1 (x) = 1 − ∥x∥2 ,     ρ1 (x) = ∥x∥1 − ∥x∥∞ .
+                                   n,r
+solution to A given an X ∈ S+          and a Y ∈ Rm×n +    , i.e.,
+A = Y (X ⊤ )† = Y X, to (17). As discussed in Part I of this            The penalty ψp shares a similar rationale as the one in (12):
+paper, there is no known expression for the convex hull of              for X ∈ Rn×r with ∥xj ∥2 ≤ 1 for all j, c1 (xj ) promotes
+  n,r                                                                   xj to have unit ℓ2 norm, while ρ1 (x̄i ) promotes x̄i to be a
+S+    .
+   We turn to the error bound principle, seeing if we can obtain        scaled unit vector. We should note that ∥x∥1 ≥ ∥x∥∞ , and
+                       n,r                                              that ∥x∥1 = ∥x∥∞ if and only if x is a scaled unit vector. We
+an error bound of S+       relative to a friendly constraint set
+X . We should mention a recently-emerged related work [3].              should also recall from (18) that an NSOM has rows being
+Consider the following result.                                          scaled unit vectors. Our result is as follows.
+
+Theorem 3 (a special case of Lemma 3.1 in [3]) Define                   Theorem 5 (error bound for non-negative semi-orthogonal
+  n×r
+S̃+   = {X ∈ Rn×r +   | ∥xj ∥2 = 1 ∀j} as the column-wise                                       n×r
+                                                                        matrices) For any X ∈ B̃+   , we have the error bounds
+                                        n×r
+non-negative unit sphere. For any X ∈ S̃+   , we have the
+error bound                                                                                  n,r
+                                                                                    dist(X, S+   ) ≤ ν ψ2 (X) ≤ ν ψ1 (X),                 (24)
+                             √ q
+            dist(X, S+n,r
+                          ) ≤ 2r ∥X1∥22 − r.         (20)                             √ √
+                                                                        where ν = max{ 6, 2 r}.
+The authors of [3] actually derived a more general result
+than the above, but the above result is considered the most               The proof of Theorem 5 is provided in Appendix D, and we
+representative and was the standard choice in the authors’              will give insight into these error bounds in the next subsection.
+numerical demonstrations. From the perspective of this study,           Theorem 5 can be used to build a new EXPP formulation.
+the most interesting question lies in how the above error bound         From (24) we have a further error bound
+was shown. We will come back to this later. Using the error                                  "
+                                                                                                            Xn
+                                                                                                                                  #
+bound principle (applying (20) to the penalized formulation                                             2         ⊤
+                                                                             ν ψ1 (X) ≤ ν r − ∥X∥F +           (1 x̄i − s1 (x̄i )) ,
+(2)), the authors of [3] gave the following exact penalization                                                  i=1
+formulation
+                                   q                                    where we use the fact that ∥xj ∥2 ≥ ∥xj ∥22 whenever ∥xj ∥2 ≤
+                 minn,r f (X) + λ ∥X1∥22 − r                (21)        1; we recall s1 (x) = x[1] ; 1⊤ x̄i − s1 (x̄i ) is an alternate form
+                X∈S̃+
+                                                                        of ρ1 (x̄i ) for non-negative x̄i . The above error bound leads us
+for the ONMF problem (19) or for CM problems for the                    to the following new EXPP formulation for the NSOM case:
+NSOM case. The presence of a square root in the penalty                                                  " n                                #
+of (21) makes the objective function non-smooth, which adds               min     Fλ (X) = f (X)+λ
+                                                                                                            X
+                                                                                                                 ⊤
+                                                                                                               (1 x̄i − s1 (x̄i )) − ∥X∥F 2
+some challenge from the viewpoint of building algorithms.               X∈B̃+n×r
+                                                                                                          i=1
+The authors of [3] handled problem (21) by using manifold                                                                         (25)
+                                         n×r
+optimization to deal with the manifold S̃+    and by applying           Unlike the previous EXPP formulations, the above formulation
+smooth approximation to deal with the penalty term. Taking              has non-smooth penalty terms −s1 (x̄i )’s. But since they are
+inspiration from the above error bound result, another group            concave, they are considered not difficult to handle when we
+of researchers derived a general error bound result as follows.         use majorization minimization techniques to build algorithms.
+                                                                        Specifically, by Jensen’s inequality, we have
+Theorem 4 (Theorem 5 in [4]) For any X ∈ Rn×r , we have
+the error bound                                                                 −s1 (x) ≤ −s1 (x′ ) + x′l′ − xl′ ,      for any x, x′ ,
+                          3         1                   1
+             n,r
+    dist(X, S+   ) ≤ 5r 4 (∥X− ∥F2 + ∥X ⊤ X − I∥F2 ),           (22)    where l′ is such that x′l′ = s1 (x′ ). The above inequality can
+                                                                        be used to conveniently construct a majorant for the penalty
+where X− = max{−X, 0}.
+                                                                        function. Moreover, it should be mentioned that the projection
+                                                                               n×r
+                                                                        onto B̃+      has a closed form. The projection ΠB̃n×r (Z) for
+                                                                                                                            +
+F. A Modified Error Bound and a New EXPP for NSOMs                      a given matrix Z ∈ Rn×r corresponds to the projections
+                                                                                               n
+                                               n,r
+  We derive a modified error bound result for S+   . Let                ΠB+n (zj )’s, where B+   = B n ∩ Rn+ . The projection ΠB+n (z)
+                                                                        for a given vector z ∈ Rn equals z+ if ∥z+ ∥2 ≤ 1, and
+               n×r
+             B̃+   = {X ∈ Rn×r
+                           +   | ∥xj ∥2 ≤ 1 ∀j}                         z+ /∥z+ ∥2 if ∥z+ ∥2 > 1; here, z+ = max{0, z}.
+6
+
+
+
+                                                                                                       n×r
+G. Insights and Further Remarks for NSOMs                                 Proof of Lemma 4: Let X ∈ B̃+     be given. Since ∥xj ∥2 ≤ 1,
+   We should describe the insight behind the proof of Theorem             we have c1 (xj ) ≤ 1 − ∥xj ∥2 ≤ 1 − ∥xj ∥22 = c2 (xj ). By
+                                                                                          2
+
+5. Some of the key steps of our proof are actually the same as            Lemma 3 we have ρ1 (x̄i )2 ≤ ρ2 (x̄i ). Applying these results
+those of the previous results in Theorems 3 and 4. We however             to (23), and observing (12), we have (27a). Eq. (27b) is a
+change one important ingredient. Recall from (18) that every              direct consequence of Lemma
+                                                                                                    √ 1. Eq. (27c) is the consequence
+NSOM has rows being scaled unit vectors. This motivates us                of the norm result ∥a∥1 ≤ n∥a∥2 for a ∈ Rn .               ■
+to consider the scaled unit vector set                                    By Theorem 5, all the functions in (27) are effective error
+                                                                                                 n,r               n×r
+        n             n
+     W := {x ∈ R | x = αei , α ∈ R, i ∈ {1, . . . , n}}.                  bound functions of S+      relative to B̃+   . If we limit X to
+                                                                                   n×r
+                                                                          lie in S̃+ , then the effective error bound function in (27a)
+In particular we consider the error bound for W n :                       becomes that in (20) in Theorem 3. The effective error bound
+                                                                          function in (27c) is identical to that in (22) in Theorem 4
+Lemma 2 For any x ∈ Rn we have the error bound                            for the special case of X ∈ B̃+   n×r
+                                                                                                                . Hence, simply speaking,
+                                                                          Theorem 5 can produce the error bound results in the prior
+            dist(x, W n ) ≤ ∥x∥1 − ∥x∥∞ = ρ1 (x).                (26)
+                                                                          studies.
+                                                                             We end with a further comment. The penalty functions ρ1
+Proof of Lemma 2: Let x ∈ Rn be given. Let y = xl el ,                    and ρ2 for scaled unit vectors were considered in [2]. The
+where l is such that |xl | = max{|x|1 , . . . , |xn |}. It can be         authors of that work studied a variation of the ONMF problem
+verified that y = ΠW n (x) and dist(x, W n ) = ∥x − y∥2 ≤                 (17) wherein they remove the unit ℓ2 -norm column constraints
+∥x − y∥1 = ρ1 (x).                                             ■          with X. They showed stationarity results with the use of ρ1
+Our proof differs in that we use the error bound in Lemma 2,              and ρ2 . Their analysis is not based on error bounds, and the
+                                                                                                 n,r
+while the prior results used a different bound. Interested                problem nature with S+     is considered more challenging than
+readers are referred to Appendix E, wherein we delineate the              that with the scaled unit vectors.
+difference.
+   In fact, from the proof of Theorem 5, we notice the                     IV. N UMERICAL R ESULTS IN D IFFERENT A PPLICATIONS
+following generalization.                                                   In this section we numerically demonstrate EXPP in differ-
+                                                                          ent applications.
+Corollary 1 Let Sen,r = {X ∈ Rn×r | ∥xj ∥2 = 1, x̄i ∈
+W r , ∀i, j}. For any X ∈ Rn×r with ∥xj ∥2 ≤ 1 for all j,
+                                                                          A. The Algorithm for EXPP
+we have error bounds dist(X, Sen,r ) ≤ ν ψ2 (X) ≤ ν ψ1 (X),
+where ν is given by the one in Theorem 5.                                    We should specify the algorithm used to implement EXPP in
+                                                                          our experiments. The algorithm used is an extrapolated variant
+We omit the proof as it is a trivial variation of the proof of            of the projected gradient (PG) method, which was numerically
+                          n,r
+Theorem 5. Note that S+       ⊂ Sen,r ⊂ S n,r , and Sen,r permits         found to have faster convergence; see, e.g., [12]. It is also
+negative components.                                                      the same algorithm used in our prior studies [13], [14]. The
+   It is also worth noting that Theorem 5 has connections with            algorithm is shown in Algorithm 1. To explain it, let us write
+the previous results in Theorems 3 and 4. To describe it, we              down the EXPP formulation
+first derive the following result.
+                                                                                          min Fλ (x) = f (x) + λ h(x),                (28)
+                                                                                          x∈X
+Lemma 3 For any x ∈ Rn , it holds that ρ1 (x)2 ≤ ∥x∥21 −
+                                                                          where X = conv(V); h(x) = −∥x∥22 ; f is assumed to be
+∥x∥22 = ρ2 (x).
+                                                                          differentiable and have Lipschitz continuous gradient on X .
+                                                                          Line 6–7 of Algorithm 1 is the extrapolated PG step. If we re-
+Proof of Lemma 3: Without loss of generality, assume |x1 | ≥              place z by x̃l and ∇Gλk (z|x̃l ) by ∇Fλk (x̃l ), we return to the
+|xi | for all i. We have                                                  baseline PG step. The point z is an extrapolated point, and the
+    ρ1 (x)2 = (∥x∥1 − |x1 |)2 = ∥x∥21 − 2|x1 |∥x∥1 + |x1 |2               extrapolation sequence {αl } is chosen as the FISTA sequence
+                                                                          [15]. The function Gλ (x|x′ ) is a majorant of Fλ (x) at x′ ,
+            ≤ ∥x∥21 − 2(|x1 |2 + |x2 |2 + · · · + |xn |2 ) + |x1 |2
+                                                                          and we apply majorization before the PG step. Specifically we
+            ≤ ∥x∥21 − ∥x∥22 .                                             majorize the concave h by u(x|x′ ) = −∥x′ ∥22 − 2(x − x′ )⊤ x′
+The proof is complete.                                                ■   (it is the result of Jensen’s inequality), and then we construct
+                                                                          the majorant Gλ (x|x′ ) = f (x) + λu(x|x′ ) (for λ > 0).
+From Lemma 3 we have the following further result.                        With this choice we choose the step size η as the reciprocal
+                                                                          of the Lipschitz constant of ∇Gλ (x|x′ ). Furthermore, we
+                      n×r
+Lemma 4 For any X ∈ B̃+   , it holds that                                 apply a homotopy strategy wherein we gradually increase
+                  q                                                       penalty parameter λ so that we start with a possibly convex
+          ψ2 (X) ≤ r + ∥X1∥22 − 2∥X∥2F                          (27a)     problem and end with the target EXPP problem (with exact
+                                          1
+                                                                          penalization).
+                          = ∥X ⊤ X − I∥ . 2
+                                          ℓ1                    (27b)
+                                            1
+                                                                             Algorithm 1 is also used to implement the new EXPP
+                          ≤ r∥X ⊤ X − I∥F   2
+                                                                (27c)     formulations (11), (16) and (25) for the PPM, SAM and
+                                                                                                                                                                        7
+
+
+                                                                                                       2πl      π
+Algorithm 1 A PG-type algorithm for (28), with homotopy             C | x = ej M +j M , l ∈ {0, 1, . . . , M − 1}}, we consider the
+ 1:   given: a sequence {λk }, an extrapolation sequence {αl },     maximum-likelihood (ML) detector
+      and a starting point x0
+ 2:   k←0                                                                                                       x̂ = arg minn ∥y − Hx∥22 .
+                                                                                                                              x∈ΘM
+ 3:   repeat
+ 4:     x̃0 ← xk , z ← xk , l ← 0                                   We use EXPP to handle the ML detector.
+ 5:     repeat                                                         The benchmarked algorithms are (i) MMSE: the minimum
+ 6:        x̃l+1 ← ΠX (z − η∇Gλk (z|x̃l )) for some η > 0           mean square detector; (ii) SDR: the semidefinite relaxation
+ 7:        z ← x̃l+1 + αl (x̃l+1 − x̃l )                            detector [16]; (iii) LAMA: the approximate message passing
+ 8:        l ←l+1                                                   method in [17] with incorporation of damping [18] (with
+ 9:     until a stopping rule is met                                damping factor 0.7). The parameter settings of EXPP are
+10:     xk+1 ← x̃l                                                  λ0 = 0.01, λk+1 = 5λk , ε1 = 10−4 , L̄ = 100, λ̄ = 104 .
+11:     k ←k+1                                                         The simulation settings are as follows. A number of 10, 000
+12:   until a stopping rule is met                                  Monte-Carlo trials were run. The channel H was generated
+                                                                                                                           1      1
+13:   output: xk                                                    based on a correlated MIMO channel model H = Rr2 H̃Rt2 ,
+                                                                    where the components of H̃ are independent and identically
+                                                                    distributed (i.i.d.) and follow a circular Gaussian distribution
+NSOM cases, respectively; we will call them “EXPP–II”               with mean zero and variance 1, and Rt and Rr follow the
+to avoid confusion with the previous EXPP. For the PPM              exponential model with parameter ρ = 0.2 [19]. The vector
+and SAM cases we have h(X) = ∥X1∥22 − 2∥X∥2F . We                   v was generated as a component-wise i.i.d. circular Gaussian
+choose u(X|X ′ ) = ∥X1∥22 − 4tr(X ⊤ X ′ ) + 2∥X ′ ∥2F ; we          noise with mean 0 and variance σ 2 .
+keep the convex term ∥X1∥22 and majorize the concave
+term −2∥X∥     2                                                                            10 0
+        2
+            PFn. For⊤ the NSOM case we have h(X)′ =
+−∥X∥F + i=1 (1 x̄i − sP       1 (x̄i )). We choose u(X|X ) =
+                                 n
+−2tr(X ⊤ X ′ ) + ∥X ′ ∥2F + i=1 (1⊤ x̄i − xi,li′ ), where li′ is                            10 -1
+such that x′i,l′ = max{x′i,1 , . . . , x′i,r }; again we keep the
+                                                                     Bit Error Rate (BER)
+
+
+
+
+               i
+convex terms and majorize the concave terms. The rest of
+the operations are identical.                                                               10 -2
+
+   We should mention that Algorithm 1 is equipped with
+guarantees of convergence to a stationary point. To be spe-                                 10 -3
+                                                                                                                8-PSK                                         16-PSK
+
+cific, the majorization and extrapolated PG loop in Line 5–                                            MMSE
+9 of Algorithm 1 was shown to be able to converge to a                                           -4
+                                                                                                       EXPP
+                                                                                            10         SDR
+stationary point of problem (28) (with λ = λk ) [13]. The                                              LAMA, damp=0.7
+premise of this is that h is differentiable and has Lipschitz                                          lower bound
+
+continuous gradient. This premise is satisfied in most of the                                     30   32       34      36     38      40      42   44   46      48    50
+                                                                                                                                    SNR (dB)
+above described cases, with the NSOM case being the only
+exception. The critical-point convergence for the NSOM case         Fig. 2: MIMO detection BER performance. Solid lines: 8-PSK;
+(nonsmooth h) is a subject of future study.                         dashed lines: 16-PSK.
+   We may deal with applications that have non-differentiable
+objective function f . For such cases we replace the extrapo-
+lated PG step in Line 6–7 of Algorithm 1 with the projected                                                    Algorithms      SDR          EXPP    LAMA
+                                                                                                             time (in sec.)    1.017        0.026    0.021
+subgradient method.
+   Some details with the stopping rules of Algorithm 1 are          TABLE I: Average runtime performance in MIMO detection.
+as follows. Unless specified otherwise, the stopping rule for       8-PSK, SNR= 38dB.
+the inner loop is either ∥x̃l+1 − x̃l ∥2 /∥x̃l ∥2 < ε1 or l >
+L̄ for some given ε1 and L̄. Unless specified otherwise, the          Fig. 2 and Table I display the bit-error-rate (BER) and
+stopping rule for the outer loop is ∥xk+1 −xk ∥2 /∥xk ∥2 < ε2 ,     runtime performances of the various detectors, respectively.
+dist(xk , V) ≤ ε3 , or λk > λ̄ for some given ε2 , ε3 and λ̄.       The problem size is m = n = 80. “Lower bound” is the
+                                                                    performance baseline when there is no MIMO interference.
+                                                                    EXPP gives the best BER performance and is closely followed
+B. MIMO detection with MPSK Constellations                          by LAMA. The runtime performance of EXPP is slightly
+   We consider MIMO detection. In this problem, we have a           worse than that of LAMA, but is still competitive.
+received signal model y = Hx + v, where y ∈ Cm is the
+received signal; H ∈ Cm×n is the channel; x ∈ Cn is the
+                                                                    C. Densest k-Subgraph Problem
+transmitted symbol vector; v ∈ Cm is noise. The goal is to
+detect x from y. Assuming that every xi is drawn from an              We consider the densest k-subgraph (DkS) problem. The
+M -ary phase shift keying (PSK) constellation ΘM = {x ∈             problem is to identify the most connected subgraph from a
+8
+
+
+
+
+                    1                                                          1                                                         1
+
+
+                   0.8                                                        0.8                                                       0.8
+    Edge Density
+
+
+
+
+                                                               Edge Density
+
+
+
+
+                                                                                                                         Edge Density
+                   0.6                                                        0.6                                                       0.6
+
+
+                   0.4                                                        0.4                                                       0.4
+
+
+                   0.2                                                        0.2                                                       0.2
+
+
+                    0                                                          0                                                         0
+                    10 1          10 2              10 3                       10 1          10 2               10 3                     10 1         10 2        10 3
+
+
+                           (a) Loc-Gowalla                                             (b) NotreDame                                              (c) Google
+                    1                                                          1                                                         1
+
+
+                   0.8                                                                                                                  0.8
+                                                                              0.8
+    Edge Density
+
+
+
+
+                                                               Edge Density
+
+
+
+
+                                                                                                                         Edge Density
+                   0.6                                                                                                                  0.6
+                                                                              0.6
+                   0.4                                                                                                                  0.4
+
+                                                                              0.4
+                   0.2                                                                                                                  0.2
+
+
+                    0                                                         0.2                                                        0
+                       1               2                 3                         1              2                  3                      1              2           3
+                    10            10                10                          10           10                 10                       10           10          10
+
+
+                            (d) YouTube                                                   (e) Talk                                              (f) LiveJournal
+
+                                                             Fig. 3: Performance with the DkS problem.
+
+
+graph. Let W ∈ Rn×n be the adjacency matrix of a given                                            [24]; (iii) LAGSA [25]. PATH was concisely reviewed in
+graph. Given a subgraph size k, the DkS problem is given by                                       Section III-A, and GNCCP and LAGSA are related methods.
+                                                                                                  We employ EXPP–II in (11). The parameter settings of EXPP
+                                           min −x⊤ W x,                                           are λ0 = 10−5 , λk+1 = 4λk , ε1 = 10−4 , ε2 = 10−5 ,
+                                           x∈Ukn
+                                                                                                  L̄ = 100, λ̄ = 103 .
+where Ukn = {x ∈ {0, 1}n | 1⊤ x = k}. We use EXPP to
+handle this problem.                                                                                 We performed our test on graphs constructed from various
+   The benchmarked algorithms are (i) Greedy: the greedy                                          image datasets. We follow a standard protocol to extract graphs
+algorithm in [20]; (ii) TPM: the truncated power method [21];                                     from a pair of images; see e.g., [26]. We tested several image
+(iii) Rank-1 PC: the rank-one binary principal component                                          sets from 5 datasets: CMU-House [27], PASCAL [28], DTU
+approximation method [22]; (iv) Lovaśz: Lovaśz relaxation,                                      [29], DAISY [30], and SUIRD [31]. CMU-House and PAS-
+implemented by the ADMM method and a Frank-Wolfe post-                                            CAL are small graphs and are commonly used in GM papers;
+processing step [10]. The parameter settings of EXPP are                                          DTU, DAISY, and SUIRD are large graphs. For each pair of
+λ0 = −σ1 (W ), λk+1 = λk + 0.2σ1 (W ), ε1 = 10−3 , L̄ = 50,                                       images, we performed 10 independent graph constructions and
+ε3 = 10−2 , λ̄ = 1.1σ1 (W ). Note that the above choice of λ0                                     used them for experiments.
+is to make the corresponding EXPP problem convex; and that                                           Table III shows the average matching accuracies and run-
+if λk < 0 then we choose u(x|x′ ) = h(x) (no majorization).                                       times of the different algorithms; the matching accuracy is
+   We performed our test on large real-world graphs [23]. Table                                   defined as the ratio of the number of correctly matched nodes
+II describes the graph sizes of the tested datasets, which range                                  to the node size n. We did not test PATH and LAGSA on
+from nearly 200, 000 nodes to nearly 4, 000, 000 nodes. We                                        large-size graphs because they run too slowly. EXPP–II gives
+adopt the same data pre-processing as that in [10]. Fig. 3                                        the best matching accuracy performance for all the datasets.
+shows the edge densities, x⊤ W x/(k 2 − k), achieved by the                                       More importantly, EXPP–II runs much faster than the other
+various algorithms. Lovaśz gives the best performance in all                                     algorithms. This is particularly so for large-size graphs.
+the datasets. EXPP is the second best. Except for the Google                                        We also want to examine sensitivities with outliers. We
+dataset, EXPP achieves similar performance as Lovaśz. Table                                      used the same protocol to construct graphs, except that we
+II shows the runtimes. We see that EXPP runs faster than                                          added 10 outliers to the graphs. Table IV shows the average
+Lovaśz.                                                                                          matching accuracies and runtimes. EXPP–II is seen to show
+                                                                                                  better matching accuracies than the benchmarked algorithms.
+D. Graph Matching                                                                                   For visual illustration, we provide matching examples in
+  We consider the GM problem described in Section III-A.                                          Fig. 4–5. An example for the case of n = 500 is enlarged and
+The benchmarked algorithms are (i) PATH [6]; (ii) GNCCP                                           shown in Fig. 6 for clear visualization.
+                                                                                                                                   9
+
+
+
+                                                                                Runtime (in sec.)
+                         Datasets        n           m
+                                                               Lovaśz   TPM     Greedy     Rank-1 PC   EXPP
+                        Lcc-Gowalla    196,591     950,327      41.32    0.10      0.02         0.56     2.40
+                        NotreDame      325,729    1,497,134     18.95    0.07      0.03         0.91     3.11
+                          Google       875,713    5,105,039    274.13    0.50      0.13         5.91    25.36
+                         YouTube      1,134,890   2,987,624    1.05e3    1.04      0.13         2.94    18.27
+                            Talk      2,394,385   5,021,410    1.21e3    1.50      0.33         5.02    36.92
+                        LiveJournal   3,997,962   34,681,189   1.29e3    3.82      0.66        22.78    124.68
+
+             TABLE II: Average runtime with the DkS problem. n = number of nodes, m = number of edges.
+
+
+
+
+Fig. 4: Illustration of graph matching instances. First row to third row: CMU-House, Car, Motorbike, with n = 20; fourth
+row to fifth row: DTU-House, HerzJesu, with n = 100; sixth row to eighth row: Fountain, Semper and Stadium, n = 110, 10
+outliers. Red lines: correctly matched nodes, green lines: mismatched nodes. Blue dots and magenta dots represent outliers in
+the two figures respectively.
+
+
+
+
+Fig. 5: Illustration of graph matching instances with n = 200. First row: DTU-House, HerzJesu; second row: Fountain, Semper;
+third row: Brussels, Stadium. Red lines: correctly matched nodes, green lines: mismatched nodes.
+
+
+E. Size-Constrained Clustering                                     linear programming [32]; (iii) E-Kmeans: an extension of
+                                                                   K-means [33]. We employ EXPP–II in (16). We revise the
+   We consider the size-constrained clustering problem de-         objective function (cf. (14)) as f (x) + γ∥X∥2F , with γ =
+scribed in Section III-C. The benchmarked algorithms are           1.1σ1 (R)/κ[r] , such that the revised objective function is con-
+(i) AM: an alternating minimization method [9]; (ii) SC: K-        vex and EXPP–II starts with a convex problem. The parameter
+means followed by a post-processing based on mixed integer
+10
+
+
+            Data           n     Metric   EXPP–II   GNCCP      PATH     LAGSA
+                                  acc.     77.00     74.00     54.50     43.00
+         CMU-House         20
+                                 time      0.03       0.09      1.21     0.41
+                                  acc.     82.50     65.00     59.50     61.00
+       Car in PASCAL       20
+                                 time      0.02       0.04      1.22     0.76
+                                  acc.     96.00     80.50     70.00     73.50
+     Motorbike in PASCAL   20
+                                 time      0.02       0.08      1.16     0.64
+                                  acc.     83.62     60.64        -         -
+         DTU-House         500
+                                 time       16        711         -         -
+                                  acc.     82.56     49.18        -         -
+      HerzJesu in DAISY    500
+                                 time       11        786         -         -
+                                  acc.     92.04     54.46        -         -
+      Semper in DAISY      500
+                                 time       13        619         -         -
+                                  acc.     91.68     40.46        -        -
+      Stadium in SUIRD     500
+                                 time       10        435         -         -
+
+TABLE III: Graph matching results. n = number of nodes,
+acc. = matching accuracy in percent, time = runtime in
+seconds.
+            Data           Metric   EXPP–II     GNCCP        PATH      LAGSA
+                            acc.     75.70       60.10        29.10     41.60
+         DTU-House
+                           time      0.51         3.57       234.55    283.32
+                            acc.     78.50       58.90        22.90     35.50
+     HerzJesu in DAISY
+                           time      0.50         3.71       209.89    307.61
+                            acc.     79.50       59.00        30.90     45.10
+      Fountain in DAISY
+                           time      0.43         2.85       325.34    278.73
+                            acc.     79.50       59.00        30.90     45.10
+      Semper in DAISY
+                           time      0.50         4.42       236.76    371.07
+                            acc.     77.80       48.40        37.80     40.40
+      Brussels in DAISY
+                           time      0.48         3.08       207.81    302.79
+                            acc.     82.10       63.10        43.00     58.20
+      Stadium in SUIRD
+                           time      0.49         3.79       213.74    308.04
+
+TABLE IV: Graph matching results in the presence of outliers.
+n = 110 nodes, 10 outliers, acc. = matching accuracy in
+percent, time = runtime in seconds.
+
+
+settings of EXPP–II are λ0 = 10−3 Kν, λk+1 = λk + 0.1Kν,
+ε1 = 10−4 , ε3 = 10−2 , L̄ = 200, λ̄ = Kν, where ν is
+specified in Theorem 2 and K is the Lipschitz constant of
+f (X) on Ũκn,r .                                                                Fig. 6: A graph matching instance of Stadium with n = 500.
+   We evaluate the algorithms on several real-world datasets,                    Red lines: correctly matched nodes, green lines: mismatched
+some of which are used by the prior work [32]. The results                       nodes.
+are shown in Table V. We see that the clustering accuracies,
+defined as the number of correctly clustered data points
+                                                                                   n,r
+normalized by the total number of data points, of EXPP–II are                    B̃+   . Unlike the previous applications, we found that EXPP
+generally good compared to the other algorithms. Note that SC                    and EXPP–II do not work if we start with a λ0 such that the
+fails to work for the Fashion MNIST dataset, due possibly to                     problem is convex (the corresponding solution is 0 which is
+the large data size. EXPP–II cannot compete with E-Kmeans                        not a good starting point). We initialize EXPP and EXPP–II
+in terms of runtimes, but otherwise EXPP–II is much faster                       with the NNDSVD method [39] which is commonly adopted
+than the other algorithms.                                                       by other ONMF methods such as ONPMF and EP4ORTH.
+                                                                                    We evaluate the algorithms on various real-world datasets:
+F. Orthogonal Non-Negative Matrix Factorization                                  face images [40], hyperspectral images [41], and text [42].
+                                                                                 Table VI describes the dimensions of these datasets. The
+   We consider the ONMF problem described in Section
+                                                                                 accuracies and runtimes of the various algorithms are shown
+III-E. The benchmarked algorithms are (i) ONPMF [11];
+                                                                                 in Table VII and Table VIII, respectively. In general, EXPP
+(ii) NSNCP [2]: an alternating minimization algorithm for a
+                                                                                 and EXPP–II perform comparably with the other methods.
+penalized ONMF formulation; (iii) EP4ORTH [3]: a manifold
+                                                                                 EXPP–II has faster runtimes while EXPP has higher clustering
+optimization algorithm for the formulation reviewed in (21).
+                                                                                 accuracies.
+We consider both the EXPP–II formulation in (25) and the
+EXPP formulation in Part I of this paper. In EXPP we have
+h(X) = −∥X∥2F and X = B n,r ∩ Rn×r       + , and we employ                       G. Sparse and Fair Principal Component Analysis
+Dykstra’s projection algorithm [38] to perform projection onto
+X . The parameter settings of EXPP–II (respectively [resp.]                        We consider sparse and fair PCAs. Let Y ∈ Rm×n be a
+EXPP) are λ0 = 10−15 (resp. 10−5 ), λk+1 = 10λk (resp.                           data matrix. Sparse PCA considers
+5λk ), ε1 = 10−9 , L̄ = 50 (resp. 100), λ̄ = Kν, where ν is
+specified in Theorem 5 and K is the Lipschitz constant of f on                             min     f (X) = −tr(X ⊤ RX) + µ∥X∥ℓ1 ,
+                                                                                         X∈S m×r
+                                                                                                                                                              11
+
+
+
+                       Datasets                  m                n                       κ                Metric     AM      EXPP–II    SC     E-Kmeans
+                                                                                                            acc.     0.485     0.525      -       0.450
+                Fashion MNIST [34]               784         70, 000       r = 10; 7K samples/cluster
+                                                                                                           time      7792       125       -        51
+                                                                                                            acc.     92.00     93.33    81.33     93.33
+                       Iris [35]                     4           150                 (50, 50, 50)
+                                                                                                           time      0.153     0.100    0.283     0.006
+                                                                                                            acc.     37.38     48.60    52.34     45.33
+               Glass Identification [36]             9           214            (70, 76, 17, 13, 9, 29)
+                                                                                                           time      0.390     0.025    0.286     0.007
+                                                                                                            acc.     60.00     67.52    65.60     61.44
+                 Balance Scale [37]                  4           625               (288, 288, 49)
+                                                                                                           time      0.226     0.077    0.295     0.012
+
+       TABLE V: Size-constrained clustering results. acc. = clustering accuracy in percent, time = runtime in seconds.
+
+        TDT2           Reuters      YALE         ORL             Jasper Ridge      Samson
+                                                                                                 initialize EXPP with PCA. The EXPP for sparse PCA, fair
+  m     34,642          5,423       1024         1,024               198             156
+  n     7,809            748         165          150               10,000          9,025        PCA, and sparse fair PCA are called EXPP–S, EXPP–F, and
+  r       25              10         15           15                   4              3          EXPP–SF, respectively.
+                                                                                                    We use the following performance metrics to evaluate the
+                    TABLE VI: Datasets for ONMF.
+                                                                                                 performance of the various algorithms: explained variance and
+  Algorithms       TDT2      Reuters     YALE            ORL       Jasper Ridge     Samson       cardinality, which indicate the trade-off between sparsity and
+    DTPP           67.20      49.20      43.64           48.00         80.28         89.86       variance; and minimum variance, which measures fairness.
+   ONPMF           69.47      50.40      35.15           42.67         79.71         94.81       Explained variance is measured as
+   NSNCP           67.44      49.20      42.42           56.00         81.49         94.23
+  EP4ORTH          70.48      50.27      37.58           40.67         82.86         93.65
+   EXPP–II         67.38      52.14      37.58           46.67         90.27         92.72                          tr(X ⊤ RX)/tr(X̂ ⊤ RX̂),
+    EXPP           74.30      64.84      37.58           42.67         94.46         95.86
+                                                                                                 where X is the principal component matrix recovered by an
+    TABLE VII: ONMF clustering accuracies in percent.                                            algorithm; X̂ is that of PCA. Minimum variance is measured
+  Algorithms        TDT2      Reuters        YALE         ORL      Jasper Ridge     Samson       as
+    DTPP            87.46       2.19          0.20        0.11         0.63          0.63                              min tr(X ⊤ Rt X).
+   ONPMF           1008.67     31.94          5.02        4.38         25.10         15.90                            t=1,...,T
+   NSNCP            79.95       1.96          1.79        0.77         5.38          2.25
+  EP4ORTH           40.66       1.37          1.10        1.08         2.21          2.14        As a minor step, we project X onto S n,r before we evaluate
+   EXPP–II          10.11       0.36          0.25        0.16         2.68          2.34
+    EXPP            63.60       2.60          0.88        0.68         8.68          6.57
+                                                                                                 the above performance metrics; some algorithms such as
+                                                                                                 Gpower-ℓ1 do not guarantee semi-orthogonality exactly. The
+           TABLE VIII: ONMF runtimes in seconds.                                                 cardinality is measured as the number of elements that are
+                                                                                                 larger than 0.01 maxi,j |xij |. We normalize minimum variance
+                                                                                                 and cardinality to [0, 1].
+where µ > 0 is given; R = Y Y ⊤ is the data correlation                                             We test the algorithms on three real-world datasets: MNIST,
+matrix. The aim is to recover sparse principal components.                                       Fashion MNIST, and CIFAR10. Each dataset consists of 10
+Let Yt ∈ Rm×nt , t = 1, . . . , T, be data matrices of different                                 different classes. The information about the datasets and the
+groups. Fair PCA considers                                                                       corresponding EXPP parameters are provided in Table IX. To
+                 min       f (X) = max −tr(X ⊤ Rt X),                                            create a data matrix, we randomly selected 5 classes. Then,
+           X∈S m×r                      t=1,...,T                                                for each class, we randomly selected data points to form one
+where Rt =         Yt Yt⊤
+                      is the data correlation matrix associated                                  data matrix Yt . The data lengths of the different classes are
+with the tth group. The aim of fair PCA is to reduce possible                                    {nt } = {5, 10, 500, 1000, 5000}; we consider unbalanced data
+bias to individual groups. We also consider sparse fair PCA                                      groups. We conducted 100 Monte Carlo runs for each dataset.
+                                                                                                    The results are shown in Table X. For sparse PCA, we
+       min        f (X) = max −tr(X ⊤ Rt X) + µ∥X∥ℓ1 .                                           see that EXPP–S performs better than Gpower-ℓ1 while IMRP
+      X∈S m×r                    t=1,...,T
+                                                                                                 outperforms EXPP–S. We note that IMPR adopts a different
+We use EXPP to handle all the above PCAs.                                                        sparsity penalty. For fair PCA, EXPP–F performs comparably
+   The benchmarked algorithms for sparse PCA are: (i) IMRP:                                      with ARPGDA and works better than F-FPCA. EXPP–SF
+iterative minimization of rectangular Procrustes [43]; (ii)                                      is seen to be able to strike a balance between sparsity and
+Gpower-ℓ1 : generalized power method with ℓ1 penalty [44].                                       fairness. The numerical results demonstrate the versatility of
+The benchmarked algorithms for fair PCA are (i) ARPGDA:                                          EXPP to handle different formulations.
+the alternating Riemannian projected gradient descent ascent
+algorithm [45]; (ii) F-FPCA: a subgradient-type algorithm
+                                                                                                                        V. C ONCLUSION
+[46]. There is no algorithm to benchmark for sparse fair PCA.
+   EXPP is implemented by the projected subgradient method                                          As the second part of our study, we developed new EXPP
+since the objective functions are non-smooth. The parameter                                      formulations for the cases of PPMs, SAMs and NSOMs. They
+settings of EXPP are λ0 = 0, λk+1 = λk + 0.1K, ε1 = 10−3 ,                                       have lower requirements with constraints and can be efficiently
+ε3 = 10−6 , L̄ = 300, λ̄ = K, where K is the Lipschitz                                           handled from the viewpoint of building algorithms. We also
+constant of f over B n,r . The √step size of the projected                                       demonstrated the utility of EXPP by performing numerical
+subgradient method is set as c/ l + 1 for some c > 0. We                                         experiments on a variety of applications.
+12
+
+
+
+                Datasets           Image Size   Number of Images         Data Type               EXPP–S                EXPP–SF                EXPP–F
+              MNIST [47]            28 × 28         70000                  Digits           c = 0.025, µ = 0.3      c = 10, µ = 0.2           c = 0.5
+          Fashion MNIST [34]        28 × 28         70000                 Clothing          c = 0.05, µ = 0.25     c = 100, µ = 0.2           c = 20
+             CIFAR10 [48]           32 × 32         60000            real-world objects      c = 0.1, µ = 0.25     c = 20, µ = 0.35           c = 20
+
+     TABLE IX: Datasets information and EXPP parameter setups. c: the constant in stepsize; µ: sparsity penalty parameter.
+
+                                 MNIST, r = 10.                          Fashion MNIST, r = 15.                             CIFAR10, r = 20.
+     Algorithms
+                    Expl. Var.   Min. Var.  Card.    Time /s   Expl. Var.   Min. Var.    Card.  Time /s      Expl. Var.     Min. Var.   Card.       Time /s
+       IMRP          0.7733       0.3149   0.1037    0.6130     0.7890        0.3093    0.0642  1.6011        0.7126         0.5665    0.0462       4.0329
+     Gpower-ℓ1       0.6252       0.3010   0.0998    0.4039     0.7070        0.3141    0.1056  1.8938        0.4876         0.3796    0.0445       4.0616
+      EXPP–S         0.6439       0.2427   0.0834    0.7227     0.7579        0.2696    0.0769  0.4915        0.6250         0.4222    0.0517       0.6302
+     EXPP–SF         0.4117       0.5639   0.1505    4.9375     0.3336        0.5164    0.0813  3.9784        0.4676         0.5221    0.1868       3.3913
+      EXPP–F         0.7967          1     0.9912    1.9908     0.7685           1      0.9755  1.9273        0.9354         0.9996    0.9938       1.0820
+     ARPGDA          0.8143       0.9895   0.9947    0.6747     0.8460        0.9895    0.9948  0.7944        0.9494            1      0.9981       1.5184
+      F-FPCA         0.9560       0.8189      1      6.3386     0.9490        0.8133       1    6.9849        0.9781         0.9484       1         4.2289
+
+                                                    TABLE X: Sparse and/or fair PCA results.
+
+
+                        VI. ACKNOWLEDGMENT                                   2. unit vector set U n = {e1 , . . . , en } ⊆ Rn : Let x ∈ ∆n be
+                                                                                given. Let y = ΠU n (x). It holds that
+  The authors would like to thank Prof. Aritra Konar, Prof.
+Nikos Sidiropoulos, and Prof. Jiang Bo for sharing their source                              dist(x, U n ) = ∥x − y∥2 ≤ 2(1 − ∥x∥22 ).                  (34)
+codes and data sets for the DkS, size-constrained clustering,
+and ONMF problems, respectively.                                             3. selection vector set Uκn = {x ∈ {0, 1}n | 1⊤ x = κ}, κ ∈
+                                                                                {1, . . . , n}: Let x ∈ conv(Uκn ) be given. Let y = ΠUκn (x).
+                                 A PPENDIX                                      It holds that
+
+A. Some Basic Results                                                                       dist(x, Uκn ) = ∥x − y∥2 ≤ 2(κ − ∥x∥22 ).                   (35)
+   We describe some basic results which will be used in                      4. scaled unit vector set W n = {x ∈ Rn | x = αu, α ∈
+this Appendix. The following lemma encapsulates the proof                       R, u ∈ U n }: Let x ∈ Rn be given. Let y = ΠW n (x) =
+procedure of Theorems 1, 2 and 5 in a generic form.                             xl el , where l is such that |xl | = ∥x∥∞ . It holds that
+
+Lemma 5 Let X ⊆ Rn be a compact set. Let V ⊆ X a set.                                     dist(x, W n ) = ∥x − y∥2 ≤ ∥x∥1 − ∥x∥∞ .                      (36)
+Suppose that there exists a mapping y : X → Rn , a function
+h : X → R, and a scalar δ > 0 such that, for any x ∈ X ,                     B. Proof of Theorem 1
+                    ∥x − y(x)∥2 ≤ h(x),                              (29)      Let X ∈ Rn×r , with xj ∈ ∆n for all j, be given. Let
+                      h(x) < δ       =⇒     y(x) ∈ V.                (30)    Y ∈ Rn×r be given by
+
+Then we have the inequality                                                                     yj = ΠU n (xj ),          j = 1, . . . , r.             (37)
+                             
+                            B                                                Let
+       dist(x, V) ≤ max 1,      h(x),                 ∀x ∈ X ,       (31)
+                            δ                                                                      h(X) = 2∥X ⊤ X − I∥ℓ1 .                              (38)
+where B is any constant such that                                            We want to apply Lemma 5. We first show the first condition
+                                                                             (29) of Lemma 5. Using the error bound result (34) for U n ,
+                  B ≥ sup{∥x − z∥2 | x ∈ X , z ∈ V}.                 (32)
+                                                                             the error ∥X − Y ∥F is bounded as
+  Proof of Lemma 5: Let x ∈ X be given. Suppose that                                                   r
+                                                                                                       X
+h(x) ≤ δ. Then dist(x, V) ≤ ∥x − y(x)∥2 ≤ h(x). On the                                ∥X − Y ∥F ≤            ∥xj − yj ∥2 ≤ 2(r − ∥X∥2F ).
+other hand, suppose that h(x) > δ. Then dist(x, V) ≤ B ≤                                               j=1
+Bh(x)/δ. Combining the two cases leads to (31).       ■
+                                                                             From the proof of Lemma 1 (see Section III-B), it can be seen
+   It should be noted that the error bound analyses in [3], [4]              that ∥X ⊤ X − I∥ℓ1 ≥ r − ∥X∥2F . It follows that the choice
+essentially introduced the procedure in Lemma 5 in a case-                   in (37)–(38) satisfies the first condition (29) of Lemma 5.
+                        n,r
+specific manner for S+      . Our error bound analysis for Uκn,r                Second we show that the second condition (30) of Lemma 5
+in Part I of this paper also used this procedure. The following              is satisfied for some δ. Consider the following lemma.
+results were previously shown and will be used.
+1. unit sphere S n = {x ∈ Rn | ∥x∥2 = 1}: Let x ∈ Rn ,                       Lemma 6 Let Y ∈ {0, 1}n×r be a matrix with yj ∈
+    ∥x∥2 ≤ 1, be given. Let y = ΠS n (x). It holds that                      {e1 , . . . , en } for all j, and with n ≥ r. The singular
+                                                                             values     of Y satisfy σi (Y )2 ∈ {0, 1, . . . , r} for all i and
+                   dist(x, S n ) = ∥x − y∥2 ≤ 1 − ∥x∥2               (33)    Pr                2
+                                                                               i=1 σi (Y ) = r.
+                                                                                                                                            13
+
+
+
+  Proof of Lemma 6: Represent each yj by yj = elj for                  satisfied. The second condition (30) of Lemma 5 is more
+some lj ∈ {1, . . . , n}. We have                                      challenging to show. Consider the following lemma.
+                          Pr
+             Y Y ⊤ = j=1 elj e⊤   lj = Diag(d),                        Lemma 7 Let Y ∈ {0, 1}n×r be a matrix with yj ∈ Uκnj for
+                                                                                                Pr
+where di ∈ {0, 1, . . . , r} counts the number of times ei ap-         all j, and with n ≥ r. If i=1 σi (Y )4 < 1⊤ (κ2 ) + 2, then it
+pears in y1 , . . . , yr . As a basic SVD result, thePabove equation   must be true that yi⊤ yj = 0 for all i ̸= j. Consequently, the
+implies that P
+                                                       r
+                σi (Y )2 = d[i] for all i. Since i=1 di = r, it        matrix Y lies in Uκn,r .
+                    r           2
+follows that i=1 σi (Y ) = r.                                     ■
+                                                √                          Proof of Lemma 7: Consider the matrix product Y ⊤ Y . Let
+   Lemma 6 implies that, if σi (Y ) < 2 for all i, then                i, j ∈ {1, . . . , r}, i ̸= j, be any two distinct indices. On the
+σ1 (Y ) = · · · = σr (Y ) = 1 and consequently Y lies in               one hand,
+U n,r . Suppose that h(X) < δ for some δ > 0. By the Weyl                                            Pr
+                                                                                      ∥Y ⊤ Y ∥2F ≥ l=1 ∥yl ∥42 + 2(yi⊤ yj )2
+inequality,
+                                                                                                = 1⊤ (κ2 ) + 2(yi⊤ yj )2 .
+   σi (Y )≤ σi (X) + σ1 (Y − X) ≤ σi (X) + ∥Y − X∥F
+                                                                       On the other hand,
+          ≤ σi (X) + h(X)                                                                                        Pr
+          < σi (X) + δ.                                        (39)              ∥Y ⊤ Y ∥2F = ∥σ(Y )2 ∥22 =            i=1   σi (Y )4 .
+
+Also, it is seen from (38) that                                        The above two equations imply that
+                                                                                                 Pr
+          1
+                     ∥X ⊤ X − I∥F = ∥σ(X)2 − 1∥2                                (yi⊤ yj )2 ≤ 21 [ i=1 σi (Y )4 − 1⊤ (κ2 )].
+          2 h(X)≥
+                                                                                         n×r             ⊤
+                  ≥ |σi (X)2 − 1|,                                     Pr Y ∈ 4{0, 1}⊤ 2, we have yi yj ∈ {0, 1, . .⊤. , n}. If
+                                                                       Since
+                                                    p                    i=1 σi (Y ) < 1 (κ ) + 2, then we are left with yi yj = 0.
+for any i. The above equation implies σi (X) < 1 + δ/2.                The proof is complete.                                   ■
+Applying this to (39) yields
+                       p                                                 Suppose that h(X) < δ for some δ > 0. By the same proof
+            σi (Y ) < 1 + δ/2 + δ ≤ 1 + δ/2 + δ.                       as before (cf. (39)),
+                      √                              √
+By choosing δ = 2( 2 − 1)/3 such that σi (Y ) < 2 for all                                     σi (Y ) < σi (X) + δ.                       (42)
+i, the matrix Y must lie in U n,r . Hence, the second condition
+(30) of Lemma 5 is satisfied    for the choice of h and y in           Also, from (41),
+                          √
+(37)–(38) and for δ = 2( 2 − 1)/3.                                           1
+                                                                                        ∥X ⊤ X − Diag(κ)∥F ≥ ∥σ(X)2 − κ∥2
+                                                                             2 h(X)≥
+   With the two conditions of Lemma 5 satisfied, √ we are ready
+                                                                                      ≥ |σi (X)2 − κi |,
+to apply Lemma 5. It can be verified that B = 2r satisfies
+the requirement (32) in Lemma 5 (see (36) in Part I of this            for any i. Here, the second inequality is due to the von Neu-
+paper). Applying the above h, δ and B to (31) in Lemma 5,              mann trace inequality result ∥A − B∥Fp   ≥ ∥σ(A) − σ(B)∥2 .
+we get                                                                 The above equation implies σi (X) < κi + δ/2. Putting it
+                             √                                         into (42) leads to
+                            2 2       √
+       dist(X, U n,r ) ≤ √              r∥X ⊤ X − I∥ℓ1 .                                             p
+                         2( 2 − 1)/3                                       σi (Y )2 < κi + δ/2 + 2δ κi + δ/2 + δ 2
+                                                                                                     √           √
+The                                                                                 ≤ κi + δ/2 + 2δ[ κi + δ/(2 κi )] + δ 2
+  √ above√inequality leads to the final result (10a); note                                          √                √
+(2 2)/[2( 2 − 1)/3] = 10.2426. The accompanied result                               = κi + (1/2 + 2 κi )δ + (1 + 1/ κi )δ 2 ,   (43)
+(10b) is obtained by applying Lemma 1 to (10a).                                                                            √
+                                                                       where
+                                                                       √       the√second equation is due to the inequality a + b ≤
+                                                                         a + b/ a for a > 0 and b ≥ 0. Suppose that
+C. Proof of Theorem 2                                                                            √ 1
+  Assume κ1 ≥ · · · ≥ κr without loss of generality. Let X ∈                              (1 + 1/ κi ) 2 δ ≤ 1, ∀i.             (44)
+Rn×r , with xj ∈ conv(Uκnj ) for all j, be given. Let Y ∈ Rn×r         Eq. (43) can be further bounded as
+be given by                                                                                        √            √ 1
+                                                                           σi (Y )2 < κi + [1/2 + 2 κi + (1 + 1/ κi ) 2 ] δ,              (45)
+                yj = ΠUκn (xj ),     j = 1, . . . , r.         (40)                        |            {z
+                                                                                                              :=αi
+                                                                                                                       }
+                           j
+
+Let                                                                    Taking square on (45) gives
+               h(X) = 2∥X ⊤ X − Diag(κ)∥ℓ1 .                   (41)
+                                                                                        σi (Y )4 < κ2i + 2κi αi δ + αi2 δ 2 .             (46)
+Once again we apply Lemma 5. Following the same proof as
+                                                                       Suppose that
+Theorem 1, it can be shown that
+                                                                                                  αi δ ≤ 1,    ∀i.                        (47)
+          ∥X − Y ∥F ≤ 2(1⊤ κ − ∥X∥2F ) ≤ h(X),
+                                                                       Then we further bound (46) as
+where the first inequality is due to the error bound result (35)
+                                                                                        σi (Y )4 < κ2i + (2κi αi + αi ) δ,                (48)
+for Uκn ; the second inequality can be seen from the proof of                                            |     {z    }
+Lemma 1. The first condition (29) of Lemma 5 is thereby                                                         :=βi
+14
+
+
+
+and consequently,                                                          where (51) is due to the triangle inequality; (52) is due to
+           Pr                   4       ⊤       2          ⊤
+                                                                           (|a| + |b|)2 ≤ 2(|a|2 + |b|2 ). This gives rise to
+                    i=1   σi (Y ) < 1 (κ ) + (1 β)δ.
+                                                                              ∥X − Y ∥F ≤ ∥X − W ∥F + ∥W − Y ∥F
+Let us choose                                                                             √                              1
+                              δ = 2/(1⊤ β).                                             ≤ 2 ∥X − W ∥2F + ∥W − Y ∥2F 2
+                                                                                          √ h                   Pr              i 21
+It can be verified that this choice of δ satisfies the requirements                     ≤ 2 3∥X − W ∥2F + 2 j=1 c1 (xj )2
+(44) and (47). By invoking Lemma 7, we see that Y lies in                                 √ hPn                                i1
+                                                                                                                              2 2
+                                                                                                                Pr
+Uκn,r . Hence we have the second condition (30) of Lemma 5                              ≤ 6       ρ
+                                                                                               i=1 1 (x̄ i )2
+                                                                                                              +     c
+                                                                                                                 j=1 1 (x j )
+satisfied.
+                                                                                            = h(X),                                       (53)
+   Finally we assemble√the components together to obtain the
+error bound. Let B = 21⊤ κ, which can be verified to satisfy               where the third inequality is due to (52); the fourth inequality
+(32). We express βi as                                                     is due to (50). The first condition (29) of Lemma 5 is obtained.
+                                  √                 √ 1                       The proof of the second condition (30) of Lemma 5 is as
+         βi = (1 + 2κi )[1/2 + 2 κi + (1 + 1/ κi ) 2 ]                     follows. From the way Y is constructed, we notice that Y is
+                                          |       {z      }
+                                                           √
+                                                          ≤ 2≤1.5          a non-negative semi-orthogonal matrix if ∥wj ∥2 > 0 for all j.
+                                    √                                      Suppose that h(X) < δ for some δ > 0. As a reverse version
+           ≤ 2(1 + 2κi )(1 +            κi ).
+                                                                           of (53), we have, for any j,
+We have                                                                                                                         21
+           B  √      Pr                 √                                                   √                     Xr
+             ≤ 21⊤ κ( j=1 (1 + 2κj )(1 + κj )).                                        δ > 6 ∥X − W ∥2F +            c1 (xj )2 
+           δ
+                                                                                                                  j=1
+                     |          {z         }
+                                                :=γ
+                                                                                         √                          1
+Note that the right-hand side of the above equation is greater                          ≥ 6 ∥xj − wj ∥22 + c1 (xj )2 2
+                                                                                         √
+than 1. Applying the above h, δ and B to (31) in Lemma 5                                ≥ 3 [∥xj − wj ∥2 + c1 (xj )]
+leads to                                                                                 √
+                        √                                                               = 3 (∥xj − wj ∥2 + 1 − ∥xj ∥2 )
+                                                                                         √
+     dist(X, U n,r ) ≤ 2 21⊤ κγ∥X ⊤ X − Diag(κ)∥ℓ1 ,                                    ≥ 3 (1 − ∥wj ∥2 ) .
+and consequently the final result (15a). In addition, applying             Here, the third inequality is due to (|a| + |b|)2 ≤ 2(|a|2 + |b|2 )
+Lemma 1 to (15a) gives (15b).                                              and c1 (xj ) ≥ 0 for any ∥xj ∥2 ≤ 1; the last inequality is due
+                                                                           to the triangle
+                                                                                   √        inequality. The above equation implies that,
+D. Proof of Theorem 5                                                      if δ = 3, then ∥wj ∥2 > 0. The second condition (30) of
+                                                                           Lemma 5 is shown.
+   Let X ∈ Rn×r+ , with ∥xj ∥2 ≤ 1 for all j, be given. Let
+W ∈ Rn×r be given by w̄i = xi,li eli for all i, where li                   √ Finally we put together the components. We choose B =
+                                                                              2r, which can be verified to satisfy (32). The inequality (31)
+is such that xi,li = max{xi,1 , . . . , xi,r }. Let Y ∈ Rn×r be
+                                                                           associated with the above δ, h and B is
+given by                                                                                                                              21
+                       wj /∥wj ∥2 , wj ̸= 0
+                                                                                                     
+                                                                                                        r               n
+               yj =                                                                         n,r
+                                                                                                       X               X
+                       u,                wj = 0                                  dist(X, S+     )≤ν       c1 (xj )2 +     ρ1 (x̄i )2  ,
+                                                                                                         j=1            i=1
+for all j, where u denotes any non-negative unit ℓ2 norm                                             |               {z               }
+vector. It is worth noting that                                                                                    =ψ2 (X)
+                                                                                            √ √
+               w̄i = ΠW r (x̄i ),        yj = ΠS n (wj ),                  where ν = max{ 6, 2 r}.PFurthermore, as
+                                                                                                       r                Pan basic norm
+                                                                           result, we have ψ2 (X) ≤    j=1  c 1 (xj ) +   i=1 ρ1 (x̄i ) =
+for all i, j. Let
+                                                                           ψ1 (X). The proof of Theorem 5 is complete.
+                                                        12
+                             r             n
+                     √      X              X
+         h(X) =           6   c1 (xj )2 +   ρ1 (x̄i )2  ,         (49)   E. Relationship of the Proof of Theorem 5 with Prior Work
+                             j=1                    i=1                       A key step of the proof of Theorem 5 in Appendix D is
+                                                                           the construction of W and Y . This step is identical to that in
+where c1 (x) = 1 − ∥x∥2 , ρ1 (x) = ∥x∥1 − ∥x∥∞ . As before
+                                                                           the prior studies [3], [4]. The important difference lies in the
+we apply Lemma 5. We begin by showing the first condition
+                                                                           bound in (50). We use the error bound for scaled unit vectors,
+(29) of Lemma 5. Using the error bounds (36) and (33) for
+                                                                           given in Lemma 2, to derive the bound in (50). The prior
+W r and S n , respectively, it holds that
+                                                                           studies used another bound: For any X ∈ Rn×r  + , it holds that
+      ∥x̄i − w̄i ∥2 ≤ ρ1 (x̄i ),                                    (50)                      r
+                                                                                              X r
+                                                                                                X
+      ∥wj − yj ∥2 ≤ 1 − ∥wj ∥2                                               ∥X − W ∥2F ≤                    x⊤          2      2
+                                                                                                              j xl = ∥X1∥2 − ∥X∥F ; (54)
+                                                                                              j=1 l=1,l̸=j
+                      ≤ 1 − ∥xj ∥2 + ∥wj − xj ∥2                    (51)
+                        √                        1                       see [3, Lemma 3.1] and [4, Lemma 7]. An oversimplified way
+                      ≤ 2 c1 (xj )2 + ∥wj − xj ∥22 2 ,              (52)   to understand the prior studies is as follows: replace our bound
+                                                                                                                                                             15
+
+
+
+(50) with (54), and then proceed with the error bound proof in                   [24] Z.-Y. Liu and H. Qiao, “GNCCP—graduated nonconvexity and concav-
+Appendix D. There are differences with the fine details and the                       ity procedure,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 36, no. 6,
+                                                                                      pp. 1258–1267, 2013.
+reader is referred to the prior studies [3], [4] for the details.                [25] Y. Xia, “An efficient continuation method for quadratic assignment
+Our bound (50) may be seen as an improvement over (54).                               problems,” Comput. Oper. Res., vol. 37, no. 6, pp. 1027–1032, 2010.
+From (50) and the proof of Lemma 4, we have                                      [26] F. Zhou and F. De la Torre, “Factorized graph matching,” IEEE Trans.
+                                                                                      Pattern Anal. Mach. Intell., vol. 38, no. 9, pp. 1774–1789, 2015.
+                            n
+                            X                                                    [27] “CMU/VASC Image Database.” http://vasc.ri.cmu.edu//idb/html/motion/
+        ∥X − W ∥2F ≤              ρ1 (x̄i )2 ≤ ∥X1∥22 − ∥X∥2F .                       house/index.html.
+                                                                                 [28] M. Leordeanu, R. Sukthankar, and M. Hebert, “Unsupervised learning
+                            i=1
+                                                                                      for graph matching,” Int. J. Comput. Vis., vol. 96, pp. 28–45, 2012.
+                                                                                 [29] H. Aanæs, R. R. Jensen, G. Vogiatzis, E. Tola, and A. B. Dahl, “Large-
+                              R EFERENCES                                             scale data for multiple-view stereopsis,” Int. J. Comput. Vis., vol. 120,
+                                                                                      pp. 153–168, 2016.
+ [1] J. Liu, Y. Liu, W.-K. Ma, M. Shao, and A. M.-C. So, “Extreme                [30] E. Tola, V. Lepetit, and P. Fua, “DAISY: An efficient dense descriptor
+     point pursuit–Part I: A framework for constant modulus optimization,”            applied to wide-baseline stereo,” IEEE Trans. Pattern Anal. Mach.
+     submitted to IEEE Trans. Signal Process., 2024.                                  Intell., vol. 32, no. 5, pp. 815–830, 2009.
+ [2] S. Wang, T.-H. Chang, Y. Cui, and J.-S. Pang, “Clustering by orthogonal     [31] Y. Liu, X. Gong, J. Chen, S. Chen, and Y. Yang, “Rotation-invariant
+     NMF model and non-convex penalty optimization,” IEEE Trans. Signal               siamese network for low-altitude remote-sensing image registration,”
+     Process., vol. 69, pp. 5273–5288, 2021.                                          IEEE J. Sel. Top. Appl. Earth. Obs. Remote. Sens., vol. 13, pp. 5746–
+ [3] B. Jiang, X. Meng, Z. Wen, and X. Chen, “An exact penalty approach               5758, 2020.
+     for optimization with nonnegative orthogonality constraints,” Math Pro-     [32] S. Zhu, D. Wang, and T. Li, “Data clustering with size constraints,”
+     gram., vol. 198, no. 1, pp. 855–897, 2023.                                       Knowl. Based Syst., vol. 23, no. 8, pp. 883–889, 2010.
+ [4] X. Chen, Y. He, and Z. Zhang, “Tight error bounds for the sign-             [33] N. Ganganath, C.-T. Cheng, and K. T. Chi, “Data clustering with cluster
+     constrained Stiefel manifold,” arXiv preprint arXiv:2210.05164, 2022.            size constraints using a modified k-means algorithm,” in Proc. Int. Conf.
+ [5] B. Jiang, Y.-F. Liu, and Z. Wen, “ℓp -norm regularization algorithms for         Cyber-Enabled Distrib. Comput. Knowl. Discovery, pp. 158–161, 2014.
+     optimization over permutation matrices,” SIAM J. Optim., vol. 26, no. 4,    [34] H. Xiao, K. Rasul, and R. Vollgraf, “Fashion-MNIST: a novel image
+     pp. 2284–2313, 2016.                                                             dataset for benchmarking machine learning algorithms,” arXiv preprint
+ [6] M. Zaslavskiy, F. Bach, and J.-P. Vert, “A path following algorithm for          arXiv:1708.07747, 2017.
+     the graph matching problem,” IEEE Trans. Pattern Anal. Mach. Intell.,       [35] R. A. Fisher, “Iris.” UCI Machine Learning Repository, 1988.
+     vol. 31, no. 12, pp. 2227–2242, 2008.                                       [36] B. German, “Glass Identification.” UCI Machine Learning Repository,
+ [7] L. F. McGinnis, “Implementation and testing of a primal-dual algorithm           1987.
+     for the assignment problem,” Oper. Res., vol. 31, no. 2, pp. 277–291,       [37] R. Siegler, “Balance Scale.” UCI Machine Learning Repository, 1994.
+     1983.                                                                       [38] J. P. Boyle and R. L. Dykstra, “A method for finding projections onto the
+ [8] L. Condat, “Fast projection onto the simplex and the ℓ1 ball,” Math.             intersection of convex sets in Hilbert spaces,” in Lecture Notes Statist.,
+     Program., vol. 158, no. 1-2, pp. 575–585, 2016.                                  pp. 28–47, Springer, 1986.
+ [9] N. D. Sidiropoulos and E. Tsakonas, “Signal processing and optimiza-        [39] C. Boutsidis and E. Gallopoulos, “SVD based initialization: A head start
+     tion tools for conference review and session assignment,” IEEE Signal            for nonnegative matrix factorization,” Pattern Recognit., vol. 41, no. 4,
+     Process. Mag., vol. 32, no. 3, pp. 141–155, 2015.                                pp. 1350–1362, 2008.
+[10] A. Konar and N. D. Sidiropoulos, “Exploring the subgraph density-size       [40] D. Cai, X. He, J. Han, and H.-J. Zhang, “Orthogonal Laplacianfaces for
+     trade-off via the Lovaśz extension,” in Proc. Int. Conf. Web Search Data        face recognition,” IEEE Trans. Image Process., vol. 15, no. 11, pp. 3608–
+     Min., pp. 743–751, 2021.                                                         3614, 2006.
+[11] F. Pompili, N. Gillis, P.-A. Absil, and F. Glineur, “Two algorithms         [41] F. Zhu, Y. Wang, B. Fan, S. Xiang, G. Meng, and C. Pan, “Spectral
+     for orthogonal nonnegative matrix factorization with application to              unmixing via data-guided sparsity,” IEEE Trans. Image Process., vol. 23,
+     clustering,” Neurocomput., vol. 141, pp. 15–25, 2014.                            no. 12, pp. 5412–5427, 2014.
+[12] Y. Xu and W. Yin, “A block coordinate descent method for regularized        [42] D. Cai, X. He, and J. Han, “Locally consistent concept factorization for
+     multiconvex optimization with applications to nonnegative tensor fac-            document clustering,” IEEE Trans. Knowl. Data Eng., vol. 23, no. 6,
+     torization and completion,” J. Imag. Sci., vol. 6, no. 3, pp. 1758–1789,         pp. 902–913, 2010.
+     2013.                                                                       [43] K. Benidis, Y. Sun, P. Babu, and D. P. Palomar, “Orthogonal sparse PCA
+[13] M. Shao, Q. Li, W.-K. Ma, and A. M.-C. So, “A framework for                      and covariance estimation via Procrustes reformulation,” IEEE Trans.
+     one-bit and constant-envelope precoding over multiuser massive MISO              Signal Process., vol. 64, no. 23, pp. 6211–6226, 2016.
+     channels,” IEEE Trans. Signal Process., vol. 67, no. 20, pp. 5309–5324,     [44] M. Journée, Y. Nesterov, P. Richtárik, and R. Sepulchre, “Generalized
+     2019.                                                                            power method for sparse principal component analysis.,” J. Mach. Learn.
+[14] M. Shao and W.-K. Ma, “Binary MIMO detection via homotopy                        Res., vol. 11, no. 2, pp. 517–553, 2010.
+     optimization and its deep adaptation,” IEEE Trans. Signal Process.,         [45] M. Xu, B. Jiang, W. Pu, Y.-F. Liu, and A. M.-C. So, “An efficient
+     vol. 69, pp. 781–796, 2020.                                                      alternating Riemannian/projected gradient descent ascent algorithm for
+[15] A. Beck, First-order Methods in Optimization. SIAM, 2017.                        fair principal component analysis,” in Proc. Int. Conf. Acoust. Speech
+[16] W.-K. Ma, P.-C. Ching, and Z. Ding, “Semidefinite relaxation based               Signal Process., pp. 7195–7199, IEEE, 2024.
+     multiuser detection for M-ary PSK multiuser systems,” IEEE Trans.           [46] G. Zalcberg and A. Wiesel, “Fair principal component analysis and filter
+     Signal Process., vol. 52, no. 10, pp. 2862–2872, 2004.                           design,” IEEE Trans. Signal Process., vol. 69, pp. 4835–4842, 2021.
+[17] C. Jeon, R. Ghods, A. Maleki, and C. Studer, “Optimal data detection        [47] Y. LeCun, C. Cortes, and C. Burges, “MNIST hand-
+     in large MIMO,” arXiv preprint arXiv:1811.01917, 2018.                           written digit database,” ATT Labs [Online]. Available:
+[18] S. Rangan, P. Schniter, A. K. Fletcher, and S. Sarkar, “On the conver-           http://yann.lecun.com/exdb/mnist, vol. 2, 2010.
+     gence of approximate message passing with arbitrary matrices,” IEEE         [48] A. Krizhevsky, G. Hinton, et al., “Learning multiple layers of features
+     Trans. Inf. Theory, vol. 65, no. 9, pp. 5339–5351, 2019.                         from tiny images,” MIT and NYU, Tech. Rep., 2009.
+[19] S. L. Loyka, “Channel capacity of MIMO architecture using the expo-
+     nential correlation matrix,” IEEE Commun. Lett., vol. 5, no. 9, pp. 369–
+     371, 2001.
+[20] U. Feige, D. Peleg, and G. Kortsarz, “The dense k-subgraph problem,”
+     Algorithm., vol. 29, pp. 410–421, 2001.
+[21] X.-T. Yuan and T. Zhang, “Truncated power method for sparse eigen-
+     value problems.,” J. Mach. Learn. Res., vol. 14, no. 4, 2013.
+[22] D. Papailiopoulos, I. Mitliagkas, A. Dimakis, and C. Caramanis, “Find-
+     ing dense subgraphs via low-rank bilinear optimization,” in Proc. Int.
+     Conf. Mach. Learn., pp. 1890–1898, 2014.
+[23] J. Leskovec and A. Krevl, “SNAP Datasets: Stanford large network
+     dataset collection,” 2014.
+16
+
+
+
+                         Junbin Liu received the B.S. degree from the South                                   Anthony Man-Cho So (Fellow, IEEE) received the
+                         China University of Technology, Guangzhou, China,                                    B.S.E. degree in computer science from Princeton
+                         in 2017 and M.S. degree from the University of Chi-                                  University, Princeton, NJ, USA, with minors in
+                         nese Academy of Sciences in 2020. He is currently                                    applied and computational mathematics, engineering
+                         pursuing the Ph.D. degree with the Department of                                     and management systems, and German language and
+                         Electronic Engineering, the Chinese University of                                    culture; the M.Sc. degree in computer science and
+                         Hong Kong, under the supervision of Professor                                        the Ph.D. degree in computer science with a Ph.D.
+                         Wing-Kin Ma.                                                                         minor in mathematics from Stanford University,
+                            His research interests encompass statistical signal                               Stanford, CA, USA. He is currently Dean of the
+                         processing methods, optimization theories, and their                                 Graduate School, Deputy Master of Morningside
+                         wide-ranging applications.                                                           College, and a Professor with the Department of
+                                                                                   Systems Engineering and Engineering Management at The Chinese University
+                                                                                   of Hong Kong (CUHK), Hong Kong SAR, China. His research interests
+                                                                                   include optimization theory and its applications in various areas of science
+                                                                                   and engineering, including computational geometry, machine learning, signal
+                         Ya Liu received the B.S. degree from the University       processing, and statistics.
+                         of Electronic Science and Technology of China                Dr. So is a Fellow of the Hong Kong Institution of Engineers. He is
+                         (UESTC), Chengdu, China, in 2018. She is currently        the recipient of a number of research and teaching awards, including the
+                         pursuing a Ph.D. degree with the Department of            2024 INFORMS Computing Society Prize, the SIAM Review SIGEST Award
+                         Electronic Engineering at the Chinese University          in 2024, the 2022 University Grants Committee Teaching Award, the 2018
+                         of Hong Kong (CUHK), under the supervision of             IEEE Signal Processing Society Best Paper Award, the 2015 IEEE Signal
+                         Professor Wing-Kin Ma.                                    Processing Society Signal Processing Magazine Best Paper Award, the 2014
+                            Her research focuses include matrix factorization,     IEEE Communications Society Asia-Pacific Outstanding Paper Award, the
+                         signal processing, and optimization, along with their     2013 CUHK Vice-Chancellor’s Exemplary Teaching Award, and the 2010
+                         diverse applications.                                     INFORMS Optimization Society Optimization Prize for Young Researchers.
+                                                                                   He currently serves on the Editorial Boards of Journal of Global Optimization,
+                                                                                   Mathematics of Operations Research, Mathematical Programming, Open
+                                                                                   Journal of Mathematical Optimization, Optimization Methods and Software,
+                                                                                   and SIAM Journal on Optimization. He was also the Lead Guest Editor of the
+                                                                                   Special Issue on Non-Convex Optimization for Signal Processing and Machine
+                                                                                   Learning of the IEEE S IGNAL P ROCESSING M AGAZINE and a Guest Editor
+                         Wing-Kin Ma (Fellow, IEEE) is currently a Profes-
+                                                                                   of the Special Issue on Advanced Optimization Theory and Algorithms for
+                         sor with the Department of Electronic Engineering,
+                                                                                   Next Generation Wireless Communication Networks of the IEEE J OURNAL
+                         The Chinese University of Hong Kong (CUHK),
+                                                                                   ON S ELECTED A REAS IN C OMMUNICATIONS .
+                         Hong Kong. His research interests include signal
+                         processing, optimization and communications, with
+                         recent focus on i) optimization and statistical aspects
+                         with structured matrix factorization, with application
+                         to remote sensing and data science; and ii) coarsely
+                         quantized MIMO transceiver designs.
+
+                          Dr. Ma has rich experience in editorial service,
+such as an Associate Editor, and then later, a Senior Area Editor, and
+then from 2021 to 2023, the Editor-in-Chief of the IEEE T RANSACTIONS
+ON S IGNAL P ROCESSING , and many others. He was a Tutorial Speaker in
+EUSIPCO 2011 and ICASSP 2014, and was an IEEE Signal Processing
+Society (SPS) Distinguished Lecturer in 2018–2019. He was the recipient of
+the Research Excellence Award 2013–2014 by CUHK, the 2015 IEEE Signal
+Processing Magazine Best Paper Award, the 2016 IEEE Signal Processing
+Letters Best Paper Award, and the 2018 IEEE SPS Best Paper Award.
+He served as a Member of the Signal Processing for Communications and
+Networking Technical Committee (SPCOM-TC) in 2015–2020, a Member of
+Signal Processing Theory and Methods Technical Committee (SPTM-TC) in
+2012–2017, the SPS Regional Director-at-Large for Region 10 in 2020–2021,
+and a Technical Program Co-Chair of ICASSP 2023. He co-founded and co-
+organized One World Signal Processing in 2020, a virtual seminar series for
+signal processing.
+
+
+
+
+                           Mingjie Shao (S’16-M’20) received the B.S. degree
+                           from the Xidian University, Xi’an, China, in 2015
+                           and Ph.D. degree from the Chinese University of
+                           Hong Kong (CUHK) in 2020. He was a Postdoctoral
+                           Fellow with the Department of Electronic Engineer-
+                           ing, CUHK from 2020 to 2023. He is currently
+                           a Research Professor (Qilu Young Scholar) in the
+                           School of Information Science and Engineering,
+                           Shandong University, Qingdao, China. He was the
+                           recipient of the Hong Kong PhD Fellowship Scheme
+                           (HKPFS) from August 2015. He was listed in the
+Student Best Paper Finalists in ICASSP 2017.
+   His research interests focus on convex and non-convex optimization, sta-
+tistical signal processing and machine learning for wireless communication.
+

@@ -34,9 +34,10 @@ def solve(y,x,delay='native_expp',score='raw',structure='samplewise',trace=True)
     energy=float(np.vdot(y,y).real)
     for outer in range(3):
         centre=k
-        v=Y.conj().T@(x*m);mask=abs(np.arange(Y.shape[1])-k)<=len(x)//2
+        mask=abs(np.arange(Y.shape[1])-k)<=len(x)//2
         if delay=='native_expp':u,raw=expp_1d(Y,x,m,k,len(x)//2,60)
         else:
+            v=Y.conj().T@(x*m)
             vg=v.copy();vg[~mask]=0
             raw=k if np.vdot(vg,vg).real<1e-20 else int(np.argmax(np.where(mask,abs(v)**2,-np.inf)))
             u=np.zeros(Y.shape[1]);u[raw]=1
