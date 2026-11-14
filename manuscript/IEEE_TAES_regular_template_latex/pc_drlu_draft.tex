@@ -45,7 +45,9 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \input{sections/06_convergence_complexity}
 \input{sections/07_experiments}
 \input{sections/08_conclusion}
-\balance
+% Keep whole reference items at the final page and column breaks.
+\IEEEtriggeratref{11}
+\IEEEtriggercmd{\newpage\IEEEtriggeratref{24}\IEEEtriggercmd{\newpage}}
 \bibliographystyle{IEEEtaes}
 \bibliography{references}
 \end{document}

@@ -1,0 +1,631 @@
+[
+  {
+    "number": 1,
+    "key": "basar2019wireless",
+    "current_bibtex": {
+      "author": "Basar, Ertugrul and Di Renzo, Marco and de Rosny, Julien and Debbah, Merouane and Alouini, Mohamed-Slim and Zhang, Rui",
+      "title": "Wireless Communications Through Reconfigurable Intelligent Surfaces",
+      "journal": "IEEE Access",
+      "year": "2019",
+      "volume": "7",
+      "pages": "116753--116773",
+      "doi": "10.1109/ACCESS.2019.2935192"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FACCESS.2019.2935192"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 2,
+    "key": "diRenzo2020smart",
+    "current_bibtex": {
+      "author": "Di Renzo, Marco and Zappone, Alessio and Debbah, Merouane and Alouini, Mohamed-Slim and Yuen, Chau and de Rosny, Julien and Tretyakov, Sergei",
+      "title": "Smart Radio Environments Empowered by Reconfigurable Intelligent Surfaces: How It Works, State of Research, and the Road Ahead",
+      "journal": "IEEE Journal on Selected Areas in Communications",
+      "year": "2020",
+      "volume": "38",
+      "number": "11",
+      "pages": "2450--2525",
+      "doi": "10.1109/JSAC.2020.3007211"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FJSAC.2020.3007211"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 3,
+    "key": "wuZhang2019joint",
+    "current_bibtex": {
+      "author": "Wu, Qingqing and Zhang, Rui",
+      "title": "Intelligent Reflecting Surface Enhanced Wireless Network via Joint Active and Passive Beamforming",
+      "journal": "IEEE Transactions on Wireless Communications",
+      "year": "2019",
+      "volume": "18",
+      "number": "11",
+      "pages": "5394--5409",
+      "doi": "10.1109/TWC.2019.2936025"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTWC.2019.2936025"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 4,
+    "key": "huang2019energy",
+    "current_bibtex": {
+      "author": "Huang, Chongwen and Zappone, Alessio and Alexandropoulos, George C. and Debbah, Merouane and Yuen, Chau",
+      "title": "Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication",
+      "journal": "IEEE Transactions on Wireless Communications",
+      "year": "2019",
+      "volume": "18",
+      "number": "8",
+      "pages": "4157--4170",
+      "doi": "10.1109/TWC.2019.2922609"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTWC.2019.2922609"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 5,
+    "key": "wu2020towards",
+    "current_bibtex": {
+      "author": "Wu, Qingqing and Zhang, Rui",
+      "title": "Towards Smart and Reconfigurable Environment: Intelligent Reflecting Surface Aided Wireless Network",
+      "journal": "IEEE Communications Magazine",
+      "year": "2020",
+      "volume": "58",
+      "number": "1",
+      "pages": "106--112",
+      "doi": "10.1109/MCOM.001.1900107"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FMCOM.001.1900107"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 6,
+    "key": "bidabadi2025survey",
+    "current_bibtex": {
+      "author": "Bidabadi, S. and Ouameur, M. A. and Bagaa, M. and Massicotte, D. and Figueiredo, F. D. and Chaaban, A.",
+      "title": "Physically-Consistent {EM} Models-Aware {RIS}-Aided Communication---A Survey",
+      "journal": "Computer Networks",
+      "year": "2025",
+      "volume": "257",
+      "pages": "110963",
+      "doi": "10.1016/j.comnet.2024.110963"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1016%2Fj.comnet.2024.110963"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 7,
+    "key": "haider2023risisac",
+    "current_bibtex": {
+      "author": "Haider, Mirza Asif and Zhang, Yimin D.",
+      "title": "{RIS}-Aided Integrated Sensing and Communication: A Mini-Review",
+      "journal": "Frontiers in Signal Processing",
+      "year": "2023",
+      "volume": "3",
+      "pages": "1197240",
+      "doi": "10.3389/frsip.2023.1197240"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.3389%2Ffrsip.2023.1197240",
+      "https://www.frontiersin.org/journals/signal-processing/articles/10.3389/frsip.2023.1197240/full"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 8,
+    "key": "liu2013ambient",
+    "current_bibtex": {
+      "author": "Liu, Vincent and Parks, Aaron and Talla, Vamsi and Gollakota, Shyamnath and Wetherall, David and Smith, Joshua R.",
+      "title": "Ambient Backscatter: Wireless Communication Out of Thin Air",
+      "booktitle": "Proceedings of the ACM SIGCOMM 2013 Conference",
+      "year": "2013",
+      "pages": "39--50",
+      "doi": "10.1145/2486001.2486015"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1145%2F2486001.2486015"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 9,
+    "key": "huynh2018ambient",
+    "current_bibtex": {
+      "author": "Huynh, Nguyen Van and Hoang, Dinh Thai and Lu, Xiao and Niyato, Dusit and Wang, Ping and Kim, Dong In",
+      "title": "Ambient Backscatter Communications: A Contemporary Survey",
+      "journal": "IEEE Communications Surveys and Tutorials",
+      "year": "2018",
+      "volume": "20",
+      "number": "4",
+      "pages": "2889--2922",
+      "doi": "10.1109/COMST.2018.2841964"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FCOMST.2018.2841964",
+      "https://arxiv.org/abs/1712.04804"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 10,
+    "key": "wang2016ambient",
+    "current_bibtex": {
+      "author": "Wang, Gongpu and Gao, Feifei and Fan, Rongfei and Tellambura, Chintha",
+      "title": "Ambient Backscatter Communication Systems: Detection and Performance Analysis",
+      "journal": "IEEE Transactions on Communications",
+      "year": "2016",
+      "volume": "64",
+      "number": "11",
+      "pages": "4836--4846",
+      "doi": "10.1109/TCOMM.2016.2602341"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCOMM.2016.2602341"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 11,
+    "key": "yang2018modulation",
+    "current_bibtex": {
+      "author": "Yang, Gang and Liang, Ying-Chang and Zhang, Rui and Pei, Yiyang",
+      "title": "Modulation in the Air: Backscatter Communication over Ambient {OFDM} Carrier",
+      "journal": "IEEE Transactions on Communications",
+      "year": "2018",
+      "volume": "66",
+      "number": "3",
+      "pages": "1219--1233",
+      "doi": "10.1109/TCOMM.2017.2772261"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCOMM.2017.2772261"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 12,
+    "key": "long2020symbiotic",
+    "current_bibtex": {
+      "author": "Long, Ruizhe and Liang, Ying-Chang and Guo, Huayan and Yang, Gang and Zhang, Rui",
+      "title": "Symbiotic Radio: A New Communication Paradigm for Passive Internet of Things",
+      "journal": "IEEE Internet of Things Journal",
+      "year": "2020",
+      "volume": "7",
+      "number": "2",
+      "pages": "1350--1363",
+      "doi": "10.1109/JIOT.2019.2954678"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FJIOT.2019.2954678"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 13,
+    "key": "boyer2014backscatter",
+    "current_bibtex": {
+      "author": "Boyer, Colby and Roy, Sumit",
+      "title": "Backscatter Communication and {RFID}: Coding, Energy, and {MIMO} Analysis",
+      "journal": "IEEE Transactions on Communications",
+      "year": "2014",
+      "volume": "62",
+      "number": "3",
+      "pages": "770--785",
+      "doi": "10.1109/TCOMM.2013.120713.130417"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCOMM.2013.120713.130417"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 14,
+    "key": "kellogg2014wifibackscatter",
+    "current_bibtex": {
+      "author": "Kellogg, Bryce and Parks, Aaron N. and Gollakota, Shyamnath and Smith, Joshua R. and Wetherall, David",
+      "title": "{Wi-Fi} Backscatter: Internet Connectivity for {RF}-Powered Devices",
+      "booktitle": "Proceedings of the 2014 ACM Conference on SIGCOMM",
+      "year": "2014",
+      "pages": "607--618",
+      "doi": "10.1145/2619239.2626319"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1145%2F2619239.2626319"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 15,
+    "key": "bharadia2015backfi",
+    "current_bibtex": {
+      "author": "Bharadia, Dinesh and Joshi, Kiran Raj and Kotaru, Manikanta and Katti, Sachin",
+      "title": "BackFi: High Throughput {WiFi} Backscatter",
+      "booktitle": "Proceedings of the 2015 ACM Conference on SIGCOMM",
+      "year": "2015",
+      "pages": "283--296",
+      "doi": "10.1145/2785956.2787490"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1145%2F2785956.2787490"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 16,
+    "key": "klauder1960chirp",
+    "current_bibtex": {
+      "author": "Klauder, J. R. and Price, A. C. and Darlington, S. and Albersheim, W. J.",
+      "title": "The Theory and Design of Chirp Radars",
+      "journal": "Bell System Technical Journal",
+      "year": "1960",
+      "month": "July",
+      "volume": "39",
+      "number": "4",
+      "pages": "745--808",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "doi": "10.1002/j.1538-7305.1960.tb03942.x",
+      "url": "http://dx.doi.org/10.1002/j.1538-7305.1960.tb03942.x",
+      "issn": "0005-8580"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1002%2Fj.1538-7305.1960.tb03942.x"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 17,
+    "key": "levanon2004radarsignals",
+    "current_bibtex": {
+      "author": "Levanon, Nadav and Mozeson, Eli",
+      "title": "Radar Signals",
+      "publisher": "John Wiley and Sons",
+      "year": "2004"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works?query.bibliographic=Radar+Signals+Levanon%2C+Nadav+and+Mozeson%2C+Eli+2004&rows=3",
+      "https://www.wiley.com/en-us/Radar+Signals-p-9780471473787"
+    ],
+    "doi_matches_prior_verified_intended_record": "not_required_for_book"
+  },
+  {
+    "number": 18,
+    "key": "richards2014radar",
+    "current_bibtex": {
+      "author": "Richards, Mark A.",
+      "title": "Fundamentals of Radar Signal Processing",
+      "edition": "2",
+      "publisher": "McGraw-Hill Education",
+      "year": "2014"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works?query.bibliographic=Fundamentals+of+Radar+Signal+Processing+Richards%2C+Mark+A.+2014&rows=3",
+      "https://www.accessengineeringlibrary.com/content/book/9780071798327"
+    ],
+    "doi_matches_prior_verified_intended_record": "not_required_for_book"
+  },
+  {
+    "number": 19,
+    "key": "roberton2003chirped",
+    "current_bibtex": {
+      "author": "Roberton, M. and Brown, E. R.",
+      "title": "Integrated Radar and Communications Based on Chirped Spread-Spectrum Techniques",
+      "booktitle": "2003 IEEE MTT-S International Microwave Symposium Digest",
+      "year": "2003",
+      "volume": "1",
+      "pages": "611--614",
+      "doi": "10.1109/MWSYM.2003.1211013"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FMWSYM.2003.1211013"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 20,
+    "key": "sturm2011waveform",
+    "current_bibtex": {
+      "author": "Sturm, Christian and Wiesbeck, Werner",
+      "title": "Waveform Design and Signal Processing Aspects for Fusion of Wireless Communications and Radar Sensing",
+      "journal": "Proceedings of the IEEE",
+      "year": "2011",
+      "volume": "99",
+      "number": "7",
+      "pages": "1236--1259",
+      "doi": "10.1109/JPROC.2011.2131110"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FJPROC.2011.2131110"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 21,
+    "key": "zhang2025ncdcft",
+    "current_bibtex": {
+      "author": "Zhang, Kaiyu and Coutts, Fraser Kenneth and Thompson, John",
+      "title": "Uninformed Parameter Estimation for Passive Reception of Data Modulated {LFM} Waveforms",
+      "journal": "IEEE Transactions on Aerospace and Electronic Systems",
+      "year": "2025",
+      "volume": "61",
+      "number": "1",
+      "pages": "135--150",
+      "doi": "10.1109/taes.2024.3445321"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2Ftaes.2024.3445321"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 22,
+    "key": "proakis2008digital",
+    "current_bibtex": {
+      "author": "Proakis, John G. and Salehi, Masoud",
+      "title": "Digital Communications",
+      "edition": "5",
+      "publisher": "McGraw-Hill",
+      "year": "2008"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works?query.bibliographic=Digital+Communications+Proakis%2C+John+G.+and+Salehi%2C+Masoud+2008&rows=3",
+      "https://highered.mheducation.com/sites/0072957166/information_center_view0/",
+      "https://openlibrary.org/api/books?bibkeys=ISBN:9780072957167&format=json&jscmd=data"
+    ],
+    "doi_matches_prior_verified_intended_record": "not_required_for_book"
+  },
+  {
+    "number": 23,
+    "key": "gardner1986timing",
+    "current_bibtex": {
+      "author": "Gardner, Floyd M.",
+      "title": "A {BPSK}/{QPSK} Timing-Error Detector for Sampled Receivers",
+      "journal": "IEEE Transactions on Communications",
+      "year": "1986",
+      "volume": "34",
+      "number": "5",
+      "pages": "423--429",
+      "doi": "10.1109/TCOM.1986.1096561"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCOM.1986.1096561"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 24,
+    "key": "mueller1976timing",
+    "current_bibtex": {
+      "author": "Mueller, Kurt H. and Muller, Markus",
+      "title": "Timing Recovery in Digital Synchronous Data Receivers",
+      "journal": "IEEE Transactions on Communications",
+      "year": "1976",
+      "volume": "24",
+      "number": "5",
+      "pages": "516--531",
+      "doi": "10.1109/TCOM.1976.1093326"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCOM.1976.1093326"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 25,
+    "key": "oerder1988digital",
+    "current_bibtex": {
+      "author": "Oerder, Martin and Meyr, Heinrich",
+      "title": "Digital Filter and Square Timing Recovery",
+      "journal": "IEEE Transactions on Communications",
+      "year": "1988",
+      "volume": "36",
+      "number": "5",
+      "pages": "605--612",
+      "doi": "10.1109/26.1476"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2F26.2750",
+      "https://api.crossref.org/works/10.1109/26.1476"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 26,
+    "key": "nasir2016timing",
+    "current_bibtex": {
+      "author": "Nasir, Ali A. and Durrani, Salman and Mehrpouyan, Hani and Blostein, Steven D. and Kennedy, Rodney A.",
+      "title": "Timing and Carrier Synchronization in Wireless Communication Systems: A Survey and Classification of Research in the Last 5 Years",
+      "journal": "EURASIP Journal on Wireless Communications and Networking",
+      "year": "2016",
+      "volume": "2016",
+      "pages": "180",
+      "doi": "10.1186/s13638-016-0670-9"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1186%2Fs13638-016-0670-9"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 27,
+    "key": "boyd2004convex",
+    "current_bibtex": {
+      "author": "Boyd, Stephen and Vandenberghe, Lieven",
+      "title": "Convex Optimization",
+      "publisher": "Cambridge University Press",
+      "year": "2004"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works?query.bibliographic=Convex+Optimization+Boyd%2C+Stephen+and+Vandenberghe%2C+Lieven+2004&rows=3",
+      "https://web.stanford.edu/~boyd/cvxbook/"
+    ],
+    "doi_matches_prior_verified_intended_record": "not_required_for_book"
+  },
+  {
+    "number": 28,
+    "key": "boyd2011admm",
+    "current_bibtex": {
+      "author": "Boyd, Stephen and Parikh, Neal and Chu, Eric and Peleato, Borja and Eckstein, Jonathan",
+      "title": "Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers",
+      "journal": "Foundations and Trends in Machine Learning",
+      "year": "2011",
+      "volume": "3",
+      "number": "1",
+      "pages": "1--122",
+      "doi": "10.1561/2200000016"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1561%2F2200000016"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 29,
+    "key": "liu2024exppI",
+    "current_bibtex": {
+      "author": "Liu, Junbin and Liu, Ya and Ma, Wing-Kin and Shao, Mingjie and So, Anthony Man-Cho",
+      "title": "Extreme Point Pursuit---{Part I}: A Framework for Constant Modulus Optimization",
+      "journal": "IEEE Transactions on Signal Processing",
+      "year": "2024",
+      "volume": "72",
+      "pages": "4541--4556",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "doi": "10.1109/tsp.2024.3458008",
+      "url": "http://dx.doi.org/10.1109/TSP.2024.3458008",
+      "issn": "1941-0476"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2Ftsp.2024.3458008"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 30,
+    "key": "liu2024exppII",
+    "current_bibtex": {
+      "author": "Liu, Junbin and Liu, Ya and Ma, Wing-Kin and Shao, Mingjie and So, Anthony Man-Cho",
+      "title": "Extreme Point Pursuit---{Part II}: Further Error Bound Analysis and Applications",
+      "journal": "IEEE Transactions on Signal Processing",
+      "year": "2024",
+      "volume": "72",
+      "pages": "4557--4572",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "doi": "10.1109/tsp.2024.3458015",
+      "url": "http://dx.doi.org/10.1109/TSP.2024.3458015",
+      "issn": "1941-0476"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2Ftsp.2024.3458015"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 31,
+    "key": "xu2025coa",
+    "current_bibtex": {
+      "author": "Xu, Hong and Zhang, Yunhao and Chen, Zhibin and Pan, Qin and Quan, Yinghui",
+      "title": "An Optimization-Based Deconvolution Approach for Recovering Time-Varying Phase Modulation Signal of Metasurface",
+      "journal": "IEEE Transactions on Antennas and Propagation",
+      "year": "2025",
+      "month": "Aug",
+      "volume": "73",
+      "number": "8",
+      "pages": "5993--6007",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "doi": "10.1109/tap.2025.3567818",
+      "url": "http://dx.doi.org/10.1109/TAP.2025.3567818",
+      "issn": "1558-2221"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2Ftap.2025.3567818"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 32,
+    "key": "guo2025hmo",
+    "current_bibtex": {
+      "author": "Guo, Ziheng and Xu, Hong and Zhang, Yunhao and Quan, Yinghui",
+      "title": "Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals",
+      "journal": "IEEE Sensors Journal",
+      "year": "2025",
+      "month": "Aug",
+      "volume": "25",
+      "number": "15",
+      "pages": "28585--28596",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "doi": "10.1109/jsen.2025.3582073",
+      "url": "http://dx.doi.org/10.1109/JSEN.2025.3582073",
+      "issn": "2379-9153"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2Fjsen.2025.3582073",
+      "https://api.crossref.org/works/10.1109/JSEN.2025.3582073"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 33,
+    "key": "absil2008optimization",
+    "current_bibtex": {
+      "author": "Absil, P.-A. and Mahony, R. and Sepulchre, R.",
+      "title": "Optimization Algorithms on Matrix Manifolds",
+      "publisher": "Princeton University Press",
+      "address": "Princeton, NJ",
+      "year": "2008",
+      "isbn": "978-0-691-13298-3"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works?query.bibliographic=Optimization+Algorithms+on+Matrix+Manifolds+Absil%2C+P.-A.+and+Mahony%2C+R.+and+Sepulchre%2C+R.+2008&rows=3",
+      "https://sites.uclouvain.be/absil/amsbook/"
+    ],
+    "doi_matches_prior_verified_intended_record": "not_required_for_book"
+  },
+  {
+    "number": 34,
+    "key": "oshea2016radio",
+    "current_bibtex": {
+      "author": "O'Shea, Timothy J. and Corgan, Johnathan and Clancy, T. Charles",
+      "title": "Convolutional Radio Modulation Recognition Networks",
+      "booktitle": "Engineering Applications of Neural Networks",
+      "year": "2016",
+      "pages": "213--226",
+      "doi": "10.1007/978-3-319-44188-7_16"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1007%2F978-3-319-44188-7_16",
+      "https://arxiv.org/abs/1602.04105",
+      "https://api.crossref.org/works/10.1007/978-3-319-44188-7"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  },
+  {
+    "number": 35,
+    "key": "oshea2017deepwireless",
+    "current_bibtex": {
+      "author": "O'Shea, Timothy J. and Hoydis, Jakob",
+      "title": "An Introduction to Deep Learning for the Physical Layer",
+      "journal": "IEEE Transactions on Cognitive Communications and Networking",
+      "year": "2017",
+      "volume": "3",
+      "number": "4",
+      "pages": "563--575",
+      "doi": "10.1109/TCCN.2017.2758370"
+    },
+    "comparison_source": [
+      "https://api.crossref.org/works/10.1109%2FTCCN.2017.2758370"
+    ],
+    "doi_matches_prior_verified_intended_record": true
+  }
+]
