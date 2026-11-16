@@ -27,8 +27,8 @@ class Budget:
 
     def __post_init__(self):
         for name, v in asdict(self).items():
-            if v is not None and (not np.isfinite(v) or v < 0 or
-                                  (name != 'max_seconds' and (isinstance(v, bool) or int(v) != v))):
+            if v is not None and (not np.isfinite(v) or v < 0 or isinstance(v, (bool,np.bool_)) or
+                                  (name != 'max_seconds' and not isinstance(v,(int,np.integer)))):
                 raise ValueError('Budget limits must be finite nonnegative counts/time')
 
 
@@ -38,6 +38,7 @@ class Work:
     dp_calls: int = 0
     dp_transitions: int = 0
     dp_states: int = 0
+    dp_cost_checks: int = 0
     gradients: int = 0
     line_searches: int = 0
     delays_started: int = 0
@@ -46,6 +47,7 @@ class Work:
     generations_completed: int = 0
     offspring_proposals: int = 0
     duplicate_rejections: int = 0
+    fitness_cache_hits: int = 0
 
 
 class BudgetStop(RuntimeError): pass
