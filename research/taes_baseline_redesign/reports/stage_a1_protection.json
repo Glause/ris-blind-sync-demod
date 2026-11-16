@@ -1,0 +1,45 @@
+{
+  "baseline": "0141afb826652b51e7fb74ae13fa4520f812160b",
+  "baseline_files_checked": 720,
+  "all_baseline_files_unchanged": true,
+  "protected_refs": {
+    "refs/heads/main": "507ef8cc4d6d120b2a55dcd11d68b470d5237c4a",
+    "refs/heads/research/expp-i-ii-window-search": "0612f65cf9d427eb2423a5380885fd014702b46e",
+    "refs/heads/research/joint-w-m-optimization": null,
+    "refs/remotes/origin/main": "507ef8cc4d6d120b2a55dcd11d68b470d5237c4a",
+    "refs/remotes/origin/research/expp-i-ii-window-search": "0612f65cf9d427eb2423a5380885fd014702b46e",
+    "refs/remotes/origin/research/joint-w-m-optimization": "ddaf106649f70fee3940e05eb443b1be4981f9de"
+  },
+  "local_joint_W_branch_not_created": true,
+  "implementation_sha256": {
+    "research/taes_baseline_redesign/check_fixed_gain_dp.py": "5ef68772bec2fa831201c8602a3a04916626c82b8717af3851db9616d7f72f6d",
+    "research/taes_baseline_redesign/initialization.py": "941a4ea9c7c9b0c053f749828a74f8e2c5a1bd2013f1b2f3210b906e506de60b",
+    "research/taes_baseline_redesign/__init__.py": "5a71f309a6a7db49c857c767b89af0c14ac135a060c0246a575d6cd8dd6bff84",
+    "research/taes_baseline_redesign/enumeration.py": "5e9e7eb6574e78b50020b0ea0cb181afc894c23412bbe3b434c161dace2900e5",
+    "research/taes_baseline_redesign/interfaces.py": "0b8177a3ca30c426202a9e7e6588a7d00418357edd57e93044c91e6454ea8aa7",
+    "research/taes_baseline_redesign/objective.py": "0e35b90a84acacd19536e81290d5fb401fb15fb6bacb63bd8dfecfd1cfbdcc0f",
+    "research/taes_baseline_redesign/profiling.py": "ac31208336b2d36c770d92d54cd237ca0b4eaa38a35515a7d7a72ce5f36286f3",
+    "research/taes_baseline_redesign/acceptance.py": "9f41d032d6354eeaa44696917c7bdc816b0721c7a897afc6c5ac8cddbbb86e81",
+    "research/taes_baseline_redesign/methods/__init__.py": "acbd428d87cb169b44fbe446f0b9eb572cf702da55e11088c3258bc778a5bcb3",
+    "research/taes_baseline_redesign/methods/full_delay.py": "0bbd4f7788510475cb28d72b3313eab315a129a92d43cb0b69b21468d9916377",
+    "research/taes_baseline_redesign/methods/ga.py": "e64cf41481f78051972e25acf8469fafb58f52735b5f584f380152c93f780dbe",
+    "research/taes_baseline_redesign/methods/am_dp.py": "5d550fb99f2727f8d919a3ca8a94cedcbe4253bcfc4a8d1ac6780f3534501d0f",
+    "research/taes_baseline_redesign/tests/test_ga.py": "9078da38631b2fd3209c6759c0c5950b07eac697317afddabec1b59a426a0e7e",
+    "research/taes_baseline_redesign/tests/test_scan.py": "56a00485e5520375b89c4d4313d0e0346bdccbbbcf45278c21df2eecc23f2a76",
+    "research/taes_baseline_redesign/tests/test_objective.py": "82cf9b1604499c57f372c0fd0120fb468305e0a4416b1f98102b5d80e928f496",
+    "research/taes_baseline_redesign/tests/test_am_dp.py": "67394864e0d571af98597a39d9d16fe1315740ea33d0bb33899b2da370e87dd3"
+  },
+  "data_access": "existing files streamed for hash only; no performance archive parsed; acceptance runner blocks archive reads",
+  "AM_max_objective_increase": 1.7763568394002505e-15,
+  "phase_status": {
+    "A1.0": "PASS",
+    "A1.1": "PASS",
+    "A1.2": "PASS",
+    "A1.3": "PASS",
+    "A1.4": "PASS",
+    "A1.5": "PASS",
+    "A1.6_mapping_delivery": "PASS",
+    "A1.7": "PASS"
+  },
+  "next_phase": "STOP: A2/B/C/D not authorized; HMO original-PDF review and implementation remain pending"
+}

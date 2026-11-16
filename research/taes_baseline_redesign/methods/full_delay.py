@@ -2,7 +2,7 @@
 from dataclasses import dataclass,field
 import numpy as np
 from ..objective import Problem,Evaluation
-from ..interfaces import Ledger,BudgetStop,Status,result,rng_context
+from ..interfaces import Ledger,BudgetStop,Status,result,rng_context,observation_id
 from .am_dp import AMConfig,solve_window
 
 
@@ -37,8 +37,10 @@ def expp_window(y,x,k,config=None,*,ledger=None,budget=None):
     except BudgetStop as exc:
         status=Status.BUDGET_EXHAUSTED if incumbent else Status.NO_FEASIBLE;reason=str(exc)
         continuous=None
+    except (FloatingPointError,ValueError) as exc:
+        status=Status.NUMERICAL_FAILURE;reason=str(exc);continuous=None
     return result('readonly_expp_fixed_window',config,ledger,incumbent,status,reason,
-                  ['native_m_sign_init'],continuous=continuous,
+                  ['native_m_sign_init'],input_id=observation_id(p.y,p.x),continuous=continuous,
                   diagnostics={'native_gain':native_gain,'gain_stabilizer':1e-8,
                   'common_gain_stabilizer':0.,'native_kernel_atomic':True,
                   'native_output_not_selected_by_common_score':True})
@@ -81,6 +83,7 @@ def solve(y,x,config=None,rng=None,*,budget=None):
         status=Status.BUDGET_EXHAUSTED if incumbent else Status.NO_FEASIBLE;reason=str(exc)
     return result('small_full_delay_'+config.method,config,ledger,incumbent,status,reason,
                   [s for row in records for s in row['initializations']],rng_info,
+                  input_id=observation_id(p.y,p.x),
                   diagnostics={'windows':records,'visited_delays':[r['delay'] for r in records],
                                'coverage':len(records)/p.L,
                                'complete_scan':len(records)==p.L and status==Status.COMPLETED,

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import numpy as np
 from ..objective import Problem,Q,full_objective,window_objective
-from ..interfaces import Ledger,BudgetStop,Status,result,rng_context
+from ..interfaces import Ledger,BudgetStop,Status,result,rng_context,observation_id
 from ..initialization import window_starts
 
 
@@ -101,6 +101,7 @@ def solve_window(y,x,k,config=None,rng=None,*,budget=None,ledger=None):
     except FloatingPointError as exc:
         status=Status.NUMERICAL_FAILURE;reason=str(exc)
     return result('am_dp_fixed_window',config,ledger,incumbent,status,reason,sources,rng_info,trace,
+                  input_id=observation_id(p.y,p.x),
                   diagnostics={'window':int(k),'start_stops':start_stops,
                                'global_optimality':'fixed gain DP only; finite joint AM has no global certificate',
                                'finalization':'returned incumbent was already charged for exact hard gain refit'})

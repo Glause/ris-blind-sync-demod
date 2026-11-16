@@ -112,6 +112,14 @@ def identity(config):
     return hashlib.sha256(json.dumps(jsonable(config),sort_keys=True,allow_nan=False).encode()).hexdigest()[:16]
 
 
+def observation_id(y,x):
+    h=hashlib.sha256()
+    for a in (y,x):
+        a=np.ascontiguousarray(a,dtype=np.complex128)
+        h.update(str(a.shape).encode());h.update(a.tobytes())
+    return h.hexdigest()
+
+
 def rng_context(seed, rng=None):
     external = rng is not None
     rng = np.random.default_rng(seed) if rng is None else rng
@@ -126,6 +134,7 @@ class SolverResult:
     config_id: str
     status: Status
     stop_reason: str
+    input_id: str | None = None
     k: int | None = None
     hard: np.ndarray | None = None
     output_gain: complex | None = None

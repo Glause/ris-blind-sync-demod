@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import numpy as np
 from ..objective import Problem,Q,hard_sequence
 from ..initialization import coarse_energy_delay,observed_sequence
-from ..interfaces import Ledger,BudgetStop,Status,result,rng_context
+from ..interfaces import Ledger,BudgetStop,Status,result,rng_context,observation_id
 
 
 @dataclass(frozen=True)
@@ -132,6 +132,7 @@ def solve(y,x,config=None,rng=None,*,budget=None,ledger=None):
     except FloatingPointError as exc:
         status=Status.NUMERICAL_FAILURE;reason=str(exc)
     return result('joint_integer_ga',config,ledger,incumbent,status,reason,sources,rng_info,trace,
+                  input_id=observation_id(p.y,p.x),
                   diagnostics=dict(effective_population=size,effective_elite=effective_elite,
                                    best_objective_history=history,duplicate_attempt_limit=40,
                                    duplicates_allowed_after_attempt_limit=duplicates_allowed,
