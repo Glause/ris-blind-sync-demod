@@ -1,4 +1,4 @@
-"""Joint W-m optimisation research package (Stage 1).
+"""Joint W-m optimisation research package (Stage 1 and Stage 2).
 
 Independent research module for *Joint W-m Optimization for Blind
 Synchronization and RIS Demodulation*.  Nothing under ``src/ris_blind_sync/`` is
@@ -16,8 +16,15 @@ Submodules
 ``prior_alpha``         the ``alpha`` phase-transition prior, DP and exact MAP reference.
 ``validation``          dense/independent cross-checks of every Stage 1 identity.
 
-See ``PROPOSAL.md`` for the mathematics and ``STAGE1_REPORT.md`` for the
-validated results.
+Stage 2 adds two submodules that are deliberately **not** re-exported below: they
+are an oracle-window pilot and a baseline adapter rather than a stable API, and
+the baseline adapter reaches into the production solver.
+
+``baseline_ls_expp``    the production LS-EXPP-I pulled back exactly onto ``m = S b``.
+``stage2_oracle_pilot`` the small fixed-seed oracle-window comparison.
+
+See ``PROPOSAL.md`` for the mathematics, ``STAGE1_REPORT.md`` for the validated
+Stage 1 results and ``STAGE2_ORACLE_REPORT.md`` for the pilot.
 """
 from __future__ import annotations
 
