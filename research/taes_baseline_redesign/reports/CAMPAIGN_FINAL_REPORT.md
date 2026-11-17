@@ -104,6 +104,8 @@ CPU：Intel Xeon Gold5317；Python3.11、NumPy2.2.6、SciPy1.15.3、Numba0.68.1�
 
 五个优化器seed是五次分别计费的运行，不是一次上述时间就能获得五seed平均性能。自然运行与低/中/高三档分别重新执行，均保留工作量。
 
+NLP的fun/jac/hess是实际回调/API计数；准备共同lambda路径的原PG另需120次梯度更新，其时间已经计入preparation_seconds及总时间。回调内部目标/梯度共同计算还可能产生重复算术，不能将API计数直接当成精确FLOP数。
+
 三预算为160.871/482.612/1608.705ms。时钟是合作式停止，初始化也计费，实际超额保留。GA、AM-DP和EXPP截断情况见RUN_STATUS及coverage；例如高档AM平均coverage约93.5%，EXPP约11.3%，不能把它们都写成全扫描。部分预算运行无可行incumbent，hit/accuracy计0；MAE/objective仅对有输出者计算，并列分母。
 
 Proposed维持固定完整程序，其平均时间超过低档预算，因此**这里不是对所有接收机逐记录严格同硬时限的公平性证明**。报告自然时间、预定rounds消融和通用基线的合作式预算曲线，不夸称所有方法同一低档hard deadline。Numba/NumPy/SciPy实现差异、进程竞争及采样开销均影响速度，不能只凭语言库差异宣称理论复杂度优势。
