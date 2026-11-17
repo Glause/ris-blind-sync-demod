@@ -24,6 +24,14 @@ def test_order_and_no_output():
     assert r.status==Status.NO_FEASIBLE and r.hard is None
 
 
+def test_scan_configuration_types():
+    assert isinstance(ScanConfig().inner,AMConfig)
+    assert isinstance(ScanConfig(method='expp').inner,EXPPConfig)
+    with pytest.raises(TypeError,match='requires EXPPConfig'):ScanConfig(method='expp',inner=AMConfig())
+    with pytest.raises(TypeError,match='requires AMConfig'):ScanConfig(method='am_dp',inner=EXPPConfig())
+    with pytest.raises(ValueError,match='Scan method'):ScanConfig(method='unknown')
+
+
 def test_native_adapter_exact_mapping():
     from ris_blind_sync.solver.core import ls_expp_i,m_sign_init,hard_quantize
     y=np.array([1,2j,.5,3j,2]);x=np.array([1,.5j,2])

@@ -48,10 +48,16 @@ def expp_window(y,x,k,config=None,*,ledger=None,budget=None):
 
 @dataclass(frozen=True)
 class ScanConfig:
-    inner: AMConfig=field(default_factory=AMConfig)
+    inner: AMConfig | EXPPConfig | None=None
     method: str='am_dp'
     seed: int=0
     order: tuple | None=None
+
+    def __post_init__(self):
+        if self.method not in ('am_dp','expp'):raise ValueError('Scan method must be am_dp or expp')
+        expected=AMConfig if self.method=='am_dp' else EXPPConfig
+        if self.inner is None:object.__setattr__(self,'inner',expected())
+        if not isinstance(self.inner,expected):raise TypeError(f'{self.method} requires {expected.__name__}')
 
 
 def solve(y,x,config=None,rng=None,*,budget=None):

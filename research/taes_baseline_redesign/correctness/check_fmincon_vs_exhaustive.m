@@ -3,6 +3,7 @@ function rows = check_fmincon_vs_exhaustive()
 rng(41,'twister');rows=struct([]);cfg=default_config(struct('inner',4));
 for M=1:4
     x=(.3+rand(M,1)).*exp(1i*randn(M,1));y=randn(M+2,1)+1i*randn(M+2,1);k=1;
+    truth=(1i).^randi([0 3],M,1);y(k+1:k+M)=(.8+.2i)*x.*truth+.1*(randn(M,1)+1i*randn(M,1));
     exact=inf;
     for code=0:4^M-1
         digits=zeros(M,1);v=code;
@@ -19,7 +20,11 @@ for M=1:4
         assert(fm.discrete_full_objective>=exact-1e-8,'Objective below exact enumeration');
         rows(end+1)=struct('M',M,'start',start,'exact_discrete',exact,...
             'fmincon_discrete_gap',fm.discrete_full_objective-exact,...
+            'fmincon_accuracy',accuracy(fm.hard,truth),'PG_accuracy',accuracy(pg.hard,truth),...
             'fmincon',fm,'projected_gradient',pg); %#ok<AGROW>
     end
+end
+function a=accuracy(m,truth)
+a=0;for q=[1 1i -1 -1i],a=max(a,mean(abs(q*m-truth)<1e-10));end
 end
 end

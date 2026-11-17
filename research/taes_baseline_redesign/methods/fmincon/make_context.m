@@ -29,7 +29,9 @@ for pass=1:cfg.outer
 end
 elapsed=toc(started);
 ctx=struct('y',y,'x',x,'k',k,'m0',initial,'g0',g0,'cfg',cfg,'lambda_path',lambda_path,...
-    'reference_pass_gains',gains,'preparation_seconds',elapsed,'preparation_gradients',cfg.outer*cfg.inner);
+    'reference_pass_gains',gains,'comparison_gain',g,'preparation_seconds',elapsed,'preparation_gradients',cfg.outer*cfg.inner);
 pg=evaluate_output(y,x,k,m,g,lambda_path(end,end),cfg.alpha);
 pg.trace=trace;pg.seconds=elapsed;pg.gradients=cfg.outer*cfg.inner;
+elapsed=toc(started);ctx.preparation_seconds=elapsed;pg.seconds=elapsed;
+pg.function_evaluations=2*cfg.outer*cfg.inner+1;pg.gradient_evaluations=cfg.outer*cfg.inner;
 end
