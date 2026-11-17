@@ -51,7 +51,6 @@ from __future__ import annotations
 
 import json
 import time
-import tracemalloc
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Sequence
@@ -186,12 +185,13 @@ def _run_one(cell: dict, gain_model: GainModel, snr_db: float, seed: int,
     ref_chunk = cache_aware_chunk(seg.B)
 
     # ---- reference: full-window exact ML ----
-    tracemalloc.start()
+    # No tracer is attached here.  tracemalloc inflates these wall clocks by
+    # roughly 3x, which was caught on the very first record of the first run
+    # (5.66 s measured vs 1.85 s in pre-flight) and is the reason peak memory is
+    # measured in a separate subprocess pass instead.  See ``memprobe``.
     t0 = time.perf_counter()
     ref = exact_ml_scan(y, x, seg, gain_model, chunk=ref_chunk)
     t_ref = time.perf_counter() - t0
-    _, pk_ref = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
     out["reference"] = {
         "k": int(ref.k), "explained": float(ref.explained),
         "profile_likelihood": float(ref.profile_likelihood),
@@ -201,19 +201,16 @@ def _run_one(cell: dict, gain_model: GainModel, snr_db: float, seed: int,
         "n_windows_scored": int(ref.n_windows_scanned),
         "n_windows_exact_solved": int(ref.n_windows_scanned),
         "n_tied_windows": int(ref.n_tied_windows),
-        "total_s": t_ref, "peak_mib": pk_ref / 2**20,
+        "total_s": t_ref,
         "chunk": int(ref_chunk),
         "symbols": _symbols_fingerprint(ref.symbols_raw, gain_model),
         "timings_s": {"total_s": t_ref},
     }
 
     # ---- certified B1 ----
-    tracemalloc.start()
     t0 = time.perf_counter()
     cert = certified_bnb(y, x, seg, gain_model, certify=True)
     t_cert = time.perf_counter() - t0
-    _, pk_cert = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
     out["certified"] = {
         "k": int(cert.k), "explained": float(cert.explained),
         "profile_likelihood": float(-(cert.residual)),
@@ -229,19 +226,16 @@ def _run_one(cell: dict, gain_model: GainModel, snr_db: float, seed: int,
         "max_u_upper": float(cert.max_u_upper),
         "final_j_lower": float(cert.final_j_lower),
         "n_tie_candidates": len(cert.tie_candidates),
-        "total_s": t_cert, "peak_mib": pk_cert / 2**20,
+        "total_s": t_cert,
         "speedup_vs_reference": (t_ref / t_cert) if t_cert > 0 else None,
         "symbols": _symbols_fingerprint(cert.symbols_raw, gain_model),
         "timings_s": dict(cert.timings_s),
     }
 
     # ---- Stage 3A plain float64 B1 (same inputs, uncertified rule) ----
-    tracemalloc.start()
     t0 = time.perf_counter()
     plain = bound_driven_full_prune(y, x, seg, gain_model)
     t_plain = time.perf_counter() - t0
-    _, pk_plain = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
     out["stage3a_plain"] = {
         "k": int(plain.k), "explained": float(plain.explained),
         "profile_likelihood": float(plain.profile_likelihood),
@@ -251,7 +245,7 @@ def _run_one(cell: dict, gain_model: GainModel, snr_db: float, seed: int,
         "n_windows_exact_solved": int(plain.n_windows_exact_solved),
         "exact_solve_fraction": float(plain.extra.get("exact_solve_fraction", float("nan"))),
         "pruning_ratio": float(plain.extra.get("pruning_ratio", float("nan"))),
-        "total_s": t_plain, "peak_mib": pk_plain / 2**20,
+        "total_s": t_plain,
         "speedup_vs_reference": (t_ref / t_plain) if t_plain > 0 else None,
         "symbols": _symbols_fingerprint(plain.symbols_raw, gain_model),
     }
@@ -416,9 +410,43 @@ def run_samplewise_campaign(cells: Sequence[dict] = SAMPLEWISE_CELLS,
     summary["manifest_sha256"] = manifest.sha256 if manifest else None
     if manifest is not None:
         summary["source_verification"] = verify_manifest(manifest)
+
+    # Peak memory is a separate pass in a fresh interpreter per (cell, gain model,
+    # method).  Running it inline would either distort the timings above or report
+    # a process-wide high-water mark that cannot be attributed to one method.
+    if progress:
+        print("  measuring peak memory in fresh subprocesses ...", flush=True)
+    summary["peak_memory"] = measure_all_peak_memory(cells, snr_db)
+
     (RESULTS_DIR / "stage3b_samplewise_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     return summary
+
+
+def measure_all_peak_memory(cells: Sequence[dict] = SAMPLEWISE_CELLS,
+                            snr_db: Sequence[float] = SAMPLEWISE_SNR_DB) -> list[dict]:
+    """One fresh-interpreter peak-memory probe per (cell, gain model, method).
+
+    Uses the middle SNR of the preregistered grid and record index 0, so the probe
+    is itself reproducible from the frozen manifest.  Failures are returned as
+    records with an ``error`` key rather than dropped: a configuration that could
+    not be measured is a result.
+    """
+    from .memprobe import measure_peak_memory
+    probe_snr = float(snr_db[len(snr_db) // 2])
+    out = []
+    for cell in cells:
+        for gm_name in ("complex", "positive_real"):
+            seed = _seed_for(cell["cell"], gm_name, probe_snr, 0)
+            for method in ("reference", "certified", "stage3a_plain"):
+                r = measure_peak_memory(cell["cell"], gm_name, probe_snr, seed, method)
+                r["probe_snr_db"] = probe_snr
+                out.append(r)
+                print(f"    {cell['cell']:<24} {gm_name:<14} {method:<14} "
+                      f"peak={r.get('peak_mib_attributable', float('nan')):8.2f} MiB "
+                      f"floor={r.get('interpreter_floor_mib', float('nan')):6.2f} MiB"
+                      + ("  ERROR" if "error" in r else ""), flush=True)
+    return out
 
 
 def _summarise(rows: list[dict]) -> dict:
@@ -443,7 +471,6 @@ def _summarise(rows: list[dict]) -> dict:
         t_ref = np.array([r["methods"]["reference"]["total_s"] for r in g])
         t_cert = np.array([r["methods"]["certified"]["total_s"] for r in g])
         t_plain = np.array([r["methods"]["stage3a_plain"]["total_s"] for r in g])
-        pk = np.array([r["methods"]["certified"]["peak_mib"] for r in g])
         per_cell.append({
             "cell": cell, "gain_model": gm, "snr_db": snr, "n_records": n, "L": L,
             "k_agreement_with_reference": agree,
@@ -461,8 +488,8 @@ def _summarise(rows: list[dict]) -> dict:
             "speedup_certified_mean": float(np.mean(t_ref / np.maximum(t_cert, 1e-12))),
             "speedup_certified_median": float(np.median(t_ref / np.maximum(t_cert, 1e-12))),
             "speedup_plain_mean": float(np.mean(t_ref / np.maximum(t_plain, 1e-12))),
-            "certified_peak_mib_mean": float(pk.mean()),
-            "certified_peak_mib_max": float(pk.max()),
+            "reference_total_ms_p95": float(np.percentile(t_ref, 95) * 1e3),
+            "certified_total_ms_p95": float(np.percentile(t_cert, 95) * 1e3),
             "mean_correlation_ms": float(np.mean(
                 [r["methods"]["certified"]["timings_s"]["correlation_s"] for r in g]) * 1e3),
             "mean_bound_ms": float(np.mean(

@@ -91,6 +91,7 @@ __all__ = [
     "certified_upper_bound",
     "correlation_error_bound",
     "gamma",
+    "is_feasible_qpsk",
 ]
 
 #: float64 unit round-off, ``2^-53``.
@@ -299,6 +300,22 @@ def certified_e_x(x: np.ndarray) -> Interval:
     return Interval(s - g * s, s + g * s).widen(1, 1)
 
 
+def is_feasible_qpsk(b: np.ndarray) -> bool:
+    """Exact alphabet membership, vectorised.
+
+    Exact ``==`` against the four alphabet points, not a distance tolerance: a
+    symbol that is merely *near* the constellation is not feasible, and treating
+    it as feasible would produce an optimistic lower bound -- the one failure mode
+    that could make the pruning genuinely unsound.  The per-element Python loop
+    this replaces cost O(B) interpreter steps per solved window and dominated the
+    certified search at ``B = M = 160``.
+    """
+    b = np.asarray(b, dtype=np.complex128).ravel()
+    if b.size == 0:
+        return False
+    return bool(np.any(b[:, None] == QPSK_ALPHABET[None, :], axis=1).all())
+
+
 def certified_incumbent(c_k: np.ndarray, b: np.ndarray,
                         e_x_interval: Interval, err_k: Optional[np.ndarray] = None,
                         gain_model: GainModel = GainModel.COMPLEX) -> Optional[Interval]:
@@ -316,9 +333,8 @@ def certified_incumbent(c_k: np.ndarray, b: np.ndarray,
     c_k = np.asarray(c_k, dtype=np.complex128).ravel()
     if b.size != c_k.size:
         return None
-    for z in b:
-        if not any(z == q for q in QPSK_ALPHABET):
-            return None                      # not feasible -> no lower bound
+    if not is_feasible_qpsk(b):
+        return None                      # not feasible -> no lower bound
 
     B = b.size
     terms = np.conj(b) * c_k
@@ -497,7 +513,7 @@ def certified_bnb(y: np.ndarray, x: np.ndarray, seg: Segmentation,
         t_solve += time.perf_counter() - t
         n_solved += 1
 
-        feasible = all(any(z == q for q in QPSK_ALPHABET) for z in symbols)
+        feasible = is_feasible_qpsk(symbols)
         if certify:
             iv = certified_incumbent(all_c[k], symbols, e_x_iv, err[k], gain_model)
             if iv is None:
