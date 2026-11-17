@@ -22,6 +22,22 @@ def am_validation_job(job):
     return dict(snr=snr,seed=seed,phase=phase,config=config,runs=rows)
 
 
+def validation_cnn_case(folder):
+    import torch
+    from ris_blind_sync.learning.cnn import CNN1D
+    from ris_blind_sync.learning.features import build_iq_context
+    from ris_blind_sync.solver.core import ls_expp_i,m_sign_init,hard_quantize
+    torch.set_num_threads(1)
+    c=case(-2,120000,'positive_real')
+    with np.load(folder/'qualitative_outputs.npz') as z:k=int(z['proposed_k'])
+    item=next(v for v in checkpoint_gate() if v['family']=='positive_real' and v['training_seed']==0)
+    model=CNN1D();model.load_state_dict(torch.load(ROOT/item['path'],map_location='cpu',weights_only=True));model.eval()
+    with torch.inference_mode():delta=int(model(torch.from_numpy(build_iq_context(c['y'],c['x'],k)[None])).argmax(1))-8
+    k=int(np.clip(k+delta,0,len(c['y'])-len(c['x'])))
+    m,_=ls_expp_i(c['y'][k:k+len(c['x'])],c['x'],m_sign_init(c['y'][k:k+len(c['x'])],c['x']),6.,2,60)
+    with (folder/'qualitative_CNN.npz').open('xb') as f:np.savez_compressed(f,CNN=hard_quantize(m),CNN_k=k)
+
+
 def pool_map(fun,jobs,lock,folder,workers,cnn=False):
     results=[]
     with ProcessPoolExecutor(max_workers=workers,mp_context=mp.get_context('spawn'),initializer=initialize,initargs=(lock,str(folder),cnn)) as pool:
@@ -90,14 +106,19 @@ def validate(folder,workers):
     with (folder/'qualitative_outputs.npz').open('xb') as f:
         np.savez_compressed(f,y=c['y'],x=c['x'],truth=c['truth'],k_true=c['k_true'],
             proposed=math['m_est_hard'],proposed_k=math['k_est'],GA=g.hard,GA_k=g.k,AMDP=a['hard'],AMDP_k=a['k'])
+    validation_cnn_case(folder)
 
 
 def freeze(validation):
     v=json.loads((validation/'validation_decision.json').read_text());audit=json.loads((validation/'seed_audit.json').read_text());seeds=audit['test_seeds']
+    cores={}
+    for cpu in sorted(os.sched_getaffinity(0)):
+        topology=Path(f'/sys/devices/system/cpu/cpu{cpu}/topology')
+        pair=((topology/'physical_package_id').read_text(),(topology/'core_id').read_text());cores.setdefault(pair,cpu)
     lock=dict(protocol_sha256=sha(HERE/'FINAL_EXPERIMENT_CAMPAIGN.md'),GA=v['GA'],AM=v['AM'],NLP={'maxiter':50},budgets=v['budgets'],
         test_seeds=seeds,SNRs=SNRS,phases=['positive_real','uniform_phase'],optimizer_seeds=list(range(5)),variants=ablations(),
-        natural_am_seeds=seeds[:v['natural_shared_n']],natural_expp_seeds=seeds[:v['natural_shared_n']],nlp_seeds=seeds[:1],nlp_seconds=30.,
-        worker_cpus=sorted(os.sched_getaffinity(0)),workers_per_stage=24,checkpoints=json.loads((validation/'checkpoint_gate.json').read_text()),
+        natural_am_seeds=seeds[:v['natural_shared_n']],natural_expp_seeds=seeds[:v['natural_shared_n']],nlp_seeds=seeds[:3],nlp_seconds=30.,
+        worker_cpus=list(cores.values()),workers_per_stage=min(24,len(cores)),checkpoints=json.loads((validation/'checkpoint_gate.json').read_text()),
         code_hashes=code_identity(),environment=environment(),validation_decision=v,bootstrap_replicates=10000,bootstrap_seed=1729,
         primary_comparisons={'comparators':['GA','AM-DP'],'budget':'natural','endpoints':['hit','accuracy'],'phases':['positive_real','uniform_phase'],
         'multiplicity':'Holm across 8 pooled tests; paired null-centred seed-cluster bootstrap p; pointwise percentile95 plus Bonferroni99.375 CI'},

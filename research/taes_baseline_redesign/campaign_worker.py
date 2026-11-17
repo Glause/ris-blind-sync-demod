@@ -3,7 +3,7 @@ import json,time,os,resource,hashlib
 from pathlib import Path
 from dataclasses import asdict
 import numpy as np
-from .campaign_support import ROOT,case,verify_code
+from .campaign_support import ROOT,case,verify_code,candidate_window
 from .interfaces import Budget,jsonable
 from .objective import Problem,evaluate_hard
 from .campaign_fast import am,full_scan
@@ -23,12 +23,15 @@ def initialize(lock,folder,cnn=False):
     identity=multiprocessing.current_process()._identity
     os.sched_setaffinity(0,{cpus[(identity[0]-1 if identity else 0)%len(cpus)]})
     t=time.perf_counter();am(np.ones(3,complex),np.ones(3,complex),np.ones(3,complex),2)
+    from .methods.trust_expp import hessian
+    hessian(np.ones(1,complex),1.,-1.)
     if cnn:
         import torch
         from ris_blind_sync.learning.cnn import CNN1D
         torch.set_num_threads(1)
         for item in lock['checkpoints']:
             model=CNN1D();model.load_state_dict(torch.load(ROOT/item['path'],map_location='cpu',weights_only=True));model.eval()
+            with torch.inference_mode():model(torch.zeros(1,2,321))
             MODELS[(item['family'],item['training_seed'])]=model
     # Startup/JIT is outside per-record latency, explicitly retained once per PID.
     FOLDER.mkdir(parents=True,exist_ok=True)
@@ -59,7 +62,8 @@ def validation_job(job):
     snr,seed,phase,config=job;c=case(snr,seed,phase);rows=[]
     for opt in range(5):
         r=ga(c['y'],c['x'],GAConfig(**config,seed=opt,trace=False),budget=Budget(max_seconds=LOCK['tuning_seconds']))
-        row,_=metric(c,r.k,r.hard);rows.append(row|{'optimizer_seed':opt,'seconds':r.timing['total_seconds'],'work':r.work,'status':r.status.value})
+        row,hard=metric(c,r.k,r.hard);rows.append(row|{'optimizer_seed':opt,'seconds':r.timing['total_seconds'],'work':r.work,'status':r.status.value,
+            'hard_states':np.rint(np.angle(hard)/(np.pi/2)).astype(int).tolist() if hard is not None else None,'rng':r.rng,'history':r.diagnostics['best_objective_history']})
     return dict(snr=snr,seed=seed,phase=phase,config=config,runs=rows)
 
 
@@ -94,20 +98,25 @@ def run_record(job):
     t=time.perf_counter();coarse=stci_coarse(Y,c['x']);stci_time=time.perf_counter()-t
     t=time.perf_counter();mf=int(np.argmax(abs(Y.conj().T@c['x'])**2));mf_time=time.perf_counter()-t
     for name,k,ls in [('MF',mf,False),('STCI-only',coarse,False),('STCI+LS',coarse,True)]:
-        t=time.perf_counter()
-        if ls:m=demod(k)
-        else:
+        def local_decode():
+            if ls:return demod(k)
             z=c['y'][k:k+len(c['x'])]*np.conj(c['x']);phase0=np.angle(np.sum(z**4))/4;m=hard_quantize(z*np.exp(-1j*phase0))
-        add(name,k,m,matrix_time+(mf_time if name=='MF' else stci_time)+time.perf_counter()-t)
-    t=time.perf_counter();add('Oracle',c['k_true'],demod(c['k_true']),time.perf_counter()-t)
+            return m
+        m,elapsed,memory=measured(local_decode)
+        add(name,k,m,matrix_time+(mf_time if name=='MF' else stci_time)+elapsed,**memory)
+    m,elapsed,memory=measured(lambda:demod(c['k_true']));add('Oracle',c['k_true'],m,elapsed,**memory)
     import torch
     for (family,opt),model in MODELS.items():
-        t=time.perf_counter();features=build_iq_context(c['y'],c['x'],proposed['k_est']);ft=time.perf_counter()-t
-        t=time.perf_counter()
-        with torch.inference_mode():delta=int(model(torch.from_numpy(features[None])).argmax(1))-8
-        it=time.perf_counter()-t;k=int(np.clip(proposed['k_est']+delta,0,len(c['y'])-len(c['x'])))
-        t=time.perf_counter();m=demod(k);dt=time.perf_counter()-t
-        add(f'CNN:{family}:{opt}',k,m,rows[0]['seconds']+ft+it+dt,feature_seconds=ft,inference_seconds=it,redemod_seconds=dt)
+        def cnn_call():
+            t=time.perf_counter();features=build_iq_context(c['y'],c['x'],proposed['k_est']);ft=time.perf_counter()-t
+            t=time.perf_counter()
+            with torch.inference_mode():delta=int(model(torch.from_numpy(features[None])).argmax(1))-8
+            it=time.perf_counter()-t;k=int(np.clip(proposed['k_est']+delta,0,len(c['y'])-len(c['x'])))
+            t=time.perf_counter();m=demod(k);dt=time.perf_counter()-t
+            return k,m,ft,it,dt
+        (k,m,ft,it,dt),elapsed,memory=measured(cnn_call)
+        memory['sampled_peak_RSS_bytes']=max(memory['sampled_peak_RSS_bytes'],rows[0]['sampled_peak_RSS_bytes'])
+        add(f'CNN:{family}:{opt}',k,m,rows[0]['seconds']+elapsed,feature_seconds=ft,inference_seconds=it,redemod_seconds=dt,**memory)
     metadata=dict(snr=snr,seed=seed,phase=phase,k_true=c['k_true'],rows=rows,recall=recall,variant_traces=variant_traces,lock_id=LOCK['lock_id'],
                   process_peak_RSS_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
                   peak_memory_scope='worker lifetime RSS, includes loaded CNNs and shared imports; not attributable per solver')
@@ -132,22 +141,34 @@ def run_independent(job):
             r,elapsed,memory=measured(lambda:full_scan(c['y'],c['x'],seed=opt,seconds=seconds,iterations=LOCK['AM']['iterations'],starts=LOCK['AM']['starts'],order_mode='stci'))
             row,m=metric(c,r.get('k'),r.get('hard'));tag=f'AMDP_{opt}_{budget_name}';arrays[tag]=m if m is not None else np.array([],complex)
             rows.append(row|dict(method='AM-DP',optimizer_seed=opt,budget=budget_name,seconds=elapsed,status=r['status'],work=r['work'],coverage=r['coverage'],visited=r['visited'],complete_scan=r['complete_scan'],**memory))
-            for key in ['trajectory','window_objectives','window_hard','window_iterations']:arrays[tag+'_'+key]=r[key]
+            traces[tag]={'rng_initial_state':r['rng_initial_state'],'rng_final_state':r['rng_final_state']}
+            for key in ['trajectory','window_objectives','window_hard','window_iterations','window_conditional_trajectories']:arrays[tag+'_'+key]=r[key]
     for budget_name,seconds in list(LOCK['budgets'].items())+([('natural',None)] if seed in LOCK['natural_expp_seeds'] else []):
         r,elapsed,memory=measured(lambda:full_scan(c['y'],c['x'],method='expp',seconds=seconds,order_mode='stci'))
         row,m=metric(c,r.get('k'),r.get('hard'));tag=f'FullEXPP_{budget_name}';arrays[tag]=m if m is not None else np.array([],complex)
         rows.append(row|dict(method='Full-delay EXPP-I',optimizer_seed=0,budget=budget_name,seconds=elapsed,status=r['status'],work=r['work'],coverage=r['coverage'],visited=r['visited'],complete_scan=r['complete_scan'],**memory))
-        for key in ['trajectory','window_objectives','window_hard','window_iterations']:arrays[tag+'_'+key]=r[key]
+        for key in ['trajectory','window_objectives','window_hard','window_iterations','window_conditional_trajectories']:arrays[tag+'_'+key]=r[key]
     if seed in LOCK['nlp_seeds']:
         from .methods.trust_expp import solve_window
         from ris_blind_sync.solver.core import build_sliding_matrix,stci_coarse
-        k=stci_coarse(build_sliding_matrix(c['y'],len(c['x'])),c['x'])
+        k=candidate_window(c['y'],c['x'])
         for budget_name,seconds in list(LOCK['budgets'].items())+[('natural',LOCK['nlp_seconds'])]:
             r,elapsed,memory=measured(lambda:solve_window(c['y'],c['x'],k,seconds=seconds,maxiter=LOCK['NLP']['maxiter']))
             row,m=metric(c,k,r['hard']);tag=f'Trust_{budget_name}';arrays[tag]=m
+            arrays[tag+'_continuous']=r['continuous'];arrays[tag+'_reference_continuous']=r['reference_continuous']
             from .interfaces import jsonable
             traces[tag]=jsonable({key:r[key] for key in ['stages','preparation_seconds','complete_homotopy','lambda_path','continuous_comparison_objective']})
-            rows.append(row|dict(method='Trust-constr fixed window',optimizer_seed=0,budget=budget_name,seconds=elapsed,status=r['status'],coverage=None,**memory))
+            rows.append(row|dict(method='Trust-constr fixed window',optimizer_seed=0,budget=budget_name,seconds=elapsed,status=r['status'],coverage=None,
+                complete_homotopy=r['complete_homotopy'],completed_lambda_stages=len(r['stages']),
+                continuous_objective=r['continuous_comparison_objective'],constraint_violation=max([s['violation'] for s in r['stages']],default=None),
+                work={key:sum(s['counts'][counter] for s in r['stages']) for key,counter in [('objective_evaluations','fun'),('gradients','jac'),('Hessians','hess')]},**memory))
+            from ris_blind_sync.solver.core import m_sign_init,ls_expp_i,hard_quantize
+            (native,g),nt,nmem=measured(lambda:ls_expp_i(c['y'][k:k+len(c['x'])],c['x'],m_sign_init(c['y'][k:k+len(c['x'])],c['x']),6.,2,60))
+            np.testing.assert_allclose(native,r['reference_continuous'],atol=1e-10,rtol=1e-10)
+            refrow,refhard=metric(c,k,hard_quantize(native));arrays[f'LS_fixed_{budget_name}']=refhard
+            rows.append(refrow|dict(method='LS-EXPP-I fixed window',optimizer_seed=0,budget=budget_name,seconds=nt,status='completed',coverage=None,
+                continuous_objective=r['reference_continuous_comparison_objective'],constraint_violation=float(max(0.,np.max(abs(native.real)+abs(native.imag)-1))),
+                work={'gradients':120},**nmem))
     out=FOLDER/'independent';out.mkdir(exist_ok=True)
     with (out/f'{phase}_{snr}_{seed}.json').open('x') as f:json.dump(dict(snr=snr,seed=seed,phase=phase,rows=rows,traces=traces,lock_id=LOCK['lock_id'],process_peak_RSS_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),f)
     with (out/f'{phase}_{snr}_{seed}.npz').open('xb') as f:np.savez_compressed(f,**arrays)

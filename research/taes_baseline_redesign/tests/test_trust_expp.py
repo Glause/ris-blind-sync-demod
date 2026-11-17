@@ -21,3 +21,15 @@ def test_real_trust_constr_runs_and_records():
     assert r['stages'] and all('hess' in s['counts'] for s in r['stages'])
     assert np.isin(r['hard'],[1,1j,-1,-1j]).all()
     assert not r['global_certificate']
+
+
+@pytest.mark.parametrize('m',[1,2,3,4])
+def test_small_convex_stage_slsqp_crosscheck(m):
+    from scipy.optimize import minimize
+    rng=np.random.default_rng(1001+m);x=rng.normal(size=m)+1j*rng.normal(size=m);y=rng.normal(size=m)+1j*rng.normal(size=m);g=.8-.3j;lam=-30.
+    A,c=diamond(m);z=np.zeros(2*m);H=hessian(x,g,lam)
+    f=lambda a:objective_gradient(a,y,x,g,lam)[0];jac=lambda a:objective_gradient(a,y,x,g,lam)[1]
+    a=minimize(f,z,method='trust-constr',jac=jac,hess=lambda _:H,constraints=[c],options={'gtol':1e-10,'maxiter':200,'sparse_jacobian':True})
+    b=minimize(f,z,method='SLSQP',jac=jac,constraints=[c],options={'ftol':1e-12,'maxiter':200})
+    assert max(A@a.x-1)<1e-6 and max(A@b.x-1)<1e-6
+    assert abs(a.fun-b.fun)<1e-6

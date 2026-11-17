@@ -48,9 +48,11 @@ def solve_window(y,x,k,*,seconds=30.,maxiter=50,gtol=1e-6,method='trust-constr')
             if time.perf_counter()-started>=seconds:status='budget';break
         if status!='completed_local':break
         g=np.vdot(m,np.conj(p.x)*window)/(np.vdot(m,abs(p.x)**2*m)+1e-8)
+    if status=='completed_local' and any(not s['success'] for s in stages):status='completed_schedule_with_nonconvergence'
     hard=hard_quantize(m);ev=evaluate_hard(p,k,hard)
     return dict(method='SciPy-TrustConstr-EXPP',status=status,k=k,hard=hard,gain=ev.gain,objective=ev.objective,
         continuous=m,internal_gain=g,stages=stages,seconds=time.perf_counter()-started,preparation_seconds=prep,
         complete_homotopy=len(stages)==120,coverage=None,cg_iterations=cg,global_certificate=False,
         continuous_comparison_objective=objective_gradient(np.r_[m.real,m.imag],window,p.x,ctx['gain'],ctx['lambda_path'][-1,-1])[0],
-        reference_continuous=ctx['continuous'],lambda_path=ctx['lambda_path'])
+        reference_continuous=ctx['continuous'],reference_gain=ctx['gain'],
+        reference_continuous_comparison_objective=objective_gradient(np.r_[ctx['continuous'].real,ctx['continuous'].imag],window,p.x,ctx['gain'],ctx['lambda_path'][-1,-1])[0],lambda_path=ctx['lambda_path'])

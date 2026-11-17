@@ -67,8 +67,10 @@ def full_scan(y,x,method='am_dp',seed=0,seconds=None,starts=2,iterations=12,orde
     from ris_blind_sync.solver.core import m_sign_init,ls_expp_i,hard_quantize
     from .objective import Problem
     started=time.perf_counter();L=len(y)-len(x)+1;M=len(x);rng=np.random.default_rng(seed)
+    rng_start=rng.bit_generator.state
     objectives=np.full(L,np.nan);all_hard=np.zeros((L,M),np.int8);iteration_counts=np.zeros(L,np.int32)
-    histories=[];best=None;covered=0;states=0;gradients=0
+    histories=[];best=None;covered=0;states=0;gradients=0;dp_calls=0;objectives_count=0;gain_fits=0
+    local_traces=np.full((L,starts if method=='am_dp' else 1,3*iterations+1 if method=='am_dp' else 1),np.nan)
     energy=float(np.vdot(y,y).real);reference=Problem(y,x)
     if order_mode=='stci':
         from ris_blind_sync.solver.core import build_sliding_matrix,stci_coarse
@@ -83,10 +85,12 @@ def full_scan(y,x,method='am_dp',seed=0,seconds=None,starts=2,iterations=12,orde
                 initial=observed_sequence(reference,k) if s==0 else Q[rng.integers(0,4,size=M)]
                 m,g,v,n,trace=am(z,x,initial,iterations);states+=n*16*(M-1)
                 iteration_counts[k]+=n
+                dp_calls+=n;objectives_count+=3*n+1;gain_fits+=2*n+2
             else:
                 c,g0=ls_expp_i(z,x,m_sign_init(z,x),6.,2,60);m=hard_quantize(c);g=fit(z,x,m)
-                v=cost(z,x,m,g,6.);gradients+=120;trace=np.array([v])
+                v=cost(z,x,m,g,6.);gradients+=120;trace=np.array([v]);objectives_count+=1;gain_fits+=4
             if local is None or v<local[2]:local=(m,g,float(v),trace)
+            local_traces[k,s,:len(trace)]=trace+outside
         m,g,v,trace=local;v+=outside;objectives[k]=v;all_hard[k]=np.rint(np.angle(m)/(np.pi/2)).astype(np.int8)%4
         covered+=1
         if best is None or v<best['objective']:
@@ -94,5 +98,6 @@ def full_scan(y,x,method='am_dp',seed=0,seconds=None,starts=2,iterations=12,orde
         histories.append([time.perf_counter()-started,best['objective'],k])
     return dict(**(best or {}),method='full_'+method,seconds=time.perf_counter()-started,
         status='completed' if covered==L else 'budget',coverage=covered/L,visited=covered,complete_scan=covered==L,
-        work={'dp_transitions':states,'gradients':gradients,'delays':covered},
-        window_objectives=objectives,window_hard=all_hard,window_iterations=iteration_counts,trajectory=np.array(histories))
+        work={'dp_transitions':states,'dp_calls':dp_calls,'objective_evaluations':objectives_count,'gain_fits':gain_fits,'gradients':gradients,'delays':covered},
+        rng_initial_state=rng_start,rng_final_state=rng.bit_generator.state,
+        window_objectives=objectives,window_hard=all_hard,window_iterations=iteration_counts,window_conditional_trajectories=local_traces,trajectory=np.array(histories))

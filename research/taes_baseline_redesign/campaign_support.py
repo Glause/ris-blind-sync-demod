@@ -7,6 +7,14 @@ HERE=Path(__file__).parent
 SNRS=[-4,-2,0,2,4,6]
 
 
+def candidate_window(y,x):
+    from ris_blind_sync.solver.core import build_sliding_matrix,stci_coarse,m_sign_init,gated_correlation_argmax
+    Y=build_sliding_matrix(y,len(x));coarse=stci_coarse(Y,x);m=m_sign_init(Y[:,coarse],x)
+    _,raw=gated_correlation_argmax(Y,x,m,coarse,len(x)//2)
+    pool=np.arange(max(0,raw-8),min(Y.shape[1],raw+9))
+    return int(pool[np.argmax(abs(Y[:,pool].conj().T@(x*m))**2)])
+
+
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,data):
     Path(p).parent.mkdir(parents=True,exist_ok=True)
