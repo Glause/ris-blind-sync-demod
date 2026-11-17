@@ -1,0 +1,366 @@
+[
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": "pooled",
+    "training_seed_accuracies": [
+      91.70911458333337,
+      91.4096354166667,
+      91.33750000000002
+    ],
+    "mean_accuracy": 91.48541666666671,
+    "training_seed_SD": 0.19705696644670306,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": -4,
+    "training_seed_accuracies": [
+      72.7171875,
+      70.19375,
+      71.33125
+    ],
+    "mean_accuracy": 71.4140625,
+    "training_seed_SD": 1.2637553705993696,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": -2,
+    "training_seed_accuracies": [
+      84.965625,
+      85.7109375,
+      84.3296875
+    ],
+    "mean_accuracy": 85.00208333333333,
+    "training_seed_SD": 0.6913463662861615,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": 0,
+    "training_seed_accuracies": [
+      95.7015625,
+      95.6828125,
+      95.49375
+    ],
+    "mean_accuracy": 95.62604166666665,
+    "training_seed_SD": 0.1149508783223599,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": 2,
+    "training_seed_accuracies": [
+      98.1,
+      98.1,
+      98.1
+    ],
+    "mean_accuracy": 98.09999999999998,
+    "training_seed_SD": 1.7404671430534633e-14,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": 4,
+    "training_seed_accuracies": [
+      99.0828125,
+      99.0828125,
+      99.0828125
+    ],
+    "mean_accuracy": 99.0828125,
+    "training_seed_SD": 0.0,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "positive_real",
+    "snr": 6,
+    "training_seed_accuracies": [
+      99.6875,
+      99.6875,
+      99.6875
+    ],
+    "mean_accuracy": 99.6875,
+    "training_seed_SD": 0.0,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": "pooled",
+    "training_seed_accuracies": [
+      90.84166666666665,
+      90.91067708333334,
+      90.40208333333338
+    ],
+    "mean_accuracy": 90.71814236111112,
+    "training_seed_SD": 0.27588148031715976,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": -4,
+    "training_seed_accuracies": [
+      70.846875,
+      70.90625,
+      68.4046875
+    ],
+    "mean_accuracy": 70.05260416666667,
+    "training_seed_SD": 1.4274464448323763,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": -2,
+    "training_seed_accuracies": [
+      83.8625,
+      83.8859375,
+      82.5796875
+    ],
+    "mean_accuracy": 83.44270833333333,
+    "training_seed_SD": 0.7474898314874096,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": 0,
+    "training_seed_accuracies": [
+      93.7828125,
+      93.9484375,
+      94.65
+    ],
+    "mean_accuracy": 94.12708333333335,
+    "training_seed_SD": 0.4603686461571692,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": 2,
+    "training_seed_accuracies": [
+      97.7875,
+      97.953125,
+      98.0078125
+    ],
+    "mean_accuracy": 97.91614583333335,
+    "training_seed_SD": 0.11471701482162124,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": 4,
+    "training_seed_accuracies": [
+      99.0828125,
+      99.0828125,
+      99.0828125
+    ],
+    "mean_accuracy": 99.0828125,
+    "training_seed_SD": 0.0,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "positive_real",
+    "family": "uniform_phase",
+    "snr": 6,
+    "training_seed_accuracies": [
+      99.6875,
+      99.6875,
+      99.6875
+    ],
+    "mean_accuracy": 99.6875,
+    "training_seed_SD": 0.0,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": "pooled",
+    "training_seed_accuracies": [
+      68.47369791666664,
+      69.21666666666668,
+      72.55520833333333
+    ],
+    "mean_accuracy": 70.08185763888888,
+    "training_seed_SD": 2.1739591496048787,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": -4,
+    "training_seed_accuracies": [
+      59.81875,
+      58.5296875,
+      58.95
+    ],
+    "mean_accuracy": 59.09947916666667,
+    "training_seed_SD": 0.6574028811749179,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": -2,
+    "training_seed_accuracies": [
+      65.9390625,
+      66.2453125,
+      67.3671875
+    ],
+    "mean_accuracy": 66.51718749999999,
+    "training_seed_SD": 0.7518791562644874,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": 0,
+    "training_seed_accuracies": [
+      68.9,
+      69.2015625,
+      73.9046875
+    ],
+    "mean_accuracy": 70.66875,
+    "training_seed_SD": 2.8064574846737353,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": 2,
+    "training_seed_accuracies": [
+      70.9375,
+      72.0875,
+      77.9859375
+    ],
+    "mean_accuracy": 73.67031250000001,
+    "training_seed_SD": 3.781413671561043,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": 4,
+    "training_seed_accuracies": [
+      71.95625,
+      74.284375,
+      77.9875
+    ],
+    "mean_accuracy": 74.74270833333333,
+    "training_seed_SD": 3.0416354521800164,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "positive_real",
+    "snr": 6,
+    "training_seed_accuracies": [
+      73.290625,
+      74.9515625,
+      79.1359375
+    ],
+    "mean_accuracy": 75.79270833333334,
+    "training_seed_SD": 3.012069768508785,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": "pooled",
+    "training_seed_accuracies": [
+      90.60677083333334,
+      90.78932291666666,
+      90.40234375000004
+    ],
+    "mean_accuracy": 90.59947916666668,
+    "training_seed_SD": 0.19359260099647718,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": -4,
+    "training_seed_accuracies": [
+      69.7390625,
+      71.475,
+      68.9046875
+    ],
+    "mean_accuracy": 70.03958333333334,
+    "training_seed_SD": 1.3112441288198704,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": -2,
+    "training_seed_accuracies": [
+      83.903125,
+      83.8875,
+      83.80625
+    ],
+    "mean_accuracy": 83.86562500000001,
+    "training_seed_SD": 0.05201036555341475,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": 0,
+    "training_seed_accuracies": [
+      93.6046875,
+      93.425,
+      93.7359375
+    ],
+    "mean_accuracy": 93.58854166666667,
+    "training_seed_SD": 0.15609627854976105,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": 2,
+    "training_seed_accuracies": [
+      97.625,
+      97.440625,
+      97.684375
+    ],
+    "mean_accuracy": 97.58333333333333,
+    "training_seed_SD": 0.12710467716938675,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": 4,
+    "training_seed_accuracies": [
+      99.059375,
+      98.7984375,
+      98.5734375
+    ],
+    "mean_accuracy": 98.81041666666668,
+    "training_seed_SD": 0.2431901289158025,
+    "n_training_initializations": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "family": "uniform_phase",
+    "snr": 6,
+    "training_seed_accuracies": [
+      99.709375,
+      99.709375,
+      99.709375
+    ],
+    "mean_accuracy": 99.70937499999998,
+    "training_seed_SD": 1.7404671430534633e-14,
+    "n_training_initializations": 3
+  }
+]
