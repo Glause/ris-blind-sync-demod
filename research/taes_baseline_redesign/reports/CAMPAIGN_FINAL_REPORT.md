@@ -128,6 +128,8 @@ tar -xJf results/taes_baseline_redesign_campaign_4f604720fec2/independent_archiv
 
 全档恢复后可按冻结driver的analyse命令在新的分析输出目录复现；现有输出采用exclusive write，禁止覆盖。正式推理/统计所列冻结SHA全部未漂移。冻结之后新增的归档、只读核验和格式化脚本不被正式推理/统计程序调用，不修改估计量或参数。额外旧验证审计单独压缩归档，不混入正式新测试结果。
 
+保存轨迹的粒度须准确说明：trust-constr为同伦阶段及内部回调，GA为每代incumbent，AM为每窗口条件交替目标及扫描incumbent，Full-delay EXPP-I为每窗口最终目标及扫描incumbent，Proposed为每轮候选评分与选窗。原生PG没有逐梯度步连续目标日志；不能将窗级/轮级记录描述成其完整逐梯度轨迹。本轮未改原生求解器增加此类日志。
+
 766个起点已跟踪文件中，只有research下ga.py发生已有文件变更（新增显式观测STCI初始化选项，原默认energy及数学目标保留）；src、仿真器、论文、既有数据、checkpoint、PDF/图像全部保持SHA。main与两个受保护W分支ref核对不变；PR#1只读核验为Open、Draft、未合并，未调用PR写操作。
 
 ## 7. 待作者审查事项
