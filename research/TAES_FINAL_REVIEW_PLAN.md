@@ -1,5 +1,8 @@
 # TAES final mathematical and experimental review plan
 
+> **执行范围修订（2026-11-17）**  
+> 本文件是较早的数学/实验审查备忘录，不再单独作为 Codex 执行授权。当前执行范围以 `research/taes_baseline_redesign/WM_TRANSFER_REVIEW.md` 和 `research/CODEX_TASK_TAES_FINAL_REVIEW.md` 为准。TAES 保持 samplewise 模型 `m ∈ Q^M` 与现有 `alpha=6` LS-EXPP-I Proposed；**不实现 B1/B2/B3/B4 或任何 Branch-and-Bound，也不引入分段矩阵 S、固定 B、固定 16 段或 blockwise-oracle control**。本备忘录 §2.3 中关于已知 block structure / 16×20 的控制实验建议已被明确撤销；其余数学审查内容仅在不与上述当前边界冲突时作为参考。任何 `alpha=0` Full-window Exact-ML 诊断都必须严格遵循最新 Codex task 的 Stage A/B 限制，不能自行扩展为正式实验或论文基线。  
+> 
 Status: review memo only. This document does not change the frozen solver, manuscript claims, or existing results.
 
 Target branch: refactor/taes-paper-and-cleanup  
