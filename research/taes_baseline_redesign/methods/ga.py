@@ -18,8 +18,10 @@ class GAConfig:
     stall_generations: int = 6
     seed: int = 0
     trace: bool = True
+    initialization: str = 'energy'
 
     def __post_init__(self):
+        if self.initialization not in ('energy','stci'):raise ValueError('Unknown observation-only initialization')
         for v in [self.population,self.generations,self.elite,self.tournament,self.stall_generations]:
             if not isinstance(v,int) or isinstance(v,bool) or v<1:raise ValueError('GA counts must be positive integers')
         if self.population<2 or self.elite>=self.population:raise ValueError('Need at least two individuals and fewer elites')
@@ -83,7 +85,11 @@ def solve(y,x,config=None,rng=None,*,budget=None,ledger=None):
         population=[];scores=[];seen=set()
         with ledger.phase('initialization'):
             ledger.check(objective_evaluations=1)
-            k=coarse_energy_delay(p);warm=encode(k,observed_sequence(p,k),p)
+            if config.initialization=='stci':
+                from ris_blind_sync.solver.core import build_sliding_matrix,stci_coarse
+                k=stci_coarse(build_sliding_matrix(p.y,p.M),p.x)
+            else:k=coarse_energy_delay(p)
+            warm=encode(k,observed_sequence(p,k),p)
             for i in range(size):
                 ledger.check(objective_evaluations=1);ledger.charge(initializations=1)
                 if i==0:gene=warm;source='observation_energy_peak_and_fourth_power_slicer'
