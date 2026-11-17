@@ -205,7 +205,7 @@ reports/taes_exact_ml_diagnostic/
 
 - `main`；
 - `research/expp-i-ii-window-search`；
-- `research/joint-w-m-optimization)；
+- `research/joint-w-m-optimization`；
 - 已有论文 PDF、原始数据、checkpoint 和冻结结果。
 
 Codex 本轮交付：
