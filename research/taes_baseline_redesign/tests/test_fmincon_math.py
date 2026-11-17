@@ -29,9 +29,10 @@ def test_diamond_exact_not_square_or_circle(m):
 
 
 @pytest.mark.parametrize('inner',[1,4,60])
-def test_readonly_native_control_path(inner):
+@pytest.mark.parametrize('m',[1,2,3,4,7,320])
+def test_readonly_native_control_path(inner,m):
     from ris_blind_sync.solver.core import ls_expp_i,hard_quantize
-    rng=np.random.default_rng(62);y=rng.normal(size=7)+1j*rng.normal(size=7);x=np.exp(1j*rng.normal(size=7))
+    rng=np.random.default_rng(62);y=rng.normal(size=m)+1j*rng.normal(size=m);x=np.exp(1j*rng.normal(size=m))
     ctx=control_path(y,x,2,inner);a,g=ls_expp_i(y,x,ctx['initial'],6.,2,inner)
     np.testing.assert_allclose(a,ctx['continuous'],atol=1e-12,rtol=1e-12)
     np.testing.assert_allclose(g,ctx['gain'],atol=1e-12)

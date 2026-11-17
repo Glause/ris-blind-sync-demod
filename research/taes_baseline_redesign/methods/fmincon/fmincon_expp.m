@@ -18,7 +18,12 @@ for pass=1:cfg.outer
         lambda=ctx.lambda_path(pass,step);z0=[real(m);imag(m)];
         before=objective_gradient(z0,window,x,g,lambda,cfg.alpha);diagnostic_calls=diagnostic_calls+1;
         fc=calls;gc=grads;stage=tic;
-        [z,fval,flag,output]=fmincon(@counted,z0,A,b,[],[],[],[],[],options);
+        try
+            [z,fval,flag,output]=fmincon(@counted,z0,A,b,[],[],[],[],[],options);
+        catch exception
+            z=z0;fval=before;flag=-999;
+            output=struct('message',exception.message,'identifier',exception.identifier);
+        end
         elapsed=toc(stage);violation=max([0;A*z-b]);
         trace(end+1)=struct('pass',pass,'step',step,'lambda',lambda,'gain',g,...
             'before',before,'after',fval,'exitflag',flag,'output',output,...
@@ -45,10 +50,16 @@ out.status=status;out.trace=trace;out.seconds=toc(started);
 out.preparation_seconds=ctx.preparation_seconds;out.total_with_preparation_seconds=out.seconds+ctx.preparation_seconds;
 out.function_evaluations=calls;out.gradient_evaluations=grads;out.diagnostic_evaluations=diagnostic_calls+2;
 out.initial_violation=initial_violation;out.constraint_violation=max([0;A*[real(m);imag(m)]-b]);
+out.continuous_feasible=out.constraint_violation<=cfg.ConstraintTolerance;
+if ~out.continuous_feasible,out.status='no_feasible_continuous_output';end
 out.global_optimality_certified=false;out.algorithm='interior-point';out.lambda_path=ctx.lambda_path;
     function [f,h] = counted(z)
-        calls=calls+1;[f,h]=objective_gradient(z,window,x,g,lambda,cfg.alpha);
-        if nargout>1,grads=grads+1;end
+        calls=calls+1;
+        if nargout>1
+            [f,h]=objective_gradient(z,window,x,g,lambda,cfg.alpha);grads=grads+1;
+        else
+            f=objective_gradient(z,window,x,g,lambda,cfg.alpha);
+        end
     end
     function stop = stop_at_budget(~,~,~)
         stop=toc(started)+ctx.preparation_seconds>=cfg.MaxTotalSeconds;

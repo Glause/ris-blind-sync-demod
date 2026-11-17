@@ -20,7 +20,7 @@ for pass=1:cfg.outer
         lambda=rho(step)*C/2-1;lambda_path(pass,step)=lambda;
         [before,h]=objective_gradient([real(m);imag(m)],window,x,g,lambda,cfg.alpha);
         gradient=h(1:M)+1i*h(M+1:end);
-        m=m-gradient/(C+abs(lambda)+1e-8);rotated=exp(1i*pi/4)*m;bound=sqrt(2)/2;
+        m=m-(1/(C+abs(lambda)+1e-8))*gradient;rotated=exp(1i*pi/4)*m;bound=sqrt(2)/2;
         m=exp(-1i*pi/4)*(max(-bound,min(bound,real(rotated)))+1i*max(-bound,min(bound,imag(rotated))));
         trace(end+1)=struct('pass',pass,'step',step,'lambda',lambda,'gain',g,...
             'before',before,'after',objective_gradient([real(m);imag(m)],window,x,g,lambda,cfg.alpha)); %#ok<AGROW>

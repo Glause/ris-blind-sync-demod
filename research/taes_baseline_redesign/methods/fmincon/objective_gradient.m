@@ -12,7 +12,7 @@ if M>1
 end
 f=.5*sum(abs(residual).^2)+alpha/2*sum(abs(dm).^2)-lambda/2*sum(abs(m).^2);
 if nargout>1
-    h=abs(g)^2*abs(x).^2.*m-conj(g)*conj(x).*y+alpha*dtd-lambda*m;
+    h=abs(g)^2*abs(x).^2.*m-conj(g)*(conj(x).*y)+alpha*dtd-lambda*m;
     grad=[real(h);imag(h)];
 end
 end

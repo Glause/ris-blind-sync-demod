@@ -1,0 +1,70 @@
+{
+  "scope": "independent Python algebra and existing Python EXPP only",
+  "MATLAB_executable": null,
+  "Optimization_Toolbox": "cannot probe without MATLAB",
+  "matlab_engine_available": false,
+  "native_fmincon_status": "BLOCKED_ENVIRONMENT",
+  "MATLAB_runtime_checks": "NOT_RUN",
+  "M320_fmincon_profile": null,
+  "fmincon_exhaustive_gaps": null,
+  "gradient_cases": 45,
+  "max_scaled_central_difference_error": 1.3278716626003496e-08,
+  "constraint_shape": [
+    1280,
+    640
+  ],
+  "constraint_nonzeros": 2560,
+  "native_python_controls": [
+    {
+      "M": 1,
+      "native_python_PG_port_error": 0.0,
+      "discrete_objective": -4.440892098500626e-16,
+      "exact_discrete_objective": -4.440892098500626e-16,
+      "PG_gap": 0.0,
+      "python_control_seconds": 0.003413778729736805,
+      "fmincon_result": null
+    },
+    {
+      "M": 2,
+      "native_python_PG_port_error": 0.0,
+      "discrete_objective": 0.6151525853751996,
+      "exact_discrete_objective": 0.6151525853751996,
+      "PG_gap": 0.0,
+      "python_control_seconds": 0.003463434986770153,
+      "fmincon_result": null
+    },
+    {
+      "M": 3,
+      "native_python_PG_port_error": 0.0,
+      "discrete_objective": 3.2693408650187044,
+      "exact_discrete_objective": 3.2693408650187044,
+      "PG_gap": 0.0,
+      "python_control_seconds": 0.003511098213493824,
+      "fmincon_result": null
+    },
+    {
+      "M": 4,
+      "native_python_PG_port_error": 0.0,
+      "discrete_objective": 9.942204973141578,
+      "exact_discrete_objective": 5.213257813764423,
+      "PG_gap": 4.728947159377155,
+      "python_control_seconds": 0.00347911287099123,
+      "fmincon_result": null
+    },
+    {
+      "M": 320,
+      "native_python_PG_port_error": 0.0,
+      "discrete_objective": 641.44251595229,
+      "exact_discrete_objective": null,
+      "PG_gap": null,
+      "python_control_seconds": 0.004419167526066303,
+      "fmincon_result": null
+    }
+  ],
+  "python": "3.11.15 | packaged by conda-forge | (main, Mar  5 2026, 16:45:40) [GCC 14.3.0]",
+  "numpy": "2.2.6",
+  "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+  "no_scipy_or_other_optimization_fallback": true,
+  "Hessian": "not implemented",
+  "native_MATLAB_source_validated_by_execution": false
+}

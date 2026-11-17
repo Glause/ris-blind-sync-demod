@@ -19,7 +19,7 @@ assert(worst<1e-6&&mismatch<1e-9,'Gradient/objective check failed');
 report=struct('cases',cases,'max_scaled_gradient_error',worst,'real_complex_error',mismatch);
     function f = real_form(q)
         gx=g*x;B=[diag(real(gx)) -diag(imag(gx));diag(imag(gx)) diag(real(gx))];
-        D=diff(eye(M),1,1);T=blkdiag(D,D);
+        D=diff(eye(M),1,1);T=[D zeros(size(D));zeros(size(D)) D];
         f=.5*norm([real(y);imag(y)]-B*q)^2+3*norm(T*q)^2-lambda/2*norm(q)^2;
     end
 end

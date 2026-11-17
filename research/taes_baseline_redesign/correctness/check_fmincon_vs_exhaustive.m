@@ -15,16 +15,19 @@ for M=1:4
         if start==1,[ctx,pg]=make_context(y,x,k,cfg);
         else,[ctx,pg]=make_context(y,x,k,cfg,exp(1i*randn(M,1)));end
         fm=fmincon_expp(ctx);
-        assert(fm.constraint_violation<=cfg.ConstraintTolerance,'Infeasible FMINCON output');
-        assert(all(ismember(fm.hard,[1;1i;-1;-1i])),'Invalid hard output');
-        assert(fm.discrete_full_objective>=exact-1e-8,'Objective below exact enumeration');
+        valid=isfield(fm,'discrete_full_objective')&&isfield(fm,'constraint_violation');
+        if valid
+            valid=fm.constraint_violation<=cfg.ConstraintTolerance&&all(ismember(fm.hard,[1;1i;-1;-1i]))&&fm.discrete_full_objective>=exact-1e-8;
+            gap=fm.discrete_full_objective-exact;
+        else,gap=NaN;end
         rows(end+1)=struct('M',M,'start',start,'exact_discrete',exact,...
-            'fmincon_discrete_gap',fm.discrete_full_objective-exact,...
+            'output_valid',valid,'fmincon_discrete_gap',gap,...
             'fmincon_accuracy',accuracy(fm.hard,truth),'PG_accuracy',accuracy(pg.hard,truth),...
             'fmincon',fm,'projected_gradient',pg); %#ok<AGROW>
     end
 end
 function a=accuracy(m,truth)
+if numel(m)~=numel(truth),a=NaN;return,end
 a=0;for q=[1 1i -1 -1i],a=max(a,mean(abs(q*m-truth)<1e-10));end
 end
 end

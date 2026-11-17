@@ -27,6 +27,7 @@ report.profile=struct('M',M,'real_variables',640,'linear_inequalities',1280,...
 report.status='EXECUTED_REVIEW_EXITFLAGS_NOT_GLOBAL_CERTIFICATES';
 save(fullfile(output_dir,'matlab_results.mat'),'report','-v7');
 write_json(fullfile(output_dir,'matlab_checks.json'),report);
+assert(all([report.small.output_valid]),'Native output checks failed; evidence saved');
 end
 
 function write_json(path,value)

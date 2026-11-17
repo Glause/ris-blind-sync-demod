@@ -1,0 +1,20 @@
+{
+  "baseline": "195e053815b39596c2757ec1ebc1eedd14f94868",
+  "baseline_files_checked": 743,
+  "changed_baseline_files": [
+    "research/taes_baseline_redesign/IMPLEMENTATION_PLAN.md",
+    "research/taes_baseline_redesign/methods/full_delay.py",
+    "research/taes_baseline_redesign/tests/test_scan.py"
+  ],
+  "protected_refs": {
+    "refs/heads/main": "507ef8cc4d6d120b2a55dcd11d68b470d5237c4a",
+    "refs/heads/research/expp-i-ii-window-search": "0612f65cf9d427eb2423a5380885fd014702b46e",
+    "refs/heads/research/joint-w-m-optimization": null,
+    "refs/remotes/origin/research/joint-w-m-optimization": "9757e5dca09ec930d11b693cf836f864c8199400"
+  },
+  "all_other_baseline_files_byte_identical": true,
+  "paper_default_algorithms_simulator_checkpoints_and_archives_unchanged": true,
+  "data_access": "raw streaming checksum only; no signal/prediction/checkpoint parsing",
+  "new_formal_test_data": false,
+  "B_C_started": false
+}
