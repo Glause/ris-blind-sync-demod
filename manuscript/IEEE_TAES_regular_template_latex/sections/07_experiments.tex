@@ -199,10 +199,16 @@ On common exact-delay records, the same corrected window is passed to the same p
 
 \begin{figure*}[t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_positive_real.pdf}}\par\medskip
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_uniform_phase.pdf}}
+\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_positive_real.pdf}}
 \caption{Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy \texttt{trust-constr} inner-solver control.}
 \label{fig:campaign_fixed_window}
+\end{figure*}
+
+\begin{figure*}[t]
+\ContinuedFloat
+\centering
+\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_uniform_phase.pdf}}
+\caption[]{Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy \texttt{trust-constr} inner-solver control (continued).}
 \end{figure*}
 
 The fixed-window NLP experiment contains only 36 records (three per SNR and gain-phase condition). Across these runs, 28 of 36 natural \texttt{trust-constr} executions had at least one homotopy stage without a normal convergence exit; 81 of 4320 attempted stages had a non-success status. The terminal diamond-constraint violation was zero, but a feasible hard quantization does not establish convergence of every continuous stage. The natural \texttt{trust-constr} runtime was approximately 20.7--22.1 s per record, compared with approximately 5--6 ms for the matched projected-gradient path. Given the small fixed-window sample and incomplete stage convergence, this experiment is retained as a solver diagnostic and is not used to claim general superiority over generic nonlinear optimization. The paired solver-control results are shown in Fig.~\ref{fig:campaign_fixed_window}.
@@ -230,3 +236,6 @@ Figure~\ref{fig:campaign_single_record} provides a validation-record illustratio
 \end{figure*}
 
 The conclusions are limited to the tested single-pulse synthetic model, ideal four-state phase modulation, constant complex gain over the pulse, zero intra-pulse Doppler, and circular Gaussian noise. Multipath, clutter, oscillator impairments, nonideal RIS hardware, and measured radar data remain outside the present evaluation. The random-phase experiment covers a constant phase over each pulse and does not establish robustness to time-varying phase.
+
+% Flush experimental floats before the conclusion and bibliography.
+\clearpage
