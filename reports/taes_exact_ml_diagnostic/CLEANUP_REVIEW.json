@@ -1,0 +1,13 @@
+{
+  "tracked_research_files": 81,
+  "temporary_suffix_candidates": [],
+  "identical_python_blobs": [],
+  "deleted_files": [],
+  "decision": "No confirmed unreferenced disposable source. Historical reports/data/checkpoints/reproduction materials preserved. Name or hash equality alone is insufficient to delete.",
+  "preexisting_untracked_latex_logs": {
+    "manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.log": "109f58bb393e01495afbf4a9f6939eb3c8d9b3499eba1b91b1a1ecf3afde3194",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/overall_framework_standalone.log": "3c091e4057f7663cdcd6b6063ad5218d0da4683e7b3a7c05f7372357b785d023",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/qpsk_convex_hull_standalone.log": "938af6f7b803d09c7e6bfa6fa70168677671366edda2734c93236096781998f3"
+  },
+  "untracked_note": "Old Nov13 logs became visible after fetched gitignore change; left untouched and unstaged."
+}

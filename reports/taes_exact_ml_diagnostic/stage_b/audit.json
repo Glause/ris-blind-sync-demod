@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "jobs": 84,
+  "all_input_hashes_verified": true,
+  "all_hard_states_feasible": true,
+  "exact_complex_sweep_calls": 51864,
+  "positive_closed_form_calls": 25932,
+  "all_planned_full_scans_complete": true,
+  "deterministic_replays": 28,
+  "source_lock_verified": true,
+  "reconstructed_max_errors": {
+    "gain": 7.108895957933346e-16,
+    "RSS": 0.0
+  },
+  "complex_global_data_fit_not_worse_than_alpha6_returned_sequences": true,
+  "note": "Data-fit dominance is for alpha0 free complex gain only; not a recovery-accuracy or alpha6-optimality bound."
+}

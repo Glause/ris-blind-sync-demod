@@ -1,0 +1,249 @@
+{
+  "records": [
+    {
+      "tag": "M160_positive_real_120010",
+      "M": 160,
+      "N": 1600,
+      "L": 1441,
+      "seed": 120010,
+      "phase": "positive_real",
+      "snr_db": 0,
+      "input_sha256": "7a73890c35036b18348d1f30ee3672f9ac3a5b8d5e7d8c76c6b7270ec247b9f9",
+      "phi": 0.0,
+      "provenance": {
+        "kind": "validation configuration variant via unchanged public generator",
+        "config": {
+          "c": 300000000.0,
+          "prt": 8e-05,
+          "tp": 8e-06,
+          "bandwidth": 5000000.0,
+          "wavelength": 0.03,
+          "vr": 0.0,
+          "snr_db": 0,
+          "f_modulation": 1000000.0,
+          "module_type": 1,
+          "seed": 120010
+        },
+        "simulator_sha256": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac"
+      }
+    },
+    {
+      "tag": "M160_positive_real_120011",
+      "M": 160,
+      "N": 1600,
+      "L": 1441,
+      "seed": 120011,
+      "phase": "positive_real",
+      "snr_db": 0,
+      "input_sha256": "559c38dfc3a79b56d9357b24c5f0a572f10199371b21356f969da27aea47eac8",
+      "phi": 0.0,
+      "provenance": {
+        "kind": "validation configuration variant via unchanged public generator",
+        "config": {
+          "c": 300000000.0,
+          "prt": 8e-05,
+          "tp": 8e-06,
+          "bandwidth": 5000000.0,
+          "wavelength": 0.03,
+          "vr": 0.0,
+          "snr_db": 0,
+          "f_modulation": 1000000.0,
+          "module_type": 1,
+          "seed": 120011
+        },
+        "simulator_sha256": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac"
+      }
+    },
+    {
+      "tag": "M160_uniform_phase_120010",
+      "M": 160,
+      "N": 1600,
+      "L": 1441,
+      "seed": 120010,
+      "phase": "uniform_phase",
+      "snr_db": 0,
+      "input_sha256": "646e496b182aff09edb31d883842aa521f3fdde782c94242d13ad0a0166b35c7",
+      "phi": -2.0437896448752086,
+      "provenance": {
+        "kind": "validation configuration variant via unchanged public generator",
+        "config": {
+          "c": 300000000.0,
+          "prt": 8e-05,
+          "tp": 8e-06,
+          "bandwidth": 5000000.0,
+          "wavelength": 0.03,
+          "vr": 0.0,
+          "snr_db": 0,
+          "f_modulation": 1000000.0,
+          "module_type": 1,
+          "seed": 120010
+        },
+        "simulator_sha256": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac"
+      }
+    },
+    {
+      "tag": "M160_uniform_phase_120011",
+      "M": 160,
+      "N": 1600,
+      "L": 1441,
+      "seed": 120011,
+      "phase": "uniform_phase",
+      "snr_db": 0,
+      "input_sha256": "a5a9fab941b801e8757764a676f845a4870c8295b8f15e6d82c306c95c77774e",
+      "phi": 1.5344388614846167,
+      "provenance": {
+        "kind": "validation configuration variant via unchanged public generator",
+        "config": {
+          "c": 300000000.0,
+          "prt": 8e-05,
+          "tp": 8e-06,
+          "bandwidth": 5000000.0,
+          "wavelength": 0.03,
+          "vr": 0.0,
+          "snr_db": 0,
+          "f_modulation": 1000000.0,
+          "module_type": 1,
+          "seed": 120011
+        },
+        "simulator_sha256": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac"
+      }
+    },
+    {
+      "tag": "M320_positive_real_120010",
+      "M": 320,
+      "N": 3200,
+      "L": 2881,
+      "seed": 120010,
+      "phase": "positive_real",
+      "snr_db": 0,
+      "input_sha256": "ab5f683dde78826b392e466fefb40e21174c027535f77b5338bf18e06a1b102b",
+      "phi": 0.0,
+      "provenance": {
+        "source": "results/taes_final_review/validation/positive_real.inputs.npz",
+        "source_sha256": "6bb018e5465c6483926954081876f58679998f61665f5f55d4e06710f23c749e",
+        "row": 110,
+        "record_metadata": "results/taes_final_review/validation/positive_real.records.jsonl",
+        "record_file_sha256": "79da486084c6a11fde200e5f53320c68bcc9a927612c33fd2f50e5b7b6248318",
+        "sample_sha256": "d202a6b49fb99dd3b7e0c623c0599e0cd3803ee2e565f148e4a7968531aac6ff",
+        "kind": "existing validation"
+      }
+    },
+    {
+      "tag": "M320_positive_real_120011",
+      "M": 320,
+      "N": 3200,
+      "L": 2881,
+      "seed": 120011,
+      "phase": "positive_real",
+      "snr_db": 0,
+      "input_sha256": "d5668710313e5da5fd9e4e5017e237111d4e76374225d5731f3128d2acef544f",
+      "phi": 0.0,
+      "provenance": {
+        "source": "results/taes_final_review/validation/positive_real.inputs.npz",
+        "source_sha256": "6bb018e5465c6483926954081876f58679998f61665f5f55d4e06710f23c749e",
+        "row": 111,
+        "record_metadata": "results/taes_final_review/validation/positive_real.records.jsonl",
+        "record_file_sha256": "79da486084c6a11fde200e5f53320c68bcc9a927612c33fd2f50e5b7b6248318",
+        "sample_sha256": "84ce7349e2ad86631e3df72092a6168f3bba8d8c4ff03a3dd67c1cf638291b6b",
+        "kind": "existing validation"
+      }
+    },
+    {
+      "tag": "M320_uniform_phase_120010",
+      "M": 320,
+      "N": 3200,
+      "L": 2881,
+      "seed": 120010,
+      "phase": "uniform_phase",
+      "snr_db": 0,
+      "input_sha256": "08f04bb325acc5234854b2965b5ef8b74bce6459fda6699f2531eb20879cb27d",
+      "phi": -2.0437896448752086,
+      "provenance": {
+        "source": "results/taes_final_review/validation/uniform_phase.inputs.npz",
+        "source_sha256": "383feb21e3480a20aaf4156c474f9905f52eadb5dd0de7b6c2fee3148553fdbb",
+        "row": 110,
+        "record_metadata": "results/taes_final_review/validation/uniform_phase.records.jsonl",
+        "record_file_sha256": "4fe118871621b97b73f0bb1d03d0006dfc1861bb4987e0ff840402c3ad798eee",
+        "sample_sha256": "82f2a6b341ab05f555214626ad80d4b74d69f62965172785f401ef1b9084af1b",
+        "kind": "existing validation"
+      }
+    },
+    {
+      "tag": "M320_uniform_phase_120011",
+      "M": 320,
+      "N": 3200,
+      "L": 2881,
+      "seed": 120011,
+      "phase": "uniform_phase",
+      "snr_db": 0,
+      "input_sha256": "bc8acfafe7db0977deddc6b84f7763930a6dc02c9a5a3921b165478a92626582",
+      "phi": 1.5344388614846167,
+      "provenance": {
+        "source": "results/taes_final_review/validation/uniform_phase.inputs.npz",
+        "source_sha256": "383feb21e3480a20aaf4156c474f9905f52eadb5dd0de7b6c2fee3148553fdbb",
+        "row": 111,
+        "record_metadata": "results/taes_final_review/validation/uniform_phase.records.jsonl",
+        "record_file_sha256": "4fe118871621b97b73f0bb1d03d0006dfc1861bb4987e0ff840402c3ad798eee",
+        "sample_sha256": "acb441dbb508f86be5d3e589aa1ee2fba0667326c15da616cd90c26e58073e22",
+        "kind": "existing validation"
+      }
+    }
+  ],
+  "protocol": {
+    "scope": "Stage B finite validation profiling only; no formal test or paper update",
+    "stage_a_gate": "reports/taes_exact_ml_diagnostic/stage_a/gate.json",
+    "validation_seeds": [
+      120010,
+      120011
+    ],
+    "snr_db": 0,
+    "sizes": [
+      160,
+      320
+    ],
+    "physical_phase_conditions": [
+      "positive_real",
+      "uniform_phase"
+    ],
+    "complex_gain_diagnostic": "both physical phase conditions",
+    "positive_gain_diagnostic": "positive-real physical condition only",
+    "repetitions": 3,
+    "M320_input": "reuse audited rows 110 and 111 of results/taes_final_review/validation/*.inputs.npz; verify recorded sample hashes",
+    "M160_input": "validation-only existing SimulationConfig(bandwidth=5e6, snr_db=0, seed=...); default tp/prt unchanged; no simulator edit",
+    "M160_caveat": "bandwidth and fs differ from M320; not a pure dimension-only signal comparison",
+    "phase_rule": "SeedSequence([record_seed,271828]); rotate clean pulse only, preserve original noise/truth/range",
+    "validation_history": "seeds were used in earlier TAES score/phase validation; not untouched holdout. No tuning or inferential performance claims here. Not used in campaign single-seed GA tuning or its nine-seed post-lock audit.",
+    "comparison_methods": [
+      "Proposed",
+      "Full-delay EXPP-I"
+    ],
+    "comparison_objective": "alpha=6, distinct from alpha=0 Exact-ML; not a matched-target solver race",
+    "execution": "serial fresh subprocess per method/record/repetition, one pinned CPU, BLAS/OMP/MKL threads=1",
+    "timing": "imports, input loading and output I/O excluded and disclosed; initialization/correlation/solving included",
+    "memory": "sampled RSS at 1ms plus OS process high-water RSS, explicit array sizes; not isolated native allocator peak",
+    "scan": "all L=N-M+1 delays, no pruning, no B1; complex sweep calls exactly L",
+    "safety_wall_seconds_per_call": 120,
+    "timeout_policy": "retain timeout as failed/incomplete, stop Stage B; never relabel as full scan or add pruning",
+    "statistics": "empirical mean/P50/P95 over fixed validation records/repetitions, no bootstrap or significance claim",
+    "stop": "Stage C review only, no tests generated, no manuscript edits"
+  },
+  "protocol_sha256": "58c06945c6e2bb73d6e3cd3d2b8bba3bb6778c20ef0bfec210580821e4e63519",
+  "generator_not_modified": true,
+  "formal_test_access": false,
+  "history": "Historical validation range120000..120049 used by prior score/phase selection; these are not untouched confirmation data. Current campaign GA tuning used120000 and post-lock audit120001..120009.",
+  "excluded_formal_test_ranges": [
+    [
+      9999,
+      10198
+    ],
+    [
+      130000,
+      130199
+    ],
+    [
+      1001000,
+      1001199
+    ]
+  ],
+  "new_formal_test_seeds": null
+}

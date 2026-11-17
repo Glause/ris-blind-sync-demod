@@ -1,0 +1,55 @@
+{
+  "tag": "M160_positive_real_120011",
+  "method": "Proposed",
+  "repeat": 0,
+  "M": 160,
+  "N": 1600,
+  "delay": 708,
+  "true_delay": 708,
+  "gain": [
+    1.0827588504731176,
+    0.0710038077692361
+  ],
+  "seconds": 0.08978082798421383,
+  "timing": {
+    "window_matrix": 0.001501530408859253,
+    "stci": 0.009029246866703033,
+    "expp": 0.0024405522271990776,
+    "candidate_screening": 0.00025988463312387466,
+    "ls_expp_i": 0.0757408868521452,
+    "mathematical_e2e": 0.08938689809292555
+  },
+  "work": {
+    "candidate_fits": 24,
+    "coverage": null,
+    "gradients": 2880
+  },
+  "complete_scan": null,
+  "data_residual_squared": 1625.44258501269,
+  "alpha6_hard_refit_objective": 896.721292506345,
+  "variation_squared": 28.000000000000004,
+  "comparison_scope": "Exact alpha0; Proposed/Full-delay EXPP alpha6, not same-target solver comparison",
+  "starting_RSS_bytes": 37187584,
+  "sampled_peak_RSS_bytes": 45522944,
+  "sampled_increment_bytes": 8335360,
+  "process_high_water_RSS_bytes": 55607296,
+  "memory_sampling_seconds": 0.001,
+  "cpu_affinity": [
+    0
+  ],
+  "worker_setup_and_independent_warmup_seconds": 0.008294208906590939,
+  "numerical_libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/home/gzh/miniconda3/envs/radardiffusion/lib/python3.11/site-packages/numpy.libs/libscipy_openblas64_-56d6093b.so",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    }
+  ],
+  "interpreter_imports_before_worker_entry_not_timed": true,
+  "status": "completed"
+}

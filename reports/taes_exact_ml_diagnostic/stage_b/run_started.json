@@ -1,0 +1,41 @@
+{
+  "commit": "8ef83fd77b5959838adb0c2d8a0aa1f57d9636d3",
+  "plan": {
+    "scope": "Stage B finite validation profiling only; no formal test or paper update",
+    "stage_a_gate": "reports/taes_exact_ml_diagnostic/stage_a/gate.json",
+    "validation_seeds": [
+      120010,
+      120011
+    ],
+    "snr_db": 0,
+    "sizes": [
+      160,
+      320
+    ],
+    "physical_phase_conditions": [
+      "positive_real",
+      "uniform_phase"
+    ],
+    "complex_gain_diagnostic": "both physical phase conditions",
+    "positive_gain_diagnostic": "positive-real physical condition only",
+    "repetitions": 3,
+    "M320_input": "reuse audited rows 110 and 111 of results/taes_final_review/validation/*.inputs.npz; verify recorded sample hashes",
+    "M160_input": "validation-only existing SimulationConfig(bandwidth=5e6, snr_db=0, seed=...); default tp/prt unchanged; no simulator edit",
+    "M160_caveat": "bandwidth and fs differ from M320; not a pure dimension-only signal comparison",
+    "phase_rule": "SeedSequence([record_seed,271828]); rotate clean pulse only, preserve original noise/truth/range",
+    "validation_history": "seeds were used in earlier TAES score/phase validation; not untouched holdout. No tuning or inferential performance claims here. Not used in campaign single-seed GA tuning or its nine-seed post-lock audit.",
+    "comparison_methods": [
+      "Proposed",
+      "Full-delay EXPP-I"
+    ],
+    "comparison_objective": "alpha=6, distinct from alpha=0 Exact-ML; not a matched-target solver race",
+    "execution": "serial fresh subprocess per method/record/repetition, one pinned CPU, BLAS/OMP/MKL threads=1",
+    "timing": "imports, input loading and output I/O excluded and disclosed; initialization/correlation/solving included",
+    "memory": "sampled RSS at 1ms plus OS process high-water RSS, explicit array sizes; not isolated native allocator peak",
+    "scan": "all L=N-M+1 delays, no pruning, no B1; complex sweep calls exactly L",
+    "safety_wall_seconds_per_call": 120,
+    "timeout_policy": "retain timeout as failed/incomplete, stop Stage B; never relabel as full scan or add pruning",
+    "statistics": "empirical mean/P50/P95 over fixed validation records/repetitions, no bootstrap or significance claim",
+    "stop": "Stage C review only, no tests generated, no manuscript edits"
+  }
+}
