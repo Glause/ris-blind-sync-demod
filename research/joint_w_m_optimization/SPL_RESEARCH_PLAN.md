@@ -131,6 +131,14 @@ Stage 3A 已覆盖 (B=8,12,14,16,32)、非等长段和短尾段。先审查其�
 
 B1 不消除所有合法窗口的相关计算。理论上的标量 Phase Sweep (O(B\log B)) 不能直接代替当前批量实现的真实复杂度；必须检查并报告实现中是否存在 (O(B^2)) 的广播/事件处理开销。
 
+### C6. Stage 3A 代码与报告一致性核查
+
+Stage 3B 必须先核对现有 B1 实现与报告是否一致，不能只沿用 Stage 3A 的文字结论：
+
+- 当前 `multihypothesis.py::bound_driven_full_prune` 先通过 `fast_block_correlations` 构造全部合法窗口的块相关，再计算 B1 上界并按 `U1` **降序**排序，最后逐个执行精确窗口求解。因此 B1 减少的是 Exact Phase Sweep 调用次数，不会免除全部窗口的相关计算；性能报告必须把相关构造、上界计算、排序和 Phase Sweep 分开计时。
+- Stage 3A 报告 §4.4 中“按 `U1_k` 升序处理窗口”的文字与当前代码的降序实现不一致。Stage 3B 应核实后在审计报告中记录并给出正确表述；不要覆盖或改写冻结的 Stage 3A 原始报告。
+- 当前实现的停止判断使用普通 float64 的 `upper[k] <= best_value`。这只能说明实数域上界的算法意图，不能单独构成浮点剪枝安全证明，也可能影响并列最优和 tie-break。Stage 3B 必须按 C2 的向外上界/向下 incumbent 包络重新审计；无法认证时明确降级，不得继续使用形式化“floating-point safe”表述。
+
 ## D. 实验协议与保护
 
 - 先完成代码正确性和 validation profiling，再冻结新配置、seed 列表、代码 SHA 和输入哈希。
