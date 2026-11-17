@@ -28,11 +28,11 @@ This is sample-level phase-state accuracy, not decoded message-bit accuracy. Own
 All confidence intervals use 10000 paired bootstrap replicates with seed 1729. For an individual SNR, matched records are resampled jointly. Pooled intervals resample the 200 record-seed clusters while retaining all six SNR observations within each cluster. Optimizer seeds and CNN training initializations are nested within signal records and are not counted as additional independent observations. The eight prespecified pooled comparisons of Proposed against GA and AM-DP use Holm family-wise error control at 0.05. The finite number of bootstrap replicates limits the resolution of very small $p$-values; the reported minimum uncorrected value is approximately $10^{-4}$.
 
 \subsection{Comparison With Independent Baselines}
-Table~\ref{tab:main_campaign} reports the full-cohort results. Proposed obtains 84.08\% and 82.33\% exact-delay hit rates under positive-real and random-phase gains, respectively, with corresponding modulation accuracies of 88.26\% and 87.44\%. Under the locked GA configuration, the corresponding accuracies are 65.04\% and 64.79\%. The paired Proposed--GA differences are 23.22 percentage points in modulation accuracy (95\% CI [20.97,25.52]) and 48.43 points in exact-delay hit rate (95\% CI [42.87,53.90]) under positive-real gain. Under random phase, the corresponding differences are 22.65 points ([20.60,24.71]) and 48.17 points ([42.75,53.58]). All four prespecified comparisons remain significant after Holm correction ($p_{\mathrm{Holm}}\approx 8.0\times10^{-4}$).
+Table~\ref{tab:main_campaign} reports the full-cohort results. Proposed obtains 84.08\% and 82.33\% exact-delay hit rates under positive-real and random-phase gains, respectively, with corresponding modulation accuracies of 88.26\% and 87.44\%. Under the locked GA configuration, the corresponding accuracies are 65.04\% and 64.79\%. The paired Proposed--GA differences are 23.22 percentage points in modulation accuracy (95\% CI [20.97,25.52]) and 48.43 points in exact-delay hit rate (95\% CI [42.87,53.90]) under positive-real gain. Under random phase, the corresponding differences are 22.65 points ([20.60,24.71]) and 48.17 points ([42.75,53.58]). All four prespecified comparisons remain significant after Holm correction ($p_{\mathrm{Holm}}\approx 8.0\times10^{-4}$). The SNR-wise trends for the two paired gain conditions are shown in Fig.~\ref{fig:campaign_full_cohort}.
 
 \begin{table*}[t]
 \centering
-\caption{Full-cohort blind-synchronization results over six SNRs. Each gain condition contains 1200 observations from 200 record-seed clusters. Accuracy and hit are percentages; MAE is in samples. CNN entries are means across three fixed training initializations, not ensemble outputs.}
+\caption{Full-cohort blind-synchronization results over six SNRs. Each gain condition contains 1200 observations from 200 record-seed clusters. Accuracy and hit are percentages; MAE is in samples.}
 \label{tab:main_campaign}
 \small
 \begin{tabular}{llrrrr}
@@ -80,12 +80,12 @@ Random constant phase & Proposed & 84.83 & \textbf{88.95} & 0.656\\
 \end{tabular}
 \end{table*}
 
-The complete-scan comparison is descriptive; it was not included in the eight prespecified primary hypothesis tests. Its main implication is computational. Proposed constructs a local set of at most 17 windows and refines at most eight candidates per round, whereas Full-delay EXPP-I refines all 2881 legal delays. In natural runs, Proposed required a mean of approximately 0.258 s per record. Full-delay EXPP-I required approximately 14.3 s per record on its separately locked scan subset. These measurements indicate the cost of full-window refinement, but they are not presented as a strict equal-deadline speedup: the scan methods use a smaller record cohort, and the natural runs do not impose a common hard per-record deadline.
+The Full-delay EXPP-I comparison is descriptive and was not included in the eight prespecified primary hypothesis tests; the Proposed--AM-DP comparisons on this matched subset are included in the prespecified tests. Its main implication is computational. Proposed constructs a local set of at most 17 windows and refines at most eight candidates per round, whereas Full-delay EXPP-I refines all 2881 legal delays. In natural runs, Proposed required a mean of approximately 0.258 s per record. Full-delay EXPP-I required approximately 14.3 s per record on its separately locked scan subset. These measurements indicate the cost of full-window refinement, but they are not presented as a strict equal-deadline speedup: the scan methods use a smaller record cohort, and the natural runs do not impose a common hard per-record deadline.
 
 \begin{figure*}[t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_positive_real.pdf}\label{fig:campaign_full_positive}}\hfill
-\subfloat[Random constant phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_uniform_phase.pdf}\label{fig:campaign_full_phase}}
+\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_positive_real.pdf}\label{fig:campaign_full_positive}}\par\medskip
+\subfloat[Random constant phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_uniform_phase.pdf}\label{fig:campaign_full_phase}}
 \caption{Full-cohort performance across the six SNRs for the proposed receiver and full-cohort baselines. The two gain-phase conditions use paired signal records.}
 \label{fig:campaign_full_cohort}
 \end{figure*}
@@ -111,57 +111,59 @@ Full-record regularized profile & \textbf{88.26} & \textbf{87.44}\\
 \end{tabular}
 \end{table}
 
-The homotopy penalty is also important. Without the negative quadratic modulation penalty, modulation accuracy falls to 53.55\% and 54.86\% for the two gain conditions. Replacing the homotopy with a fixed terminal penalty gives 74.30\% and 73.47\%, whereas the prescribed homotopy obtains 88.26\% and 87.44\%. These results show that the tested continuation schedule is substantially more effective than either removing the extreme-point promotion or applying only its terminal value.
+The homotopy penalty is also important. Without the negative quadratic modulation penalty, modulation accuracy falls to 53.55\% and 54.86\% for the two gain conditions. Replacing the homotopy with a fixed terminal penalty gives 74.30\% and 73.47\%, whereas the prescribed homotopy obtains 88.26\% and 87.44\%. These results show that the tested continuation schedule is substantially more effective than either removing the extreme-point promotion or applying only its terminal value. The corresponding SNR-wise ablation curves are reported in Fig.~\ref{fig:campaign_penalty}.
 
 \begin{figure*}[t]
 \centering
-\subfloat[Penalty schedule, positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_positive_real.pdf}}\hfill
-\subfloat[Penalty schedule, random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_uniform_phase.pdf}}
+\subfloat[Penalty schedule, positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_positive_real.pdf}}\par\medskip
+\subfloat[Penalty schedule, random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_uniform_phase.pdf}}
 \caption{Effect of the modulation penalty schedule on delay hit and modulation accuracy.}
 \label{fig:campaign_penalty}
 \end{figure*}
 
-The candidate-count and search-radius ablations reveal a tradeoff between the number of refined hypotheses and the reliability of local coverage. Increasing $K$ from 1 to 8 improves modulation accuracy from 69.75\% to 88.26\% under positive-real gain and from 69.27\% to 87.44\% under random phase. Increasing $K$ to 17 gives only a small additional accuracy change (88.53\% and 88.56\%) while nearly doubling the number of candidate refinements. A radius of four samples is competitive with the selected radius of eight in this test set; these ablations are reported as sensitivity analyses and are not used to retune the frozen configuration. The third outer round yields a modest improvement over two rounds, with a corresponding increase in computation.
+The candidate-count and search-radius ablations reveal a tradeoff between the number of refined hypotheses and the reliability of local coverage. Increasing $K$ from 1 to 8 improves modulation accuracy from 69.75\% to 88.26\% under positive-real gain and from 69.27\% to 87.44\% under random phase. Increasing $K$ to 17 gives only a small additional accuracy change (88.53\% and 88.56\%) while nearly doubling the number of candidate refinements. A radius of four samples is competitive with the selected radius of eight in this test set; these ablations are reported as sensitivity analyses and are not used to retune the frozen configuration. The candidate-count and search-radius trends are shown in Fig.~\ref{fig:campaign_search_ablation}. The third outer round yields a modest improvement over two rounds, with a corresponding increase in computation; Fig.~\ref{fig:campaign_rounds} reports the corresponding curves.
 
 \begin{figure*}[t]
 \centering
-\subfloat[Candidate count, positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_positive_real.pdf}}\hfill
-\subfloat[Candidate count, random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_uniform_phase.pdf}}\\[-1mm]
-\subfloat[Search radius, positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_positive_real.pdf}}\hfill
-\subfloat[Search radius, random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_uniform_phase.pdf}}
+\subfloat[Candidate count, positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_positive_real.pdf}}\par\medskip
+\subfloat[Candidate count, random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_uniform_phase.pdf}}\\[-1mm]
+\subfloat[Search radius, positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_positive_real.pdf}}\par\medskip
+\subfloat[Search radius, random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_uniform_phase.pdf}}
 \caption{Sensitivity to the number of refined candidates and local search radius.}
 \label{fig:campaign_search_ablation}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_positive_real.pdf}}\hfill
-\subfloat[Random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_uniform_phase.pdf}}
+\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_positive_real.pdf}}\par\medskip
+\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_uniform_phase.pdf}}
 \caption{Effect of the number of outer candidate-refinement rounds.}
 \label{fig:campaign_rounds}
 \end{figure*}
 
 \subsection{Candidate Recall and Failure Decomposition}
-Candidate recall separates local-window generation, fast screening, and final refined ranking. In the third round, the true delay lies in the local set for 99.08\% of positive-real records and 98.08\% of random-phase records. It survives Top-8 screening on 93.58\% and 91.58\%, respectively, while final exact-delay hit rates are 84.08\% and 82.33\%. Thus, the remaining errors arise not only from local candidate generation but also from fast screening and candidate-wise refinement/ranking. The third-round misses are decomposed into 11/23 local-generation failures, 66/78 screening failures, and 114/111 ranking failures for positive-real/random-phase conditions.
+Candidate recall separates local-window generation, fast screening, and final refined ranking. In the third round, the true delay lies in the local set for 99.08\% of positive-real records and 98.08\% of random-phase records. It survives Top-8 screening on 93.58\% and 91.58\%, respectively, while final exact-delay hit rates are 84.08\% and 82.33\%. The round-wise recall curves are shown in Fig.~\ref{fig:campaign_recall}. Thus, the remaining errors arise not only from local candidate generation but also from fast screening and candidate-wise refinement/ranking. The third-round misses are decomposed into 11/23 local-generation failures, 66/78 screening failures, and 114/111 ranking failures for positive-real/random-phase conditions.
 
 \begin{table}[t]
 \centering
-\caption{Third-round candidate recall and failure counts. Recall values are percentages over 1200 observations; failures are record counts.}
+\caption{Third-round candidate recall and failure counts. Recall values are percentages over 1200 observations; failures are counts in the order generation/screening/ranking.}
 \label{tab:campaign_recall}
-\begin{tabular}{lrrrrrr}
+\setlength{\tabcolsep}{3.5pt}
+\small
+\begin{tabular}{lrrrc}
 \toprule
-Condition & Local & Top-1 & Top-4 & Top-8 & Selected & Gen./Screen./Rank.\\
+Condition & Local & Top-8 & Selected & Failures (G/S/R)\\
 \midrule
-Positive real & 99.08 & 83.83 & 89.08 & 93.58 & 84.08 & 11/66/114\\
-Random phase & 98.08 & 82.08 & 87.67 & 91.58 & 82.33 & 23/78/111\\
+Positive real & 99.08 & 93.58 & 84.08 & 11/66/114\\
+Random phase & 98.08 & 91.58 & 82.33 & 23/78/111\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure*}[t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_positive_real.pdf}}\hfill
-\subfloat[Random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_uniform_phase.pdf}}
+\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_positive_real.pdf}}\par\medskip
+\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_uniform_phase.pdf}}
 \caption{Candidate recall and refined selection across the outer search rounds.}
 \label{fig:campaign_recall}
 \end{figure*}
@@ -191,28 +193,28 @@ On common exact-delay records, the same corrected window is passed to the same p
 
 \begin{figure*}[t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_positive_real.pdf}}\hfill
-\subfloat[Random phase.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_uniform_phase.pdf}}
+\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_positive_real.pdf}}\par\medskip
+\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_uniform_phase.pdf}}
 \caption{Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy \texttt{trust-constr} inner-solver control.}
 \label{fig:campaign_fixed_window}
 \end{figure*}
 
-The fixed-window NLP experiment contains only 36 records (three per SNR and gain-phase condition). Across these runs, 28 of 36 natural \texttt{trust-constr} executions had at least one homotopy stage without a normal convergence exit; 81 of 4320 attempted stages had a non-success status. The terminal diamond-constraint violation was zero, but a feasible hard quantization does not establish convergence of every continuous stage. The natural \texttt{trust-constr} runtime was approximately 20.7--22.1 s per record, compared with approximately 5--6 ms for the matched projected-gradient path. Given the small fixed-window sample and incomplete stage convergence, this experiment is retained as a solver diagnostic and is not used to claim general superiority over generic nonlinear optimization.
+The fixed-window NLP experiment contains only 36 records (three per SNR and gain-phase condition). Across these runs, 28 of 36 natural \texttt{trust-constr} executions had at least one homotopy stage without a normal convergence exit; 81 of 4320 attempted stages had a non-success status. The terminal diamond-constraint violation was zero, but a feasible hard quantization does not establish convergence of every continuous stage. The natural \texttt{trust-constr} runtime was approximately 20.7--22.1 s per record, compared with approximately 5--6 ms for the matched projected-gradient path. Given the small fixed-window sample and incomplete stage convergence, this experiment is retained as a solver diagnostic and is not used to claim general superiority over generic nonlinear optimization. The paired solver-control results are shown in Fig.~\ref{fig:campaign_fixed_window}.
 
 \subsection{Runtime, Computational Budget, and Limitations}
 The proposed receiver has a natural mean runtime of approximately 258 ms per record on the campaign CPU. The corresponding natural runs average approximately 5.17 s for each GA optimizer seed, 1.56--1.58 s for each AM-DP optimizer seed on the complete-scan subset, and 14.3 s for Full-delay EXPP-I on that subset. These are measured per-record runtimes under the recorded single-thread worker configuration. They are not strict equal-deadline comparisons: the complete-scan methods use a smaller cohort, and the proposed receiver executes its fixed full schedule rather than terminating at the low-budget cutoff.
 
-Under the cooperative low/medium/high time budgets, AM-DP and Full-delay EXPP-I complete only a fraction of their natural scans. At the high budget, their mean scan coverage is approximately 93.5\% and 11.3\%, respectively. The incomplete scans and cases without a feasible incumbent are retained in the reported budget statistics. Proposed is not claimed to satisfy the low-budget hard deadline on every record. Process RSS is sampled every 10 ms and includes imported libraries and loaded CNN models; it is not an isolated allocator-level peak for each algorithm. The historical CNN training wall-clock time was unavailable and is not estimated.
+Under the cooperative low/medium/high time budgets, AM-DP and Full-delay EXPP-I complete only a fraction of their natural scans. At the high budget, their mean scan coverage is approximately 93.5\% and 11.3\%, respectively. The incomplete scans and cases without a feasible incumbent are retained in the reported budget statistics. Proposed is not claimed to satisfy the low-budget hard deadline on every record. Process RSS is sampled every 10 ms and includes imported libraries and loaded CNN models; it is not an isolated allocator-level peak for each algorithm. The historical CNN training wall-clock time was unavailable and is not estimated. The measured accuracy--budget and scan-coverage trends are shown in Fig.~\ref{fig:campaign_budget}.
 
 \begin{figure*}[t]
 \centering
-\subfloat[Accuracy under time budgets.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/accuracy_budget_positive_real.pdf}}\hfill
-\subfloat[Scan coverage and sampled memory.]{\includegraphics[width=.48\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/coverage_memory_positive_real.pdf}}
+\subfloat[Accuracy under time budgets.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/accuracy_budget_positive_real.pdf}}\par\medskip
+\subfloat[Scan coverage and sampled memory.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/coverage_memory_positive_real.pdf}}
 \caption{Accuracy--budget behavior, scan coverage, and sampled process memory under positive-real gain. Budget termination is cooperative; incomplete scans are retained.}
 \label{fig:campaign_budget}
 \end{figure*}
 
-Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA and AM-DP with optimizer seed 0 have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The phase-augmented CNN prediction for this record leaves the mathematical delay unchanged. This example is illustrative and does not replace the aggregate statistics.
+Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA and AM-DP with optimizer seed 0 have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The positive-only CNN prediction for this record leaves the mathematical delay unchanged. This example is illustrative and does not replace the aggregate statistics.
 
 \begin{figure}[t]
 \centering
