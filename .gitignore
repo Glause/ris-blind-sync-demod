@@ -1,20 +1,32 @@
+# Python caches and local environments
 __pycache__/
 *.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .venv/
 venv/
-.DS_Store
-Thumbs.db
-*.egg-info/
 build/
 dist/
-*.log
+
+# OS/editor temporary files
+Thumbs.db
+.DS_Store
+*.swp
 *.tmp
-manuscript/IEEE_TAES_regular_template_latex/*.aux
-manuscript/IEEE_TAES_regular_template_latex/*.out
-manuscript/IEEE_TAES_regular_template_latex/*.blg
-reports/taes_extension_20261112/initial_compile/*.aux
-reports/taes_extension_20261112/initial_compile/*.out
-reports/taes_extension_20261112/initial_compile/*.blg
+
+# LaTeX build products (regenerable; keep PDFs/EPS/PNG and audit logs)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
