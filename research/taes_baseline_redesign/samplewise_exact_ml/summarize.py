@@ -70,7 +70,7 @@ def main():
         table.append(row)
     write(folder/'summary.json',table)
     with (folder/'summary.csv').open('x') as f:
-        writer=csv.DictWriter(f,fieldnames=sorted({k for r in table for k in r}));writer.writeheader();writer.writerows(table)
+        writer=csv.DictWriter(f,fieldnames=sorted({k for r in table for k in r}),lineterminator='\n');writer.writeheader();writer.writerows(table)
     write(folder/'audit.json',dict(status='PASS',jobs=84,all_input_hashes_verified=True,all_hard_states_feasible=True,
         exact_complex_sweep_calls=complex_scans,positive_closed_form_calls=positive_scans,
         all_planned_full_scans_complete=True,deterministic_replays=28,source_lock_verified=True,

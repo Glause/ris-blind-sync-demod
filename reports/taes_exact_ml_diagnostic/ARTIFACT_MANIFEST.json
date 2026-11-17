@@ -992,8 +992,8 @@
     },
     {
       "path": "stage_b/summary.csv",
-      "sha256": "51ed881269047d3aff0ed6354e81f096a8f6497fbb4615fa5cc8d31d28e93ace",
-      "bytes": 5703
+      "sha256": "d17dfa27b7db741604c55e76855790eb8e23106350caf5c6b8a6bd860e586562",
+      "bytes": 5688
     },
     {
       "path": "stage_b/summary.json",
