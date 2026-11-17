@@ -108,6 +108,8 @@ NLP的fun/jac/hess是实际回调/API计数；准备共同lambda路径的原PG�
 
 三预算为160.871/482.612/1608.705ms。时钟是合作式停止，初始化也计费，实际超额保留。GA、AM-DP和EXPP截断情况见RUN_STATUS及coverage；例如高档AM平均coverage约93.5%，EXPP约11.3%，不能把它们都写成全扫描。部分预算运行无可行incumbent，hit/accuracy计0；MAE/objective仅对有输出者计算，并列分母。
 
+自然扫描子集按validation的10800秒/方法投影选择（原字段名含resource_ceiling）。实际自然EXPP调用墙钟累计约3.72小时、AM五seed约2.04小时；前者超过3小时投影。锁定程序未实现方法级累计硬中止，因而不能声称严格守住3小时方法总上限；这些额外耗时如实计入结果，并未免费删去。单线程调用墙钟和并行机器上的实际CPU占用时间也不能完全等同。
+
 Proposed维持固定完整程序，其平均时间超过低档预算，因此**这里不是对所有接收机逐记录严格同硬时限的公平性证明**。报告自然时间、预定rounds消融和通用基线的合作式预算曲线，不夸称所有方法同一低档hard deadline。Numba/NumPy/SciPy实现差异、进程竞争及采样开销均影响速度，不能只凭语言库差异宣称理论复杂度优势。
 
 内存为10ms采样进程RSS及增量，base进程还加载六个CNN；不是每算法隔离allocator峰值，短峰可能漏采。旧CNN训练wall-clock无记录，不填零、不凭epoch估计。feature、inference、redemod、Proposed阶段均值/P50/P95另见runtime_components.csv。
