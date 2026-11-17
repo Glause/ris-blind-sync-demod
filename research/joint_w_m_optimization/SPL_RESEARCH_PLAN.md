@@ -1,6 +1,178 @@
+# 2026-11-17 执行修订：SPL Stage 3B 与 TAES 分工
+
+> 本修订优先于本文后续章节中与之冲突的旧执行顺序。目标分支：`research/joint-w-m-optimization`。修订前分支 HEAD：`3ee11fd375921540ba2d39aeb7517d52aa83f963`。已完成的 Stage 3A 报告记录的实验代码 HEAD：`9757e5dca09ec930d11b693cf836f864c8199400`。
+
+## A. 两条研究线的最终边界
+
+**SPL 保留 Exact Profile-ML + Exact QPSK Phase Sweep + B1 Safe Branch-and-Bound 作为核心研究主线。TAES 不实施 B1。**
+
+- SPL：研究已知一般分段展开矩阵 (S) 下的完整记录、未正则化离散 Profile-ML，以及不改变全局 ML 解的安全剪枝。
+- TAES：保持 samplewise (m\in\mathcal Q^M)、`alpha=6` EXPP-I 正则化和局部候选搜索。TAES 可以借鉴 Profile-ML/Phase Sweep 的数学推导，但不实现 B1，也不把 SPL 的 B1 实验移植到 TAES。
+- 两条线独立开发、独立数据、独立结果目录和独立论文叙述。允许共享经过验证的代数推导，但不得复制实验表、图、逐记录结果或性能结论。
+
+## B. 已完成结果的冻结原则
+
+1. Stage 1–2 和 Stage 3A 的代码、配置、报告及结果均作为历史证据保留。
+2. Stage 3A 已覆盖一般分段配置，并已报告 B1 与 Full-window Exact-ML 的逐记录一致性和加速表现。其结论只适用于报告中的模型、配置、SNR、增益和实现，不自动推广到 samplewise (S=I_M)。
+3. 不重复运行完整 Stage 3A 108-cell campaign，不覆盖 `stage3a_records.jsonl.gz`、`stage3a_results.json`、历史图表或报告。
+4. 本轮进入 Stage 3B：重点补齐 B1 浮点安全性审计和 samplewise 泛化实验，而不是继续扩展 W 连续松弛/Joint W–m MM。
+
+## C. Stage 3B 的优先任务
+
+### C1. 代码与代数审计
+
+先审查当前实现：
+
+- `profile_likelihood.py`；
+- `phase_sweep.py`；
+- `exact_ml.py`；
+- `multihypothesis.py`；
+- `model.py`；
+- Stage 1–3A 的正确性测试和实验协议。
+
+核对完整记录相关向量：
+
+```
+c_k = S^H X^H P_k^H y,
+E_x = ||x||^2.
+```
+
+核对 (S) 的列支撑互不重叠、每个样本恰好被一个分段覆盖，以及：
+
+```
+b^H S^H X^H X S b = E_x.
+```
+
+复增益、正实增益公式必须分开。不得将正实增益的闭式子问题错误地当作复增益 Phase Sweep。
+
+### C2. B1 的实数域证明与浮点剪枝安全性
+
+实数精确算术下，对任意 (b\in\mathcal Q^B)：
+
+```
+|b^H c_k| <= sum_r |c_{k,r}|,
+U_1(k) = (sum_r |c_{k,r}|)^2 / E_x >= J_k*.
+```
+
+因此，按 (U_1(k)) 降序处理窗口，维护一个由可行 QPSK 序列得到的 incumbent，可以在剩余窗口均不可能超过 incumbent 时安全终止。
+
+**必须把实数域数学保证与浮点实现保证分开。** 不能只写“增加一个经验 epsilon”就声称严格数值安全。
+
+实现应满足：
+
+1. 为每个窗口计算可审计的上界上包络 (U_k^{\mathrm{upper}})，覆盖相关计算、复数模、求和、平方和除法中的浮点误差。
+2. 为 incumbent 构造可行序列对应的目标值下包络 (J_{\mathrm{inc}}^{\mathrm{lower}})。Phase Sweep 返回的最大值不能未经核验就直接当作严格下界；应对返回的可行 QPSK 序列重新计算其实际离散目标，并给出保守误差控制。
+3. 只有满足
+   ```
+   max_remaining U_k_upper < J_inc_lower
+   ```
+   时才允许剪枝。使用严格小于号，以保留并列最优值及既定 tie-break 的正确性。若上界与 incumbent 可能相等，不得剪枝。
+4. 优先采用有向舍入区间计算或有明确推导的浮点误差界。若只能使用经验安全 margin，必须将其称为“经测试的保守数值策略”，不得称为形式化浮点认证。
+5. 不能认为对最终结果简单调用一次 `nextafter` 就自动覆盖整条计算链的误差。必须分析 dtype、累加顺序、复数模实现、(B)、(M)、(L) 和 (E_x) 的影响。
+6. 对小尺寸问题用高精度/穷举 oracle 验证所有剪枝决定；对代表性大尺寸记录比较普通 float64、保守上/下包络和高精度审计结果。
+7. tie-breaking 固定且可复现：时延优先最小 (k)，符号序列按约定字母顺序，复增益下按公共 QPSK 旋转等价处理。
+
+如果无法给出可验证的浮点安全依据，必须停止“严格安全剪枝”结论，报告阻塞原因；不能通过放宽容差掩盖潜在误剪。
+
+### C3. Samplewise 泛化：最高优先级新实验
+
+设置：
+
+```
+S = I_M,  B = M,  m in Q^M.
+```
+
+这是一项 SPL 的模型泛化验证，不是把 TAES 论文实验复制过来。不得引入固定分段数、固定段长或已知边界。
+
+最低配置：
+
+- (M=160)；
+- (M=320)；
+- 对应多个 (N/M) 和合法窗口数 (L=N-M+1)；
+- 预注册低、中、高 SNR；
+- 复增益与正实增益分开；
+- 每个配置使用独立、预先冻结的 record seeds。
+
+必须比较：
+
+1. Full-window Exact-ML + Exact Phase Sweep；
+2. B1 Safe Branch-and-Bound；
+3. 必要时的小尺寸完整 (4^M) 穷举 oracle。
+
+逐记录核对：
+
+- 最优时延；
+- profile score；
+- QPSK 序列（复增益下按公共旋转等价）；
+- B1 精确求解窗口数；
+- 剪枝窗口数；
+- 相关计算时间、Phase Sweep 时间、排序时间、总运行时间和峰值内存。
+
+B1 与 Full-window Exact-ML 必须逐记录返回同一全局最优结果。若 samplewise (B=M) 下剪枝率明显下降或 B1 不再有实际加速，必须如实报告。这不会自动否定分段模型下的结果，但会限制论文的适用范围和贡献表述。
+
+正实增益下，内层 QPSK 优化有 (O(B)) 闭式解；B1 的额外上界和排序开销可能抵消其收益。可以保留小规模对照，但不能预设 B1 在正实增益下也有显著加速，更不能把复增益加速比移植过去。
+
+### C4. 一般分段模型补充
+
+Stage 3A 已覆盖 (B=8,12,14,16,32)、非等长段和短尾段。先审查其代码、配置与结果是否足以支撑一般性结论。
+
+只补充确实存在的覆盖缺口，例如更大的 (M)、不同 (N/M) 或极端段长分布。不得为增加表格数量而重复已有配置。所有新配置和 seeds 必须在查看结果前冻结。
+
+### C5. 复杂度与真实实现审计
+
+分别报告：
+
+- 相关向量构造和全部上界计算；
+- 上界排序；
+- 实际执行的精确 Phase Sweep 次数；
+- 每次 Phase Sweep 的理论复杂度；
+- 当前批量/向量化实现的实际复杂度；
+- 总运行时间和峰值内存。
+
+B1 不消除所有合法窗口的相关计算。理论上的标量 Phase Sweep (O(B\log B)) 不能直接代替当前批量实现的真实复杂度；必须检查并报告实现中是否存在 (O(B^2)) 的广播/事件处理开销。
+
+## D. 实验协议与保护
+
+- 先完成代码正确性和 validation profiling，再冻结新配置、seed 列表、代码 SHA 和输入哈希。
+- 不把已观察的 Stage 3A 数据或历史测试 seeds 称为新的未见确认集。
+- 不根据正式测试结果调整配置、浮点 margin、候选顺序或剪枝规则。
+- 每条记录保存 Exact-ML 和 B1 的最优 (k)、QPSK 序列、gain、score、精确求解次数、剪枝次数、耗时和状态。
+- 保存所有失败、超时、剪枝率为零、B1 与 Full-window 不一致的记录。
+- 新结果放入独立的 Stage 3B 目录，不覆盖 Stage 1–3A 证据。
+
+## E. SPL 的 Go/No-Go 条件
+
+继续形成 SPL 投稿稿件前，至少需要：
+
+1. 完整记录 Profile-ML 推导通过独立核对；
+2. Exact QPSK Phase Sweep 证明与穷举核验通过；
+3. B1 的实数域上界、incumbent 和停止条件证明通过；
+4. 浮点剪枝的安全级别被准确界定，不能夸大；
+5. Samplewise (S=I_M) 的 (M=160/320) 泛化结果完成；
+6. 一般分段模型结果可复现；
+7. 复杂度对应真实代码，而非只引用理想化复杂度；
+8. 文献检索和创新边界审查完成。
+
+若 B1 在 samplewise 下不再有效，可以将 SPL 的适用范围明确限定为已知分段常值结构；不能隐瞒退化结果。若 B1 在分段模型下也无法稳定保持与 Full-window Exact-ML 一致，或无法提供可信的数值安全机制，则暂停投稿主张并重新评估。
+
+## F. 交付与停止条件
+
+Stage 3B 至少交付：
+
+- `STAGE3B_IMPLEMENTATION_AUDIT.md`；
+- `STAGE3B_NUMERICAL_SAFETY_REPORT.md`；
+- `STAGE3B_SAMPLEWISE_REPORT.md`；
+- 新的冻结实验协议和 seed manifest；
+- 单元测试、逐记录结果、复杂度/运行时间表和可视化；
+- 更新后的 SPL 投稿成熟度评估。
+
+本轮只在 `research/joint-w-m-optimization` 分支工作。不得修改 TAES、main 或 EXPP 分支。不得将 Joint W–m MM 重新设为主线。完成 Stage 3B 后提交完整报告并停止，等待作者 Review。
+
+---
+
 # 独立短文研究计划：Exact Profile-ML and Safe Branch-and-Bound
 
-基于当前 W–m 分支 HEAD 9d27698 的 Stage 1–3A 审查。目标是评估并推进一篇独立于 TAES 的短文（优先按 IEEE Signal Processing Letters 的篇幅和贡献密度组织）。本计划不代表当前已经达到投稿成熟度。
+基于 W–m 分支已冻结的 Stage 1–3A 审查。目标是评估并推进一篇独立于 TAES 的短文（优先按 IEEE Signal Processing Letters 的篇幅和贡献密度组织）。本计划不代表当前已经达到投稿成熟度。
 
 ## 1. 论文定位
 
