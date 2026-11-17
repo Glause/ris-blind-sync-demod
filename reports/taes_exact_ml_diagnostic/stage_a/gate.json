@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "pytest": "277 passed",
+  "instances": 128,
+  "gain_model_instances": 256,
+  "M_values": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "all_exhaustive_sequence_memberships_passed": true,
+  "enumerated_sequences": 2796160,
+  "max_score_relative_error": 4.611448524887761e-16,
+  "lex_representative_matches": 242,
+  "numerical_tie_membership_note": "Compare against all exhaustive optima within stated float tolerance; deterministic representative separately checked.",
+  "additional_tests": "277 suite also checks dense insertion/gain/RSS/all-delay ranking for M1..8, rotation, zero ties, invalid inputs, O(M^2) interval reference including M160/320.",
+  "formal_data_access": false,
+  "production_solver_changes": false
+}
