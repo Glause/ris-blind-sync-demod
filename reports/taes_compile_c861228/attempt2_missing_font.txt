@@ -1,0 +1,588 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: sections/01_introduction:10: Underfull \hbox (badness 2027) in paragraph at lines 9--10
+warning: sections/01_introduction:32: Underfull \hbox (badness 1635) in paragraph at lines 31--32
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-Th.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Laksaman-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/StandardSymbolsPS.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgMono-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/arphic/uming.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSans-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/quicksand/Quicksand-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/RaghuMalayalamSans-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusMonoPS-BoldItalic.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/arphic/ukai.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeMono.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush-LightOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSerif-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/abyssinica/AbyssinicaSIL-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSansBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Manjari-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Sawasdee.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/samyak-fonts/Samyak-Tamil.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/C059-Roman.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusSans-Italic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Light.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Gargi/Gargi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusRoman-BoldItalic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-punjabi/Lohit-Gurmukhi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Manjari-Thin.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuMathTeXGyre.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/URWGothic-DemiOblique.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Purisa-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-devanagari/Lohit-Devanagari.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusSansNarrow-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/quicksand/Quicksand-Medium.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Navilu/Navilu.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Light.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-tamil/Lohit-Tamil.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/padauk/Padauk-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstLetter.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSerif-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/mitra.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Loma-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstDecorative.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypo-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/tlwg/Loma.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-Oblique.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/P052-Italic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypist-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstPoster.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/padauk/PadaukBook-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeMonoBoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgMono.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusSansNarrow-BoldOblique.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationMono-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusMonoPS-Italic.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/MuktiNarrow.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/pagul/Pagul.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstQurn.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/samyak-fonts/Samyak-Gujarati.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypewriter.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-MI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSans.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-gujarati/Lohit-Gujarati.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-SemiBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0633bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-M.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Gayathri-Thin.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Uroob-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Sawasdee-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypist-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSerifItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ttf-khmeros-core/KhmerOS.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Medium.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/padauk/PadaukBook-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Loma-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Meera-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusSans-BoldItalic.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/P052-Roman.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/sinhala/lklug.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/D050000L.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0582bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypewriter-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstDigital.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-kalapi/Kalapi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/UbuntuMono-R.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/UbuntuMono-RI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/C059-BdIta.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/UbuntuMono-BI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/URWBookman-DemiItalic.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-telu-extra/Pothana2000.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationMono-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusRoman-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-tamil-classical/Lohit-Tamil-Classical.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/C059-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-L.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Garuda.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/URWGothic-BookOblique.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/tlwg/Loma-BoldOblique.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/unifont/unifont.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/AnjaliOldLipi-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/URWBookman-LightItalic.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-R.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/UbuntuMono-B.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/noto/NotoMono-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstScreen.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/quicksand/Quicksand-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/URWGothic-Book.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Sahadeva/sahadeva.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-C.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Waree.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Rasa-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/unifont/unifont_csur.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusSans-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Nakula/nakula.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationMono-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-gujr-extra/padmaa-Bold.1.1.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSans-ExtraLight.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSerif-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgMono-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Karumbi-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-deva-extra/kalimati.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst-one/KacstOne.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-gujr-extra/Rekha.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/URWGothic-Demi.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-gujr-extra/aakar-medium.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/Z003-MediumItalic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/URWBookman-Demi.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-gujr-extra/padmaa.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation/LiberationSansNarrow-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeMonoOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/MuktiNarrowBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationMono-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Garuda-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-orya-extra/utkal.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation2/LiberationSans-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/P052-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ttf-khmeros-core/KhmerOSsys.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Gayathri-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-RI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tibetan-machine/TibetanMachineUni.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstPen.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/LikhanNormal.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush-Light.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Bold.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerifCondensed-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-telugu/Lohit-Telugu.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSerifBoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/C059-Italic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstOffice.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-guru-extra/Saab.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Purisa-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSerif.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSansBoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypo.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/URWBookman-Light.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Laksaman-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Waree-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstTitle.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Dyuthi-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0611bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstArt.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstFarsi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Gayathri-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-BI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Garuda-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypist.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/type1/urw-base35/NimbusRoman-Bold.t1`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/unifont/unifont_upper.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-B.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Manjari-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusMonoPS-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Purisa-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/P052-BoldItalic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/samyak/Samyak-Devanagari.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-SemiBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Keraleeyam-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-bengali/Lohit-Bengali.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/quicksand/Quicksand-Light.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeMonoBold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/openoffice/opens___.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Sawasdee-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstNaskh.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Laksaman.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Waree-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/liberation/LiberationSansNarrow-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-assamese/Lohit-Assamese.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Laksaman-BoldItalic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0419bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Kinnari.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstTitleL.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypewriter-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Rachana-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Umpush-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgMono-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/JamrulNormal.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/ubuntu/Ubuntu-LI.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-deva-extra/chandas1-2.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Waree-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-telu-extra/vemana2000.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Sawasdee-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0649bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/urw-base35/NimbusRoman-Italic.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/freefont/FreeSansOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0632bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansMono-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypewriter-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0648bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Sarai/Sarai.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypist-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-gujr-extra/padmaa-Medium-0.5.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/mry_KacstQurn.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-malayalam/Lohit-Malayalam.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Purisa.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-yrsa-rasa/Yrsa-Medium.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-kannada/Lohit-Kannada.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-BoldOblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-beng-extra/ani.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/lohit-oriya/Lohit-Odia.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/opentype/malayalam/Chilanka-Regular.otf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst-one/KacstOne-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypo-Oblique.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Norasi-Italic.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/kacst/KacstBook.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/X11/Type1/c0583bt_.pfb`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/fonts-deva-extra/samanata.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/samyak-fonts/Samyak-Malayalam.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Rachana-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/malayalam/Suruma.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/Gubbi/Gubbi.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/Garuda-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/tlwg/TlwgTypo-Bold.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/padauk/Padauk-Regular.ttf`; build may not be reproducible in other environments
+warning: accessing absolute path `/usr/share/fonts/truetype/dejavu/DejaVuSansCondensed-Bold.ttf`; build may not be reproducible in other environments
+error: sections/07_experiments:10: Font T1/cmr/m/n/10.28844=ecrm1000 at 10.0pt not loadable: Metric (TFM) file or installed font not found
+note: Writing `/tmp/taes-compile-c861228/pc_drlu_draft.log` (32.302734375 KiB)
+error: something bad happened inside XeTeX; its output follows:
+
+===============================================================================
+(pc_drlu_draft.tex
+LaTeX2e <2021-11-15> patch level 1
+L3 programming layer <2022-02-24> (fontenc.sty (t1lmr.fd)) (IEEEtaes.cls
+
+LaTeX Warning: You have requested document class `IEEEtaes',
+               but the document class provides `IEEEphot'.
+
+Document Class: IEEEphot 2009/06/23 V1.2
+-- See the "IEEEphot_HOWTO" manual for usage information.
+(t1ptm.fd)
+-- Using 8.25in x 10.75in (IEEE Photonics PaperSize) paper.
+-- Using DVI output.
+-- This is a 10 point document.
+(color.sty (color.cfg) (xetex.def)) (ifpdf.sty (iftex.sty)) (wrapfig.sty)
+(array.sty) (hyperref.sty (ltxcmds.sty) (pdftexcmds.sty (infwarerr.sty))
+(keyval.sty) (kvsetkeys.sty) (kvdefinekeys.sty) (pdfescape.sty) (hycolor.sty)
+(letltxmacro.sty) (auxhook.sty) (kvoptions.sty) (pd1enc.def) (intcalc.sty)
+(etexcmds.sty) (puenc.def) (url.sty) (bitset.sty (bigintcalc.sty))
+(atbegshi-ltx.sty)) (hxetex.def (stringenc.sty) (rerunfilecheck.sty
+(atveryend-ltx.sty) (uniquecounter.sty)))) (amsmath.sty
+For additional information on amsmath, use the `?' option.
+(amstext.sty (amsgen.sty)) (amsbsy.sty) (amsopn.sty)) (amssymb.sty
+(amsfonts.sty)) (amsthm.sty) (bm.sty) (booktabs.sty) (multirow.sty)
+(graphicx.sty (graphics.sty (trig.sty) (graphics.cfg))) (cite.sty) (subfig.sty
+(caption3.sty)) (balance.sty) (algorithm.sty (float.sty) (ifthen.sty))
+(algpseudocode.sty (algorithmicx.sty
+Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
+)
+Document Style - pseudocode environments for use with the `algorithmicx' style
+) (tikz.sty (pgf.sty (pgfrcs.sty (pgfutil-common.tex (pgfutil-common-lists.tex)
+) (pgfutil-latex.def) (pgfrcs.code.tex (pgf.revision.tex))) (pgfcore.sty
+(pgfsys.sty (pgfsys.code.tex (pgfkeys.code.tex (pgfkeysfiltered.code.tex))
+(pgf.cfg) (pgfsys-xetex.def (pgfsys-dvipdfmx.def (pgfsys-common-pdf.def))))
+(pgfsyssoftpath.code.tex) (pgfsysprotocol.code.tex)) (xcolor.sty (color.cfg))
+(pgfcore.code.tex (pgfmath.code.tex (pgfmathcalc.code.tex (pgfmathutil.code.tex
+) (pgfmathparser.code.tex) (pgfmathfunctions.code.tex
+(pgfmathfunctions.basic.code.tex) (pgfmathfunctions.trigonometric.code.tex)
+(pgfmathfunctions.random.code.tex) (pgfmathfunctions.comparison.code.tex)
+(pgfmathfunctions.base.code.tex) (pgfmathfunctions.round.code.tex)
+(pgfmathfunctions.misc.code.tex) (pgfmathfunctions.integerarithmetics.code.tex)
+)) (pgfmathfloat.code.tex)) (pgfint.code.tex) (pgfcorepoints.code.tex)
+(pgfcorepathconstruct.code.tex) (pgfcorepathusage.code.tex)
+(pgfcorescopes.code.tex) (pgfcoregraphicstate.code.tex)
+(pgfcoretransformations.code.tex) (pgfcorequick.code.tex)
+(pgfcoreobjects.code.tex) (pgfcorepathprocessing.code.tex)
+(pgfcorearrows.code.tex) (pgfcoreshade.code.tex) (pgfcoreimage.code.tex
+(pgfcoreexternal.code.tex)) (pgfcorelayers.code.tex)
+(pgfcoretransparency.code.tex) (pgfcorepatterns.code.tex) (pgfcorerdf.code.tex)
+)) (pgfmoduleshapes.code.tex) (pgfmoduleplot.code.tex)
+(pgfcomp-version-0-65.sty) (pgfcomp-version-1-18.sty)) (pgffor.sty (pgfkeys.sty
+ (pgfkeys.code.tex)) (pgfmath.sty (pgfmath.code.tex)) (pgffor.code.tex
+(pgfmath.code.tex))) (tikz.code.tex (pgflibraryplothandlers.code.tex)
+(pgfmodulematrix.code.tex) (tikzlibrarytopaths.code.tex)))
+(pgflibraryarrows.meta.code.tex) (tikzlibrarypositioning.code.tex)
+(tikzlibrarycalc.code.tex) (l3backend-xetex.def) (pc_drlu_draft.aux) (ts1cmr.fd
+) (nameref.sty (refcount.sty) (gettitlestring.sty)) (pc_drlu_draft.out)
+(pc_drlu_draft.out) (t1phv.fd) (umsa.fd) (umsb.fd) (ts1ptm.fd)
+(sections/01_introduction
+
+LaTeX Warning: Citation `basar2019wireless' on page 1 undefined on input line 3
+.
+
+
+LaTeX Warning: Citation `diRenzo2020smart' on page 1 undefined on input line 3.
+
+
+
+LaTeX Warning: Citation `wuZhang2019joint' on page 1 undefined on input line 3.
+
+
+
+LaTeX Warning: Citation `huang2019energy' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `wu2020towards' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `bidabadi2025survey' on page 1 undefined on input line 
+3.
+
+
+LaTeX Warning: Citation `haider2023risisac' on page 1 undefined on input line 3
+.
+
+
+LaTeX Warning: Citation `liu2013ambient' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `huynh2018ambient' on page 1 undefined on input line 3.
+
+
+
+LaTeX Warning: Citation `wang2016ambient' on page 1 undefined on input line 3.
+
+
+LaTeX Warning: Citation `yang2018modulation' on page 1 undefined on input line 
+3.
+
+
+LaTeX Warning: Citation `long2020symbiotic' on page 1 undefined on input line 3
+.
+
+
+LaTeX Warning: Citation `boyer2014backscatter' on page 1 undefined on input lin
+e 3.
+
+
+LaTeX Warning: Citation `kellogg2014wifibackscatter' on page 1 undefined on inp
+ut line 3.
+
+
+LaTeX Warning: Citation `bharadia2015backfi' on page 1 undefined on input line 
+3.
+
+
+LaTeX Warning: Citation `levanon2004radarsignals' on page 1 undefined on input 
+line 5.
+
+
+LaTeX Warning: Citation `richards2014radar' on page 1 undefined on input line 5
+.
+
+
+LaTeX Warning: Citation `roberton2003chirped' on page 1 undefined on input line
+ 5.
+
+
+LaTeX Warning: Citation `sturm2011waveform' on page 1 undefined on input line 5
+.
+
+
+LaTeX Warning: Citation `proakis2008digital' on page 1 undefined on input line 
+9.
+
+
+LaTeX Warning: Citation `gardner1986timing' on page 1 undefined on input line 9
+.
+
+
+LaTeX Warning: Citation `mueller1976timing' on page 1 undefined on input line 9
+.
+
+
+LaTeX Warning: Citation `oerder1988digital' on page 1 undefined on input line 9
+.
+
+
+LaTeX Warning: Citation `nasir2016timing' on page 1 undefined on input line 9.
+
+
+Underfull \hbox (badness 2027) in paragraph at lines 9--10
+\T1/ptm/m/n/10.28844 Clas-si-cal timing-recovery the-ory in-cludes likelihood-
+[1]
+
+LaTeX Warning: Citation `boyd2004convex' on page 2 undefined on input line 11.
+
+
+LaTeX Warning: Citation `boyd2011admm' on page 2 undefined on input line 11.
+
+
+LaTeX Warning: Citation `absil2008optimization' on page 2 undefined on input li
+ne 11.
+
+
+LaTeX Warning: Citation `oshea2016radio' on page 2 undefined on input line 13.
+
+
+LaTeX Warning: Citation `oshea2017deepwireless' on page 2 undefined on input li
+ne 13.
+
+
+LaTeX Warning: Citation `basar2019wireless' on page 2 undefined on input line 2
+0.
+
+
+LaTeX Warning: Citation `diRenzo2020smart' on page 2 undefined on input line 20
+.
+
+
+LaTeX Warning: Citation `wuZhang2019joint' on page 2 undefined on input line 20
+.
+
+
+LaTeX Warning: Citation `huang2019energy' on page 2 undefined on input line 20.
+
+
+
+LaTeX Warning: Citation `wu2020towards' on page 2 undefined on input line 20.
+
+
+LaTeX Warning: Citation `bidabadi2025survey' on page 2 undefined on input line 
+20.
+
+
+LaTeX Warning: Citation `liu2013ambient' on page 2 undefined on input line 20.
+
+
+LaTeX Warning: Citation `huynh2018ambient' on page 2 undefined on input line 20
+.
+
+
+LaTeX Warning: Citation `wang2016ambient' on page 2 undefined on input line 20.
+
+
+
+LaTeX Warning: Citation `yang2018modulation' on page 2 undefined on input line 
+20.
+
+
+LaTeX Warning: Citation `long2020symbiotic' on page 2 undefined on input line 2
+0.
+
+
+LaTeX Warning: Citation `boyer2014backscatter' on page 2 undefined on input lin
+e 20.
+
+
+LaTeX Warning: Citation `kellogg2014wifibackscatter' on page 2 undefined on inp
+ut line 20.
+
+
+LaTeX Warning: Citation `bharadia2015backfi' on page 2 undefined on input line 
+20.
+
+
+LaTeX Warning: Citation `levanon2004radarsignals' on page 2 undefined on input 
+line 25.
+
+
+LaTeX Warning: Citation `richards2014radar' on page 2 undefined on input line 2
+5.
+
+
+LaTeX Warning: Citation `roberton2003chirped' on page 2 undefined on input line
+ 25.
+
+
+LaTeX Warning: Citation `sturm2011waveform' on page 2 undefined on input line 2
+5.
+
+[2]
+
+LaTeX Warning: Citation `proakis2008digital' on page 3 undefined on input line 
+28.
+
+
+LaTeX Warning: Citation `gardner1986timing' on page 3 undefined on input line 2
+8.
+
+
+LaTeX Warning: Citation `mueller1976timing' on page 3 undefined on input line 2
+8.
+
+
+LaTeX Warning: Citation `oerder1988digital' on page 3 undefined on input line 2
+8.
+
+
+LaTeX Warning: Citation `nasir2016timing' on page 3 undefined on input line 28.
+
+
+
+LaTeX Warning: Citation `boyd2004convex' on page 3 undefined on input line 31.
+
+
+LaTeX Warning: Citation `boyd2011admm' on page 3 undefined on input line 31.
+
+
+LaTeX Warning: Citation `absil2008optimization' on page 3 undefined on input li
+ne 31.
+
+
+LaTeX Warning: Citation `oshea2016radio' on page 3 undefined on input line 31.
+
+
+LaTeX Warning: Citation `oshea2017deepwireless' on page 3 undefined on input li
+ne 31.
+
+
+Underfull \hbox (badness 1635) in paragraph at lines 31--32
+\T1/ptm/m/n/10.28844 exact-penalization con-di-tions and fur-ther error-bound
+) (sections/09_framework_figure (figures/overall_framework.tex))
+(sections/02_physical_model [3] [4]) (sections/03_joint_formulation_relaxation
+(figures/qpsk_convex_hull.tex) [5]) (sections/04_mathematical_solver [6]
+[7]) (sections/05_cnn_residual [8]) (sections/06_convergence_complexity
+[9]) (sections/07_experiments
+
+LaTeX Font Warning: Font shape `T1/pcr/m/n' undefined
+(Font)              using `T1/cmr/m/n' instead on input line 10.
+
+! Font T1/cmr/m/n/10.28844=ecrm1000 at 10.0pt not loadable: Metric (TFM) file o
+r installed font not found.
+<to be read again> 
+                   relax 
+l.10 ...e fixed-window SciPy \texttt{trust-constr}
+                                                   experiment is an inner-so...
+Output written on pc_drlu_draft.xdv (9 pages, 122584 bytes).
+Transcript written on pc_drlu_draft.log.
+===============================================================================
+error: the XeTeX engine had an unrecoverable error
+caused by: halted on potentially-recoverable error as specified

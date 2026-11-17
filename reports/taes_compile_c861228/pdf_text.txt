@@ -1,0 +1,1567 @@
+                                                                        radio-frequency chain at every reﬂecting element. This
+                                                                        capability has motivated extensive studies of RIS-aided
+                                                                        wireless links, smart radio environments, and integrated
+Blind Synchronization and                                               sensing and communications (ISAC) systems [1]–[7].
+                                                                        Beyond passive beamforming, a reconﬁgurable surface
+Two-Bit Demodulation of                                                 can itself act as an information-bearing scatterer: a time-
+                                                                        varying reﬂection state multiplies the incident waveform
+RIS-Assisted Ambient                                                    and embeds a data-dependent phase sequence into the
+                                                                        propagation path. Such operation connects RIS technol-
+Backscatter LFM Signals via                                             ogy with ambient backscatter and symbiotic radio, where
+                                                                        information is conveyed by modulating an existing radio-
+Physics-Guided Candidate                                                frequency carrier rather than generating an independent
+                                                                        carrier waveform [8]–[15].
+Search                                                                      The use of a programmable surface as a modu-
+                                                                        lating scatterer is particularly relevant when the illu-
+                                                                        minating waveform is also used for sensing. In radar
+                                                                        and dual-functional radar-communication systems, linear-
+                                                                        frequency-modulated (LFM) pulses are widely used be-
+Zi-Heng Guo                                                             cause their large time-bandwidth products support pulse
+[Department], [Institution], [City], China                              compression and enable a favorable tradeoff between
+                                                                        transmitted pulse duration and range resolution. The
+     Abstract— Joint estimation of the integer delay and two-bit        matched ﬁlter and ambiguity function provide the clas-
+phase sequence of a linear-frequency-modulated (LFM) pulse is           sical framework for analyzing the delay and Doppler
+challenging because synchronization and demodulation are coupled.
+                                                                        response of such waveforms [16]–[18]. Chirp-based sig-
+We develop a physics-guided candidate-search receiver combining
+short-time coherent localization, exact gated correlation, candidate-   naling has also been considered for joint radar and com-
+wise LS-EXPP-I reﬁnement, and full-record regularized ranking.          munication functions, where communication symbols are
+The QPSK constraint is relaxed to its diamond convex hull, and a        embedded into or conveyed alongside radar waveforms
+homotopy negative quadratic penalty promotes discrete solutions.        [19], [20]. More recently, data-modulated LFM reception
+Experiments cover six SNRs, 200 record seeds per SNR, and paired
+positive-real and random constant-phase gains. The mathematical
+                                                                        has been studied under unknown waveform and symbol
+receiver obtains 88.26% and 87.44% pooled modulation accuracy           parameters, including noncoherent chirp-Fourier process-
+in the two gain conditions, respectively. On a matched subset, full-    ing and symbol-rate estimation [21]. These developments
+delay EXPP-I achieves comparable accuracy and slightly higher           establish a broad context in which waveform structure,
+delay hit by evaluating all 2881 legal windows, at substantially        information-bearing modulation, and radar parameter es-
+greater computational cost than local candidate reﬁnement. Phase-
+augmented CNN training yields 90.60% accuracy under random
+                                                                        timation are coupled.
+phase, whereas positive-only training falls to 70.08%. These results        When a RIS applies a time-varying phase sequence
+demonstrate a performance–computation tradeoff and are limited          to an LFM pulse, the received echo no longer follows
+to the stated synthetic single-pulse model.                             the phase history of the unmodulated chirp. The phase
+   Index Terms— Ambient backscatter, blind synchronization,             transitions introduced by the surface can therefore degrade
+LFM, phase modulation, reconﬁgurable intelligent surface, two-bit       the coherent accumulation that underlies conventional
+demodulation.                                                           matched ﬁltering. Recovering the modulation sequence
+                                                                        from the echo is consequently not equivalent to detecting
+I. Introduction                                                         an unmodulated LFM pulse followed by an indepen-
+                                                                        dent symbol detector: the delay estimate determines the
+    Reconﬁgurable intelligent surfaces (RISs) and pro-                  alignment of the local chirp reference, while the phase
+grammable metasurfaces have introduced a means of                       sequence determines the coherent structure available for
+controlling electromagnetic propagation through spatially               delay discrimination. An inaccurate delay can corrupt
+distributed, electronically adjustable reﬂection responses.             the recovered phase sequence, and an inaccurate phase
+By conﬁguring the phase and, in some architectures, the                 sequence can in turn distort the correlation evidence
+amplitude of the reﬂected ﬁeld, an incident wavefront                   used to reﬁne the delay. This coupling becomes more
+can be reshaped without requiring a conventional active                 consequential at low signal-to-noise ratios (SNRs), where
+                                                                        several neighboring delay hypotheses may produce com-
+Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000;             parable correlation magnitudes.
+accepted XXXXX 00, 0000. Corresponding author: Zi-Heng Guo (e-
+                                                                            The problem is closely related to timing recov-
+mail: [email]).
+                                                                        ery in digital receivers, where the sampling or obser-
+Author addresses and funding information will be completed before       vation origin must be inferred from noisy waveform
+submission.
+                                                                        measurements. Classical timing-recovery theory includes
+                                                                        likelihood-based estimators, non-data-aided timing-error
+0018-9251 © 2026 IEEE                                                   detectors, and digital timing loops; representative con-
+
+IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                       VOL. XX, No. XX    XXXXX 2026                        1
+structions include the Gardner detector, the Mueller–         term provides a soft preference for temporal consistency.
+Müller timing-error detector, and square-law timing re-       The discrete phase constraint is relaxed to the convex
+covery [22]–[25]. Broader synchronization methods have        hull of the QPSK alphabet and combined with a negative
+also been systematically classiﬁed according to their sig-    quadratic penalty that promotes extreme-point solutions.
+nal models, prior information, and receiver architectures     The receiver ﬁrst localizes a set of plausible delay win-
+[26]. In the present LFM/RIS setting, however, timing         dows using short-time coherent integration and gated
+uncertainty is coupled to a samplewise ﬁnite-alphabet         correlation, then reﬁnes and ranks these candidates using
+multiplicative sequence and an unknown complex gain.          the same modulation model and a full-record proﬁled
+A detector that commits to a single coarse correlation        criterion. A compact residual CNN is optionally used to
+peak may discard the correct delay before the modulation      adjust the delay hypothesis; the corrected window is sub-
+estimate has been sufﬁciently reﬁned. This motivates re-      sequently processed by the same physical demodulator.
+taining multiple plausible delay hypotheses and evaluating
+them with a common modulation-aware criterion.
+    A second challenge is the discrete nature of the RIS      A. Related Work
+phase states. Direct optimization over a ﬁnite alphabet       1. RIS, Backscatter, and Time-Varying Phase Modulation
+produces a combinatorial problem whose search space               RIS-assisted communication has been studied from
+grows exponentially with the number of samples. Con-          the perspectives of programmable propagation, passive
+tinuous relaxations can make the optimization tractable,      beamforming, energy efﬁciency, and physically consistent
+but a generic convex relaxation does not necessarily return   electromagnetic modeling [1]–[6]. Backscatter communi-
+points in the original discrete alphabet. Convex optimiza-    cation provides a complementary mechanism in which
+tion provides a systematic basis for constructing and ana-    information is conveyed through controlled changes in
+lyzing such relaxations [27]; alternating direction methods   the scattering response of an incident carrier. Ambient
+have also become a standard tool for decomposing struc-       backscatter detection, modulation over ambient OFDM
+tured constrained problems into simpler updates [28]. For     signals, and symbiotic radio architectures have been in-
+constant-modulus and discrete-phase constraints, extreme      vestigated under a range of channel and receiver assump-
+point pursuit (EXPP) develops convex-constrained penal-       tions [8]–[15]. These studies establish the communication
+ized formulations and establishes conditions under which      context for time-varying reﬂection states, while RIS-
+the relaxed problem admits exact extreme-point solutions      modulated radar echoes require the phase sequence to be
+[29], [30]. Related phase-recovery problems have been         recovered jointly with the radar pulse location.
+addressed through optimization-based deconvolution with           In [31], an optimization-based deconvolution approach
+variation and phase constraints, as well as through homo-     was proposed for radar echoes containing time-varying
+topy optimization on complex-circle manifolds [31]–[33].      metasurface modulation. In this approach, least-squares
+These studies provide relevant tools for discrete phase       deconvolution was combined with variation and phase
+recovery, while the present problem additionally requires     constraints and solved using alternating minimization and
+the delay and modulation variables to be estimated in a       ADMM. In [32], a complex-circle homotopy method was
+coupled full-record model.                                    developed to extract multiplicative phase-modulation sig-
+    Learning-based signal processing offers another route     nals under a discrete phase structure. These formulations
+to handling residual model mismatch and nonlinear de-         provide direct precedents for recovering time-varying
+cision boundaries. Deep learning has been investigated        multiplicative phase signals. The present work considers
+for wireless communication receivers, including learned       a related observation mechanism but places the unknown
+representations for signal transformation and data-driven     integer pulse delay inside the estimation problem, so that
+physical-layer processing [34], [35]. A purely learned        synchronization and phase recovery are treated within one
+receiver, however, may entangle synchronization and de-       candidate-search framework.
+modulation in a way that makes its decisions difﬁcult to
+interpret and may limit transfer across signal conditions.    2. LFM Radar Processing and Radar–Communication
+A hybrid architecture can instead retain a physics-based          Waveforms
+estimator for the discrete phase sequence and use learning        The matched-ﬁlter and ambiguity-function descrip-
+only to correct a residual synchronization error. In this     tions of LFM pulse compression were established in
+arrangement, the learned component changes the delay          classical chirp-radar theory [16]. Modern radar signal-
+hypothesis, while the same model-based demodulator is         processing treatments provide systematic analyses of sam-
+applied to the corrected observation window.                  pled pulse models, matched ﬁltering, delay estimation,
+    Motivated by these considerations, this paper devel-      Doppler processing, and measurement accuracy [17],
+ops a physics-guided candidate-search receiver for joint      [18]. Chirp spread-spectrum signaling has also been inves-
+integer-delay synchronization and two-bit RIS phase re-       tigated as a means of integrating radar and communication
+covery of an LFM pulse. The complete received record          functions [19], and waveform design and processing for
+is modeled using a pulse-insertion operator, a known          joint radar-communication systems have been reviewed
+LFM reference, an unknown complex gain, and a ﬁnite-          in a broader framework [20]. In [21], a noncoherent
+alphabet multiplicative sequence. A quadratic variation       discrete chirp-Fourier transform and integrated symbol-
+
+2                      IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS             VOL. XX, No. XX    XXXXX 2026
+rate estimators were proposed for data-modulated LFM          B. Contributions
+waveforms. The latter problem includes uncertainty in
+                                                                  The contributions of this paper are summarized as
+chirp and modulation parameters and assumes rough start
+                                                              follows.
+synchronization, whereas the present formulation uses
+a known chirp reference and explicitly estimates the             1) A full-record observation model is established
+integer pulse delay together with the RIS phase sequence.           for joint estimation of the integer pulse delay,
+The different assumptions preclude a direct numerical               unknown complex gain, and two-bit RIS phase
+comparison, but the two lines of work are complementary             sequence of an LFM waveform.
+in their treatment of data-modulated chirp signals.              2) A QPSK convex-hull relaxation with a nega-
+                                                                    tive quadratic penalty is developed, and a suf-
+3. Timing Synchronization and Joint Parameter                       ﬁcient ﬁxed-gain curvature condition is derived
+    Estimation                                                      for vertex-valued global minimizers. The result is
+    Timing recovery is a fundamental receiver function              distinguished from global convergence of the ﬁnite
+because the observation origin determines how the re-               alternating receiver.
+ceived waveform is sampled and compared with its local           3) A physics-guided candidate-search procedure is
+reference. Classical digital communication receivers use            developed by combining short-time coherent inte-
+likelihood-based timing estimation and non-data-aided               gration, exact gated correlation, local top-K can-
+timing-error detectors; representative methods include the          didate retention, candidate-wise LS-EXPP-I reﬁne-
+Gardner and Mueller–Müller detectors and digital square-            ment, and full-record proﬁled regularized ranking.
+law timing recovery [22]–[25]. In [26], a systematic             4) A bounded residual CNN is incorporated as an
+classiﬁcation of timing and carrier synchronization meth-           optional delay-correction stage. Its corrected delay
+ods was provided, covering different channel models,                hypothesis is returned to the same physical-model
+synchronization information, and receiver architectures.            demodulator, separating learned synchronization
+These methods establish the role of timing estimation               correction from phase-sequence recovery.
+in coherent detection. In the considered radar setting,          5) Independent comparisons with discrete and full-
+the unknown delay is coupled not only to carrier or                 delay solvers, controlled search and ranking ab-
+symbol timing but also to a ﬁnite-alphabet multiplicative           lations, candidate-recall diagnostics, CNN phase-
+sequence and an unknown complex gain. Therefore, a                  generalization tests, and paired uncertainty analy-
+delay hypothesis is evaluated through the consistency of            ses are reported on a newly generated test cohort.
+the complete modulated pulse model rather than through
+an isolated timing-error statistic.
+                                                              C. Paper Organization and Notation
+4. Discrete-Phase Optimization and Learning-Assisted              The remainder of this paper is organized as follows.
+    Estimation                                                Section II introduces the LFM reference, RIS phase
+    Discrete-phase optimization is commonly addressed         modulation, full-record observation model, and the asso-
+through continuous relaxations, penalty methods, mani-        ciated identiﬁability properties. Section III formulates the
+fold optimization, or operator-splitting algorithms. Con-     coupled delay–modulation inverse problem and develops
+vex optimization provides the general framework for           the QPSK convex-hull relaxation. Section IV presents
+constrained relaxations [27], while ADMM provides a           the physics-guided candidate-search algorithm, including
+ﬂexible decomposition strategy for problems with sep-         coarse localization, gated correlation, candidate screen-
+arable objectives and constraints [28]. EXPP was devel-       ing, modulation reﬁnement, and ﬁnal candidate ranking.
+oped for constant-modulus and discrete-phase optimiza-        Section V describes the residual CNN and its integration
+tion, with exact-penalization conditions and further error-   with the model-based receiver. Section VI discusses the
+bound analysis established in two complementary parts         optimization properties and computational complexity,
+[29], [30]. Optimization on matrix manifolds provides         and Section VII reports the experimental evaluation.
+another approach to complex-valued phase constraints              Bold lowercase and uppercase symbols denote vec-
+[33]. For learning-based receivers, convolutional radio       tors and matrices, respectively. Superscripts T , H , and
+modulation-recognition networks and deep-learning meth-       ∗ denote transpose, Hermitian transpose, and complex
+ods for the physical layer have demonstrated how neural       conjugation. The operators ∥·∥2 , ⊙, conv(·), and ProjC (·)
+models can be incorporated into signal processing [34],       denote the Euclidean norm, elementwise product, convex
+[35]. These methods motivate a hybrid design in which         hull, and Euclidean projection onto a set. The received
+learning is restricted to a residual delay correction and     record length and pulse length are denoted by N and
+the discrete modulation sequence remains the output of        M , respectively. The integer delay is denoted by k0 ,
+an explicit physical-model estimator.                         the unknown complex propagation coefﬁcient by g , the
+                                                              known LFM reference vector by x, and the RIS phase-
+                                                              modulation sequence by m.
+
+
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                     3
+        Received record y
+      Known LFM reference x
+
+
+                                                                    three outer search iterations
+                                                                                        Gain/modulation
+            STCI coarse               Exact gated            Local screening                                Candidate selection
+                                                                                           LS-EXPP-I
+            localization            correlation peak        radius H , top-K                                continuous (k, m)
+                                                                                     diamond + homotopy
+
+                                                                                                                      optional correction
+
+
+        CNN-assisted output         Re-run the same        Clip corrected delay       Residual CNN           Shared dechirped
+          b      cCNN
+          kCNN , m                    LS-EXPP-I                   b
+                                                                  kCNN                c ∈ [−8, 8]
+                                                                                      ∆k                       I/Q context
+
+
+  Fig. 1. Overall architecture of the proposed physics-guided blind synchronization and two-bit demodulation framework. The mathematical
+solver performs coarse localization, exact gated correlation, local candidate screening, and candidate-wise LS-EXPP-I reﬁnement. The feedback
+  carries continuous modulation; hard quantization follows the ﬁnal round. The optional CNN branch predicts only a bounded residual delay
+                              correction; the corrected window is returned to the same model-based demodulator.
+
+
+II. Physical Signal and Observation Model                                Gaussian noise. The present study assumes one isolated
+                                                                         pulse, a constant complex gain over the pulse, and
+A. LFM Reference and RIS Phase Modulation
+                                                                         zero intra-pulse Doppler. No multipath, clutter, carrier-
+    Consider an LFM pulse of duration Tp and bandwidth                   frequency offset, phase noise, or nonideal RIS-state model
+B , sampled at Ts = 1/fs . It contains M = ⌊Tp /Ts ⌋                     is included in the experiments.
+samples. Within its rectangular support, the reference is                    For a candidate delay k , applying PkH to the full
+                                                                        record gives
+    x[i] = exp jπµ(iTs )2 ,      i = 0, . . . , M − 1, (1)
+                                                                                             yk = gXm + nk                      (7)
+where µ = B/Tp is the chirp rate. The reference vector
+is x = [x[0], . . . , x[M − 1]]T and X = diag(x). In the                 when k = k0 . For k ̸= k0 , the extracted segment may
+considered simulation, |x[i]| = 1 for all i.                             contain only a truncated part of the pulse, or a mixture
+    The RIS applies a two-bit phase sequence                             of pulse and noise samples. Therefore, the residual under
+                                                                         an incorrect candidate is not merely receiver noise: it also
+             m[i] ∈ Q,          Q = {1, j, −1, −j},              (2)     contains model mismatch caused by temporal truncation
+where each sample takes one of the four prescribed phase                 and reference misalignment. This distinction is important
+states, and m = [m[0], . . . , m[M − 1]]T denotes the                    when interpreting the candidate-window objective below.
+length-M modulation vector.
+                                                                         C. Identiﬁability and Global Phase Ambiguity
+B. Full-Record Observation Model                                             The pair (g, m) is not uniquely identiﬁable without
+  Let y ∈ CN denote the complete received record, with                   ﬁxing a global phase convention. For any q ∈ Q,
+N ≥ M . The unknown pulse delay is an integer                                                         g
+                                                                                             gXm = X(qm).                      (8)
+                                                                                                      q
+           k0 ∈ K,           K = {0, 1, . . . , N − M }.         (3)
+                                                                         Thus, the recovered sequence is identiﬁable only up to
+For each admissible delay k , deﬁne the pulse-insertion                  a common four-state rotation. This ambiguity does not
+matrix                                                                   affect the reconstructed noiseless waveform. Accordingly,
+       Pk = [ek , ek+1 , . . . , ek+M −1 ] ∈ {0, 1}N ×M ,        (4)     the modulation-accuracy metric in Section VII maximizes
+                                                                         symbol agreement over all four possible global rotations.
+where en is the nth canonical basis vector under zero-
+based indexing. The matrix Pk inserts an M -sample pulse
+into the N -sample record beginning at index k . It satisﬁes             D. Likelihood and a Proﬁled Delay Criterion
+               PkH Pk      = IM ,      PkH y   = yk ,            (5)         Under the Gaussian noise model, the negative log-
+where yk = [y[k], . . . , y[k +M −1]] is the corresponding
+                                          T                              likelihood, up to an additive constant and a positive scale,
+candidate window.                                                        is
+                                                                                                    1                  2
+    Under the single-pulse, single-complex-gain model,                             L(k, g, m) =      2
+                                                                                                        ∥y − gPk Xm∥2 .           (9)
+                                                                                                  2σw
+the observation is
+                                                                         For ﬁxed k and m, the least-squares estimate of the
+                     y = gPk0 Xm + w,                            (6)     complex gain is
+                                                                                                       mH X H PkH y
+where g ∈ C is an unknown complex propagation                                            b
+                                                                                         g (k, m) =                 ,                       (10)
+                                                                                                      mH X H Xm + ϵ
+coefﬁcient and w ∼ CN (0, σw
+                           2
+                             IN ) is circular complex
+
+4                            IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                        VOL. XX, No. XX         XXXXX 2026
+where ϵ > 0 is a small numerical stabilizer. For the                                   Im{z}
+analytical proﬁle, set ϵ = 0 and assume Xm ̸= 0.                                           j
+Eliminating the exact least-squares gain gives
+                                                                                      D
+                       2              |mH X H yk |2                                            zrelaxed
+   min ∥y − gPk Xm∥2 = ∥y∥22 −                      . (11)                      −1                   1 Re{z}
+     g                                mH X H Xm
+The ﬁnite-ϵ gain update is a numerical approximation to
+this identity. For a discrete two-bit sequence, |m[i]| = 1,                               −j
+and for the unit-modulus LFM reference, |x[i]| = 1.
+Hence the denominator in (11) is exactly M , independent        Fig. 2. The QPSK alphabet as the four vertices of its diamond
+                                                               convex hull. The relaxed feasible set includes non-alphabet interior
+of the particular discrete sequence. In this discrete case,   points; the negative quadratic norm penalty favours larger component
+maximizing the normalized correlation energy is equiva-                         magnitudes and hence the vertices.
+lent to minimizing the proﬁled data-ﬁt term.
+    This observation motivates correlation-based candi-
+                                                              The remaining discrete search is still combinatorial. The
+date screening. During screening, all windows share the
+                                                              proposed solver therefore adopts a structured approxi-
+same current modulation estimate, so the proﬁled denom-
+                                                              mation: obtain a coarse delay estimate, reﬁne the gated
+inator is common across candidates. After candidate-wise
+                                                              correlation peak, retain several candidate windows, and
+reﬁnement, however, each window has its own relaxed
+                                                              solve a continuous modulation-recovery subproblem for
+modulation vector and regularization cost. The conﬁrmed
+                                                              each retained candidate. This procedure is not an exact
+receiver therefore ranks reﬁned candidates using the full-
+                                                              decomposition of (13); it is a physics-guided local search
+record gain-proﬁled data-ﬁt improvement together with
+                                                              designed to reduce the combinatorial burden while pre-
+the same quadratic variation prior, as deﬁned in Sec-
+                                                              serving the known waveform and alphabet structure.
+tion IV. Raw correlation is retained only as a controlled
+historical comparator; it is not treated as an exact proﬁle
+criterion for independently reﬁned relaxed vectors.           B. Convex-Hull Geometry of the Two-Bit Alphabet
+                                                                  The four points in Q are the vertices of a diamond in
+III. Joint Inverse Problem and Extreme-Point                  the complex plane. Their convex hull is
+     Relaxation                                                         D = conv(Q)
+                                                                                                                     (15)
+A. Joint Blind Synchronization and Demodulation                            = {z = a + jb ∈ C : |a| + |b| ≤ 1} .
+    The unknowns in (6) comprise the integer delay k , the      The inclusion Q ⊂ D makes D a continuous feasible
+complex gain g , and the discrete phase sequence m. We        superset of the discrete alphabet. Replacing QM by DM
+impose a quadratic variation prior:                           allows each modulation component to be updated by a
+                             α                                tractable Euclidean projection. The relaxation is not exact
+                    R(m) = ∥Dm∥22 ,                   (12)    by itself: points in the interior or on an edge between
+                             2
+where D ∈ R(M −1)×M is the ﬁrst-order difference              adjacent vertices are feasible in D but are not valid two-
+matrix. This quadratic variation penalty is the regularizer   bit phase states.
+used by the implemented solver; it is distinct from an ℓ1         For any z = a + jb ∈ D,
+total-variation penalty.                                                    |z|2 = a2 + b2 ≤ (|a| + |b|)2 ≤ 1.                (16)
+    The ideal joint estimator is                              Equality requires |a| + |b| = 1 and ab = 0. Therefore,
+                  1                2   α
+           min      ∥y − gPk Xm∥2 + ∥Dm∥22                                |z| = 1     ⇐⇒       z ∈ Q,          z ∈ D.         (17)
+          k,g,m   2                    2              (13)
+             s.t. k ∈ K, g ∈ C, m ∈ QM .                      For a vector m ∈ D ,    M
+
+
+The noise scaling is absorbed into the regularization pa-          ∥m∥22 ≤ M,         ∥m∥22 = M ⇐⇒ m ∈ QM .                   (18)
+rameter for notational simplicity. Problem (13) is a mixed    Thus, the squared Euclidean norm measures whether
+discrete–continuous nonconvex problem. The quadratic          every relaxed component attains unit magnitude. The neg-
+variation term provides a soft preference for temporal con-   ative norm term below exploits this geometric property.
+sistency while retaining the discrete alphabet constraint.
+Jointly searching the delay adds N − M + 1 candidate
+positions and couples the two estimation tasks.               C. Extreme-Point-Promoting Penalization
+    For ﬁxed k and m, the gain can be eliminated analyti-        For a ﬁxed candidate window yk , consider
+cally. Since the discrete sequence and the LFM reference                         1                   α
+are unit modulus, the data-ﬁt term is equivalent, up to           Fk (m, g; λ) = ∥yk − gXm∥22 + ∥Dm∥22
+                                                                                 2                    2             (19)
+constants, to maximizing                                                            λ
+                                                                                 − ∥m∥2 ,  2
+                                                                                                  m ∈ DM .
+                      1               2                                             2
+                         m H X H yk .                  (14)
+                     M                                        For λ > 0, minimizing this objective rewards larger values
+                                                              of ∥m∥22 . By (18), the largest possible value is attained
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                               5
+exactly when every component belongs to the original            exceeds the sufﬁcient threshold. This is a property of the
+alphabet. The penalty therefore counteracts the interior-       ﬁnal ﬁxed-gain subproblem at the end of the schedule, not
+valued solutions introduced by convexiﬁcation.                  a convergence guarantee for the ﬁnite-step continuation
+    For ﬁxed g , deﬁne                                          algorithm.
+               Hg = |g|2 X H X + αD H D.                (20)
+Ignoring terms independent of m,                                IV. Physics-Guided Mathematical Solver
+       1                                                           The joint problem in (13) contains a global integer de-
+ Fk = mH (Hg − λI)m − Re g mH X H yk + const.
+       2                                                        lay and a high-dimensional discrete modulation sequence.
+                                                 (21)           The proposed solver addresses these variables through
+We use the real-gradient convention ∇m F ≜ 2 ∂F/∂m∗ .           a coarse-to-ﬁne procedure. It ﬁrst constructs all length-
+P ROPOSITION 1 (Sufﬁcient condition for a discrete global       M windows, then obtains a coarse delay estimate using
+minimizer). For ﬁxed k and g , if                               short-time coherent integration (STCI). Exact correlation
+                                                                maximization within a gate reﬁnes the delay hypothesis.
+                      λ > λmax (Hg ),                   (22)    Instead of committing to the resulting peak, the method
+then Fk (m, g; λ) is strictly concave over D . Every
+                                                  M
+                                                                retains a local set of candidate windows, screens them
+global minimizer of this ﬁxed-gain problem is an extreme        using a low-cost correlation score, and applies the relaxed
+point of DM , and hence belongs to QM .                         modulation solver to the top candidates. The candidate
+                                                                with the largest proﬁled regularized score is selected. The
+Proof:                                                          stages are detailed below.
+Condition (22) makes Hg − λI negative deﬁnite, so the
+quadratic function is strictly concave. The set DM is a
+compact polytope whose extreme points are exactly QM .          A. Sliding-Window Representation
+If a global minimizer were not an extreme point, it could           Let L = N − M + 1 be the number of admissible
+be written as a nontrivial convex combination of two            integer delays. The sliding-window matrix is
+distinct feasible points. Strict concavity would make its
+                                                                            Y = [y0 , y1 , . . . , yL−1 ] ∈ CM ×L ,         (25)
+objective strictly greater than the weighted average of
+the endpoint objectives, which cannot be smaller than           where the k th column is the length-M segment beginning
+the global minimum. This is a contradiction; hence every        at delay k . This representation exposes all admissible
+global minimizer is an extreme point.                           local observations and allows the coarse statistics and
+    The proposition explains why the convex-hull re-            correlation vectors to be evaluated using matrix opera-
+laxation can remain effective: the relaxed set makes            tions. It does not itself decide which window contains
+projection tractable, while a sufﬁciently strong negative       the complete modulated pulse.
+quadratic penalty makes the global minimizer of the ﬁxed-
+gain subproblem occur at a vertex. It does not establish
+                                                                B. STCI Coarse Delay Initialization
+that the joint problem in (g, m) is globally solved, nor
+that a ﬁnite number of projected-gradient steps reaches the        For a candidate window yk , deﬁne its dechirped
+global minimizer. For weaker penalties, the relaxed min-        samples
+imizer may remain non-discrete. The ﬁnal hard quantizer                          zk [i] = yk [i]x∗ [i].       (26)
+is therefore retained as an explicit feasibility-restoration    The known LFM phase is removed, leaving the RIS phase
+step.                                                           sequence, complex gain, and noise when the window is
+                                                                correctly aligned. A short moving coherent integration of
+D. Homotopy Strategy                                            length W is then computed:
+                                                                                         MX                       2
+   Applying a large positive λ from the ﬁrst iteration can                                   X
+                                                                                          −W W −1
+                                                                           JSTCI [k] =                  zk [i + r] ,
+overemphasize the extreme-point term before the data-ﬁt                                                                     (27)
+                                                                                          i=0     r=0
+and smoothness terms establish a useful initialization. The
+implemented continuation begins with a negative penalty                         kinit = arg max JSTCI [k].
+                                                                                             k∈K
+and gradually increases it. For inner iteration r,              The inner sum accumulates local coherent evidence, while
+          6(r − 1)                                ρr C g        the outer sum aggregates the energy of the local inte-
+ρr = −1+           , r = 1, . . . , IL ,    λr =         −1,
+           IL − 1                                   2           grations across the pulse. This statistic is inexpensive
+                                                         (23)   and provides a useful initialization. It is not treated as
+where                                                           a ﬁnal synchronization decision because the RIS phase
+             Cg = |g|2 max |x[i]|2 + 4α + ϵ              (24)   changes can reduce coherent accumulation and noise can
+                           i
+                                                                create competing peaks. In the implementation, W =
+upper-bounds λmax (Hg ) because λmax (D H D) ≤ 4. For
+                                                                max(1, ⌊M/50⌋), which gives W = 6 for M = 320.
+the unit-modulus LFM reference and α = 6, Cg is greater
+than 24, so the ﬁnal schedule value λIL = 2.5Cg − 1
+
+6                       IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                   VOL. XX, No. XX       XXXXX 2026
+C. Exact Gated Correlation Localization                         E. Candidate-Wise LS-EXPP-I Modulation Recovery
+   Given the current modulation estimate, form                      For each retained candidate delay k , the solver esti-
+                  v = Y H (x ⊙ m) ∈ CL .                 (28)   mates the complex gain and relaxed modulation vector
+                                                                by alternating minimization of (19). Holding m ﬁxed,
+The admissible gate is G(kc ) = {k ∈ K : |k − kc | ≤            differentiation of the data term in g ∗ gives the stabilized
+G}, with G = ⌊M/2⌋. The conﬁrmed receiver directly              gain update
+computes
+                                                                                             m H X H yk
+               kraw = arg max |vk |2 .          (29)                            g (s+1) = H H               .           (34)
+                              k∈G(kc )                                                    m X Xm + ϵ
+Indices outside the gate are ineligible; a zero-energy gate     With g held ﬁxed, the gradient in the previously speciﬁed
+returns its current centre, and other ties use the smallest     convention is
+index.                                                                       ∇m Fk = |g|2 X H Xm − g X H yk
+    To explain this simpliﬁcation, consider the previously                                                              (35)
+                                                                                        + αD H Dm − λm.
+used delay-simplex objective
+                                                                A projected-gradient step is
+              max |vGH u|2 + γ∥u∥2 ,         γ ≥ 0,                                                            
+             u∈∆L
+                                                         (30)            m(r+1) = ProjDM m(r) − βr ∇m Fk .              (36)
+             ∆L = {u ≥ 0 : 1T u = 1}.
+                                                                    The projection is separable across the M complex
+For any feasible u,                                             components. For z = a + jb, the diamond constraint is
+            X
+ |vGH u|2 ≤     uk |vG,k |2 ≤ max |vk |2 ,     ∥u∥2 ≤ 1. (31)   |a| + |b| ≤ 1. Under the rotation
+                               k∈G
+              k                                                                         z ′ = ejπ/4 z,                    (37)
+A best-correlation vertex attains both bounds. Thus (29)
+                                                                the diamond maps to the axis-aligned square
+gives a global solution of this ﬁxed-modulation subprob-
+                                                                                           1                      1
+lem; a positive γ does not change the best-vertex ranking.                 | Re(z ′ )| ≤ √ ,       | Im(z ′ )| ≤ √ .   (38)
+The ﬁnite projected accelerated iteration is retained only                                  2                      2
+as a historical comparator. It is unnecessary for exact         Therefore, projection onto D is implemented by rotat-
+solution of this subproblem and is absent from the con-         ing z√, clipping
+                                                                             √       its real and imaginary coordinates to
+ﬁrmed inference algorithm. This result does not solve the       [−1/ 2, 1/ 2], and applying the inverse rotation. This
+joint unknown-modulation problem: a correlation peak            operation requires constant work per symbol.
+formed from an incorrect m can still be wrong, motivating           The ﬁrst-difference Gram matrix is tridiagonal:
+                                                                                                                   
+candidate-wise reﬁnement.                                                                1 −1
+                                                                                       −1 2 −1                     
+                                                                                                                   
+                                                                                             ..    ..   ..         
+D. Local Candidate Generation and Screening                              D D=
+                                                                             H
+                                                                                                 .     .     .      . (39)
+                                                                                                                   
+    The raw delay estimate is not immediately accepted.                                           −1 2 −1
+Instead, a local candidate set is formed:                                                                −1 1
+
+            Kloc = {k ∈ K : |k − kraw | ≤ H} .           (32)   Its product with m is evaluated using adjacent samples,
+                                                                so the regularization gradient costs O(M ) rather than
+For each candidate, a fast modulation-aware correlation         requiring a dense matrix multiplication.
+score is computed:                                                  At each inner iteration, the curvature scale is
+                                               2
+               Sfast (k) = ykH (x ⊙ mcur ) ,             (33)                 Cg = |g|2 max |x[i]|2 + 4α + ϵ,             (40)
+                                                                                           i
+where mcur is the current modulation estimate. The K            and the homotopy coefﬁcient is selected using (23). The
+candidates with the largest scores are retained for expen-      step size is
+sive modulation reﬁnement. In the ﬁnal preset, H = 8 and                                          1
+                                                                                     βr =                  .               (41)
+K = 8, so no more than eight of the 17 local windows                                        Cg + |λr | + ϵ
+are reﬁned.                                                     The initial modulation vector is obtained from fourth-
+    All candidates share mcur during screening. Conse-          power phase compensation. For a correctly aligned noise-
+quently, ∥Xmcur ∥2 is constant across k , even for re-          less window, the dechirped signal approximately satisﬁes
+laxed values, and (33) has exactly the same within-round        yk [i]x∗ [i] = gm[i]. Since m[i]4 = 1, the phase of the sum
+ordering as its proﬁled data-ﬁt improvement. This does          of fourth powers provides an estimate of the global gain
+not make it an exact joint objective, because candidate-        phase modulo π/2. After compensating this phase, the
+speciﬁc modulation vectors have not yet been ﬁtted.             signs of the real and imaginary components provide an
+                                                                initialization. This initialization is not necessarily feasible
+                                                                in DM ; the ﬁrst projected update maps it into the convex
+                                                                hull.
+                                                                     The gain update and the prescribed sequence of pro-
+                                                                jected modulation updates are repeated for two outer
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                          7
+reﬁnement passes, with 60 inner iterations in each pass        Algorithm 1 Physics-Guided Candidate-Search Solver
+in the ﬁnal preset. After reﬁnement, each component is         Require: Received record y , reference x; α, A, G, H ,
+mapped to its nearest axis point in the alphabet:                  K , IO , IL
+        (
+          sgn(Re{m[i]}),     | Re{m[i]}| ≥ | Im{m[i]}|,        Ensure: Estimated delay b                             c
+                                                                                              k and two-bit sequence m
+  b =
+ m[i]                                                           1: L ← N − M + 1; construct Y = [y0 , . . . , yL−1 ]
+          j sgn(Im{m[i]}), otherwise,
+                                                                2: k ← arg maxℓ∈K JSTCI [ℓ]
+                                                      (42)
+                                                                3: m ← fourth-power phase-compensated initialization
+with zero signs assigned consistently to a valid state.
+                                                                   from yk
+                                                                4: for a = 1, . . . , A do
+F. Proﬁled Regularized Candidate Selection                      5:     v ← Y H (x ⊙ m); gate v around k
+   After ﬁtting each candidate, its continuous estimate         6:     kraw ← arg maxℓ∈G(k) |vℓ |2 (centre fallback for a
+mk can have a different norm. Deﬁne ck = mH        H               zero-energy gate)
+                                               k X yk
+and dk = ∥Xmk ∥ . The conﬁrmed ranking is
+                 2                                              7:     Form Kloc = {ℓ ∈ K : |ℓ − kraw | ≤ H}
+                                                                8:     Retain the K candidates with largest Sfast (ℓ)
+                  |ck |2   α                                           Smax ← −∞
+     Sreg (k) =          − ∥Dmk ∥2 ,        dk > 0.     (43)    9:
+                   2dk     2                                   10:     for all kc in the retained candidate set do
+This is the negative full-record gain-proﬁled residual and     11:         Initialize mc by fourth-power phase compen-
+quadratic prior, up to the common constant −∥y∥2 /2. Its           sation on ykc
+analytical evaluation uses the exact zero-stabilizer proﬁle;   12:         Initialize gc by the least-squares gain update
+a zero template gives zero data improvement. The stabi-        13:         for s = 1, . . . , IO do
+lized gain is still used inside modulation ﬁtting. The EXPP    14:              Recompute Cg for the current ﬁxed gain
+coefﬁcient is not inserted into cross-candidate ranking,       15:              for r = 1, . . . , IL do
+since its curvature-based value varies with candidate gain.    16:                    Set λr by the homotopy schedule
+    Controlled comparisons also retain raw |ck |2 , stabi-     17:                    Compute ∇m Fkc using (35)
+lized proﬁle |ck |2 /(dk + ϵ), and a score computed after      18:                    mc ← ProjDM (mc − βr ∇m Fkc )
+hard QPSK quantization and exact gain reﬁtting. They are       19:              end for
+separately deﬁned criteria, not magnitudes to compare on       20:              Update gc using (34)
+one common score axis. In the ﬁnal procedure, the highest      21:         end for
+Sreg candidate supplies k and the continuous m for the         22:         Sc ← Sreg (kc ) using (43)
+next of three outer rounds. Hard quantization is applied       23:         if Sc > Smax then
+after the ﬁnal round. The search is still approximate: it      24:              (Smax , k, m) ← (Sc , kc , mc )
+evaluates a screened subset and ﬁnite modulation updates,      25:         end if
+and does not globally minimize the joint inverse problem.      26:     end for
+                                                               27: end for
+                                                               28: b
+                                                                   k ← k; m c ← QuantizeQ (m)
+G. Complete Mathematical Solver
+                                                               29: return (b    c)
+                                                                             k, m
+    Algorithm 1 summarizes the complete model-based
+procedure. It distinguishes the inexpensive delay screen-
+ing stages from the candidate-wise modulation optimiza-        bounded classiﬁcation target is
+tion and makes explicit where the convex-hull projection                   ∆klabel = clip(k0 − kc , −R, R),
+and ﬁnal discrete quantization are applied.                                                                         (44)
+                                                                           ∆klabel ∈ {−R, . . . , R},
+                                                               where the correction radius is R = 8. Residuals out-
+V. CNN-Based Residual Delay Correction                         side this interval are clipped to the nearest boundary
+    The mathematical solver explicitly exploits the known      class during training. The network therefore performs a
+LFM waveform and the two-bit phase alphabet. Its re-           (2R + 1)-class classiﬁcation task rather than unrestricted
+maining errors at low SNR are dominated by incorrect           delay regression.
+delay selection rather than by the modulation estimator
+on an exactly aligned window. We therefore introduce a
+                                                               B. Dechirped IQ Context
+lightweight CNN to predict a bounded residual delay cor-
+rection. The CNN is applied after the mathematical solver         For a candidate centre kc , deﬁne a shifted reference
+and does not replace the model-based phase estimator.          record
+                                                                              (
+                                                                                x[n − kc ], kc ≤ n < kc + M,
+                                                                    xkc [n] =                                      (45)
+A. Residual Classiﬁcation Formulation                                           0,          otherwise.
+   Let bkmath denote the delay estimate produced by            The dechirped record is
+Algorithm 1. For a training view centred at kc , the                             zkc [n] = y[n]x∗kc [n].            (46)
+
+8                      IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS               VOL. XX, No. XX    XXXXX 2026
+A context of length 2Rc + 1 = 321, with Rc = 160, is            Algorithm 2 CNN-Assisted Residual Delay Correction
+extracted around the candidate pulse centre kc + ⌊M/2⌋.         Require: Received record y , reference x, mathematical
+Samples outside the received record are zero padded. The            estimate (b        cmath ), trained network pθ
+                                                                               kmath , m
+real and imaginary parts are stacked as two channels and        Ensure: Corrected delay b    kCNN and demodulated se-
+jointly normalized using the mean and standard deviation            quence mcCNN
+of the extracted IQ context:                                     1: Construct the shifted-reference dechirped IQ context
+                  Stack(Re{z}, Im{z}) − µr                          around bkmath
+             r=                                  .       (47)
+                              σr + ϵ                                c ← arg maxd∈{−8,...,8} pθ (d | r)
+                                                                 2: ∆k
+The same feature-construction operation is used in train-        3: b
+                                                                    kCNN ← clip(b          c 0, L − 1)
+                                                                                  kmath + ∆k,
+ing and inference; σr is the population standard deviation       4: Extract the corrected window yb   kCNN
+and the feature stabilizer is 10−12 , distinct from the 10−8     5: Reinitialize and rerun LS-EXPP-I on the corrected
+gain stabilizer.                                                    window
+                                                                 6: Apply the two-bit hard quantizer
+                                                                 7: return (b       cCNN )
+                                                                             kCNN , m
+C. Network Architecture and Training
+    The network contains three one-dimensional convolu-
+tional blocks with channel widths 32, 64, and 128 and           VI. Convergence and Computational Complexity
+kernel sizes 9, 7, and 5, respectively. The ﬁrst two blocks     A. Properties of the Delay-Simplex EXPP Objective
+are followed by max pooling. Adaptive max pooling maps
+the ﬁnal temporal representation to 16 bins. The ﬂattened           The historical delay objective in (30) is strictly convex
+representation is processed by a fully connected layer of       on ∆L for γ > 0. Its global maximizer is therefore an
+width 128, a ReLU activation, dropout with probability          extreme point of the simplex, as established by the same
+0.2, and a ﬁnal 17-class output layer. The predicted            convex-combination argument used in Section IV. At any
+residual is                                                     vertex ek , the objective is |vk |2 +γ , so the additive penalty
+              c = arg max pθ (d | r).                           does not change the ordering of vertices. Its effect is on
+              ∆k                                       (48)     the continuous search path, not on the exact best-vertex
+                         d∈{−8,...,8}
+
+    Each original record contributes an auxiliary raw-          ranking. However, maximizing a convex function over a
+proposal view and a conﬁrmed mathematical-estimate              simplex is nonconcave; the projected accelerated-gradient
+view. The auxiliary proposal is generated ofﬂine by             iterations are not guaranteed to ﬁnd that global maximizer.
+the historical 30-step delay iteration; it is not part of       The conﬁrmed algorithm uses the exact gated argmax
+conﬁrmed inference. Records are partitioned before ex-          instead, so no iterative delay convergence claim is re-
+panding views so correlated views cannot cross training         quired. This remains a statement about ﬁxed modulation,
+and validation. The common budgets and checkpoint-              not global convergence of the coupled search.
+selection rules are speciﬁed in Section VII. The record
+split remains ﬁxed while initialization, shufﬂe and dropout     B. Fixed-Parameter Modulation Updates
+seeds vary over three runs. A separately trained phase-
+augmented family uses random constant complex-gain                 For a ﬁxed candidate window, ﬁxed complex gain,
+phase; it does not change the signal magnitude, noise           and ﬁxed penalty parameter, the modulation objective is
+variance or receiver model. Family selection for the            quadratic with Hessian Hg − λI . When λ ≤ λmin (Hg ),
+random-phase condition uses independent validation only.        the Hessian is positive semideﬁnite and the ﬁxed-gain
+                                                                subproblem is convex over DM . In this regime, the
+                                                                gradient is Lipschitz continuous with constant
+D. Corrected Delay and Model-Based Demodulation
+                                                                                     Lλ = ∥Hg − λI∥2 .                     (50)
+    At inference, the feature context is centred at the         A projected-gradient step with 0 < β ≤ 1/Lλ satisﬁes
+ﬁnal mathematical estimate bkmath , not at the raw EXPP
+                                                                the standard descent inequality for the ﬁxed objective.
+estimate. The corrected delay is
+                                                              The implemented step size in (41) uses the upper bound
+          b
+          kCNN = clip b          c 0, L − 1 .
+                        kmath + ∆k,                 (49)        Cg + |λ| on this Lipschitz constant, and is therefore
+                                                                conservative for a frozen parameter value.
+The received window at b  kCNN is then passed through               When λ > λmax (Hg ), the objective is strictly concave
+the same LS-EXPP-I modulation recovery procedure,               and its global minimizer lies at an extreme point of
+followed by the same hard quantizer. Thus, the CNN              DM , as shown in Proposition 1. Between the positive-
+changes the synchronization hypothesis only; the ﬁnal           semideﬁnite and negative-deﬁnite regimes, the Hessian
+two-bit phase sequence is still obtained from the physical      can be indeﬁnite. The homotopy schedule passes through
+optimization model.                                             this intermediate nonconvex region. Moreover, the penalty
+    Algorithm 2 summarizes this extension.                      parameter changes at every inner iteration and the gain
+                                                                is updated between outer passes. Consequently, the com-
+                                                                plete continuation procedure does not minimize a single
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                           9
+ﬁxed objective monotonically, and the ﬁxed-parameter           network inference, and one corrected-window modulation
+projected-gradient result cannot be promoted to a global       solve.
+convergence theorem for the full solver.                           The complexity expression reﬂects the current imple-
+    The gain update in (34) is a numerically stabilized        mentation, including repeated candidate reﬁnements. The
+least-squares update for ﬁxed modulation; it is exact in the   historical iterative-delay comparator additionally requires
+zero-stabilizer limit. The modulation update is a projected    O(AIE L log L); that term is absent from the conﬁrmed
+ﬁrst-order step for ﬁxed gain and ﬁxed penalty. These          main receiver. It is not an asymptotic claim that the
+two operations provide a principled alternating procedure,     method is linear in all parameters.
+but the discrete candidate screening, nonconvex homotopy
+path, and ﬁnite iteration budgets mean that no global-
+optimality guarantee is claimed.                               VII. Experimental Results
+                                                               A. Experimental Setup
+C. Feasibility of the Returned Estimate                            The LFM pulse has duration Tp = 8 µs and bandwidth
+                                                               B = 10 MHz. It is sampled at fs = 40 MHz, giving
+    The relaxed modulation iterates are constrained to DM      M = 320 pulse samples; the received record contains
+after the ﬁrst projected update. The ﬁnal hard quantizer       N = 3200 samples. The target range is drawn uniformly
+maps every component to one of the four elements of            from [5, 6) km and converted to an integer delay. The
+Q. Therefore, regardless of whether the relaxed iterations     simulator generates a length-M two-bit phase sequence
+reach a stationary point, the returned phase sequence          over Q = {1, j, −1, −j} according to its conﬁgured
+satisﬁes                                                       modulation process. The receiver operates on the resulting
+                        c ∈ QM .
+                        m                              (51)    samplewise modulation vector. The complex noise is
+The delay estimate is selected from the ﬁnite admissible       circular Gaussian with unit variance. The primary prop-
+set K. Thus, the algorithm always returns a physically         agation gain is positive real with magnitude 10SNR/20 ;
+valid discrete delay and two-bit sequence, although this       a paired control applies an independent constant phase
+feasibility statement does not imply global optimality.        uniformly distributed over (−π, π] while preserving the
+                                                               clean pulse, noise realization, range, and modulation
+                                                               sequence.
+D. Computational Complexity                                        The test set contains 200 record seeds at each of six
+    Let L = N − M + 1 denote the number of sliding             SNRs, −4, −2, 0, 2, 4, and 6 dB. Reusing each record
+windows, A the number of outer delay-search iterations,        seed across SNRs gives 1200 observations per gain con-
+H the local search half-width, K the number of retained        dition and 200 independent record-seed clusters. Both
+candidates, IO the number of modulation outer passes,          gain-phase conditions are evaluated, for 2400 paired ob-
+and IL the number of inner modulation iterations.              servations in total. The new test seeds are 1001000–
+    Constructing and storing the sliding-window matrix         1001199, selected after a repository-wide audit and frozen
+requires O(N M ) time and O(N M ) memory. The vector-          before test generation. All methods use the same saved
+ized STCI statistic also requires O(LM ) arithmetic. At        observations. The test set is not used to select algorithm
+each outer iteration, forming the correlation vector in (28)   parameters, CNN checkpoints, or training families.
+costs O(LM ). Selecting the exact gated peak costs O(L)            The mathematical receiver uses the locked conﬁgura-
+and requires no simplex sorting. Screening the 2H + 1          tion α = 6, gate half-width G = ⌊M/2⌋, local search
+local candidates costs O(HM ) for the correlations, plus       radius H = 8, K = 8 retained candidates, three outer
+O(H log H) for ranking. The candidate-wise modulation          search rounds, and two modulation-reﬁnement passes of
+solver performs IO IL updates on M symbols for each of         60 projected updates each. The independent GA uses
+the K retained windows, giving O(KIO IL M ) arithmetic.        a population of 64, at most 500 generations, a 100-
+    The resulting per-record complexity is                     generation stall limit, and ﬁve optimizer seeds. AM-DP
+                                                             uses ﬁve optimizer seeds and is evaluated with a complete
+      O N M + A LM + L + HM + H log H                          scan over all L = N − M + 1 = 2881 legal delays on
+                                                      (52)
+                                                               a prespeciﬁed matched subset. Full-delay EXPP-I also
+                                  +KIO IL M .
+                                                               evaluates all 2881 delays on that subset. The subset
+Constructing the shifted reference and dechirped record        contains 78 records per SNR and gain-phase condition
+costs O(N ) time and storage. The CNN then requires            (468 per condition); its record IDs were ﬁxed before test
+a ﬁxed-size one-dimensional forward pass on a 2-by-            outcomes were examined. These complete scans are ﬁnite
+321 input. Its computational cost is independent of the        algorithmic procedures, not global solutions of the joint
+received-record length N once the context is extracted.        delay–modulation problem.
+The corrected window is then processed by one additional           MF, STCI-only, and STCI+LS are included as con-
+LS-EXPP-I reﬁnement, adding O(IO IL M ) work. The              ventional synchronization references. MF and STCI-only
+CNN-assisted end-to-end cost is therefore the mathemat-        use the same direct QPSK slicer; STCI+LS applies the
+ical solver cost plus O(N ) feature extraction, ﬁxed-size      common LS-EXPP-I demodulator to the STCI-selected
+
+
+10                     IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS               VOL. XX, No. XX   XXXXX 2026
+window. The ﬁxed-window SciPy trust-constr ex-                    modulation accuracy (95% CI [20.97,25.52]) and 48.43
+periment is an inner-solver control, not an end-to-end            points in exact-delay hit rate (95% CI [42.87,53.90])
+blind-synchronization baseline. It uses only three records        under positive-real gain. Under random phase, the cor-
+per SNR and gain-phase condition (36 records in total),           responding differences are 22.65 points ([20.60,24.71])
+with matched windows and initialization for comparison            and 48.17 points ([42.75,53.58]). All four prespeciﬁed
+against the projected-gradient solver.                            comparisons remain signiﬁcant after Holm correction
+    The six existing CNN checkpoints in the positive-             (pHolm ≈ 8.0 × 10−4 ).
+real and phase-augmented training families are evaluated              The GA result should be interpreted as the perfor-
+without test-time family switching. Each family has three         mance of the prespeciﬁed implementation and conﬁgu-
+independent training initializations. Training and valida-        ration, rather than as an upper bound on a fully tuned
+tion records are split before constructing correlated views;      genetic algorithm. Conﬁguration selection initially used
+the checkpoint hashes and record-level splits are veriﬁed         one independent validation record-seed cluster across the
+against their provenance. The three-network family mean           12 SNR/phase conditions. A post-lock sensitivity audit on
+is a summary across training initializations, not an en-          nine additional historical validation seeds found that an al-
+semble prediction.                                                ternative energy-based initialization achieved higher mean
+                                                                  validation accuracy than the selected STCI initialization
+                                                                  (64.96% versus 59.95%). The frozen test conﬁguration
+B. Metrics and Statistical Analysis                               was not changed after this audit. This sensitivity limits
+    For each record, the delay error is ei = |bki − k0,i |. We    broad claims about GA and is retained as an explicit
+report delay mean absolute error (MAE) and exact-delay            baseline-selection limitation.
+hit rate,                                                             Table II compares the complete-delay methods on
+              1X                     100 X                        their common, prespeciﬁed subset. Full-delay EXPP-I
+    MAEk =          ei ,    Hitk =             I{ei = 0}.         evaluates every legal delay and obtains hit rates of 85.68%
+              T                       T
+                 i                           i
+                                                           (53)   in both gain conditions. Its modulation accuracy (88.71%
+Modulation accuracy is computed after optimizing over             and 88.93%) is close to that of Proposed on the same
+the four possible common QPSK rotations:                          subset (88.99% and 88.95%). Its hit rate is slightly higher,
+            100 X         1 X
+                                                                  which is expected from evaluating all legal windows
+   Accm =           max          I{q m
+                                     b i [t] = mi [t]}. (54)      rather than restricting reﬁnement to a local candidate
+             T       q∈Q M
+                   i          t                                   set. The comparison therefore supports a performance–
+This is sample-level phase-state accuracy, not decoded            computation tradeoff, not a claim that local search is more
+message-bit accuracy. Own-hit conditional accuracy is             accurate than exhaustive delay enumeration. AM-DP is
+evaluated on each method’s own exact-delay subset;                also evaluated over all legal delays, but its ﬁnite alternat-
+common-hit accuracy uses the intersection of exact-delay          ing gain/sequence updates yield lower accuracy on this
+records. Their denominators are reported separately and           subset. The paired Proposed–AM-DP differences on this
+are not interchangeable with unconditional accuracy.              subset are 14.09 percentage points in modulation accuracy
+    All conﬁdence intervals use 10000 paired bootstrap            (95% CI [11.74,16.34]) and 23.72 points in exact-delay
+replicates with seed 1729. For an individual SNR,                 hit ([19.44,27.56]) under positive-real gain; under random
+matched records are resampled jointly. Pooled intervals           phase they are 14.58 points ([12.41,16.62]) and 24.15
+resample the 200 record-seed clusters while retaining all         points ([20.30,27.78]), respectively. The ﬁxed-gain DP
+six SNR observations within each cluster. Optimizer seeds         step is exact for its conditional discrete subproblem; this
+and CNN training initializations are nested within signal         does not make the complete alternating receiver globally
+records and are not counted as additional independent             optimal.
+observations. The eight prespeciﬁed pooled comparisons                The complete-scan comparison is descriptive; it was
+of Proposed against GA and AM-DP use Holm family-                 not included in the eight prespeciﬁed primary hypothesis
+wise error control at 0.05. The ﬁnite number of bootstrap         tests. Its main implication is computational. Proposed
+replicates limits the resolution of very small p-values;          constructs a local set of at most 17 windows and reﬁnes
+the reported minimum uncorrected value is approximately           at most eight candidates per round, whereas Full-delay
+10−4 .                                                            EXPP-I reﬁnes all 2881 legal delays. In natural runs,
+                                                                  Proposed required a mean of approximately 0.258 s per
+                                                                  record. Full-delay EXPP-I required approximately 14.3 s
+C. Comparison With Independent Baselines                          per record on its separately locked scan subset. These
+    Table I reports the full-cohort results. Proposed ob-         measurements indicate the cost of full-window reﬁne-
+tains 84.08% and 82.33% exact-delay hit rates under               ment, but they are not presented as a strict equal-deadline
+positive-real and random-phase gains, respectively, with          speedup: the scan methods use a smaller record cohort,
+corresponding modulation accuracies of 88.26% and                 and the natural runs do not impose a common hard per-
+87.44%. Under the locked GA conﬁguration, the corre-              record deadline.
+sponding accuracies are 65.04% and 64.79%. The paired
+Proposed–GA differences are 23.22 percentage points in
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                         11
+                                                                     TABLE I
+       Full-cohort blind-synchronization results over six SNRs. Each gain condition contains 1200 observations from 200 record-seed clusters.
+    Accuracy and hit are percentages; MAE is in samples. CNN entries are means across three ﬁxed training initializations, not ensemble outputs.
+
+                                                               Gain condition                                                                                 Method                                                          Hit (%)              Accuracy (%)                                                  MAE                       n
+
+                                                               Positive real                                                                                  Proposed                                                             84.08                                     88.26                              0.613                  1200
+                                                                                                                                                              GA (ﬁve optimizer seeds)                                             35.65                                     65.04                              2.488                  1200
+                                                                                                                                                              MF + direct slicing                                                   2.58                                     33.26                           10.510                    1200
+                                                                                                                                                              STCI-only + direct slicing                                           35.75                                     58.43                              1.329                  1200
+                                                                                                                                                              STCI + LS-EXPP-I                                                     35.75                                     69.75                              1.329                  1200
+
+                                                               Random constant phase                                                                          Proposed                                                             82.33                                     87.44                              0.748                  1200
+                                                                                                                                                              GA (ﬁve optimizer seeds)                                             34.17                                     64.79                              2.525                  1200
+                                                                                                                                                              MF + direct slicing                                                   2.92                                     33.90                           10.026                    1200
+                                                                                                                                                              STCI-only + direct slicing                                           34.17                                     58.21                              1.398                  1200
+                                                                                                                                                              STCI + LS-EXPP-I                                                     34.17                                     69.24                              1.398                  1200
+
+                                                                            TABLE II
+             Matched comparison on the prespeciﬁed complete-scan subset. Each gain condition contains 468 observations from 78 record-seed clusters.
+                              Full-delay methods visit all 2881 legal delays. Accuracy and hit are percentages; MAE is in samples.
+
+                                                                                      Gain condition                                                                    Method                                                       Hit (%)                      Accuracy (%)                                            MAE
+
+                                                                                      Positive real                                                                     Proposed                                                         85.47                                                   88.99                    0.556
+                                                                                                                                                                        GA (ﬁve optimizer seeds)                                         33.55                                                   65.46                    1.919
+                                                                                                                                                                        Full-delay AM-DP                                                 61.75                                                   74.89                    3.735
+                                                                                                                                                                        Full-delay EXPP-I                                                85.68                                                   88.71                    0.868
+
+                                                                                      Random constant phase                                                             Proposed                                                         84.83                                                   88.95                    0.656
+                                                                                                                                                                        GA (ﬁve optimizer seeds)                                         41.03                                                   66.92                    2.350
+                                                                                                                                                                        Full-delay AM-DP                                                 60.68                                                   74.37                    3.423
+                                                                                                                                                                        Full-delay EXPP-I                                                85.68                                                   88.93                    0.786
+
+
+
+                                                                           100                                                                          100                                                                                                                                100        Proposed (n=200)                                               100
+            10                                                                                                                                                                                                           10                                                                           GA (n=200)
+                                                                                                                                                                                                                                                                                                      MF (n=200)
+                                                                                                                                                         90                                                                                                                                           STCI-only (n=200)
+                                                                                                                                                                                                                                                                                                                                                                      90
+                                                                            80                                                                                                                                                                                                              80        STCI+LS (n=200)
+             8                                                                                                                                                                                                            8
+                                                                                                                                  Modulation_Accuracy
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                               Modulation_Accuracy
+                                                                                                                                                         80                                                                                                                                           CNN-mean:positive_real (n=200)                                  80
+                            Proposed (n=200)                                                 Proposed (n=200)                                                                                                                               Proposed (n=200)                                          CNN-mean:uniform_phase (n=200)
+                                                             Hit_percent
+
+
+
+
+                                                                                                                                                                                                                                                                             Hit_percent
+Delay_MAE
+
+
+
+
+                                                                                                                                                                                                             Delay_MAE
+
+
+
+
+                            GA (n=200)                                                       GA (n=200)                                                                                                                                     GA (n=200)
+                                                                            60                                                                           70                                                               6                                                                 60                                                                        70
+             6              MF (n=200)                                                       MF (n=200)                                                                                                                                     MF (n=200)
+                            STCI-only (n=200)                                                STCI-only (n=200)                                                                                                                              STCI-only (n=200)
+                            STCI+LS (n=200)                                                  STCI+LS (n=200)                                                                                                                                STCI+LS (n=200)
+                                                                                                                                                         60                                                                                                                                                                                                           60
+                            CNN-mean:positive_real (n=200)                  40               CNN-mean:positive_real (n=200)                                                                                               4                 CNN-mean:positive_real (n=200)                  40
+             4
+                            CNN-mean:uniform_phase (n=200)                                   CNN-mean:uniform_phase (n=200)                                                Proposed (n=200)                                                 CNN-mean:uniform_phase (n=200)                                                                                                             Proposed (n=200)
+                                                                                                                                                         50                GA (n=200)                                                                                                                                                                                 50               GA (n=200)
+                                                                                                                                                                           MF (n=200)                                                                                                                                                                                                  MF (n=200)
+             2                                                              20                                                                                             STCI-only (n=200)                              2                                                                 20                                                                                         STCI-only (n=200)
+                                                                                                                                                         40                STCI+LS (n=200)                                                                                                                                                                            40               STCI+LS (n=200)
+                                                                                                                                                                           CNN-mean:positive_real (n=200)                                                                                                                                                                              CNN-mean:positive_real (n=200)
+             0                                                                                                                                                             CNN-mean:uniform_phase (n=200)                 0                                                                                                                                                            CNN-mean:uniform_phase (n=200)
+                                                                             0                                                                           30                                                                                                                                  0                                                                        30
+                 −4   −2   0      2           4         6                        −4     −2         0      2             4     6                               −4   −2     0      2           4         6                      −4    −2     0      2           4         6                        −4       −2         0      2          4   6                               −4   −2    0      2           4         6
+                           SNR (dB)                                                                SNR (dB)                                                               SNR (dB)                                                         SNR (dB)                                                                  SNR (dB)                                                         SNR (dB)
+
+
+
+
+                                                                       (a) Positive-real gain.                                                                                                                                                                        (b) Random constant phase.
+            Fig. 3.        Full-cohort performance across the six SNRs for the proposed receiver and full-cohort baselines. The two gain-phase conditions use
+                                                                             paired signal records.
+
+
+D. Candidate Search and Ranking Ablations                                                                                                                                                                   random phase, the corresponding values are 83.13% and
+                                                                                                                                                                                                            87.44%. The regularized score therefore improves accu-
+    The exact gated correlation maximizer and the his-
+                                                                                                                                                                                                            racy by 5.20 and 4.31 percentage points, respectively, over
+torical projected delay iteration produce identical ﬁnal
+                                                                                                                                                                                                            the non-regularized score variants in this campaign. The
+outputs under both gain conditions in this campaign.
+                                                                                                                                                                                                            result supports including the quadratic variation prior in
+The iterative delay update therefore provides no observed
+                                                                                                                                                                                                            the reﬁned full-record candidate ranking; normalization or
+ﬁnal-performance gain and is omitted from the conﬁrmed
+                                                                                                                                                                                                            hard reﬁtting alone does not explain the observed gain.
+receiver. This is a result for the tested conﬁguration,
+                                                                                                                                                                                                                The homotopy penalty is also important. Without
+not a general equivalence claim for arbitrary modulation
+                                                                                                                                                                                                            the negative quadratic modulation penalty, modulation
+estimates.
+                                                                                                                                                                                                            accuracy falls to 53.55% and 54.86% for the two gain
+    The candidate score is a major determinant of per-
+                                                                                                                                                                                                            conditions. Replacing the homotopy with a ﬁxed terminal
+formance. Under positive-real gain, raw correlation, sta-
+                                                                                                                                                                                                            penalty gives 74.30% and 73.47%, whereas the prescribed
+bilized proﬁle scoring, and hard-quantized exact-gain
+                                                                                                                                                                                                            homotopy obtains 88.26% and 87.44%. These results
+scoring all obtain 83.07% modulation accuracy, whereas
+                                                                                                                                                                                                            show that the tested continuation schedule is substantially
+the full-record regularized proﬁle obtains 88.26%. Under
+
+
+12                                                                                IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                                                                                                                                                                          VOL. XX, No. XX                                                     XXXXX 2026
+                             TABLE III                                standard deviations are 0.28 and 0.19 percentage points,
+Candidate-score ablation. Entries are pooled modulation accuracy (%)  respectively. These results show that the IQ correction net-
+             over 1200 observations per gain condition.               work is sensitive to the gain-phase distribution represented
+                                                                      during training; the phase-augmented family generalizes
+  Candidate score                      Positive real Random phase
+                                                                      substantially better to the tested random constant-phase
+  Raw correlation                             83.07             83.13 condition.
+  Stabilized proﬁle                           83.07             83.13     The ﬁx/harm analysis further shows why average
+  Hard-quantized exact-gain proﬁle            83.07             83.13
+  Full-record regularized proﬁle              88.26             87.44 accuracy    alone is insufﬁcient. For the ﬁrst positive-only
+                                                                      initialization on random-phase records, CNN correction
+                              TABLE IV                                ﬁxes 62 exact-delay errors but changes 514 previously
+   Third-round candidate recall and failure counts. Recall values are correct delays into errors. For the ﬁrst phase-augmented
+    percentages over 1200 observations; failures are record counts.   initialization, it ﬁxes 78 and harms 44. The correction
+                                                                      can therefore improve synchronization when the training
+  Condition                                                           phase distribution is appropriate, but can also systemati-
+                    Local Top-1 Top-4 Top-8 Selected Gen./Screen./Rank.
+  Positive real     99.08     83.83    89.08     93.58      84.08     cally  damage an already accurate mathematical estimate
+                                                                         11/66/114
+  Random phase 98.08          82.08    87.67     91.58      82.33     under   distribution shift.
+                                                                         23/78/111
+                                                                          On common exact-delay records, the same corrected
+                                                                      window is passed to the same physical demodulator.
+more effective than either removing the extreme-point The CNN changes the synchronization hypothesis rather
+promotion or applying only its terminal value.                        than the aligned-window phase estimator. The oracle-
+     The candidate-count and search-radius ablations re- window diagnostic obtains 93.89% and 94.10% modula-
+veal a tradeoff between the number of reﬁned hypotheses tion accuracy under positive-real and random-phase gains,
+and the reliability of local coverage. Increasing K from respectively. It supplies the true delay but still uses ﬁnite
+1 to 8 improves modulation accuracy from 69.75% to phase recovery, and is therefore a diagnostic reference
+88.26% under positive-real gain and from 69.27% to rather than a strict accuracy upper bound.
+87.44% under random phase. Increasing K to 17 gives                       The ﬁxed-window NLP experiment contains only 36
+only a small additional accuracy change (88.53% and records (three per SNR and gain-phase condition). Across
+88.56%) while nearly doubling the number of candidate these runs, 28 of 36 natural trust-constr executions
+reﬁnements. A radius of four samples is competitive with had at least one homotopy stage without a normal con-
+the selected radius of eight in this test set; these ablations vergence exit; 81 of 4320 attempted stages had a non-
+are reported as sensitivity analyses and are not used to success status. The terminal diamond-constraint violation
+retune the frozen conﬁguration. The third outer round was zero, but a feasible hard quantization does not estab-
+yields a modest improvement over two rounds, with a lish convergence of every continuous stage. The natural
+corresponding increase in computation.                                trust-constr runtime was approximately 20.7–22.1 s
+                                                                      per record, compared with approximately 5–6 ms for the
+E. Candidate Recall and Failure Decomposition                         matched projected-gradient path. Given the small ﬁxed-
+                                                                      window sample and incomplete stage convergence, this
+     Candidate recall separates local-window generation, experiment is retained as a solver diagnostic and is not
+fast screening, and ﬁnal reﬁned ranking. In the third used to claim general superiority over generic nonlinear
+round, the true delay lies in the local set for 99.08% optimization.
+of positive-real records and 98.08% of random-phase
+records. It survives Top-8 screening on 93.58% and
+91.58%, respectively, while ﬁnal exact-delay hit rates are G. Runtime, Computational Budget, and Limitations
+84.08% and 82.33%. Thus, the remaining errors arise                       The proposed receiver has a natural mean runtime of
+not only from local candidate generation but also from approximately 258 ms per record on the campaign CPU.
+fast screening and candidate-wise reﬁnement/ranking. The The corresponding natural runs average approximately
+third-round misses are decomposed into 11/23 local- 5.17 s for each GA optimizer seed, 1.56–1.58 s for each
+generation failures, 66/78 screening failures, and 114/111 AM-DP optimizer seed on the complete-scan subset, and
+ranking failures for positive-real/random-phase condi- 14.3 s for Full-delay EXPP-I on that subset. These are
+tions.                                                                measured per-record runtimes under the recorded single-
+                                                                      thread worker conﬁguration. They are not strict equal-
+F. CNN Enhancement and Phase Generalization                           deadline comparisons: the complete-scan methods use a
+                                                                      smaller cohort, and the proposed receiver executes its
+     Table V summarizes the two CNN training families. ﬁxed full schedule rather than terminating at the low-
+The positive-only family achieves 91.49% accuracy on budget cutoff.
+positive-real tests but drops to 70.08% under random con-                 Under the cooperative low/medium/high time budgets,
+stant phase. The phase-augmented family obtains 90.72% AM-DP and Full-delay EXPP-I complete only a fraction
+and 90.60% under the two conditions. Its training-seed of their natural scans. At the high budget, their mean
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                            13
+                                                                                                                                                          100                                                                            4.0                                                                                                                                          100
+            4.0                penalty:homotopy (n=200)                       100                                                                                                                                                                           penalty:homotopy (n=200)                       100
+                               penalty:none (n=200)                                                                                                                                                                                                         penalty:none (n=200)
+                               penalty:fixed_terminal (n=200)                                                                                                                                                                            3.5                penalty:fixed_terminal (n=200)
+            3.5
+                                                                                                                                                           90                                                                                                                                                                                                                          90
+                                                                               80                                                                                                                                                                                                                           80
+            3.0                                                                                                                                                                                                                          3.0
+
+
+
+
+                                                                                                                                    Modulation_Accuracy
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                Modulation_Accuracy
+                                                                                                                                                           80                                                                                                                                                                                                                          80
+            2.5                                                                                                                                                                                                                          2.5
+
+
+
+
+                                                                Hit_percent
+
+
+
+
+                                                                                                                                                                                                                                                                                             Hit_percent
+Delay_MAE
+
+
+
+
+                                                                                                                                                                                                                             Delay_MAE
+                                                                               60                                                                                                                                                                                                                           60
+                                                                                                   penalty:homotopy (n=200)                                                                                                                                                                                                    penalty:homotopy (n=200)
+            2.0                                                                                    penalty:none (n=200)                                    70                                                                            2.0                                                                                   penalty:none (n=200)                                    70
+                                                                                                   penalty:fixed_terminal (n=200)                                                                                                                                                                                              penalty:fixed_terminal (n=200)
+                                                                               40                                                                                                                                                        1.5                                                                40
+            1.5
+                                                                                                                                                           60                                                                                                                                                                                                                          60
+            1.0                                                                                                                                                                                                                          1.0
+                                                                               20                                                                                                                                                                                                                           20
+                                                                                                                                                           50                                                                                                                                                                                                                          50
+            0.5                                                                                                                                                                            penalty:homotopy (n=200)                      0.5                                                                                                                                                                           penalty:homotopy (n=200)
+                                                                                                                                                                                           penalty:none (n=200)                                                                                                                                                                                                        penalty:none (n=200)
+            0.0                                                                 0                                                                          40                              penalty:fixed_terminal (n=200)                0.0                                                                 0                                                                         40                              penalty:fixed_terminal (n=200)
+
+
+                  −4   −2   0      2           4           6                        −4   −2     0      2           4           6                                −4       −2             0      2           4           6                       −4   −2   0      2           4           6                        −4   −2    0      2           4           6                                −4       −2             0      2           4           6
+                            SNR (dB)                                                            SNR (dB)                                                                                SNR (dB)                                                         SNR (dB)                                                           SNR (dB)                                                                                SNR (dB)
+
+
+
+
+                                     (a) Penalty schedule, positive-real gain.                                                                                                                                                                                         (b) Penalty schedule, random phase.
+                                                                                    Fig. 4.         Effect of the modulation penalty schedule on delay hit and modulation accuracy.
+
+
+                                            topK:1 (n=200)                    100                                                                         100                                                                                                            topK:1 (n=200)                    100                                                                        100
+                                            topK:4 (n=200)                                                                                                                                                                               3.0                             topK:4 (n=200)
+            2.5
+                                            topK:8 (n=200)                                                                                                                                                                                                               topK:8 (n=200)
+                                            topK:17 (n=200)                                                                                                                                                                                                              topK:17 (n=200)
+                                                                                                                                                           90                                                                            2.5                                                                                                                                           90
+            2.0                                                                80                                                                                                                                                                                                                           80
+
+
+
+
+                                                                                                                                    Modulation_Accuracy
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                Modulation_Accuracy
+                                                                                                                                                                                                                                         2.0
+                                                                Hit_percent
+
+
+
+
+                                                                                                                                                                                                                                                                                             Hit_percent
+Delay_MAE
+
+
+
+
+                                                                                                                                                                                                                             Delay_MAE
+                                                                                                                                                           80                                                                                                                                                                                                                          80
+            1.5
+                                                                               60                                                                                                                                                                                                                           60
+                                                                                                                                                                                                                                         1.5
+
+            1.0                                                                                                                                            70                                                                                                                                                                                                                          70
+                                                                                                                                                                                                                                         1.0
+                                                                               40                                                                                                                                                                                                                           40
+            0.5                                                                                                 topK:1 (n=200)                             60                                           topK:1 (n=200)                   0.5                                                                                                topK:1 (n=200)                             60                                           topK:1 (n=200)
+                                                                                                                topK:4 (n=200)                                                                          topK:4 (n=200)                                                                                                                      topK:4 (n=200)                                                                          topK:4 (n=200)
+                                                                                                                topK:8 (n=200)                                                                          topK:8 (n=200)                                                                                                                      topK:8 (n=200)                                                                          topK:8 (n=200)
+                                                                               20                                                                                                                                                                                                                           20
+            0.0                                                                                                 topK:17 (n=200)                                                                         topK:17 (n=200)                  0.0                                                                                                topK:17 (n=200)                                                                         topK:17 (n=200)
+                                                                                                                                                           50                                                                                                                                                                                                                          50
+                  −4   −2   0      2           4           6                        −4   −2     0      2           4           6                                −4       −2             0      2           4           6                       −4   −2   0      2           4           6                        −4   −2    0      2           4           6                                −4       −2             0      2           4           6
+                            SNR (dB)                                                            SNR (dB)                                                                                SNR (dB)                                                         SNR (dB)                                                           SNR (dB)                                                                                SNR (dB)
+
+
+
+
+                                       (a) Candidate count, positive-real gain.                                                                                                                                                                                         (b) Candidate count, random phase.
+                                           radius:2 (n=200)                   100                                                                         100                                                                                                           radius:2 (n=200)                   100                                                                        100
+                                           radius:4 (n=200)                                                                                                                                                                                                             radius:4 (n=200)
+            2.5                            radius:8 (n=200)                                                                                                95                                                                            2.5                            radius:8 (n=200)
+                                           radius:16 (n=200)                   90                                                                                                                                                                                       radius:16 (n=200)                   90
+                                                                                                                                                           90                                                                                                                                                                                                                          90
+                                                                                                                                    Modulation_Accuracy
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                Modulation_Accuracy
+            2.0                                                                                                                                                                                                                          2.0                                                                80
+                                                                               80
+                                                                                                                                                           85
+                                                                Hit_percent
+
+
+
+
+                                                                                                                                                                                                                                                                                             Hit_percent
+Delay_MAE
+
+
+
+
+                                                                                                                                                                                                                             Delay_MAE
+                                                                                                                                                                                                                                         1.5                                                                70
+            1.5                                                                70                                                                          80                                                                                                                                                                                                                          80
+
+                                                                                                                                                           75                                                                                                                                               60
+            1.0                                                                60                                                                                                                                                        1.0
+                                                                                                                                                           70                                                                                                                                                                                                                          70
+                                                                                                                                                                                                                                                                                                            50
+                                                                               50
+            0.5                                                                                                radius:2 (n=200)                                                                        radius:2 (n=200)                  0.5                                                                                               radius:2 (n=200)                                                                        radius:2 (n=200)
+                                                                                                                                                           65
+                                                                                                               radius:4 (n=200)                                                                        radius:4 (n=200)                                                                                     40                             radius:4 (n=200)                                                                        radius:4 (n=200)
+                                                                               40                              radius:8 (n=200)                                                                        radius:8 (n=200)                                                                                                                    radius:8 (n=200)                                                                        radius:8 (n=200)
+                                                                                                                                                           60                                                                                                                                                                                                                          60
+            0.0                                                                                                radius:16 (n=200)                                                                       radius:16 (n=200)                 0.0                                                                                               radius:16 (n=200)                                                                       radius:16 (n=200)
+                                                                                                                                                                                                                                                                                                            30
+                  −4   −2   0      2           4           6                        −4   −2     0      2           4           6                                −4       −2             0      2           4           6                       −4   −2   0      2           4           6                        −4   −2    0      2           4           6                                −4       −2             0      2           4           6
+                            SNR (dB)                                                            SNR (dB)                                                                                SNR (dB)                                                         SNR (dB)                                                           SNR (dB)                                                                                SNR (dB)
+
+
+
+
+                                           (c) Search radius, positive-real gain.                                                                                                                                                                                            (d) Search radius, random phase.
+                                                                                              Fig. 5.               Sensitivity to the number of reﬁned candidates and local search radius.
+
+
+                                           rounds:1 (n=200)                   100                                                                         100        rounds:1 (n=200)                                                                                   rounds:1 (n=200)                   100                                                                        100        rounds:1 (n=200)
+                                           rounds:2 (n=200)                                                                                                          rounds:2 (n=200)                                                                                   rounds:2 (n=200)                                                                                                         rounds:2 (n=200)
+            2.0                            rounds:3 (n=200)                                                                                                95        rounds:3 (n=200)                                                    2.5                            rounds:3 (n=200)                                                                                                         rounds:3 (n=200)
+                                                                               90                                                                                                                                                                                                                           90
+                                                                                                                                                           90                                                                                                                                                                                                                          90
+                                                                                                                                    Modulation_Accuracy
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                Modulation_Accuracy
+                                                                               80                                                                                                                                                        2.0                                                                80
+            1.5
+                                                                                                                                                           85
+                                                                Hit_percent
+
+
+
+
+                                                                                                                                                                                                                                                                                             Hit_percent
+Delay_MAE
+
+
+
+
+                                                                                                                                                                                                                             Delay_MAE
+
+
+
+
+                                                                               70                                                                                                                                                                                                                           70
+                                                                                                                                                                                                                                         1.5                                                                                                                                           80
+                                                                                                                                                           80
+            1.0
+                                                                                                                                                                                                                                                                                                            60
+                                                                               60                                                                          75                                                                            1.0
+                                                                                                                                                                                                                                                                                                            50                                                                         70
+            0.5                                                                50                                                                          70
+                                                                                                                                                                                                                                         0.5
+                                                                                                               rounds:1 (n=200)                            65                                                                                                                                               40                             rounds:1 (n=200)
+                                                                               40                              rounds:2 (n=200)                                                                                                                                                                                                            rounds:2 (n=200)
+                                                                                                                                                                                                                                                                                                                                                                                       60
+            0.0                                                                                                rounds:3 (n=200)
+                                                                                                                                                           60                                                                            0.0                                                                                               rounds:3 (n=200)
+                                                                                                                                                                                                                                                                                                            30
+                  −4   −2   0      2           4           6                        −4   −2     0      2           4           6                                −4       −2             0      2           4           6                       −4   −2   0      2           4           6                        −4   −2    0      2           4           6                                −4       −2             0      2           4           6
+                            SNR (dB)                                                            SNR (dB)                                                                                SNR (dB)                                                         SNR (dB)                                                           SNR (dB)                                                                                SNR (dB)
+
+
+
+
+                                                                        (a) Positive-real gain.                                                                                                                                                                                                             (b) Random phase.
+                                                                                                           Fig. 6.                                        Effect of the number of outer candidate-reﬁnement rounds.
+
+
+scan coverage is approximately 93.5% and 11.3%, respec-                                                                                                                                                                         The conclusions are limited to the tested single-
+tively. The incomplete scans and cases without a feasible                                                                                                                                                                   pulse synthetic model, ideal four-state phase modulation,
+incumbent are retained in the reported budget statistics.                                                                                                                                                                   constant complex gain over the pulse, zero intra-pulse
+Proposed is not claimed to satisfy the low-budget hard                                                                                                                                                                      Doppler, and circular Gaussian noise. Multipath, clutter,
+deadline on every record. Process RSS is sampled every                                                                                                                                                                      oscillator impairments, nonideal RIS hardware, and mea-
+10 ms and includes imported libraries and loaded CNN                                                                                                                                                                        sured radar data remain outside the present evaluation.
+models; it is not an isolated allocator-level peak for each                                                                                                                                                                 The random-phase experiment covers a constant phase
+algorithm. The historical CNN training wall-clock time                                                                                                                                                                      over each pulse and does not establish robustness to time-
+was unavailable and is not estimated.                                                                                                                                                                                       varying phase.
+    Figure 10 provides a validation-record illustration
+selected before the test outcomes were examined. At −2
+dB, the true delay is 1432 samples. Proposed estimates the                                                                                                                                                                  VIII. Conclusion
+delay exactly and obtains 94.38% modulation accuracy;                                                                                                                                                                           We studied joint integer-delay synchronization and
+GA and AM-DP with optimizer seed 0 have delay errors                                                                                                                                                                        two-bit phase recovery for a single RIS-modulated LFM
+of +1 and −1 samples and modulation accuracies of                                                                                                                                                                           pulse. The proposed receiver combines STCI coarse local-
+51.88% and 49.38%, respectively. The phase-augmented                                                                                                                                                                        ization, exact gated correlation, local candidate screening,
+CNN prediction for this record leaves the mathematical                                                                                                                                                                      candidate-wise LS-EXPP-I reﬁnement, and full-record
+delay unchanged. This example is illustrative and does                                                                                                                                                                      regularized ranking. The campaign results show that
+not replace the aggregate statistics.                                                                                                                                                                                       the regularized candidate score and homotopy penalty
+                                                                                                                                                                                                                            are central to the observed recovery performance. On
+
+14                                                                                   IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                                                                                                                                                                                 VOL. XX, No. XX                                                                XXXXX 2026
+                                                                      Round 1                                                                        Round 3                                                                                              Round 1                                                                          Round 3
+                             100                                                                                                100                                                                                 100                                                                                           100
+
+                                                                                                                                 90                                                                                                                                                                                90
+                                          80                                                                                                                                                                                     80
+                                                                                                                                                                                                                                                                                                                   80
+                                                                                                                                 80
+Recall / hit (%)
+
+
+
+
+                                                                                                             Recall / hit (%)
+
+
+
+
+                                                                                                                                                                                       Recall / hit (%)
+
+
+
+
+                                                                                                                                                                                                                                                                                               Recall / hit (%)
+                                                                                                                                                                                                                                                                                                                   70
+                                          60                                                                                     70                                                                                              60
+                                                                                                                                                                                                                                                                                                                   60
+                                                                                                                                 60
+                                          40                                             true_in_local                                                               true_in_local                                               40                                        true_in_local                           50                                       true_in_local
+                                                                                         top1                                    50                                  top1                                                                                                  top1                                                                             top1
+                                                                                         top4                                                                        top4                                                                                                  top4                                                                             top4
+                                                                                                                                                                                                                                                                                                                   40
+                                                                                         top8                                                                        top8                                                                                                  top8                                                                             top8
+                                          20                                             selected_hit                            40                                  selected_hit                                                20                                        selected_hit                                                                     selected_hit
+                                                                                                                                                                                                                                                                                                                   30
+                                                      −4      −2      0       2      4             6                                  −4        −2   0       2   4             6                                                            −4    −2      0       2    4             6                                  −4       −2       0       2     4             6
+                                                                       SNR (dB)                                                                       SNR (dB)                                                                                             SNR (dB)                                                                        SNR (dB)
+
+
+
+                                                                                  (a) Positive-real gain.                                                                                                                                                             (b) Random phase.
+                                                                                                     Fig. 7.                               Candidate recall and reﬁned selection across the outer search rounds.
+
+                                                                        TABLE V
+      CNN results averaged over three independent training initializations. The networks are evaluated under both gain-phase conditions; the family
+                                             mean is not an ensemble. Hit and accuracy are percentages.
+
+                                                                                   Training family                                              Test condition                 Hit   Accuracy                                                     MAE         Training-seed SD (Acc.)
+                                                                                   Positive-only                                                Positive real            92.97                     91.49                                          0.300                                                                 0.20
+                                                                                   Positive-only                                                Random phase             43.94                     70.08                                          1.846                                                                 2.17
+                                                                                   Phase-augmented                                              Positive real            86.53                     90.72                                          0.301                                                                 0.28
+                                                                                   Phase-augmented                                              Random phase             85.67                     90.60                                          0.366                                                                 0.19
+       Common hard-decision full-record objective
+
+
+
+
+                                                                     LS-EXPP-I fixed window
+                                                                                                                                                                                              Common hard-decision full-record objective
+                                                                     Trust-constr fixed window                                                                                                                                             1770
+                                                    1820
+
+                                                                                                                                                                                                                                           1760
+                                                    1800
+                                                                                                                                                                                                                                           1750
+                                                    1780
+                                                                                                                                                                                                                                           1740
+                                                    1760
+                                                                                                                                                                                                                                           1730
+                                                    1740
+                                                                                                                                                                                                                                           1720
+                                                    1720
+                                                                                                                                                                                                                                           1710
+                                                                                                                                                                                                                                                                                                                                      LS-EXPP-I fixed window
+                                                    1700                                                                                                                                                                                                                                                                              Trust-constr fixed window
+                                                                                                                                                                                                                                           1700
+                                                               −4             −2                         0                                  2            4                6                                                                        −4             −2                       0                                 2                4                  6
+                                                                                                             SNR (dB)                                                                                                                                                                          SNR (dB)
+
+                                                                                  (a) Positive-real gain.                                                                                                                                                             (b) Random phase.
+                                                    Fig. 8.        Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy trust-constr inner-solver control.
+
+
+the full test cohort, the mathematical receiver obtains                                                                                                                              The study is limited by the single-record-seed validation
+88.26% and 87.44% modulation accuracy under positive-                                                                                                                                coverage used for the initial GA conﬁguration selection,
+real and random constant-phase gains, respectively, and                                                                                                                              the smaller matched subsets required for natural com-
+outperforms the locked GA conﬁguration. On a matched                                                                                                                                 plete scans, and incomplete convergence of some ﬁxed-
+subset, Full-delay EXPP-I achieves similar modulation                                                                                                                                window trust-constr stages. The evaluation also assumes
+accuracy and slightly higher delay hit by evaluating all                                                                                                                             one synthetic pulse, ideal four-state modulation, constant
+2881 legal windows, while requiring substantially more                                                                                                                               complex gain over the pulse, zero intra-pulse Doppler, and
+computation than reﬁning a small local candidate set.                                                                                                                                Gaussian noise. Multipath, clutter, oscillator impairments,
+The results therefore support a performance–computation                                                                                                                              nonideal RIS hardware, and measured radar data remain
+tradeoff rather than universal accuracy superiority over                                                                                                                             to be investigated.
+complete delay enumeration.
+    The CNN correction provides an additional alignment
+beneﬁt when its training phase distribution matches the                                                                                                                              REFERENCES
+test condition. Phase augmentation yields 90.60% mod-                                                                                                                                 [1] E. Basar, M. Di Renzo, J. de Rosny, M. Debbah, M.-S. Alouini,
+ulation accuracy under the tested random-phase condi-                                                                                                                                     and R. Zhang
+tion, whereas positive-only training generalizes poorly.                                                                                                                                  Wireless communications through reconﬁgurable intelligent sur-
+                                                                                                                                                                                          faces
+
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                                                                                                                                                                                                                                                                    15
+                                                                                                                                                                                                                                                   AM-DP                                                                   66.45                               GA
+                                                                                                                                                                                                                                                   Full-delay EXPP-I                                                                                           AM-DP
+                                                                                                                                                                                                                                                                                                                           66.40                               Full-delay EXPP-I
+
+
+
+
+                                                                                                                                                                                                                                                                                              sampled_increment_mean_MiB
+                                                                                                                                                                                                                                         0.8
+
+
+
+
+                                                                                                                                                                                                                    mean_scan_coverage
+                                                                                                                                                                                                                                                                                                                           66.35
+
+                                                                                                                                                               1600         GA                                                           0.6
+                                                                                                                                                                            AM-DP                                                                                                                                          66.30
+                      85                                                                80                                                                                  Full-delay EXPP-I
+                                                                                                                                                               1400
+                                                                                                                                                                                                                                                                                                                           66.25
+Modulation_Accuracy
+
+
+
+
+                      80                                                                                                                                       1200                                                                      0.4
+
+
+
+
+                                                                                                                                             Runtime_mean_ms
+                                                                                        70
+
+
+
+
+                                                                          Hit_percent
+                      75                                                                                                                                       1000                                                                                                                                                        66.20
+                                                                                        60
+                                                                                                                                                                800
+                      70                                                                                                                                                                                                                 0.2
+                                                                                                                                                                                                                                                                                                                           66.15
+                                                                                        50                                                                      600
+                      65
+                                                                                                                                                                400                                                                                                                                                        66.10
+                      60
+                                           GA
+                                           AM-DP
+                                                                                        40
+                                                                                                               GA
+                                                                                                               AM-DP
+                                                                                                                                                                                                                                         0.0
+                                           Full-delay EXPP-I                                                   Full-delay EXPP-I                                200
+                                                                                                                                                                                                                                                    2          4          6         8   10                                         2       4          6         8           10
+                           200   400 600 800 1000 1200 1400 1600                             200    400 600 800 1000 1200 1400 1600                                   200     400 600 800 1000 1200 1400 1600
+                                 Allocated wall-clock budget (ms)                                   Allocated wall-clock budget (ms)                                          Allocated wall-clock budget (ms)                                             Budget / validation median                                                  Budget / validation median
+
+
+
+                                                               (a) Accuracy under time budgets.                                                                                                                                                                  (b) Scan coverage and sampled memory.
+                  Fig. 9.                  Accuracy–budget behavior, scan coverage, and sampled process memory under positive-real gain. Budget termination is cooperative;
+                                                                                       incomplete scans are retained.
+
+
+                                                 Proposed: 94.375%                                                                      Proposed: k=1432, error=+0                                                                             IEEE Communications Magazine, vol. 58, no. 1, pp. 106–112,
+                       3                                                                                                     3                                                                         True
+                                                                                                                                                                                                       Estimated
+                                                                                                                                                                                                                                               2020.
+                                                                                                                                                                                                                    [6]                        S. Bidabadi, M. A. Ouameur, M. Bagaa, D. Massicotte, F. D.
+        Phase state
+
+
+
+
+                                                                                                                 Magnitude
+
+
+
+
+                       2                                                                                                     2
+
+
+                       1                                                                                                     1
+                                                                                                                                                                                                                                               Figueiredo, and A. Chaaban
+                                  True                                                                                                                                                                                                         Physically-consistent      EM        models-aware      RIS-aided
+                                  Recovered
+                       0                                                                                                     0
+                             0        50         100         150    200                  250         300                           0   500                 1000 1500 2000                       2500   3000
+                                                                                                                                                                                                                                               communication—a survey
+                                                          Pulse sample                                                                                       Full-record sample                                                                Computer Networks, vol. 257, p. 110963, 2025.
+                                               GA seed 0: 51.875%                                                                       GA seed 0: k=1433, error=+1
+                       3                                                                                                     3                                                                         True
+                                                                                                                                                                                                                    [7]                        M. A. Haider and Y. D. Zhang
+                                                                                                                                                                                                       Estimated
+                                                                                                                                                                                                                                               RIS-aided integrated sensing and communication: A mini-review
+        Phase state
+
+
+
+
+                                                                                                                 Magnitude
+
+
+
+
+                       2                                                                                                     2
+                                                                                                   True
+                                                                                                   Recovered
+                                                                                                                                                                                                                                               Frontiers in Signal Processing, vol. 3, p. 1197240, 2023.
+                       1                                                                                                     1                                                                                      [8]                        V. Liu, A. Parks, V. Talla, S. Gollakota, D. Wetherall, and J. R.
+                       0                                                                                                     0
+                                                                                                                                                                                                                                               Smith
+                             0        50         100         150    200
+                                                          Pulse sample
+                                                                                         250         300                           0   500                 1000 1500 2000
+                                                                                                                                                             Full-record sample
+                                                                                                                                                                                                2500   3000                                    Ambient backscatter: Wireless communication out of thin air
+                                           AM-DP seed 0: 49.375%                                                                       AM-DP seed 0: k=1431, error=-1                                                                          In Proceedings of the ACM SIGCOMM 2013 Conference, 2013,
+                       3                                                                                                     3                                                                         True
+                                                                                                                                                                                                       Estimated
+                                                                                                                                                                                                                                               pp. 39–50.
+                                                                                                                                                                                                                    [9]                        N. V. Huynh, D. T. Hoang, X. Lu, D. Niyato, P. Wang, and D. I.
+        Phase state
+
+
+
+
+                                                                                                                 Magnitude
+
+
+
+
+                       2                                                                                                     2
+
+
+                       1                                                                                                     1
+                                                                                                                                                                                                                                               Kim
+                                  True                                                                                                                                                                                                         Ambient backscatter communications: A contemporary survey
+                                  Recovered
+                       0                                                                                                     0
+                             0        50         100         150    200                  250         300                           0   500                 1000 1500 2000                       2500   3000
+                                                                                                                                                                                                                                               IEEE Communications Surveys and Tutorials, vol. 20, no. 4, pp.
+                                                          Pulse sample                                                                                       Full-record sample                                                                2889–2922, 2018.
+                                    Proposed + CNN seed 0: 94.375%                                                               Proposed + CNN seed 0: k=1432, error=+0
+                       3                                                                                                     3                                                                         True
+                                                                                                                                                                                                                   [10]                        G. Wang, F. Gao, R. Fan, and C. Tellambura
+                                                                                                                                                                                                       Estimated
+                                                                                                                                                                                                                                               Ambient backscatter communication systems: Detection and per-
+        Phase state
+
+
+
+
+                                                                                                                 Magnitude
+
+
+
+
+                       2                                                                                                     2
+                                                                                                                                                                                                                                               formance analysis
+                       1                                                                                                     1                                                                                                                 IEEE Transactions on Communications, vol. 64, no. 11, pp. 4836–
+                                  True
+
+                       0
+                                  Recovered
+                                                                                                                             0
+                                                                                                                                                                                                                                               4846, 2016.
+                             0        50         100         150    200                  250         300                           0   500                 1000 1500 2000                       2500   3000
+                                                          Pulse sample                                                                                       Full-record sample
+
+
+
+
+Fig. 10. Validation-record phase and window comparison at −2 dB.
+    The record was ﬁxed before opening the test results; the CNN
+    correction leaves the mathematical estimate unchanged in this
+                              example.
+
+
+                 IEEE Access, vol. 7, pp. 116 753–116 773, 2019.
+             [2] M. Di Renzo et al.
+                 Smart radio environments empowered by reconﬁgurable intelligent
+                 surfaces: How it works, state of research, and the road ahead
+                 IEEE Journal on Selected Areas in Communications, vol. 38,
+                 no. 11, pp. 2450–2525, 2020.
+             [3] Q. Wu and R. Zhang
+                 Intelligent reﬂecting surface enhanced wireless network via joint
+                 active and passive beamforming
+                 IEEE Transactions on Wireless Communications, vol. 18, no. 11,
+                 pp. 5394–5409, 2019.
+             [4] C. Huang, A. Zappone, G. C. Alexandropoulos, M. Debbah, and
+                 C. Yuen
+                 Reconﬁgurable intelligent surfaces for energy efﬁciency in wire-
+                 less communication
+                 IEEE Transactions on Wireless Communications, vol. 18, no. 8,
+                 pp. 4157–4170, 2019.
+             [5] Q. Wu and R. Zhang
+                 Towards smart and reconﬁgurable environment: Intelligent reﬂect-
+                 ing surface aided wireless network
+
+
+16                                                                                             IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                                                                                                                                         VOL. XX, No. XX                                        XXXXX 2026
+[11] G. Yang, Y.-C. Liang, R. Zhang, and Y. Pei                           [24] K. H. Mueller and M. Muller
+     Modulation in the air: Backscatter communication over ambient             Timing recovery in digital synchronous data receivers
+     OFDM carrier                                                              IEEE Transactions on Communications, vol. 24, no. 5, pp. 516–
+     IEEE Transactions on Communications, vol. 66, no. 3, pp. 1219–            531, 1976.
+     1233, 2018.                                                          [25] M. Oerder and H. Meyr
+[12] R. Long, Y.-C. Liang, H. Guo, G. Yang, and R. Zhang                       Digital ﬁlter and square timing recovery
+     Symbiotic radio: A new communication paradigm for passive                 IEEE Transactions on Communications, vol. 36, no. 5, pp. 605–
+     internet of things                                                        612, 1988.
+     IEEE Internet of Things Journal, vol. 7, no. 2, pp. 1350–1363,       [26] A. A. Nasir, S. Durrani, H. Mehrpouyan, S. D. Blostein, and R. A.
+     2020.                                                                     Kennedy
+[13] C. Boyer and S. Roy                                                       Timing and carrier synchronization in wireless communication
+     Backscatter communication and RFID: Coding, energy, and                   systems: A survey and classiﬁcation of research in the last 5 years
+     MIMO analysis                                                             EURASIP Journal on Wireless Communications and Networking,
+     IEEE Transactions on Communications, vol. 62, no. 3, pp. 770–             vol. 2016, p. 180, 2016.
+     785, 2014.                                                           [27] S. Boyd and L. Vandenberghe
+[14] B. Kellogg, A. N. Parks, S. Gollakota, J. R. Smith, and D. Wether-        Convex Optimization. Cambridge University Press, 2004.
+     all                                                                  [28] S. Boyd, N. Parikh, E. Chu, B. Peleato, and J. Eckstein
+     Wi-Fi backscatter: Internet connectivity for RF-powered devices           Distributed optimization and statistical learning via the alternating
+     In Proceedings of the 2014 ACM Conference on SIGCOMM, 2014,               direction method of multipliers
+     pp. 607–618.                                                              Foundations and Trends in Machine Learning, vol. 3, no. 1, pp.
+[15] D. Bharadia, K. R. Joshi, M. Kotaru, and S. Katti                         1–122, 2011.
+     Backﬁ: High throughput WiFi backscatter                              [29] J. Liu, Y. Liu, W.-K. Ma, M. Shao, and A. M.-C. So
+     In Proceedings of the 2015 ACM Conference on SIGCOMM, 2015,               Extreme point pursuit—Part I: A framework for constant modulus
+     pp. 283–296.                                                              optimization
+[16] J. R. Klauder, A. C. Price, S. Darlington, and W. J. Albersheim           IEEE Transactions on Signal Processing, vol. 72, pp. 4541–
+     The theory and design of chirp radars                                     4556, 2024. [Online]. Available: http://dx.doi.org/10.1109/TSP.
+     Bell System Technical Journal, vol. 39, no. 4, pp. 745–808, July          2024.3458008
+     1960. [Online]. Available: http://dx.doi.org/10.1002/j.1538-7305.    [30] J. Liu, Y. Liu, W.-K. Ma, M. Shao, and A. M.-C. So
+     1960.tb03942.x                                                            Extreme point pursuit—Part II: Further error bound analysis and
+[17] N. Levanon and E. Mozeson                                                 applications
+     Radar Signals. John Wiley and Sons, 2004.                                 IEEE Transactions on Signal Processing, vol. 72, pp. 4557–
+[18] M. A. Richards                                                            4572, 2024. [Online]. Available: http://dx.doi.org/10.1109/TSP.
+     Fundamentals of Radar Signal Processing, 2nd ed. McGraw-Hill              2024.3458015
+     Education, 2014.                                                     [31] H. Xu, Y. Zhang, Z. Chen, Q. Pan, and Y. Quan
+[19] M. Roberton and E. R. Brown                                               An optimization-based deconvolution approach for recovering
+     Integrated radar and communications based on chirped spread-              time-varying phase modulation signal of metasurface
+     spectrum techniques                                                       IEEE Transactions on Antennas and Propagation, vol. 73,
+     In 2003 IEEE MTT-S International Microwave Symposium Digest,              no. 8, pp. 5993–6007, Aug 2025. [Online]. Available: http:
+     vol. 1, 2003, pp. 611–614.                                                //dx.doi.org/10.1109/TAP.2025.3567818
+[20] C. Sturm and W. Wiesbeck                                             [32] Z. Guo, H. Xu, Y. Zhang, and Y. Quan
+     Waveform design and signal processing aspects for fusion of               Homotopy manifold optimization algorithm for extracting
+     wireless communications and radar sensing                                 multiplicative phase modulation signals
+     Proceedings of the IEEE, vol. 99, no. 7, pp. 1236–1259, 2011.             IEEE Sensors Journal, vol. 25, no. 15, pp. 28 585–28 596, Aug
+[21] K. Zhang, F. K. Coutts, and J. Thompson                                   2025. [Online]. Available: http://dx.doi.org/10.1109/JSEN.2025.
+     Uninformed parameter estimation for passive reception of data             3582073
+     modulated LFM waveforms                                              [33] P.-A. Absil, R. Mahony, and R. Sepulchre
+     IEEE Transactions on Aerospace and Electronic Systems, vol. 61,           Optimization Algorithms on Matrix Manifolds. Princeton, NJ:
+     no. 1, pp. 135–150, 2025.                                                 Princeton University Press, 2008.
+[22] J. G. Proakis and M. Salehi                                          [34] T. J. O’Shea, J. Corgan, and T. C. Clancy
+     Digital Communications, 5th ed. McGraw-Hill, 2008.                        Convolutional radio modulation recognition networks
+[23] F. M. Gardner                                                             In Engineering Applications of Neural Networks, 2016, pp. 213–
+     A BPSK/QPSK timing-error detector for sampled receivers                   226.
+     IEEE Transactions on Communications, vol. 34, no. 5, pp. 423–        [35] T. J. O’Shea and J. Hoydis
+     429, 1986.                                                                An introduction to deep learning for the physical layer
+                                                                               IEEE Transactions on Cognitive Communications and Networking,
+                                                                               vol. 3, no. 4, pp. 563–575, 2017.
+
+
+
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                                              17
+

@@ -1,0 +1,16 @@
+{
+  "tectonic": "0.17.0",
+  "bibtex": "0.99d",
+  "files": {
+    "/tmp/ris-tectonic/tectonic": "a98aa59ad5c1df39a6c9e56cbfc5088f2b11d6c179c0130b97998e4bd46a46da",
+    "/tmp/ris-tex-check/algorithm.sty": "b75e7b673bc8ff6c038d1a54bebd3a8d1c76efddce02c10bdad88df66a061422",
+    "/tmp/taes-layout-fbe592c/tex-deps/subfig.sty": "b19e1e28438ce5b2d7439c06d755ebc1d8c131eac766226376c6f2767a2f884b",
+    "/tmp/taes-layout-fbe592c/tex-deps/caption3.sty": "9a450f5329aa83f18a32c248260f5a4d9864d4c1d0408a1d24163d5945407b05",
+    "manuscript/IEEE_TAES_regular_template_latex/IEEEtaes.cls": "7b3e3d4553f4f871a3e9e3be13c063ea36b21f698a48f6584127b290f86dd7d4",
+    "manuscript/IEEE_TAES_regular_template_latex/IEEEtaes.bst": "ce2e0493ddd76454e21ebff5a4fa923211332b3a172711b22ea9e8d7f0714b8c"
+  },
+  "command": "XDG_CACHE_HOME=/tmp/ris-tex-cache /tmp/ris-tectonic/tectonic -b http://127.0.0.1:18763/tex.tar -Z search-path=/tmp/ris-tex-check -Z search-path=/tmp/taes-layout-fbe592c/tex-deps --keep-logs --keep-intermediates --outdir /tmp/taes-compile-c861228 pc_drlu_draft.tex",
+  "cwd": "manuscript/IEEE_TAES_regular_template_latex",
+  "passes": "TeX -> BibTeX -> TeX -> TeX -> xdvipdfmx",
+  "note": "Existing external algorithm.sty comment encoding shim; official template unchanged. Prior subfig/caption3 packages reused; missing Courier font fetched into TeX cache."
+}
