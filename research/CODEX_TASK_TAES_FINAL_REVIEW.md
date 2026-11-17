@@ -1,83 +1,83 @@
-# Codex task — TAES final mathematical audit and confirmation
+# Codex 执行任务：TAES 的 Exact-ML 有限诊断（明确不做 B1）
 
-Read research/TAES_FINAL_REVIEW_PLAN.md completely before editing.
+目标分支：refactor/taes-paper-and-cleanup
 
-Work only on refactor/taes-paper-and-cleanup (PR #1). Do not merge the PR, modify main, or touch research/expp-i-ii-window-search / W-EXPP-II work.
+开始前必须同步远端并确认当前 HEAD。完整阅读：
+- research/taes_baseline_redesign/WM_TRANSFER_REVIEW.md
+- research/TAES_FINAL_REVIEW_PLAN.md
+- reports/taes_final_review/FINAL_REVIEW_REPORT.md
+- reports/taes_final_review/IMPLEMENTATION_AUDIT_FINAL.md
+- research/repo_cleanup/REPOSITORY_CLEANUP_AUDIT.md
 
-## Phase 1 — source-to-paper audit (no code changes yet)
+本任务文件优先于仓库中任何旧的 TAES Codex task。若旧文件要求 blockwise control、B1 或全规模 Exact-ML，均以本文件和 WM_TRANSFER_REVIEW.md 为准。
 
-1. Verify branch HEAD and preserve the current frozen reference.
-2. Map every displayed equation and Algorithm 1 step to the actual implementation:
-   - src/ris_blind_sync/solver/core.py
-   - src/ris_blind_sync/solver/candidate_search.py
-   - src/ris_blind_sync/simulation.py
-   - src/ris_blind_sync/config.py
-3. Resolve the four priority issues in the review plan:
-   - exact gated correlation argmax versus iterative delay EXPP;
-   - candidate recall and refined score normalization;
-   - samplewise m versus blockwise q;
-   - complex-gain phase coverage.
-4. Create reports/taes_final_review/IMPLEMENTATION_AUDIT.md with equations, exact source locations, and a clear pass/fail/open status for each item.
-5. Do not change the production/default solver in this phase.
+## 一、研究决策（不可更改）
 
-## Phase 2 — prespecified experiments
+TAES 不实现 B1 Safe Branch-and-Bound。不得实现 B1/B2/B3/B4 上界、排序剪枝、早停或任何 branch-and-bound 变体；不得把 B1 纳入 Proposed、baseline、ablation 或论文附录。若 Exact-ML profiling 显示成本过高，也必须停止并报告，不得自行补做 B1。
 
-Use new validation seeds 120000–120049 and fresh held-out test seeds 130000–130199, 200 records per SNR for SNR = -4,-2,0,2,4,6 dB. Verify there is no overlap with train/validation/test records already stored in the repository.
+TAES 继续保持原有 samplewise 物理模型：
 
-Before test evaluation, write and commit reports/taes_final_review/EXPERIMENT_PROTOCOL.json containing all variants, hyperparameters, update budgets, seeds, tie-breaking, and metrics. Lock the protocol and code SHA.
+    y = g P_k X m + w,    m in Q^M,    Q={1,j,-1,-j}.
 
-Required:
-A. Delay update: current EXPP iteration versus exact correlation argmax inside the identical gate.
-B. Candidate diagnostics: local-set recall, Top-1/4/8 recall, final selection hit, per-outer iteration.
-C. Candidate ranking: unnormalized correlation versus normalized profile score versus complete profiled residual/regularized score versus hard-quantized residual with gain refit.
-D. Modulation structure: current 320-variable samplewise model versus 16-state blockwise model (20 samples per state) as a separately labelled known-block-structure control. Run Oracle Window first, then full blind synchronization.
-E. Complex gain phase: random uniform phase with unchanged magnitude/SNR. Evaluate the model-based solver first, then CNN. If CNN is phase-sensitive, train phase-augmented controls without using test data.
-F. CNN training variability: at least three independent training initializations under the same record split and fixed training budget, if feasible.
+不得引入 S、固定 B、固定 16 段、已知分段边界或 blockwise oracle control。不得修改仿真器、数据生成过程、默认 solver、TAES_FINAL_PRESET、A2_FINAL_PRESET、冻结实验数据、checkpoint、论文 PDF 或现有 campaign。
 
-Keep the old frozen 1200-record results untouched. Report per-SNR and pooled MAE, hit rate, modulation accuracy, conditional accuracy, common-hit-set accuracy, candidate recall, runtime, and paired/cluster confidence intervals.
+## 二、本轮唯一允许的研究范围
 
-## Phase 3 — decide and update
+只研究 Full-window Exact Profile-ML 是否值得作为独立诊断参考。它是 alpha=0 的未正则化离散 ML；TAES Proposed 是 alpha=6 的正则化 LS-EXPP-I。两者目标不同。不得把 Exact-ML 说成 Proposed 的全局最优解、同目标求解器或 Proposed 的严格性能上界。
 
-Use validation only to select a configuration. Evaluate the selected configuration once on the new held-out test set. Do not cherry-pick a score, radius, K, penalty, block structure, or CNN centre using test performance.
+完整记录推导必须从
 
-If the exact correlation argmax makes the delay-EXPP iteration redundant without reducing final performance, simplify Algorithm 1 and remove the unnecessary delay-EXPP complexity term. If it does not, explain the finite-step advantage and retain the tested implementation.
+    y = g P_k X m + w
 
-If the blockwise model is not better, retain samplewise relaxation and explicitly describe it as a more general per-sample relaxation with quadratic variation regularization; do not call it an exact blockwise constraint.
+出发。定义 y_k=P_k^H y、c_k=X^H P_k^H y、E_x=||x||^2。对固定 k,m，
 
-If normalized profile scoring improves candidate selection, update the solver and rerun the final locked test only after validation selection. If no score is clearly better, retain the current heuristic and label it accurately.
+    g_hat = m^H c_k / E_x,
+    J_k(m) = |m^H c_k|^2 / E_x.
 
-## Phase 4 — related work and final manuscript
+正实增益 g>=0 单独处理：
 
-Expand Related Work with a focused, critical discussion of:
-- blind parameter estimation for data-modulated LFM (Zhang et al., IEEE TAES 2024);
-- time-varying metasurface phase recovery (Xu et al., IEEE TAP 2025; Guo et al., IEEE Sensors Journal 2025);
-- EXPP-I/II theory (Liu et al., IEEE TSP 2024);
-- relevant classical LFM synchronization and coherent detection.
+    g_hat_plus = [Re(m^H c_k)]_+ / E_x,
+    J_k_plus(m) = [Re(m^H c_k)]_+^2 / E_x.
 
-Read the full papers before writing distinctions. Add verified BibTeX entries and cite them where discussed. Do not pad the bibliography.
+核对 X、P_k 的维度、共轭转置方向、完整记录常数项和窗口外噪声。不能对已经截取的 y_k 再应用 P_k^H。
 
-Then update both English and Chinese manuscripts in sync. Keep W-EXPP-II, Doppler extensions, and nonideal-RIS model extensions out of this TAES paper. Measured RIS data may later be added as an experimental subsection without changing the current mathematical model.
+## 三、分阶段执行
 
-Reconcile:
-- abstract and contributions;
-- physical model and the actual modulation assumptions;
-- candidate search derivation;
-- Algorithm 1 and Algorithm 2;
-- convergence caveats and complexity;
-- all tables, figures, per-SNR values and captions;
-- limitations and conclusion.
+### Stage A：小尺寸数学正确性
 
-Do not claim the EXPP penalty always improves finite-iteration accuracy. Do not claim global convergence of the complete alternating search. Preserve the fact that the current 1200-record test set was previously observed; the new test set is the confirmatory evidence.
+1. 新增隔离的 Exact-ML 诊断模块，不改生产 solver。
+2. 复增益 Exact QPSK Phase Sweep 在 M=1..8 与 4^M 穷举逐实例比较。
+3. 正实增益闭式解在 M=1..8 与 4^M 穷举逐实例比较。
+4. 覆盖零相关分量、重复事件、退化区间、并列最优、确定性 tie-break 和复增益下公共 QPSK 旋转等价。
+5. 测试必须覆盖 profile score、最优序列、gain 和 delay 排序；失败即停止。
 
-## Phase 5 — final QA
+### Stage B：仅 validation 的全窗口 profiling
 
-Compile the official IEEE TAES template without modifying its class/style files. Check:
-- all equations and algorithm references;
-- bibliography metadata and citation completeness;
-- no undefined references, overfull boxes, missing glyphs, or figure overflow;
-- page count near 12–13 without artificial spacing changes;
-- English/Chinese mathematical and numerical consistency;
-- pytest and all reproduction scripts;
-- PDF text extraction and figure inventory.
+只有 Stage A 全部通过才可进入。使用仓库中明确属于 validation 的数据；先审计 seed 与历史数据的重叠，不得使用已观察 test 记录来选择配置。
 
-Commit each logical stage separately and push to the same PR branch. Leave PR #1 open, draft, and unmerged. Report unresolved issues honestly.
+至少检查 M=160、320，复增益和正实增益分开，遍历所有 L=N-M+1 个合法窗口。只运行无剪枝 Full-window Exact-ML + Exact Phase Sweep，不实现 B1。
+
+分别记录相关向量构造、逐窗口 phase sweep、完整扫描和峰值内存；给出 wall-clock、P50/P95、实际 phase-sweep 次数（应等于扫描窗口数）及机器/软件环境。和 Proposed、Full-delay EXPP-I 的时间只能作描述性比较，并明确目标函数不同。
+
+若数据生成器当前不能产生 M=160 而不修改冻结仿真器，则不要改仿真器；说明限制，并仅使用已有合法 validation 配置。
+
+### Stage C：停止并等待作者 Review
+
+完成 Stage A/B 后立即停止。不要自行生成新 test seeds，不要开展正式 held-out campaign，不要修改论文正文。向作者提交继续/终止建议；若认为需要正式测试，另交方案等待批准。
+
+## 四、交付物
+
+所有新文件仅放在 research/taes_baseline_redesign/ 和 reports/taes_exact_ml_diagnostic/。提交：
+
+- 公式与现有 TAES 实现的逐项审计；
+- M=1..8 穷举一致性测试及日志；
+- validation profiling 协议、逐记录输出和汇总；
+- 相关计算、Phase Sweep、总运行时间和内存拆分；
+- 对 Exact-ML 是否值得保留的结论；
+- 明确声明未实现 B1、未改 Proposed、未改数据和既有结果。
+
+## 五、分支保护
+
+只允许提交到 refactor/taes-paper-and-cleanup。不得修改 main、research/expp-i-ii-window-search 或 research/joint-w-m-optimization。不得 force-push、merge PR #1 或重写 Git 历史。按小阶段提交；若发现分支状态与预期不符，先报告，不要覆盖。
+
+完成后停止，等待作者 Review。
