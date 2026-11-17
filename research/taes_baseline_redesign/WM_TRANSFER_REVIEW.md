@@ -59,7 +59,7 @@ c_k = X^H P_k^H y = X^H y_k
 E_x = x^H x.
 ```
 
-注意：`P_k^H y` 已经是长度为 (M) 的候选窗口，不能再次对它应用 (P_k^H)。
+注意：`P_k^H y` 已经是长度为 `M` 的候选窗口，不能再次对它应用 (P_k^H)。
 
 在 `|x_i|=1`、`m_i ∈ Q` 时：
 
@@ -67,7 +67,7 @@ E_x = x^H x.
 ||X m||^2 = E_x = M.
 ```
 
-对固定 (k,m)，复增益的精确最小二乘解为：
+对固定 `k,m`，复增益的精确最小二乘解为：
 
 ```
 g_hat(k,m) = m^H c_k / E_x.
@@ -211,7 +211,7 @@ reports/taes_exact_ml_diagnostic/
 Codex 本轮交付：
 
 1. 公式与当前 TAES 实现的逐项核对；
-2. (M=1ldots8) 穷举正确性报告；
+2. `M=1,...,8` 穷举正确性报告；
 3. 若 Stage A 通过，validation-only 全窗口 profiling；
 4. 是否值得继续 Exact-ML 诊断的建议；
 5. 明确确认没有实现 B1、没有修改 Proposed、没有覆盖任何既有结果。
