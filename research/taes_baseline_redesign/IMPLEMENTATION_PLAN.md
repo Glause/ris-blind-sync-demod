@@ -1,46 +1,60 @@
 # TAES 独立基线：更新实施计划
 
-更新：2026-11-17。基线195e053。用户本轮研究决策覆盖旧活动矩阵，历史审查保留，不回写旧结论。
+更新：2026-11-17。基线：`6cd8bc6fa6e13aa5d3d4eab35aaa25b717379746`。本轮完整执行协议见 [FINAL_EXPERIMENT_CAMPAIGN.md](FINAL_EXPERIMENT_CAMPAIGN.md)。
 
 ## 活动比较矩阵
 
 | 方法 | 定位 |
 |---|---|
 | Proposed Mathematical Receiver | 当前锁定的端到端数学接收机 |
-| Joint Discrete GA | 联合离散通用优化基线 |
-| Full-delay AM-DP | 完整时延扫描及条件精确DP |
-| FMINCON-EXPP | 固定窗口内、相同凸包和惩罚目标的通用连续求解器对照；不是独立端到端盲同步算法 |
-| Full-delay EXPP-I | 搜索机制控制 |
-| MF / STCI | 传统同步参照 |
-| Proposed + CNN | 学习增强，单列训练成本 |
+| Joint Discrete GA | 联合整数时延与逐采样四态序列的通用随机优化基线 |
+| Full-delay AM-DP | 完整时延扫描；固定增益条件下 DP 精确，联合交替不保证全局最优 |
+| Full-delay EXPP-I | 完整时延扫描控制，用于隔离局部候选搜索的影响 |
+| SciPy-TrustConstr-EXPP | 固定候选窗口内的通用连续优化器对照，不是端到端盲同步算法 |
+| cyipopt/IPOPT（可选） | 若环境可用，作为第二套稀疏 NLP 求解器敏感性对照 |
+| MF / STCI / STCI+LS | 传统同步参照 |
+| Proposed + CNN | 学习增强，单列训练和推理成本 |
+| Oracle Window | 真实时延诊断，不是可实现盲接收机或严格准确率上界 |
 
-HMO 已从活动基线和后续任务移除。reports/HMO_IMPLEMENTATION_MAP.md 及原始论文材料作为历史档案保留；不继续复现或跑性能实验。旧 REVIEW_AND_DRAFT_PROTOCOL.md 是历史协议来源，以本计划的新决策为准。COA 同样不加入活动矩阵。
+HMO 已从活动基线和后续任务移除。HMO 映射、原始论文和历史审查保留为档案，不删除、不继续复现。COA 不加入活动矩阵。
 
-## 已完成 A1 与本轮范围
+## Python 通用求解器决策
 
-A1 的目标、DP、AM-DP、GA、小尺寸搜索和计时接口已交付；本轮修正 ScanConfig 类型验证。
-本轮仅实施 FMINCON-EXPP 数学、MATLAB 实现、有限正确性检查和独立 profiling。没有 MATLAB/Optimization Toolbox 时交付可执行代码并将原生执行标为 BLOCKED，不伪造结果，不调用其他优化器代替。
+MATLAB `fmincon` 环境阻塞，活动实现改为 Python。主求解器为 SciPy `trust-constr`，使用稀疏 `LinearConstraint`、解析梯度和精确稀疏 Hessian；同一固定窗口、同一 QPSK 凸包、同一 EXPP 惩罚目标和同伦路径。由于后期目标非凸，结果是局部数值解，不作全局最优声明。
 
-所有改动仅在 research/taes_baseline_redesign/；论文、原算法、仿真器、checkpoint、已有数据和保护分支不变。不得访问正式测试信号，不生成正式测试集，不运行六SNR比较。
+`cyipopt` / IPOPT 仅在运行环境可用且通过相同正确性测试时加入；不可用不阻塞 SciPy 主路线。SLSQP 只作小尺寸交叉检查，除非 M=320 profiling 证明适用。CVXPY 不作为后期非凸惩罚目标的直接替代。
 
-## 数学与公平性契约
+原 MATLAB FMINCON 代码和 `FMINCON_A2_REPORT.md` 保留为历史研究记录，不再作为本轮活动执行入口。
 
-F=0.5||y_k-gXm||²+α/2||Dm||²-λ/2||m||²，α=6，m在逐点菱形凸包；实变量按[real(m);imag(m)]堆叠。每点四条线性约束，不增加非线性约束或改为圆/方形。梯度必须解析给出并独立有限差分核验；本轮不实现解析Hessian。
+## 已完成的工作
 
-同一窗口、同一原第四次方初始化（可能在凸包外）、同一初始稳定增益、同一数值λ路径、同一外层增益公式、同一原量化及最终精确重拟合。原内部增益保留1e-8稳定项；外部硬判决精确增益使用实际正能量分母，零能量参考明确拒绝。
+- A1：统一全记录离散目标、小尺寸完整枚举、固定增益四状态 DP、AM-DP、联合离散 GA、小尺寸时延扫描、EXPP-I 只读适配和计时接口。
+- 原生 MATLAB FMINCON：实现和 Python 代数镜像已提交，但真实 MATLAB 执行 BLOCKED；不能将其视为通过的求解器实验。
+- ScanConfig 已按 AMConfig / EXPPConfig 做类型检查。
+- 以上实现正确性证据见 `reports/STAGE_A1_REPORT.md` 和 `reports/FMINCON_A2_REPORT.md`。这些不是正式 SNR 性能实验。
 
-原λ路径每轮依赖g的曲率。严格配对控制采用原PG运行记录的数值λ路径，双方共用，不把“同一ρ公式”冒称“同一λ数值”；FMINCON 后续g仍按自己的序列更新。路径准备成本单列，不能成为未计费的免费辅助。该控制不代表两条独立自适应同伦路径性能。详见 FMINCON_IMPLEMENTATION.md。
+## 本轮完整实验周期
 
-## 本轮五批交付
+按 [FINAL_EXPERIMENT_CAMPAIGN.md](FINAL_EXPERIMENT_CAMPAIGN.md) 执行，不再把本轮停在 A2 后等待另行授权。顺序为：
 
-1. 计划、矩阵、数学设计。
-2. 真实 MATLAB fmincon interior-point、解析梯度、稀疏线性约束。
-3. 独立数学验证及可在 MATLAB 运行的约束/小尺寸枚举脚本。
-4. 同初值 EXPP-I 配对上下文、对照入口及 ScanConfig 修正。
-5. 原生可用性、M=320有限profiling入口与验收报告。
+1. 实现并验证 SciPy trust-constr；可选验证 cyipopt；完善全尺寸 GA、AM-DP、EXPP-I 和统一记录接口。
+2. 在验证集 profiling，锁定各方法超参数、计算预算、优化器 seeds 和昂贵全扫描基线的执行范围。
+3. 扫描全部历史 manifests/日志，审计 seed；冻结新测试 seed 列表、代码和配置哈希。
+4. 在六个 SNR、配对正实/随机常相位条件下完成独立基线比较。
+5. 完成预注册的 delay update、candidate score、penalty、Top-K、search radius、outer rounds 等机制消融。
+6. 完成 CNN 三训练初始化、phase augmentation、Oracle Window、candidate recall/failure decomposition、定性图和运行时间/内存评估。
+7. 完成 paired/cluster bootstrap、预算与失败记录审计，交付完整结果报告。
 
-原生求解记录每阶段λ、g、目标、函数/梯度调用、exitflag、约束违反及时间；正常退出不等于全局最优，枚举不作隐藏修补。正式配置须以后在独立验证阶段锁定，本轮参数只是正确性/可行性设置。
+若全时延 AM-DP、全时延 EXPP-I 或 trust-constr 的全量成本过高，必须先依据 validation profiling，在打开新测试结果前锁定分层子集和样本数；不得把子集结果伪装成全量结果，也不得把被预算截断的扫描称为完整扫描。
 
-## 后续阶段（本轮不授权）
+## 保护规则
 
-研究审查通过后，才考虑活动基线的进一步实现审查；不再包含HMO任务。B阶段锁定公平验证、初始化、预算、数据身份及统计协议；C阶段才执行新匹配六SNR测试。不得以当前实现计划替代正式锁定。完成本轮后立即停止等待审查，不自动推进B/C或论文改写。
+所有新代码、配置、seed 列表、数据和输出集中在 `research/taes_baseline_redesign/` 与新的独立 `results/taes_baseline_redesign_campaign_<locked_id>/`。不得覆盖旧 results、checkpoints、论文 PDF 或图像。
+
+已观察过的测试 seeds 不得再次称为未见确认集。新测试 seeds 必须在测试生成前完成历史审计、提交并冻结。超参数只由验证集选择；测试集只运行一次冻结配置。
+
+main、`research/expp-i-ii-window-search`、`research/joint-w-m-optimization` 不得修改；PR #1 保持 Open、Draft、未合并。任何数学、数据隔离、配置哈希或保护检查失败时立即停止并报告。
+
+## 论文更新门槛
+
+完整实验和统计审查通过前，不修改论文主表、摘要、结论或性能主张。所有独立基线结果、机制消融、CNN 泛化、Oracle 诊断和资源评估交付后，由作者审查，再决定如何重构 Experiments。
