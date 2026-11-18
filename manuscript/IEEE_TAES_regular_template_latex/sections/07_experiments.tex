@@ -14,13 +14,13 @@ For the discrete baselines, the common cost $J(k,\bm m)$ is the objective in~\eq
 
 AM-DP scans delays in descending STCI order. It starts each window from the deterministic fourth-power compensated slicer and performs at most six alternating updates, with exact LS for $g$ and four-state dynamic programming for $\bm m$. For fixed $g$, the DP recurrence adds the unary cost $|y_k[i]-gx[i]q|^2/2$ to the minimum predecessor cost plus $\alpha|q-q'|^2/2$. The scan ranks window solutions by $J$. The five repeated runs use the same deterministic start. A time cutoff can change how far a repeat scans.
 
-Full-delay EXPP-I visits the same 2881 legal windows in STCI order when allowed to finish. At each window it runs the same LS-EXPP-I refinement, hard-quantizes, refits the gain exactly, and ranks the resulting pairs by $J$. The comparison with Proposed therefore combines different search coverage and different ranking criteria.
+Full-delay EXPP-I enumerates all 2881 legal delays in STCI order. For each delay it runs the same LS-EXPP-I modulation solver as Proposed, quantizes the sequence, and refits the gain exactly. It returns the delay and sequence with the lowest $J$ among those fitted windows. Proposed instead refines a small set of candidate windows and ranks them before quantization.
 \begin{figure*}[!t]
 \centering
 \subfloat[Modulation recovery.]{\includegraphics[width=.323\textwidth]{consolidated/performance_1.pdf}}\hfill
 \subfloat[Exact delay recovery.]{\includegraphics[width=.323\textwidth]{consolidated/performance_2.pdf}}\hfill
 \subfloat[Delay error.]{\includegraphics[width=.323\textwidth]{consolidated/performance_3.pdf}}
-\caption{Performance of the four optimizers across SNR, averaged over all 200 test seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. The legend applies to all panels.}
+\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. The legend applies to all panels.}
 \label{fig:paired_performance}
 \end{figure*}
 
@@ -36,14 +36,30 @@ Modulation accuracy is computed after optimizing over the four possible common Q
 \frac{1}{M}\sum_t\mathbb I\{q\widehat m_i[t]=m_i[t]\}.
 \label{eq:modulation_accuracy}
 \end{equation}
-This is sample-level phase-state accuracy, not decoded message-bit accuracy. Own-hit conditional accuracy is evaluated on each method's own exact-delay subset; common-hit accuracy uses the intersection of exact-delay records. Table~\ref{tab:conditional} gives the number of runs used for each conditional accuracy.
+This is sample-level phase-state accuracy, not decoded message-bit accuracy.
 
-For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals. Appendix~\ref{app:phase} gives the common-delay diagnostic and identifies the archived tests from the original run.
+For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals.
 
 \subsection{Synchronization and Demodulation Performance}
 Table~\ref{tab:paired_main} and Fig.~\ref{fig:paired_performance} summarize the gain-averaged results. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records.
 
 \input{sections/consolidated_main_table}
+
+\subsection{Validation Record}
+Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA with optimizer seed 0 and the first deterministic AM-DP run have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The positive-only CNN prediction for this record leaves the mathematical delay unchanged. The left panels compare recovered phase states with the reference after a single QPSK rotation. The right panels show the magnitude of the same received record and the true and estimated window boundaries. Both proposed estimates recover the pulse support and most of its phase states. The comparison uses positive-only checkpoint initialization 0 and validation record seed 120000.
+
+\begin{figure*}[!t]
+\centering
+\subfloat[Proposed ($\widehat k=1432$, 94.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_proposed.pdf}}
+\par\smallskip
+\subfloat[GA, seed 0 ($\widehat k=1433$, 51.88\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_ga.pdf}}
+\par\smallskip
+\subfloat[AM-DP ($\widehat k=1431$, 49.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_amdp.pdf}}
+\par\smallskip
+\subfloat[Proposed + positive-only CNN, initialization 0 ($\widehat k=1432$, 94.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_cnn.pdf}}
+\caption{Validation-record phase and window comparison at $-2$ dB. The record was fixed before opening the test results; the positive-only CNN correction leaves the mathematical estimate unchanged in this example.}
+\label{fig:campaign_single_record}
+\end{figure*}
 
 \subsection{Search and Optimization Ablations}
 Figure~\ref{fig:paired_ablation} shows how the penalty, number of retained candidates, and local search radius affect recovery. The scheduled penalty gives higher accuracy than the fixed terminal penalty or no negative quadratic penalty. Increasing the number of candidates from one to eight gives a large gain. Expanding to 17 gives a smaller additional gain with more refinements. Radius four remains competitive with the locked radius eight. The exact gated maximizer and the historical projected delay iteration give the same hard outputs in the frozen cases. The regularized ranking improves accuracy relative to raw correlation, stabilized profiling, and scoring after hard quantization.
@@ -64,7 +80,7 @@ Table~\ref{tab:search_progress} reports the proposed method stopped after one, t
 
 Within a fixed window, the gain and dynamic-programming steps of AM-DP each minimize their own block of the same objective, so a full update cannot increase that objective in exact arithmetic. GA tracks an incumbent whose cost can only improve as candidates are evaluated. These descent properties concern the evaluated paths under their finite stopping rules. The proposed method's fixed-subproblem inequality and its measured round-by-round progress characterize different levels of its search.
 
-The fixed-window control in Appendix~\ref{app:fixed_window} isolates modulation refinement on 36 observations. At the same supplied windows, the projected updates and SciPy \texttt{trust-constr} returned mean $J$ values of 1775.72 and 1732.69, with mean times of 5.56 ms and 21.44 s, respectively. Both recover about 71\% of the modulation states in this control. The objectives are attained values from the tested algorithms. Neither supplies a certificate of the joint optimum.
+A fixed-window control isolates modulation refinement on 36 observations. The solvers share the window, initial state and numerical $\lambda$ schedule, then update their gains from their own iterates. At the same supplied windows, the projected updates and SciPy \texttt{trust-constr} returned mean $J$ values of 1775.72 and 1732.69, with mean times of 5.56 ms and 21.44 s, respectively. Both recover about 71\% of the modulation states in this control. The \texttt{trust-constr} time includes preparing the shared schedule, and 28 of 36 runs had at least one stage with a non-success status.
 
 \subsection{Run Time and Optimization Quality}
 The last two columns in Table~\ref{tab:paired_main} report the objective $J$ of the returned hard sequence after exact gain refitting and the mean time per run without a cutoff. The two columns measure different aspects of optimization. The delay and phase columns measure agreement with the true signal. Runs of GA are timed per optimizer seed and AM-DP per deterministic repeat. For complete delay scans, the reported time includes the STCI ordering and all 2881 window fits.
@@ -105,20 +121,3 @@ Phase-augmented & Random phase & 85.67 & 90.60 & 0.366 & 0.19\\
 The fix/harm analysis further shows why average accuracy alone is insufficient. For the first positive-only initialization on random-phase records, CNN correction fixes 62 exact-delay errors but changes 514 previously correct delays into errors. For the first phase-augmented initialization, it fixes 78 and harms 44. The correction can therefore improve synchronization when the training phase distribution is appropriate, but can also systematically damage an already accurate mathematical estimate under distribution shift.
 
 On common exact-delay records, the same corrected window is passed to the same physical demodulator. The CNN changes the synchronization hypothesis rather than the aligned-window phase estimator. Across both gain conditions, modulation recovery on the true window attains 93.99\% accuracy. It supplies the true delay but still uses finite phase recovery, and is therefore a diagnostic reference rather than a strict accuracy upper bound.
-
-
-\subsection{Validation Record}
-Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA with optimizer seed 0 and the first deterministic AM-DP run have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The positive-only CNN prediction for this record leaves the mathematical delay unchanged. The left panels compare recovered phase states with the reference after a single QPSK rotation. The right panels show the magnitude of the same received record and the true and estimated window boundaries. Both proposed estimates recover the pulse support and most of its phase states. The comparison uses positive-only checkpoint initialization 0 and validation record seed 120000.
-
-\begin{figure*}[!t]
-\centering
-\subfloat[Proposed ($\widehat k=1432$, 94.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_proposed.pdf}}
-\par\smallskip
-\subfloat[GA, seed 0 ($\widehat k=1433$, 51.88\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_ga.pdf}}
-\par\smallskip
-\subfloat[AM-DP ($\widehat k=1431$, 49.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_amdp.pdf}}
-\par\smallskip
-\subfloat[Proposed + positive-only CNN, initialization 0 ($\widehat k=1432$, 94.38\%).]{\includegraphics[width=.95\textwidth]{consolidated/validation_cnn.pdf}}
-\caption{Validation-record phase and window comparison at $-2$ dB. The record was fixed before opening the test results; the positive-only CNN correction leaves the mathematical estimate unchanged in this example.}
-\label{fig:campaign_single_record}
-\end{figure*}

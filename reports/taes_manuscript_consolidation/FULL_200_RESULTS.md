@@ -32,3 +32,5 @@
 - [新增逐记录指标归档](../../results/taes_complete_delay_scans_4f604720fec2/natural_runs.jsonl.gz) · [完整性核验](../../results/taes_complete_delay_scans_4f604720fec2/coverage_audit.json) · [复现方法](../../results/taes_complete_delay_scans_4f604720fec2/README.md)
 
 [当前英文 PDF](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf) · [当前逐页缩略图](pages-full-200.png)
+
+作者复核后，Fig. 3 与 Table I 统一呈现七种方法，表中五列的最优点估计分别加粗。原验证图前移至第 13 页，现为 Fig. 4。固定窗口对照的关键结果保留在迭代小节，其余诊断仍可通过上述归档复核。当前 17 页版本移除了附录。

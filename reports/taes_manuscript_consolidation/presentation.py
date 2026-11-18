@@ -23,6 +23,7 @@ LABELS = {
 }
 METRICS = {"Modulation_Accuracy": "Accuracy (%)", "Hit_percent": "Hit (%)", "Delay_MAE": "MAE (samples)"}
 MATCHED = ("Proposed", "GA", "AM-DP", "Full-delay EXPP-I")
+TEST_METHODS = (*MATCHED, "MF", "STCI-only", "STCI+LS")
 FACTORS = [
     ("penalty", "Penalty schedule", ("homotopy", "none", "fixed_terminal")),
     ("topK", "Retained candidates", ("1", "4", "8", "17")),
@@ -54,16 +55,30 @@ def format_interval(row, metric, precision):
 
 def write_tables(paired):
     main_rows = []
-    for method in (*MATCHED, "MF", "STCI-only", "STCI+LS"):
-        row = paired[f"all|{method}|natural|pooled"]
-        metrics = [format_interval(row, key, p) for key, p in zip(METRICS, (2, 2, 3))]
-        main_rows.append(" & ".join([LABELS[method], *metrics,
-                                    f"{row['mean_discrete_objective']:.2f}",
-                                    f"{row['Runtime_mean_ms']/1000:.3f}"]))
+    rows = {method: paired[f"all|{method}|natural|pooled"] for method in TEST_METHODS}
+    best_values = {
+        key: select(row[key]["estimate"] for row in rows.values())
+        for key, select in zip(METRICS, (max, max, min))
+    }
+    best_cost = min(row["mean_discrete_objective"] for row in rows.values())
+    best_time = min(row["Runtime_mean_ms"] for row in rows.values())
+
+    def mark(point, best, formatted):
+        return rf"\textbf{{{formatted}}}" if point == best else formatted
+
+    for method, row in rows.items():
+        metrics = []
+        for key, precision in zip(METRICS, (2, 2, 3)):
+            point, interval = format_interval(row, key, precision).split(" ", 1)
+            metrics.append(f"{mark(row[key]['estimate'], best_values[key], point)} {interval}")
+        cost = row["mean_discrete_objective"]
+        time = row["Runtime_mean_ms"]
+        main_rows.append(" & ".join([LABELS[method], *metrics, mark(cost, best_cost, f"{cost:.2f}"),
+                                    mark(time, best_time, f"{time/1000:.3f}")]))
     main = table(
         r"All 200 seeds (2400 observations) and both gain conditions. "
         r"Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. "
-        r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat.",
+        r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.",
         "tab:paired_main", "lcccrr",
         r"Method & Mod. accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)", main_rows)
     (SECTIONS / "consolidated_main_table.tex").write_text(main)
@@ -71,22 +86,6 @@ def write_tables(paired):
     (SECTIONS / "consolidated_numbers.tex").write_text(
         "".join(rf"\newcommand{{\Paired{name}}}{{{point[metric]['estimate']:.2f}\%}}" + "\n"
                 for name, metric in [("Accuracy", "Modulation_Accuracy"), ("Hit", "Hit_percent")]))
-    conditional = []
-    for method in MATCHED:
-        row = paired[f"all|{method}|natural|pooled"]
-        own, common = row["own_hit_denominator_runs"], row["common_hit_denominator_runs"]
-        own_acc = row["Own_hit_accuracy"]["estimate"]
-        common_acc = row["Common_hit_accuracy"]["estimate"]
-        proposed_acc = row["Common_hit_Proposed_accuracy"]["estimate"]
-        conditional.append(f"{LABELS[method]} & {own_acc:.2f} ({own}) & "
-                           f"{common_acc:.2f} / {proposed_acc:.2f} ({common})")
-    detail = table(
-        r"Phase recovery accuracy (\%) on exact-delay runs. "
-        r"The last column compares each method and Proposed on their common hits. "
-        r"Parentheses give run counts, including optimizer repeats where applicable.",
-        "tab:conditional", "lrr", "Method & Own hits & Common hits", conditional).replace("table*", "table")
-    (SECTIONS / "consolidated_appendix_tables.tex").write_text(detail)
-
 
 def write_scan_findings(scans):
     rows = {method: scans["groups"][f"{method}|pooled"] for method in MATCHED}
@@ -159,9 +158,11 @@ def plot_main(paired, budgets):
 
     for j, metric in enumerate(METRICS):
         fig, ax = plt.subplots(figsize=(2.45, 2.08), layout="constrained")
-        handles = plot_curves([ax], MATCHED, [metric], get, bands=True)
+        handles = plot_curves([ax], TEST_METHODS, [metric], get, bands=True)
         if j == 0:
-            ax.legend(handles, [LABELS[m] for m in MATCHED], loc="lower right", fontsize=6)
+            ax.set_ylim(0, 105)
+            ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="lower right",
+                      ncol=2, fontsize=5.8, columnspacing=.65, handletextpad=.35)
         save(fig, f"performance_{j+1}")
 
     for factor, _, settings in FACTORS:
