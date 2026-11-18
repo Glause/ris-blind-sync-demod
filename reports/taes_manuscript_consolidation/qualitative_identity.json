@@ -1,0 +1,34 @@
+{
+  "seed": 120000,
+  "snr_db": -2,
+  "gain": "positive_real",
+  "true_delay": 1432,
+  "outputs": [
+    {
+      "method": "Proposed",
+      "delay": 1432,
+      "signed_error": 0,
+      "accuracy_percent": 94.375
+    },
+    {
+      "method": "GA, seed 0",
+      "delay": 1433,
+      "signed_error": 1,
+      "accuracy_percent": 51.875
+    },
+    {
+      "method": "AM-DP, first repeat",
+      "delay": 1431,
+      "signed_error": -1,
+      "accuracy_percent": 49.375
+    },
+    {
+      "method": "Proposed + positive-only CNN, seed 0",
+      "delay": 1432,
+      "signed_error": 0,
+      "accuracy_percent": 94.375
+    }
+  ],
+  "checkpoint": "results/taes_final_review/cnn_training/positive_real_init0/checkpoint.pth",
+  "sha256": "46e099d4e76b4cc5ec140737eed9c948d8976261989d13e3ce39228c65020c90"
+}
