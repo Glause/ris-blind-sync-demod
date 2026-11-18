@@ -19,6 +19,22 @@ def describe(draws):
     return np.quantile(draws, [.025, .975]).tolist()
 
 
+def frozen_rows(path, next_key):
+    """Read the original metadata and rows before the large per-run traces."""
+    marker = f', "{next_key}":'.encode()
+    with path.open("rb") as stream:
+        prefix = bytearray()
+        for chunk in iter(lambda: stream.read(65536), b""):
+            prefix.extend(chunk)
+            end = prefix.find(marker)
+            if end != -1:
+                stream.seek(-512, 2)
+                tail = stream.read()
+                assert json.dumps(LOCK["lock_id"]).encode() in tail, path
+                return json.loads(prefix[:end] + b"}")
+    raise ValueError(f"Missing {next_key} field in {path}")
+
+
 def main():
     manifest = read(ROOT / "input_manifest.json")
     rows = {method: {} for method in COMPARED}
@@ -33,13 +49,13 @@ def main():
         phase, seed, snr = (entry[k] for k in ("phase", "seed", "snr"))
         key = (phase, seed, snr)
         name = f"{phase}_{snr}_{seed}.json"
-        base = read(ROOT / "base" / name)
-        assert (base["phase"], base["seed"], base["snr"], base["lock_id"]) == (*key, LOCK["lock_id"])
+        base = frozen_rows(ROOT / "base" / name, "recall")
+        assert (base["phase"], base["seed"], base["snr"]) == key
         base_methods = {r["method"]: r for r in base["rows"]}
         rows["Proposed"][key] = [base_methods["Proposed"]]
         round_objectives.append([base_methods[f"rounds:{i}"]["objective"] for i in (1, 2, 3)])
-        frozen = read(ROOT / "independent" / name)
-        assert (frozen["phase"], frozen["seed"], frozen["snr"], frozen["lock_id"]) == (*key, LOCK["lock_id"])
+        frozen = frozen_rows(ROOT / "independent" / name, "traces")
+        assert (frozen["phase"], frozen["seed"], frozen["snr"]) == key
         rows["GA"][key] = [r for r in frozen["rows"] if r["method"]=="GA" and r["budget"]=="natural"]
         if seed in OLD_SEEDS:
             scan_source = frozen
@@ -64,6 +80,7 @@ def main():
             rows[method][key] = scans
         assert len(rows["Proposed"][key]) == 1 and len(rows["GA"][key]) == 5
     assert len(sources)==1464 and all(len(v)==2400 for v in rows.values())
+    proposed_rows = {key: run[0] for key,run in rows["Proposed"].items()}
     rounds = []
     for j, delta in enumerate(np.diff(np.asarray(round_objectives), axis=1).T, start=1):
         rounds.append(dict(previous_round=j, next_round=j+1, tolerance=1e-8,
@@ -72,18 +89,25 @@ def main():
     results, comparisons, phase_differences = {}, {}, {}
     for snr in ("pooled", *SNRS):
         draws_at_snr = {}
+        objectives_at_snr = {}
+        rng = np.random.default_rng(1729)
+        n_seeds = len(LOCK["test_seeds"])
+        weights = rng.multinomial(n_seeds, np.full(n_seeds, 1/n_seeds), size=10000)/n_seeds
         for method, observations in rows.items():
             sub = {k: v for k, v in observations.items() if snr=="pooled" or k[2]==snr}
             per_seed = defaultdict(list)
             for key, runs in sub.items():
                 per_seed[key[1]].append(np.mean([r["objective"] for r in runs]))
             assert len(per_seed)==200 and all(len(v)==(12 if snr=="pooled" else 2) for v in per_seed.values())
-            result, _, draws = bootstrap_summary(sub, rows["Proposed"])
+            result, _, draws = bootstrap_summary(sub, proposed_rows)
+            objective_draws = weights @ np.array([np.mean(per_seed[k]) for k in sorted(per_seed)])
+            result["Objective_CI95"] = describe(objective_draws)
+            objectives_at_snr[method] = objective_draws
             results[f"{method}|{snr}"] = result
             draws_at_snr[method] = draws
             if snr=="pooled":
                 phase_stats = [
-                    bootstrap_summary({k: v for k,v in sub.items() if k[0]==phase}, rows["Proposed"])
+                    bootstrap_summary({k: v for k,v in sub.items() if k[0]==phase}, proposed_rows)
                     for phase in LOCK["phases"]
                 ]
                 phase_differences[method] = {
@@ -97,6 +121,8 @@ def main():
                 metric: describe(draws_at_snr["Proposed"][:,j]-draws_at_snr[baseline][:,j])
                 for j,metric in enumerate(METRICS)
             }
+            comparisons[f"{baseline}|{snr}"]["Objective"] = describe(
+                objectives_at_snr["Proposed"]-objectives_at_snr[baseline])
     if not archive.exists():
         with gzip.GzipFile(filename=str(archive), mode="wb", mtime=0) as stream:
             for name, record in sorted(archive_entries.items()):

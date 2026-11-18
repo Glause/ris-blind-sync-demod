@@ -1,0 +1,9 @@
+{
+  "observations": 1464,
+  "algorithm_runs": {
+    "AM-DP": 7320,
+    "Full-delay EXPP-I": 1464
+  },
+  "candidate_windows_per_run": 2881,
+  "max_returned_vs_best_window_cost_abs_diff": 6.821210263296962e-13
+}
