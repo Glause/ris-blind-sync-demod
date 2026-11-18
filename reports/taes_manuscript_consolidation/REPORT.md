@@ -1,5 +1,7 @@
 # TAES 主稿整合与呈现验收
 
+> 最新 200 个种子的全量结果、图表变更和核验见 [FULL_200_RESULTS.md](FULL_200_RESULTS.md)。下文记录补跑前的整合版本。
+
 在 `refactor/taes-paper-and-cleanup` 上完成。修改前基线为 `4e25a8a`。英文主文的数学接收机结果采用两种传播增益条件等权汇总。完整队列的 Proposed 调制准确率为 **87.85%**，精确时延命中率为 **83.21%**。200 个原始种子提供 2400 条配对观测。CNN 结果按训练家族和测试增益条件分别报告。
 
 - [修改后的英文主 PDF](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)

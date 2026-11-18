@@ -1,50 +1,15 @@
-\begin{table*}[!t]
+\begin{table}[!t]
 \centering\small
-\caption{Original gain-specific primary comparisons. Differences are Proposed minus baseline in percentage points, with pointwise 95\% intervals.}
-\label{tab:primary_contrasts}
-\begin{tabular}{lllrrr}
-\toprule
-Gain & Baseline & Endpoint & Clusters & Difference [95\% CI] & Holm \(p\)\\
-\midrule
-Positive real & GA & Hit & 200 & 48.43 [42.87, 53.90] & \(8.00\times10^{-4}\)\\
-Positive real & GA & Accuracy & 200 & 23.22 [20.97, 25.52] & \(8.00\times10^{-4}\)\\
-Positive real & AM-DP & Hit & 78 & 23.72 [19.44, 27.56] & \(8.00\times10^{-4}\)\\
-Positive real & AM-DP & Accuracy & 78 & 14.09 [11.74, 16.34] & \(8.00\times10^{-4}\)\\
-Random phase & GA & Hit & 200 & 48.17 [42.75, 53.58] & \(8.00\times10^{-4}\)\\
-Random phase & GA & Accuracy & 200 & 22.65 [20.60, 24.71] & \(8.00\times10^{-4}\)\\
-Random phase & AM-DP & Hit & 78 & 24.15 [20.30, 27.78] & \(8.00\times10^{-4}\)\\
-Random phase & AM-DP & Accuracy & 78 & 14.58 [12.41, 16.62] & \(8.00\times10^{-4}\)\\
-\bottomrule
-\end{tabular}
-\end{table*}
-\begin{table*}[!t]
-\centering\small
-\caption{Conditional phase accuracy (\%) on each method's delay hits and on hits shared with Proposed. Common-hit cells show receiver / Proposed on the same run-weighted subset. Parentheses give run counts. The last column gives the mean common hard-decision objective over feasible returns. Methods that test every delay use the 78-seed test subset.}
+\caption{Phase recovery accuracy (\%) on exact-delay runs. The last column compares each method and Proposed on their common hits. Parentheses give run counts, including optimizer repeats where applicable.}
 \label{tab:conditional}
-\begin{tabular}{llrrr}
+\begin{tabular}{lrr}
 \toprule
-Gain & Method & Own hit & Common hit & Mean objective\\
+Method & Own hits & Common hits\\
 \midrule
-Positive real & Proposed & 96.78 (1009) & 96.78 / 96.78 (1009) & 1698.5\\
-Positive real & GA & 90.22 (2139) & 91.77 / 97.59 (2026) & 1858.2\\
-Positive real & MF & 74.35 (31) & 79.85 / 97.31 (25) & 2651.9\\
-Positive real & STCI & 80.04 (429) & 81.65 / 97.58 (406) & 2541.6\\
-Positive real & STCI + LS & 96.60 (429) & 97.58 / 97.58 (406) & 1738.7\\
-Positive real & AM-DP & 98.15 (1445) & 98.32 / 98.38 (1415) & 1672.5\\
-Positive real & Full-delay EXPP-I & 96.71 (401) & 96.73 / 96.73 (394) & 1695.4\\
-Positive real & Positive-only CNN & 94.99 (3347) & 96.86 / 96.86 (3003) & 1703.6\\
-Positive real & Phase-augmented CNN & 95.84 (3115) & 97.01 / 97.01 (2912) & 1704.5\\
-Positive real & Oracle & 93.89 (1200) & 96.78 / 96.78 (1009) & 1703.0\\
-Random phase & Proposed & 97.02 (988) & 97.02 / 97.02 (988) & 1698.9\\
-Random phase & GA & 89.80 (2050) & 92.10 / 97.84 (1915) & 1860.2\\
-Random phase & MF & 72.82 (35) & 77.69 / 97.20 (29) & 2650.6\\
-Random phase & STCI & 80.00 (410) & 82.25 / 97.84 (383) & 2547.2\\
-Random phase & STCI + LS & 95.99 (410) & 97.84 / 97.84 (383) & 1741.1\\
-Random phase & AM-DP & 98.43 (1420) & 98.44 / 98.55 (1395) & 1671.9\\
-Random phase & Full-delay EXPP-I & 96.75 (401) & 96.93 / 96.93 (389) & 1694.9\\
-Random phase & Positive-only CNN & 95.25 (1582) & 97.19 / 97.19 (1403) & 1739.0\\
-Random phase & Phase-augmented CNN & 95.97 (3084) & 97.24 / 97.24 (2846) & 1705.2\\
-Random phase & Oracle & 94.10 (1200) & 97.02 / 97.02 (988) & 1702.4\\
+Proposed & 96.90 (1997) & 96.90 / 96.90 (1997)\\
+GA & 90.01 (4189) & 91.93 / 97.71 (3941)\\
+AM-DP & 98.36 (7425) & 98.52 / 98.54 (7285)\\
+Full-delay EXPP-I & 96.95 (2023) & 97.06 / 97.06 (1968)\\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}

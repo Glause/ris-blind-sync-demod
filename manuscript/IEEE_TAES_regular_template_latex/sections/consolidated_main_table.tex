@@ -1,23 +1,18 @@
 \begin{table*}[!t]
 \centering\small
-\caption{Test results averaged over both gain conditions, with pointwise 95\% intervals. The two groups contain 2400 and 936 observations, respectively.}
+\caption{All 200 seeds (2400 observations) and both gain conditions. Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. Time is the mean per run without a cutoff, per GA seed or AM-DP repeat.}
 \label{tab:paired_main}
-\begin{tabular}{lccc}
+\begin{tabular}{lcccrr}
 \toprule
-Method & Modulation accuracy (\%) & Delay hit (\%) & Delay MAE (samples)\\
+Method & Mod. accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)\\
 \midrule
-\multicolumn{4}{l}{\itshape All 200 test seeds}\\
-Proposed & 87.85 [87.01, 88.65] & 83.21 [81.75, 84.63] & 0.680 [0.591, 0.775]\\
-GA & 64.92 [63.10, 66.69] & 34.91 [30.65, 39.23] & 2.506 [1.904, 3.257]\\
-MF & 33.58 [32.43, 34.84] & 2.75 [1.00, 4.79] & 10.268 [9.385, 11.158]\\
-STCI & 58.32 [56.87, 59.74] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499]\\
-STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499]\\
-\midrule
-\multicolumn{4}{l}{\itshape Same 78 seeds for all four methods}\\
-Proposed & 88.97 [87.87, 90.01] & 85.15 [82.91, 87.29] & 0.606 [0.484, 0.736]\\
-GA & 66.19 [63.36, 68.92] & 37.29 [30.55, 44.12] & 2.135 [1.341, 3.170]\\
-AM-DP & 74.63 [73.13, 76.26] & 61.22 [58.87, 63.78] & 3.579 [3.034, 4.122]\\
-Full-delay EXPP-I & 88.82 [87.59, 89.98] & 85.68 [83.44, 87.82] & 0.827 [0.658, 1.004]\\
+Proposed & 87.85 [87.01, 88.65] & 83.21 [81.75, 84.63] & 0.680 [0.591, 0.775] & 1698.73 & 0.255\\
+GA & 64.92 [63.10, 66.69] & 34.91 [30.65, 39.23] & 2.506 [1.904, 3.257] & 1859.24 & 5.167\\
+AM-DP & 75.20 [74.30, 76.09] & 61.87 [60.54, 63.21] & 3.482 [3.142, 3.839] & 1674.52 & 1.573\\
+Full-delay EXPP-I & 88.25 [87.49, 89.01] & 84.29 [82.92, 85.63] & 0.835 [0.726, 0.947] & 1697.41 & 14.348\\
+MF & 33.58 [32.43, 34.84] & 2.75 [1.00, 4.79] & 10.268 [9.385, 11.158] & 2651.24 & 0.021\\
+STCI & 58.32 [56.87, 59.74] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] & 2544.41 & 0.085\\
+STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] & 1739.90 & 0.091\\
 \bottomrule
 \end{tabular}
 \end{table*}

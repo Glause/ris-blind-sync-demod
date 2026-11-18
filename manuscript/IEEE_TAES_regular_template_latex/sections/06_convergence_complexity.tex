@@ -4,11 +4,19 @@ The historical delay objective in~\eqref{eq:delay_expp} is strictly convex on $\
 
 \subsection{Fixed-Parameter Modulation Updates}
 For a fixed candidate window, fixed complex gain, and fixed penalty parameter, the modulation objective is quadratic with Hessian $\bm H_g-\lambda\bm I$. When
-$\lambda\leq\lambda_{\min}(\bm H_g)$, the Hessian is positive semidefinite and the fixed-gain subproblem is convex over $\mathcal D^M$. In this regime, the gradient is Lipschitz continuous with constant
+$\lambda\leq\lambda_{\min}(\bm H_g)$, the Hessian is positive semidefinite and the fixed-gain subproblem is convex over $\mathcal D^M$. For any fixed $g$ and $\lambda$, the gradient is Lipschitz continuous with constant
 \begin{equation}
 L_\lambda=\|\bm H_g-\lambda\bm I\|_2.
 \end{equation}
-A projected-gradient step with $0<\beta\leq1/L_\lambda$ satisfies the standard descent inequality for the fixed objective. The implemented step size in~\eqref{eq:ls_step_size} uses the upper bound $C_g+|\lambda|$ on this Lipschitz constant, and is therefore conservative for a frozen parameter value.
+Let $f$ denote this fixed-parameter objective and $\bm m^+$ the projected step from feasible $\bm m$. Projection optimality gives
+$\operatorname{Re}\langle\nabla f(\bm m),\bm m^+-\bm m\rangle\le
+-\|\bm m^+-\bm m\|_2^2/\beta$. The smoothness bound then gives
+\begin{equation}
+f(\bm m^+)-f(\bm m)\le
+-\left(\beta^{-1}-L_\lambda/2\right)\|\bm m^+-\bm m\|_2^2.
+\label{eq:fixed_descent}
+\end{equation}
+The implemented step size in~\eqref{eq:ls_step_size} uses $C_g+|\lambda|$ as an upper bound on $L_\lambda$. The inequality applies to feasible iterates of a single fixed subproblem, including a nonconvex one.
 
 When $\lambda>\lambda_{\max}(\bm H_g)$, the objective is strictly concave and its global minimizer lies at an extreme point of $\mathcal D^M$, as shown in Proposition~\ref{prop:vertices}. Between the positive-semidefinite and negative-definite regimes, the Hessian can be indefinite. The homotopy schedule passes through this intermediate nonconvex region. Moreover, the penalty parameter changes at every inner iteration and the gain is updated between outer passes. Consequently, the complete continuation procedure does not minimize a single fixed objective monotonically, and the fixed-parameter projected-gradient result cannot be promoted to a global convergence theorem for the full solver.
 

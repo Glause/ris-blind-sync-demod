@@ -40,7 +40,7 @@
 \markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
 \maketitle
 \begin{abstract}
-Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. The mathematical receiver obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit when the two gain conditions are weighted equally. On the same 78 test seeds, full-delay EXPP-I achieves comparable accuracy and slightly higher delay hit. It evaluates all 2881 legal windows and takes substantially more time than local candidate refinement. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
+Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. Across both gain conditions, Proposed achieves \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit in 0.255 s per run. Full-delay EXPP-I achieves 88.25\% modulation accuracy in 14.348 s on the same 2400 observations. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
 \end{abstract}
 \begin{IEEEkeywords}
 Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
@@ -57,10 +57,6 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \starttextpage
 \input{sections/10_phase_appendix}
 \starttextpage
-% Distribute all 35 entries across four columns at entry boundaries.
-\IEEEtriggeratref{10}
-\IEEEtriggercmd{\newpage\IEEEtriggeratref{19}%
-  \IEEEtriggercmd{\newpage\IEEEtriggeratref{28}\IEEEtriggercmd{\newpage}}}
 \bibliographystyle{IEEEtaes}
 \bibliography{references}
 \end{document}

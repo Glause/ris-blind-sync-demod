@@ -12,7 +12,6 @@ from aggregate import OUT, ROOT, SNRS, read
 TEX = Path("manuscript/IEEE_TAES_regular_template_latex")
 FIGURES = TEX / "figures/consolidated"
 SECTIONS = TEX / "sections"
-PHASES = {"positive_real": "Positive real", "uniform_phase": "Random phase"}
 LABELS = {
     "Proposed": "Proposed", "GA": "GA", "AM-DP": "AM-DP",
     "Full-delay EXPP-I": "Full-delay EXPP-I", "MF": "MF",
@@ -23,13 +22,11 @@ LABELS = {
     "score:raw": "Raw", "score:profile": "Stabilized", "score:regularized": "Regularized", "score:hard": "Hard QPSK",
 }
 METRICS = {"Modulation_Accuracy": "Accuracy (%)", "Hit_percent": "Hit (%)", "Delay_MAE": "MAE (samples)"}
-FULL = ("Proposed", "GA", "MF", "STCI-only", "STCI+LS")
 MATCHED = ("Proposed", "GA", "AM-DP", "Full-delay EXPP-I")
 FACTORS = [
     ("penalty", "Penalty schedule", ("homotopy", "none", "fixed_terminal")),
     ("topK", "Retained candidates", ("1", "4", "8", "17")),
     ("radius", "Search radius (samples)", ("2", "4", "8", "16")),
-    ("rounds", "Outer rounds", ("1", "2", "3")),
 ]
 COLORS = ["#126382", "#a14a13", "#624981", "#28704e", "#91526e", "#535353", "#3976b9"]
 
@@ -55,49 +52,62 @@ def format_interval(row, metric, precision):
     return f"{point:.{precision}f} [{low:.{precision}f}, {high:.{precision}f}]"
 
 
-def write_tables(paired, summary):
+def write_tables(paired):
     main_rows = []
-    for scope, caption, methods in [("all", "All 200 test seeds", FULL), ("matched", "Same 78 seeds for all four methods", MATCHED)]:
-        if main_rows:
-            main_rows.append(r"\midrule")
-        main_rows.append(rf"\multicolumn{{4}}{{l}}{{\itshape {caption}}}")
-        for method in methods:
-            row = paired[f"{scope}|{method}|natural|pooled"]
-            metrics = [format_interval(row, key, p) for key, p in zip(METRICS, (2, 2, 3))]
-            main_rows.append(" & ".join([LABELS[method], *metrics]))
+    for method in (*MATCHED, "MF", "STCI-only", "STCI+LS"):
+        row = paired[f"all|{method}|natural|pooled"]
+        metrics = [format_interval(row, key, p) for key, p in zip(METRICS, (2, 2, 3))]
+        main_rows.append(" & ".join([LABELS[method], *metrics,
+                                    f"{row['mean_discrete_objective']:.2f}",
+                                    f"{row['Runtime_mean_ms']/1000:.3f}"]))
     main = table(
-        r"Test results averaged over both gain conditions, with pointwise 95\% intervals. The two groups contain 2400 and 936 observations, respectively.",
-        "tab:paired_main", "lccc", r"Method & Modulation accuracy (\%) & Delay hit (\%) & Delay MAE (samples)", main_rows)
+        r"All 200 seeds (2400 observations) and both gain conditions. "
+        r"Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. "
+        r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat.",
+        "tab:paired_main", "lcccrr",
+        r"Method & Mod. accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)", main_rows)
     (SECTIONS / "consolidated_main_table.tex").write_text(main)
     point = paired["all|Proposed|natural|pooled"]
     (SECTIONS / "consolidated_numbers.tex").write_text(
         "".join(rf"\newcommand{{\Paired{name}}}{{{point[metric]['estimate']:.2f}\%}}" + "\n"
                 for name, metric in [("Accuracy", "Modulation_Accuracy"), ("Hit", "Hit_percent")]))
-    contrasts = []
-    for row in read(ROOT / "analysis/primary_tests.json"):
-        low, high = row["CI95"]
-        contrasts.append(f"{PHASES[row['phase']]} & {row['baseline']} & {row['endpoint'].capitalize()} & "
-                         f"{row['n_clusters']} & {row['Proposed_minus_baseline_pp']:.2f} [{low:.2f}, {high:.2f}] & "
-                         rf"\({row['p_Holm'] * 1e4:.2f}\times10^{{-4}}\)")
-    primary = table(r"Original gain-specific primary comparisons. Differences are Proposed minus baseline in percentage points, with pointwise 95\% intervals.",
-                    "tab:primary_contrasts", "lllrrr",
-                    r"Gain & Baseline & Endpoint & Clusters & Difference [95\% CI] & Holm \(p\)", contrasts)
     conditional = []
-    conditional_methods = (*FULL, "AM-DP", "Full-delay EXPP-I",
-                           "CNN-mean:positive_real", "CNN-mean:uniform_phase", "Oracle")
-    for phase, phase_name in PHASES.items():
-        for method in conditional_methods:
-            row = summary[f"{phase}|{method}|natural|pooled"]
-            own, common = row["own_hit_denominator_runs"], row["common_hit_denominator_runs"]
-            own_acc = row["Own_hit_accuracy"]["estimate"]
-            common_acc = row["Common_hit_accuracy"]["estimate"]
-            proposed_acc = row["Common_hit_Proposed_accuracy"]["estimate"]
-            conditional.append(f"{phase_name} & {LABELS.get(method, method)} & {own_acc:.2f} ({own}) & "
-                               f"{common_acc:.2f} / {proposed_acc:.2f} ({common}) & {row['mean_discrete_objective']:.1f}")
+    for method in MATCHED:
+        row = paired[f"all|{method}|natural|pooled"]
+        own, common = row["own_hit_denominator_runs"], row["common_hit_denominator_runs"]
+        own_acc = row["Own_hit_accuracy"]["estimate"]
+        common_acc = row["Common_hit_accuracy"]["estimate"]
+        proposed_acc = row["Common_hit_Proposed_accuracy"]["estimate"]
+        conditional.append(f"{LABELS[method]} & {own_acc:.2f} ({own}) & "
+                           f"{common_acc:.2f} / {proposed_acc:.2f} ({common})")
     detail = table(
-        r"Conditional phase accuracy (\%) on each method's delay hits and on hits shared with Proposed. Common-hit cells show receiver / Proposed on the same run-weighted subset. Parentheses give run counts. The last column gives the mean common hard-decision objective over feasible returns. Methods that test every delay use the 78-seed test subset.",
-        "tab:conditional", "llrrr", "Gain & Method & Own hit & Common hit & Mean objective", conditional)
-    (SECTIONS / "consolidated_appendix_tables.tex").write_text(primary + detail)
+        r"Phase recovery accuracy (\%) on exact-delay runs. "
+        r"The last column compares each method and Proposed on their common hits. "
+        r"Parentheses give run counts, including optimizer repeats where applicable.",
+        "tab:conditional", "lrr", "Method & Own hits & Common hits", conditional).replace("table*", "table")
+    (SECTIONS / "consolidated_appendix_tables.tex").write_text(detail)
+
+
+def write_scan_findings(scans):
+    rows = {method: scans["groups"][f"{method}|pooled"] for method in MATCHED}
+    proposed, ga, am, expp = (rows[m] for m in MATCHED)
+    accuracy = lambda row: row["Modulation_Accuracy"]["estimate"]
+    delta = scans["paired_differences_ci95"]["Full-delay EXPP-I|pooled"]["Modulation_Accuracy"]
+    winner = min(rows, key=lambda method: rows[method]["mean_discrete_objective"])
+    expp_hit_delta = expp["Hit_percent"]["estimate"] - proposed["Hit_percent"]["estimate"]
+    text = (
+        f"Proposed returns {accuracy(proposed):.2f}\\% modulation accuracy in "
+        f"{proposed['Runtime_mean_ms']/1000:.3f} s per record. "
+        f"GA and AM-DP return {accuracy(ga):.2f}\\% and {accuracy(am):.2f}\\%, respectively. "
+        f"Full-delay EXPP-I returns {accuracy(expp):.2f}\\% in {expp['Runtime_mean_ms']/1000:.3f} s "
+        f"and its exact-delay hit rate differs from Proposed by {expp_hit_delta:+.2f} percentage points. "
+        f"The paired modulation-accuracy difference (Proposed minus full-delay EXPP-I) has a "
+        f"pointwise 95\\% interval of [{delta[0]:.2f}, {delta[1]:.2f}] percentage points. "
+        f"{winner} attains the lowest mean $J$ among the four optimizers. "
+        "Objective value and recovery accuracy should be read separately. "
+        "The full-delay EXPP-I comparison reflects both its larger set of fitted windows and its different ranking criterion."
+    )
+    (SECTIONS / "consolidated_scan_findings.tex").write_text(text + "\n")
 
 
 def plot_curves(axes, methods, metrics, values, *, bands=False):
@@ -126,55 +136,45 @@ def curve_label(method):
     return LABELS.get(method, method)
 
 
-def legend(fig, handles, methods, columns):
-    fig.legend(handles, [curve_label(m) for m in methods],
-               loc="outside lower center", ncol=columns)
+def write_round_table(paired, recall):
+    rows = []
+    for counts in recall:
+        number, n = counts["round"], counts["n"]
+        row = paired[f"all|rounds:{number}|natural|pooled"]
+        rates = [f"{100*counts[key]/n:.2f}" for key in ("local", "top8", "selected")]
+        rows.append(" & ".join([str(number), *rates, f"{row['mean_discrete_objective']:.2f}",
+                    f"{row['Modulation_Accuracy']['estimate']:.2f}", f"{row['Runtime_mean_ms']:.2f}"]))
+    rounds = table(
+        r"Effect of the stopping round on the proposed search over 2400 observations. "
+        r"Local set and Top 8 give true-window retention rates. Delay hit gives the selected-window hit rate. "
+        r"$J$ is evaluated after hard decisions and gain refitting.",
+        "tab:search_progress", "rrrrrrr",
+        r"Rounds & Local set (\%) & Top 8 (\%) & Delay hit (\%) & Mean $J$ & Modulation accuracy (\%) & Time (ms)", rows)
+    (SECTIONS / "consolidated_rounds_table.tex").write_text(rounds)
 
 
-def plot_main(paired, recall, budgets):
-    def get(method, snr="pooled", *, scope="all", budget="natural"):
-        return paired[f"{scope}|{method}|{budget}|{snr}"]
+def plot_main(paired, budgets):
+    def get(method, snr="pooled", *, budget="natural"):
+        return paired[f"all|{method}|{budget}|{snr}"]
 
-    for scope, methods in [("all", FULL), ("matched", MATCHED)]:
-        fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.05), layout="constrained")
-        handles = plot_curves(axes, methods, METRICS,
-                              lambda m, snr: get(m, snr, scope=scope), bands=True)
-        legend(fig, handles, methods, len(methods))
-        save(fig, f"performance_{scope}")
+    for j, metric in enumerate(METRICS):
+        fig, ax = plt.subplots(figsize=(2.45, 2.08), layout="constrained")
+        handles = plot_curves([ax], MATCHED, [metric], get, bands=True)
+        if j == 0:
+            ax.legend(handles, [LABELS[m] for m in MATCHED], loc="lower right", fontsize=6)
+        save(fig, f"performance_{j+1}")
 
     for factor, _, settings in FACTORS:
-        fig, ax = plt.subplots(figsize=(3.5, 1.65), layout="constrained")
+        fig, ax = plt.subplots(figsize=(2.45, 2.08), layout="constrained")
         methods = [f"{factor}:{value}" for value in settings]
         handles = plot_curves([ax], methods, ["Modulation_Accuracy"], get)
-        legend(fig, handles, methods, len(methods))
+        ax.legend(handles, [curve_label(m) for m in methods], loc="lower right", fontsize=6.5)
         save(fig, f"optimization_{factor}")
-
-    fig, ax = plt.subplots(figsize=(3.5, 1.58), layout="constrained")
-    for i, (key, label) in enumerate([("local", "Local set"), ("top8", "Top 8"), ("selected", "Selected")]):
-        ax.plot([r["round"] for r in recall], [100*r[key]/r["n"] for r in recall], "o-",
-                color=COLORS[i], label=label)
-    ax.set(xlabel="Search round", ylabel="Recall / hit (%)", xticks=[1, 2, 3])
-    fig.legend(loc="outside lower center", ncol=3)
-    save(fig, "recall_by_round")
-
-    fig, ax = plt.subplots(figsize=(3.5, 1.40), layout="constrained")
-    bars = ax.bar(["Generation", "Screening", "Ranking"], recall[-1]["failures"], color=COLORS[:3])
-    ax.bar_label(bars, padding=3)
-    ax.set(ylabel="Missed observations", ylim=(0, 267))
-    save(fig, "recall_failures")
-
-    fig, ax = plt.subplots(figsize=(2.4, 1.95), layout="constrained")
-    times = [get(m, scope="matched")["Runtime_mean_ms"]/1000 for m in MATCHED]
-    ax.barh([LABELS[m] for m in MATCHED], times, color=COLORS[:4])
-    ax.invert_yaxis()
-    ax.set_xscale("log")
-    ax.set(xlabel="Wall time (s)")
-    save(fig, "efficiency_time")
 
     x = [budgets[key] for key in ("low", "medium", "high")]
     for metric, name, ylabel in [("Modulation_Accuracy", "accuracy", "Accuracy (%)"),
                                  ("mean_scan_coverage", "coverage", "Windows tested (%)")]:
-        fig, ax = plt.subplots(figsize=(2.4, 2.05), layout="constrained")
+        fig, ax = plt.subplots(figsize=(3.5, 1.98), layout="constrained")
         for i, method in enumerate(MATCHED[1:], start=1):
             if name == "coverage" and method == "GA":
                 continue
@@ -185,7 +185,7 @@ def plot_main(paired, recall, budgets):
             ax.axhline(get("Proposed")["Modulation_Accuracy"]["estimate"],
                        color=COLORS[0], linestyle="--", label="Proposed")
         ax.set(xlabel="Time budget (s)", ylabel=ylabel, xticks=x, xticklabels=["0.16", "0.48", "1.61"])
-        fig.legend(loc="outside lower center", fontsize=6.5, ncol=2)
+        ax.legend(loc="center right" if name == "accuracy" else "upper left", fontsize=7)
         save(fig, f"efficiency_{name}")
 
 
@@ -232,68 +232,23 @@ def plot_qualitative(lock):
         checkpoint=checkpoint["path"], sha256=checkpoint["sha256"]), indent=2)+"\n")
 
 
-def plot_appendix(summary, matched):
-    for phase in PHASES:
-        def row(method, snr="pooled", budget="natural"):
-            return summary[f"{phase}|{method}|{budget}|{snr}"]
-
-        groups = [
-            ("full_cohort", (*FULL, "CNN-mean:positive_real", "CNN-mean:uniform_phase"), row),
-            ("matched_natural_scans", MATCHED, lambda m, snr: matched[f"{phase}|{m}|{snr}"]),
-            ("ablation_delay", ("delay:native_expp", "delay:direct_argmax"), row),
-            ("ablation_score", ("score:raw", "score:profile", "score:hard", "score:regularized"), row),
-            *((f"ablation_{factor}", tuple(f"{factor}:{x}" for x in settings), row) for factor, _, settings in FACTORS),
-        ]
-        for name, methods, values in groups:
-            fig, axes = plt.subplots(1, 3, figsize=(5.75, 2.02), layout="constrained")
-            handles = plot_curves(axes, methods, METRICS, values)
-            legend(fig, handles, methods, min(4, len(methods)))
-            save(fig, f"{name}_{phase}")
-        for name, panels in [
-            ("accuracy_budget", [("Modulation_Accuracy", "Accuracy (%)"), ("Hit_percent", "Hit (%)"), ("Runtime_mean_ms", "Wall time (ms)")]),
-            ("coverage_memory", [("mean_scan_coverage", "Scan coverage"), ("sampled_increment_mean_MiB", "RSS increase (MiB)")]),
-        ]:
-            fig, axes = plt.subplots(1, len(panels), figsize=(5.75, 2.0), layout="constrained")
-            for ax, (metric, label) in zip(axes, panels):
-                for i, method in enumerate(MATCHED[1:], start=1):
-                    values = [row(method, budget=b)[metric] for b in ("low", "medium", "high")]
-                    if values[0] is not None:
-                        ax.plot([1, 3, 10], [v["estimate"] if isinstance(v, dict) else v for v in values],
-                                "o-", color=COLORS[i], label=method)
-                ax.set(xlabel="Budget / validation median", ylabel=label, xticks=[1, 3, 10])
-            axes[-1].legend(fontsize=6.4)
-            save(fig, f"{name}_{phase}")
-        rows = read(ROOT/"analysis/candidate_recall_failure.json")
-        for number in (1, 3):
-            fig, ax = plt.subplots(figsize=(3.5, 1.67), layout="constrained")
-            points = [next(r for r in rows if r["phase"]==phase and r["snr"]==s and r["round"]==number) for s in SNRS]
-            for i, (key, label) in enumerate(zip(["true_in_local", "top1", "top4", "top8", "selected_hit"],
-                                                ["Local set", "Top 1", "Top 4", "Top 8", "Selected"])):
-                ax.plot(SNRS, [r[key] for r in points], "o-", color=COLORS[i], label=label)
-            ax.set(xlabel="SNR (dB)", ylabel="Recall / hit (%)", xticks=SNRS)
-            fig.legend(loc="outside lower center", fontsize=6.7, ncol=5)
-            save(fig, f"recall_round_{number}_{phase}")
-
-        fig, ax = plt.subplots(figsize=(4, 2.32), layout="constrained")
-        for name, label in [("LS-EXPP-I fixed window", "Projected gradient"), ("Trust-constr fixed window", "Trust-constr")]:
-            ax.plot(SNRS, [row(name, snr)["mean_discrete_objective"] for snr in SNRS], "o-", label=label)
-        ax.set(xlabel="SNR (dB)", ylabel="Common discrete objective")
-        ax.legend()
-        save(fig, f"fixed_window_control_{phase}")
-
-
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 8.8, "pdf.fonttype": 42, "legend.framealpha": .93,
                          "axes.grid": True, "grid.alpha": .18, "lines.linewidth": 1.35,
                          "lines.markersize": 3.25})
     paired = read(OUT/"paired_summary.json")
-    summary = read(ROOT/"analysis/summary.json")
+    scans = read(OUT/"complete_scan_summary.json")
+    assert paired["lock_id"] == scans["lock_id"]
+    groups = paired["groups"] | {f"all|{method}|natural|{snr}": row
+                                for key, row in scans["groups"].items()
+                                for method, snr in [key.split("|")]}
     lock = read(ROOT/"locked_config.json")
-    write_tables(paired["groups"], summary)
-    plot_main(paired["groups"], paired["recall"], lock["budgets"])
+    write_tables(groups)
+    write_scan_findings(scans)
+    write_round_table(groups, paired["recall"])
+    plot_main(groups, lock["budgets"])
     plot_qualitative(lock)
-    plot_appendix(summary, read(ROOT/"analysis/matched_natural_scan_cohort.json"))
 
 
 if __name__ == "__main__":
