@@ -125,9 +125,24 @@ def make_record(config: dict, gain_model: str, snr: float, index: int):
 # provenance
 # ----------------------------------------------------------------------
 def _git_provenance() -> dict:
-    """HEAD, branch and dirty flag, from git itself rather than from memory."""
+    """HEAD, branch and dirty flag, from git itself rather than from memory.
+
+    The dirty-file list is filtered to exclude this stage's own ``results/`` directory.
+    Without that filter the manifest's hash depends on whether a previous manifest has
+    already been written there -- a self-referential instability, measured as two
+    different SHA-256 values for two freezes of identical decisions.  Results are
+    output, not source, so they are not part of the provenance of a pre-registration.
+    """
     from ..stage3b.protocol import git_provenance
-    return git_provenance()
+
+    prov = dict(git_provenance())
+    keep = [f for f in prov.get("dirty_files", [])
+            if "stage3b_r1_2/results" not in f.replace("\\", "/")]
+    prov["dirty_files"] = keep
+    prov["dirty"] = bool(keep)
+    prov["dirty_files_excluded"] = ["research/joint_w_m_optimization/stage3b_r1_2/results/"
+                                    " (this stage's own output, not a source change)"]
+    return prov
 
 
 def _source_hashes() -> dict:
@@ -459,12 +474,23 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--freeze-only", action="store_true",
                     help="write the seed manifest and stop, without running anything")
+    ap.add_argument("--refreeze", action="store_true",
+                    help="re-freeze the manifest even if one already exists")
     ap.add_argument("--no-memory", action="store_true",
                     help="skip the subprocess peak-memory pass")
     args = ap.parse_args(argv)
 
-    man = build_seed_manifest()
-    print(f"seed manifest frozen: sha256={man['manifest_sha256']}")
+    existing = RESULTS_DIR / "seed_manifest.json"
+    if existing.exists() and not args.refreeze and not args.freeze_only:
+        # Reuse the already-frozen manifest rather than writing a new one.  A
+        # pre-registration that is silently regenerated at run time is not a
+        # pre-registration, and re-freezing here also changed the recorded SHA
+        # between the freeze step and the run step.
+        man = json.loads(existing.read_text(encoding="utf-8"))
+        print(f"reusing frozen seed manifest: sha256={man.get('manifest_sha256')}")
+    else:
+        man = build_seed_manifest()
+        print(f"seed manifest frozen: sha256={man['manifest_sha256']}")
     print(f"  configs={len(CONFIGS)} cells={man['n_cells']} "
           f"records={man['n_records_total']} methods={len(METHODS)}")
     print(f"  git HEAD={man['git'].get('head', '?')} dirty={man['git'].get('dirty', '?')}")
@@ -483,4 +509,12 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
+    # One module, two entry points.  The peak-memory child is launched as
+    # `-m ...benchmark --config ... --method ...`; dispatching on the presence of
+    # `--config` keeps the child in the same module (so it imports identical code)
+    # while leaving the parent's CLI untouched.  An earlier revision routed every
+    # invocation through `main()`, whose parser rejected `--config`, so all 16 memory
+    # measurements failed with an argparse usage error.
+    if "--config" in sys.argv[1:]:
+        raise SystemExit(_child_main(sys.argv[1:]))
     raise SystemExit(main())
