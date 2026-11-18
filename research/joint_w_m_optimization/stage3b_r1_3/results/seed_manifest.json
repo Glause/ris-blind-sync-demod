@@ -237,10 +237,11 @@
   ],
   "git": {
     "branch": "research/joint-w-m-optimization",
-    "head": "acfc472865fade4bdb0b8106695fe94c85948a9a",
-    "head_subject": "research: add Stage 3B-R1.3, repairing the outer bound of the certification chain",
+    "head": "0565278f95066fb43fce5cb3e6ede415aa212a92",
+    "head_subject": "research: make the R1.3 outward reductions vectorised without weakening them",
     "dirty": true,
     "dirty_files": [
+      "?? r13_bench.err",
       "?? research/joint_w_m_optimization/stage3a_run.log"
     ],
     "remote_tracking": "def72783bbad63fed5d6ad91898ff7d36a30bfac",
@@ -263,14 +264,14 @@
     "stage3b_r1_2/correlation_bounds.py": "278c298ecf71bd3d125642625c13d30abf227d560026372af31052b3cc743ebb",
     "stage3b_r1_2/exact_rational.py": "4224a1268a1d5786e95c7f10be847889e1bb0374528ed200f77f40b1fc10a053",
     "stage3b_r1_2/exact_phase_sweep.py": "4b59e522df0dceee395061eb11bd34514ccdece1cf151ffe13aaabf2b4610bc9",
-    "stage3b_r1_3/certified_bnb.py": "01a7ba7d73c806fa03e5857bcc57ae3430d322b5b031048b3d537a653aabe4cf",
-    "stage3b_r1_3/correlation_bounds.py": "d0bbb30ff9949854490f71e5c12f557cc4ef7755a2dd684e8904cc2d49aec30c",
+    "stage3b_r1_3/certified_bnb.py": "a02de177cd74ec1ccaf0c6ad45274d4efd1ef37212ff004df7fd4af9670e625a",
+    "stage3b_r1_3/correlation_bounds.py": "d4fc1cae467165ae80affcb94a66e449bf0e4758c33ac0b5482eba1eb3ec33f1",
     "stage3b_r1_3/exact_rational.py": "ae62d3cc8bdca5c6401256cfd7a7dc90d2b3259a6816835603f6fe3a64017333",
-    "stage3b_r1_3/interval_sum.py": "3e3733d23c19cafcb7b66e0ad0c138a68b0002d1ec8347f75d97699a96b3ca88",
+    "stage3b_r1_3/interval_sum.py": "1c6ea130e6f84ecd5ad7483c2364cb60b9ffc72bbeaa50ab3598464cb0e894a0",
     "stage3b_r1_3/benchmark.py": "1a8fbca84e92049eca65ba6f726e1fff2228a8e09b271c9d0b0b9a785f7e552b"
   },
   "python": "3.12.9",
   "numpy": "2.4.3",
   "platform": "Windows-10-10.0.19045-SP0",
-  "manifest_sha256": "f06ce5bedb98ef8828a211541db1ce9fcdb922605f57307d6ea1fdcb69c5a3e7"
+  "manifest_sha256": "ab5afbc68a5b1661ab4421d12082ceb406bf4bc4430a2bdbac3054837494d845"
 }
