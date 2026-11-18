@@ -1,0 +1,291 @@
+=== provenance at start ===
+  branch : research/joint-w-m-optimization
+  head   : 6b06edbfa0c8ac6dbe4d4a557dfc641b203e89fe
+  subject: research: add Stage 3B audit, certified B1 and samplewise driver
+  dirty  : True
+           M research/joint_w_m_optimization/stage3b/certified.py
+            M research/joint_w_m_optimization/stage3b/samplewise.py
+           ?? research/joint_w_m_optimization/stage3a_run.log
+           ?? research/joint_w_m_optimization/stage3b/manifests/
+           ?? research/joint_w_m_optimization/stage3b/memprobe.py
+           ?? stage3b_run.err
+
+=== manifest frozen ===
+  D:\0gzh\RL_cbm_extract\research\joint_w_m_optimization\stage3b\manifests\stage3b_samplewise.manifest.json
+  sha256 b9e3e69351784a1efb68b61318b33768ea4e62fc1a2be33fd451314994c9a5cf
+  cells=4 snr=[-4.0, 2.0, 10.0] n_records=10 gain_models=[complex, positive_real]
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  0 ref=  3523.9ms cert=1409.64ms solved=336   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  1 ref=  2448.7ms cert= 717.88ms solved=157   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  2 ref=  2464.4ms cert= 607.16ms solved=144   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  3 ref=  2472.6ms cert= 522.56ms solved=123   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  4 ref=  2456.5ms cert= 950.89ms solved=228   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  5 ref=  2416.1ms cert= 552.37ms solved=129   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  6 ref=  2302.7ms cert= 598.68ms solved=135   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  7 ref=  2575.1ms cert= 413.15ms solved=94    agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  8 ref=  2352.5ms cert= 665.15ms solved=150   agree_k=True
+  samplewise_M160_N1600    complex        snr= -4.0 rec=  9 ref=  2577.9ms cert=1109.56ms solved=268   agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  0 ref=  2674.7ms cert= 335.26ms solved=74    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  1 ref=  2629.8ms cert= 320.89ms solved=71    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  2 ref=  2886.7ms cert= 363.06ms solved=54    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  3 ref=  2993.6ms cert= 381.36ms solved=64    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  4 ref=  2716.5ms cert= 244.52ms solved=54    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  5 ref=  2415.3ms cert= 255.18ms solved=50    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  6 ref=  2456.5ms cert= 327.22ms solved=77    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  7 ref=  2507.7ms cert= 225.91ms solved=50    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  8 ref=  2468.7ms cert= 309.99ms solved=65    agree_k=True
+  samplewise_M160_N1600    complex        snr=  2.0 rec=  9 ref=  2313.0ms cert= 318.49ms solved=72    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  0 ref=  2479.5ms cert=  55.28ms solved=10    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  1 ref=  2543.5ms cert=  66.48ms solved=12    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  2 ref=  2511.7ms cert=  60.12ms solved=10    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  3 ref=  2529.8ms cert=  62.32ms solved=11    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  4 ref=  2512.5ms cert=  60.86ms solved=8     agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  5 ref=  2494.0ms cert=  54.61ms solved=10    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  6 ref=  2497.2ms cert=  64.85ms solved=12    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  7 ref=  2407.9ms cert=  63.56ms solved=12    agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  8 ref=  2518.7ms cert=  43.27ms solved=7     agree_k=True
+  samplewise_M160_N1600    complex        snr= 10.0 rec=  9 ref=  2434.4ms cert=  76.88ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  0 ref=     9.8ms cert=  40.41ms solved=321   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  1 ref=     8.7ms cert=  27.65ms solved=165   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  2 ref=     8.0ms cert=  25.48ms solved=140   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  3 ref=     7.5ms cert=  31.44ms solved=264   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  4 ref=     7.3ms cert=  25.04ms solved=163   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  5 ref=     7.1ms cert=  21.50ms solved=111   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  6 ref=     7.7ms cert=  38.03ms solved=405   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  7 ref=     6.8ms cert=  37.63ms solved=374   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  8 ref=     6.7ms cert=  25.99ms solved=186   agree_k=True
+  samplewise_M160_N1600    positive_real  snr= -4.0 rec=  9 ref=     6.9ms cert=  42.98ms solved=440   agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  0 ref=     7.6ms cert=  18.44ms solved=72    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  1 ref=     7.9ms cert=  17.26ms solved=54    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  2 ref=     8.0ms cert=  17.76ms solved=58    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  3 ref=     7.4ms cert=  18.31ms solved=73    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  4 ref=     7.8ms cert=  18.85ms solved=77    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  5 ref=     8.6ms cert=  25.35ms solved=74    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  6 ref=     7.6ms cert=  19.64ms solved=75    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  7 ref=     7.4ms cert=  18.74ms solved=67    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  8 ref=     6.8ms cert=  17.34ms solved=47    agree_k=True
+  samplewise_M160_N1600    positive_real  snr=  2.0 rec=  9 ref=     6.9ms cert=  18.35ms solved=66    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  0 ref=     7.2ms cert=  14.63ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  1 ref=     7.8ms cert=  14.70ms solved=10    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  2 ref=    10.1ms cert=  17.02ms solved=12    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  3 ref=     8.9ms cert=  18.02ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  4 ref=     8.0ms cert=  17.63ms solved=15    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  5 ref=     9.0ms cert=  17.36ms solved=9     agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  6 ref=     7.0ms cert=  15.59ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  7 ref=     7.4ms cert=  15.40ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  8 ref=    10.3ms cert=  15.71ms solved=11    agree_k=True
+  samplewise_M160_N1600    positive_real  snr= 10.0 rec=  9 ref=     7.5ms cert=  15.13ms solved=9     agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  0 ref=  6501.3ms cert= 551.89ms solved=126   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  1 ref=  5119.1ms cert= 347.63ms solved=77    agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  2 ref=  4959.7ms cert= 489.42ms solved=108   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  3 ref=  4973.9ms cert= 502.13ms solved=110   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  4 ref=  4895.2ms cert= 664.87ms solved=156   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  5 ref=  4997.0ms cert= 734.66ms solved=170   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  6 ref=  5207.9ms cert=1178.31ms solved=278   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  7 ref=  5186.5ms cert= 713.06ms solved=164   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  8 ref=  5036.1ms cert=1210.72ms solved=284   agree_k=True
+  samplewise_M160_N3200    complex        snr= -4.0 rec=  9 ref=  4984.9ms cert= 676.30ms solved=158   agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  0 ref=  5104.9ms cert= 261.77ms solved=57    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  1 ref=  5013.6ms cert= 347.25ms solved=73    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  2 ref=  5014.1ms cert= 236.98ms solved=50    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  3 ref=  4985.7ms cert= 303.77ms solved=66    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  4 ref=  4973.0ms cert= 363.44ms solved=81    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  5 ref=  4963.7ms cert= 339.70ms solved=72    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  6 ref=  5027.8ms cert= 297.20ms solved=58    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  7 ref=  5791.3ms cert= 298.33ms solved=50    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  8 ref=  5652.4ms cert= 194.79ms solved=38    agree_k=True
+  samplewise_M160_N3200    complex        snr=  2.0 rec=  9 ref=  5088.4ms cert= 344.77ms solved=75    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  0 ref=  6005.4ms cert=  87.06ms solved=11    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  1 ref=  5883.5ms cert=  69.60ms solved=10    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  2 ref=  5215.2ms cert=  79.98ms solved=10    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  3 ref=  5551.3ms cert=  86.19ms solved=14    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  4 ref=  5043.5ms cert=  73.24ms solved=10    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  5 ref=  4975.9ms cert=  79.05ms solved=10    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  6 ref=  5287.8ms cert=  78.69ms solved=9     agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  7 ref=  5231.9ms cert=  70.04ms solved=10    agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  8 ref=  5032.5ms cert=  66.68ms solved=9     agree_k=True
+  samplewise_M160_N3200    complex        snr= 10.0 rec=  9 ref=  5094.1ms cert=  80.95ms solved=13    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  0 ref=    14.8ms cert=  49.98ms solved=222   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  1 ref=    18.6ms cert=  85.37ms solved=744   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  2 ref=    16.0ms cert=  38.50ms solved=110   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  3 ref=    15.1ms cert=  37.82ms solved=115   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  4 ref=    13.7ms cert=  43.96ms solved=236   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  5 ref=    14.3ms cert=  38.01ms solved=158   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  6 ref=    14.3ms cert=  38.05ms solved=157   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  7 ref=    14.7ms cert=  42.31ms solved=194   agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  8 ref=    13.6ms cert= 109.13ms solved=1348  agree_k=True
+  samplewise_M160_N3200    positive_real  snr= -4.0 rec=  9 ref=    14.2ms cert=  57.63ms solved=465   agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  0 ref=    14.9ms cert=  32.33ms solved=53    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  1 ref=    13.2ms cert=  33.09ms solved=66    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  2 ref=    13.4ms cert=  37.60ms solved=65    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  3 ref=    17.2ms cert=  37.89ms solved=56    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  4 ref=    18.5ms cert=  37.94ms solved=91    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  5 ref=    14.2ms cert=  33.58ms solved=79    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  6 ref=    14.1ms cert=  33.87ms solved=76    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  7 ref=    14.7ms cert=  31.92ms solved=50    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  8 ref=    13.8ms cert=  32.81ms solved=53    agree_k=True
+  samplewise_M160_N3200    positive_real  snr=  2.0 rec=  9 ref=    17.7ms cert=  45.20ms solved=66    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  0 ref=    17.1ms cert=  38.38ms solved=11    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  1 ref=    16.8ms cert=  38.02ms solved=10    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  2 ref=    17.4ms cert=  37.82ms solved=11    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  3 ref=    17.2ms cert=  37.70ms solved=13    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  4 ref=    14.9ms cert=  28.60ms solved=9     agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  5 ref=    14.2ms cert=  30.71ms solved=12    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  6 ref=    14.3ms cert=  31.37ms solved=10    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  7 ref=    14.0ms cert=  40.85ms solved=10    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  8 ref=    22.9ms cert=  47.94ms solved=11    agree_k=True
+  samplewise_M160_N3200    positive_real  snr= 10.0 rec=  9 ref=    22.1ms cert=  38.15ms solved=10    agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  0 ref= 16110.7ms cert=2875.37ms solved=343   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  1 ref= 15890.9ms cert=2864.61ms solved=315   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  2 ref= 17663.1ms cert=2665.44ms solved=295   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  3 ref= 16027.0ms cert=2637.04ms solved=317   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  4 ref= 15703.4ms cert=3409.79ms solved=407   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  5 ref= 17092.6ms cert=5373.78ms solved=651   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  6 ref= 15737.7ms cert=2290.50ms solved=275   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  7 ref= 15749.4ms cert=2902.59ms solved=335   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  8 ref= 18204.6ms cert=2069.62ms solved=238   agree_k=True
+  samplewise_M320_N3200    complex        snr= -4.0 rec=  9 ref= 16471.5ms cert=2607.78ms solved=301   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  0 ref= 16993.3ms cert=1369.93ms solved=128   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  1 ref= 17186.2ms cert=1062.31ms solved=123   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  2 ref= 16494.4ms cert=1140.02ms solved=132   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  3 ref= 16638.7ms cert=1180.25ms solved=122   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  4 ref= 17472.4ms cert=1151.35ms solved=123   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  5 ref= 16200.9ms cert=1037.36ms solved=119   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  6 ref= 15743.0ms cert=1325.26ms solved=157   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  7 ref= 15830.9ms cert=1082.80ms solved=122   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  8 ref= 15911.5ms cert=1019.40ms solved=103   agree_k=True
+  samplewise_M320_N3200    complex        snr=  2.0 rec=  9 ref= 16755.5ms cert=1370.17ms solved=159   agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  0 ref= 16192.9ms cert= 226.85ms solved=20    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  1 ref= 15895.7ms cert= 216.17ms solved=19    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  2 ref= 16839.4ms cert= 231.18ms solved=21    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  3 ref= 17523.5ms cert= 219.00ms solved=19    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  4 ref= 16042.4ms cert= 246.82ms solved=23    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  5 ref= 16230.2ms cert= 244.56ms solved=23    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  6 ref= 15815.0ms cert= 238.86ms solved=22    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  7 ref= 16432.1ms cert= 298.13ms solved=21    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  8 ref= 15864.7ms cert= 259.57ms solved=24    agree_k=True
+  samplewise_M320_N3200    complex        snr= 10.0 rec=  9 ref= 16143.2ms cert= 251.32ms solved=22    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  0 ref=    32.4ms cert=  91.88ms solved=315   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  1 ref=    34.1ms cert=  94.70ms solved=314   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  2 ref=    30.9ms cert=  89.49ms solved=347   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  3 ref=    37.9ms cert= 136.08ms solved=784   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  4 ref=    30.3ms cert= 114.43ms solved=597   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  5 ref=    30.2ms cert=  98.51ms solved=482   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  6 ref=    33.5ms cert= 143.37ms solved=981   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  7 ref=    38.0ms cert=  99.07ms solved=384   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  8 ref=    34.0ms cert=  86.35ms solved=304   agree_k=True
+  samplewise_M320_N3200    positive_real  snr= -4.0 rec=  9 ref=    29.8ms cert=  81.58ms solved=231   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  0 ref=    41.3ms cert=  69.59ms solved=120   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  1 ref=    33.0ms cert=  74.91ms solved=130   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  2 ref=    31.0ms cert=  72.41ms solved=124   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  3 ref=    37.0ms cert=  88.07ms solved=107   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  4 ref=    32.1ms cert=  75.36ms solved=165   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  5 ref=    31.7ms cert=  71.78ms solved=132   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  6 ref=    31.5ms cert=  75.46ms solved=140   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  7 ref=    30.5ms cert=  74.04ms solved=122   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  8 ref=    31.6ms cert=  77.43ms solved=174   agree_k=True
+  samplewise_M320_N3200    positive_real  snr=  2.0 rec=  9 ref=    30.8ms cert=  69.55ms solved=63    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  0 ref=    39.2ms cert=  83.77ms solved=22    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  1 ref=    37.5ms cert=  71.70ms solved=24    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  2 ref=    31.6ms cert=  58.50ms solved=22    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  3 ref=    29.3ms cert=  59.54ms solved=12    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  4 ref=    30.4ms cert=  58.54ms solved=18    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  5 ref=    29.2ms cert=  58.09ms solved=20    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  6 ref=    30.1ms cert=  62.24ms solved=19    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  7 ref=    29.5ms cert=  75.02ms solved=19    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  8 ref=    36.8ms cert=  70.26ms solved=18    agree_k=True
+  samplewise_M320_N3200    positive_real  snr= 10.0 rec=  9 ref=    29.7ms cert=  59.78ms solved=23    agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  0 ref= 33116.0ms cert=2545.04ms solved=302   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  1 ref= 33702.6ms cert=2681.91ms solved=301   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  2 ref= 35485.5ms cert=4532.92ms solved=539   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  3 ref= 33529.7ms cert=2809.01ms solved=329   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  4 ref= 33502.7ms cert=3430.56ms solved=400   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  5 ref= 34872.3ms cert=2690.48ms solved=312   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  6 ref= 34327.0ms cert=2732.41ms solved=318   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  7 ref= 34983.8ms cert=2881.72ms solved=315   agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  8 ref= 35083.9ms cert=8607.74ms solved=1038  agree_k=True
+  samplewise_M320_N6400    complex        snr= -4.0 rec=  9 ref= 36263.5ms cert=6111.86ms solved=717   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  0 ref= 36155.4ms cert= 996.04ms solved=107   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  1 ref= 32883.0ms cert=1122.80ms solved=125   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  2 ref= 32718.3ms cert=1225.16ms solved=138   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  3 ref= 34127.7ms cert=1031.33ms solved=114   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  4 ref= 34184.0ms cert=1287.17ms solved=145   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  5 ref= 34374.4ms cert=1181.64ms solved=130   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  6 ref= 33655.5ms cert=1328.97ms solved=149   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  7 ref= 34067.5ms cert= 851.81ms solved=91    agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  8 ref= 34269.2ms cert=1073.46ms solved=120   agree_k=True
+  samplewise_M320_N6400    complex        snr=  2.0 rec=  9 ref= 33183.0ms cert=1140.77ms solved=126   agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  0 ref= 38448.3ms cert= 299.66ms solved=22    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  1 ref= 32858.6ms cert= 324.58ms solved=22    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  2 ref= 33908.1ms cert= 333.63ms solved=25    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  3 ref= 33044.3ms cert= 335.03ms solved=24    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  4 ref= 34558.7ms cert= 306.55ms solved=21    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  5 ref= 32740.5ms cert= 314.59ms solved=23    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  6 ref= 33372.5ms cert= 341.49ms solved=20    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  7 ref= 33994.8ms cert= 290.29ms solved=21    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  8 ref= 32953.4ms cert= 323.68ms solved=24    agree_k=True
+  samplewise_M320_N6400    complex        snr= 10.0 rec=  9 ref= 32681.9ms cert= 328.92ms solved=26    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  0 ref=    64.2ms cert= 177.04ms solved=358   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  1 ref=    64.6ms cert= 273.20ms solved=1758  agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  2 ref=    64.1ms cert= 199.64ms solved=981   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  3 ref=    64.3ms cert= 153.84ms solved=385   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  4 ref=    61.4ms cert= 156.66ms solved=309   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  5 ref=    74.2ms cert= 165.98ms solved=491   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  6 ref=    64.4ms cert= 152.47ms solved=325   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  7 ref=    62.2ms cert= 148.39ms solved=306   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  8 ref=    67.5ms cert= 173.71ms solved=311   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= -4.0 rec=  9 ref=    61.1ms cert= 164.12ms solved=504   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  0 ref=    62.7ms cert= 133.15ms solved=138   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  1 ref=    60.1ms cert= 134.60ms solved=145   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  2 ref=    75.7ms cert= 145.51ms solved=145   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  3 ref=    61.4ms cert= 144.16ms solved=146   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  4 ref=    62.6ms cert= 149.63ms solved=119   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  5 ref=    69.9ms cert= 147.33ms solved=124   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  6 ref=    67.3ms cert= 134.04ms solved=108   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  7 ref=    61.5ms cert= 137.37ms solved=123   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  8 ref=    65.0ms cert= 141.10ms solved=130   agree_k=True
+  samplewise_M320_N6400    positive_real  snr=  2.0 rec=  9 ref=    63.4ms cert= 162.70ms solved=125   agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  0 ref=    66.2ms cert= 137.02ms solved=21    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  1 ref=    61.7ms cert= 124.26ms solved=21    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  2 ref=    63.1ms cert= 125.40ms solved=26    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  3 ref=    65.6ms cert= 162.00ms solved=25    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  4 ref=    63.4ms cert= 129.50ms solved=21    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  5 ref=    73.5ms cert= 125.66ms solved=25    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  6 ref=    63.2ms cert= 123.67ms solved=25    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  7 ref=    76.8ms cert= 151.70ms solved=21    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  8 ref=    62.3ms cert= 124.14ms solved=22    agree_k=True
+  samplewise_M320_N6400    positive_real  snr= 10.0 rec=  9 ref=    67.2ms cert= 124.59ms solved=27    agree_k=True
+  measuring peak memory in fresh subprocesses ...
+    samplewise_M160_N1600    complex        reference      peak=   19.64 MiB floor= 27.94 MiB
+    samplewise_M160_N1600    complex        certified      peak=   19.49 MiB floor= 27.73 MiB
+    samplewise_M160_N1600    complex        stage3a_plain  peak=   10.68 MiB floor= 27.71 MiB
+    samplewise_M160_N1600    positive_real  reference      peak=   13.91 MiB floor= 27.97 MiB
+    samplewise_M160_N1600    positive_real  certified      peak=   19.16 MiB floor= 27.86 MiB
+    samplewise_M160_N1600    positive_real  stage3a_plain  peak=   10.51 MiB floor= 27.84 MiB
+    samplewise_M160_N3200    complex        reference      peak=   23.46 MiB floor= 27.82 MiB
+    samplewise_M160_N3200    complex        certified      peak=   35.11 MiB floor= 27.88 MiB
+    samplewise_M160_N3200    complex        stage3a_plain  peak=   16.65 MiB floor= 27.82 MiB
+    samplewise_M160_N3200    positive_real  reference      peak=   23.64 MiB floor= 27.86 MiB
+    samplewise_M160_N3200    positive_real  certified      peak=   34.91 MiB floor= 27.90 MiB
+    samplewise_M160_N3200    positive_real  stage3a_plain  peak=   16.32 MiB floor= 27.71 MiB
+    samplewise_M320_N3200    complex        reference      peak=   27.79 MiB floor= 27.93 MiB
+    samplewise_M320_N3200    complex        certified      peak=   61.88 MiB floor= 27.94 MiB
+    samplewise_M320_N3200    complex        stage3a_plain  peak=   27.78 MiB floor= 27.76 MiB
+    samplewise_M320_N3200    positive_real  reference      peak=   40.70 MiB floor= 27.78 MiB
+    samplewise_M320_N3200    positive_real  certified      peak=   62.05 MiB floor= 27.85 MiB
+    samplewise_M320_N3200    positive_real  stage3a_plain  peak=   26.77 MiB floor= 27.90 MiB
+    samplewise_M320_N6400    complex        reference      peak=   42.86 MiB floor= 28.00 MiB
+    samplewise_M320_N6400    complex        certified      peak=  124.68 MiB floor= 28.00 MiB
+    samplewise_M320_N6400    complex        stage3a_plain  peak=   50.55 MiB floor= 27.80 MiB
+    samplewise_M320_N6400    positive_real  reference      peak=   80.12 MiB floor= 27.85 MiB
+    samplewise_M320_N6400    positive_real  certified      peak=  124.59 MiB floor= 27.97 MiB
+    samplewise_M320_N6400    positive_real  stage3a_plain  peak=   50.28 MiB floor= 28.04 MiB
+
+=== campaign complete ===
+  elapsed          : 33.8 min
+  records          : 240
+  k agreement      : 240/240  (rate 1.0)
+  plain-B1 agree   : 240/240
+  symbol agreement : 240/240
+  disagreements    : 0
+  source verification: reproducible=False changed=1 missing=0
+     CHANGED: research/joint_w_m_optimization/stage3b/statistics.py
