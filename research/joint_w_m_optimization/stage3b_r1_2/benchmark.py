@@ -313,10 +313,11 @@ def run_benchmark(measure_memory: bool = True, verbose: bool = True) -> dict:
                                   for m in METHODS), flush=True)
 
     summary = _summarise(rows)
+    peak_memory = []
     if measure_memory:
         if verbose:
             print("  measuring peak memory in fresh subprocesses ...", flush=True)
-        summary["peak_memory"] = _measure_memory(verbose=verbose)
+        peak_memory = _measure_memory(verbose=verbose)
 
     payload = {
         "manifest_sha256": manifest.get("manifest_sha256"),
@@ -325,6 +326,10 @@ def run_benchmark(measure_memory: bool = True, verbose: bool = True) -> dict:
         "elapsed_s": time.perf_counter() - t_start,
         "rows": rows,
         "summary": summary,
+        # Kept out of `summary` on purpose: summary is a dict of per-cell dicts and the
+        # report printer iterates it as such.  An earlier revision nested this list
+        # inside summary and the printer crashed on it after the results were written.
+        "peak_memory": peak_memory,
         "git": _git_provenance(),
         "platform": platform.platform(),
         "python": sys.version.split()[0],
@@ -348,12 +353,17 @@ def _summarise(rows) -> dict:
                                  "solved_r1_2": [], "solved_r1_1": [],
                                  "solved_legacy": []})
         d["n"] += 1
+        # Agreement is only meaningful for the three non-reference methods, but the
+        # timing table must include the reference too -- skipping it here left
+        # median_total_s["exact_ml"] null and made the four-way comparison three-way.
+        for m in METHODS:
+            got = row["methods"][m]
+            if isinstance(got.get("total_s"), float):
+                d["median_total_s"][m].append(got["total_s"])
         for m in METHODS[1:]:
             got = row["methods"][m]
             if got.get("agrees_with_exact_ml_on_k"):
                 d["agree"][m] += 1
-            if isinstance(got.get("total_s"), float):
-                d["median_total_s"][m].append(got["total_s"])
         r12 = row["methods"]["r1_2"]
         r11 = row["methods"]["r1_1"]
         d["status_r1_2"][r12.get("status", "ERR")] = \
