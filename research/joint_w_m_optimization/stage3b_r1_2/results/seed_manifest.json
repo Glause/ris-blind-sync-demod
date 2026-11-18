@@ -1,0 +1,252 @@
+{
+  "manifest_name": "stage3b_r1_2_benchmark",
+  "schema_version": "stage3b-r1_2-seed-manifest/1",
+  "purpose": "Frozen configuration and seed table for the R1.2 four-way smoke benchmark.  Written before the run; the result file records this manifest's SHA-256 so a result can be traced to these decisions.",
+  "n_records_per_cell": 3,
+  "methods": [
+    "exact_ml",
+    "legacy_b1",
+    "r1_1",
+    "r1_2"
+  ],
+  "gain_models": [
+    "complex",
+    "positive_real"
+  ],
+  "memory_cells": [
+    [
+      "production_b16",
+      -4.0
+    ],
+    [
+      "production_b16",
+      0.0
+    ]
+  ],
+  "configs": [
+    {
+      "name": "production_b16",
+      "lengths": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "n_len": 3200,
+      "B": 16,
+      "M": 320,
+      "L": 2881,
+      "snrs": [
+        -4.0,
+        0.0,
+        12.0
+      ],
+      "note": "the Stage 3A production geometry: M=320, N=3200, L=2881, B=16"
+    },
+    {
+      "name": "nonuniform_short_tail",
+      "lengths": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        21
+      ],
+      "n_len": 640,
+      "B": 14,
+      "M": 320,
+      "L": 321,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "B=14 with unequal blocks and a short tail"
+    },
+    {
+      "name": "samplewise_b32",
+      "lengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n_len": 320,
+      "B": 32,
+      "M": 32,
+      "L": 289,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "S = I_M, B = M = 32: the generalised samplewise case, above the 4^B limit"
+    },
+    {
+      "name": "small_exact_b3",
+      "lengths": [
+        2,
+        3,
+        2
+      ],
+      "n_len": 40,
+      "B": 3,
+      "M": 7,
+      "L": 34,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "small enough for full 4^B enumeration on every window"
+    }
+  ],
+  "seeds": {
+    "production_b16|complex|-4.0|0": 1860058129,
+    "production_b16|complex|-4.0|1": 10336055,
+    "production_b16|complex|-4.0|2": 1083158640,
+    "production_b16|complex|+0.0|0": 1049141726,
+    "production_b16|complex|+0.0|1": 1741318715,
+    "production_b16|complex|+0.0|2": 670844543,
+    "production_b16|complex|+12.0|0": 1451713124,
+    "production_b16|complex|+12.0|1": 365188571,
+    "production_b16|complex|+12.0|2": 941308071,
+    "production_b16|positive_real|-4.0|0": 2070096372,
+    "production_b16|positive_real|-4.0|1": 613048839,
+    "production_b16|positive_real|-4.0|2": 1538280530,
+    "production_b16|positive_real|+0.0|0": 1232284945,
+    "production_b16|positive_real|+0.0|1": 96267738,
+    "production_b16|positive_real|+0.0|2": 262527540,
+    "production_b16|positive_real|+12.0|0": 984100200,
+    "production_b16|positive_real|+12.0|1": 235543653,
+    "production_b16|positive_real|+12.0|2": 1801387440,
+    "nonuniform_short_tail|complex|+0.0|0": 106078309,
+    "nonuniform_short_tail|complex|+0.0|1": 1980804610,
+    "nonuniform_short_tail|complex|+0.0|2": 525336441,
+    "nonuniform_short_tail|complex|+12.0|0": 2032789211,
+    "nonuniform_short_tail|complex|+12.0|1": 217124377,
+    "nonuniform_short_tail|complex|+12.0|2": 809579338,
+    "nonuniform_short_tail|positive_real|+0.0|0": 1872138496,
+    "nonuniform_short_tail|positive_real|+0.0|1": 189952487,
+    "nonuniform_short_tail|positive_real|+0.0|2": 1933387086,
+    "nonuniform_short_tail|positive_real|+12.0|0": 310994843,
+    "nonuniform_short_tail|positive_real|+12.0|1": 935490210,
+    "nonuniform_short_tail|positive_real|+12.0|2": 1691470789,
+    "samplewise_b32|complex|+0.0|0": 414469540,
+    "samplewise_b32|complex|+0.0|1": 1501702539,
+    "samplewise_b32|complex|+0.0|2": 819921286,
+    "samplewise_b32|complex|+12.0|0": 699473688,
+    "samplewise_b32|complex|+12.0|1": 500162079,
+    "samplewise_b32|complex|+12.0|2": 669644714,
+    "samplewise_b32|positive_real|+0.0|0": 1990170383,
+    "samplewise_b32|positive_real|+0.0|1": 1070391375,
+    "samplewise_b32|positive_real|+0.0|2": 373378656,
+    "samplewise_b32|positive_real|+12.0|0": 437454012,
+    "samplewise_b32|positive_real|+12.0|1": 1350124909,
+    "samplewise_b32|positive_real|+12.0|2": 1726699591,
+    "small_exact_b3|complex|+0.0|0": 1493146484,
+    "small_exact_b3|complex|+0.0|1": 270815550,
+    "small_exact_b3|complex|+0.0|2": 1812298382,
+    "small_exact_b3|complex|+12.0|0": 1581469843,
+    "small_exact_b3|complex|+12.0|1": 119914719,
+    "small_exact_b3|complex|+12.0|2": 584758433,
+    "small_exact_b3|positive_real|+0.0|0": 626987090,
+    "small_exact_b3|positive_real|+0.0|1": 612274636,
+    "small_exact_b3|positive_real|+0.0|2": 835298304,
+    "small_exact_b3|positive_real|+12.0|0": 2093517073,
+    "small_exact_b3|positive_real|+12.0|1": 655701224,
+    "small_exact_b3|positive_real|+12.0|2": 80338062
+  },
+  "n_cells": 18,
+  "n_records_total": 54,
+  "excluded_by_design": [
+    "Stage 3A 108-cell campaign (section 9 forbids re-running it)",
+    "Stage 3B 240-record samplewise campaign (section 9 forbids re-running it)"
+  ],
+  "git": {
+    "branch": "research/joint-w-m-optimization",
+    "head": "d397caa8035b07ca458d5c4c5517aa7481fa7398",
+    "head_subject": "research: fix the R1.2 benchmark memory probe dispatch and manifest stability",
+    "dirty": true,
+    "dirty_files": [
+      "M research/joint_w_m_optimization/stage3b_r1_2/reports/STAGE3B_R1_2_MATHEMATICAL_AUDIT.md",
+      "?? r12_bench.err",
+      "?? research/joint_w_m_optimization/stage3a_run.log"
+    ],
+    "remote_tracking": "f1261f09c4abbc8a07bc4088b94ecc585b13fa7e",
+    "repository_root": "D:\\0gzh\\RL_cbm_extract",
+    "dirty_files_excluded": [
+      "research/joint_w_m_optimization/stage3b_r1_2/results/ (this stage's own output, not a source change)"
+    ]
+  },
+  "source_sha256": {
+    "model.py": "57e285bda1b4db4fe16e4586bc7a44ae91cece0bbee7fac4c661169544e8ce6f",
+    "segmentation.py": "ea321fa2ca2b5f7c140e9a955529b3558ac95063e7fa51ad85c3219c830f7116",
+    "fast_scan.py": "d431f7eb6b155e34ff17ae218f154bbd13d3ad2a695972f9e809e323155a0c40",
+    "phase_sweep.py": "4ac97a10191ecc514edb9e0ef5c6afa8cd964331f9088612e8a35b3ad1659a15",
+    "multihypothesis.py": "3e1d24ea81deef5a6b4630a7075c88e05be7b68ed7dbd3984286f098a783f7fd",
+    "exact_ml.py": "5b0ca2ea9e207894048568586352124d1f1ed9da253b66f0edb569d2e2716228",
+    "stage3b_r1/legacy.py": "0fd809e8aa7013f46a0467311ed58bc93cac855101f8e416bda6044892796e76",
+    "stage3b_r1/hp_correlation.py": "60cca9ae585ed29f7f76da640e2bbe26bb2c1462b1eed96aa1709e77fdbbf4d2",
+    "stage3b_r1_1/certified_bnb.py": "4c6fd9b45b16462f09136dbe5765ce8093e0744bc5ee48c12c05d93e25a0da66",
+    "stage3b_r1_1/exact_rational.py": "f8160ad75eb2b4e9ad5948511184ac87cd6f944aa1f245d627aebc235d54e6fc",
+    "stage3b_r1_1/interval_sum.py": "a611ad943dd3a4abe0b95dab05c6e17f974ab7a2f59d54b0afe1038e9a18a8a2",
+    "stage3b_r1_1/tie_record.py": "248f87e5f5204edda25b5cca19299d8a0f573d27715cf4e888386bba75e1daba",
+    "stage3b_r1_2/certified_bnb.py": "61e098b71e35dad700201d0d8563de2a09172445acdb2e95961f02e69bdb0a38",
+    "stage3b_r1_2/correlation_bounds.py": "278c298ecf71bd3d125642625c13d30abf227d560026372af31052b3cc743ebb",
+    "stage3b_r1_2/exact_rational.py": "4224a1268a1d5786e95c7f10be847889e1bb0374528ed200f77f40b1fc10a053",
+    "stage3b_r1_2/exact_phase_sweep.py": "4b59e522df0dceee395061eb11bd34514ccdece1cf151ffe13aaabf2b4610bc9",
+    "stage3b_r1_2/interval_sum.py": "0d6bee0c7a3ef635e4277a83845a3bc6aff352c47b9bdd482e9445b9f9274c5d",
+    "stage3b_r1_2/benchmark.py": "05f9f80b068a180d2dc132ac591571c37edf4edff1c4c1c101dcf608d5c88ccf"
+  },
+  "python": "3.12.9",
+  "numpy": "2.4.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "manifest_sha256": "8888c89be77187cdc9c4cc6968b853b09034a44593919eef448bf8b336181a17"
+}
