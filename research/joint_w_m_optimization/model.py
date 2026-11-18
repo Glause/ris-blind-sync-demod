@@ -93,12 +93,30 @@ def num_legal_windows(n_len: int, m_len: int) -> int:
 
 
 def insertion_matrix(n_len: int, m_len: int, k: int) -> np.ndarray:
-    """Dense ``P_k`` (``N x M``).  Reference/validation only -- never in a loop."""
+    """Dense ``P_k`` (``N x M``).  Reference/validation only -- never in a loop.
+
+    ``(P_k)_{i,j} = 1`` iff ``i = k + j``, so ``P_k^H y = y[k:k+M]`` and
+    ``P_k^H P_k = I_M``.
+
+    Repaired in Stage 3B-R1 (roadmap section 2.4).  The original line was
+    ``p[k:k + m_len, np.arange(m_len)] = 1.0``, which mixes a *slice* with a
+    *single* advanced index.  NumPy then assigns the cross product of the two,
+    filling the whole ``m_len x m_len`` block with ones instead of the ``m_len``
+    paired diagonal entries: ``insertion_matrix(14, 9, 2).sum()`` returned 81
+    rather than 9.  Two advanced indices of equal shape pair elementwise, which is
+    what the definition requires.  The defect had no callers -- every dense
+    reference path uses :func:`pulse_design_matrix` -- so no Stage 1-3A result
+    depends on it; see ``stage3b_r1/reports/STAGE3B_R1_BUGFIX_REPORT.md`` for the
+    before/after source hashes and the full call-path audit.
+    """
     n_len, m_len, k = int(n_len), int(m_len), int(k)
+    if m_len < 1:
+        raise ValueError("m_len must be at least 1")
     if not 0 <= k <= n_len - m_len:
         raise ValueError(f"illegal window start k={k} for N={n_len}, M={m_len}")
     p = np.zeros((n_len, m_len), dtype=np.float64)
-    p[k:k + m_len, np.arange(m_len)] = 1.0
+    idx = np.arange(m_len)
+    p[k + idx, idx] = 1.0
     return p
 
 
