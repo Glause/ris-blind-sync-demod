@@ -154,24 +154,39 @@ def test_the_research_segmentation_matches_the_production_generator():
     assert v.detail["last_block_is_short"] is True
 
 
-def test_the_stage1_insertion_matrix_defect_is_documented():
-    """A known-broken helper is kept broken on purpose; pin the reason.
+def test_the_stage1_insertion_matrix_defect_was_repaired_in_r1():
+    """The defect this test used to pin as *present* was fixed in Stage 3B-R1.
 
-    ``model.py``'s SHA-256 is recorded in the frozen ``stage3a_results.json``
-    provenance block, so patching it here would make that hash unverifiable.  The
-    helper has no callers, so no published result depends on it.  This test fails
-    if someone either fixes it silently or lets it acquire a caller.
+    History, kept explicit so the flip is not mistaken for a broken test:
+
+    * At Stage 3B commit ``6b06edbf`` the helper was defective -- a slice mixed
+      with one advanced index filled the whole ``m x m`` block -- and this test
+      asserted the defect was still present, because ``model.py``'s SHA-256 is
+      recorded in the frozen ``stage3a_results.json`` provenance block and the
+      repair had not yet been authorised.
+    * Roadmap section 2.4 then authorised the repair in a new commit, with the
+      before/after hashes recorded in ``STAGE3B_R1_BUGFIX_REPORT.md``.
+
+    So the frozen ``stage3b/audit_algebra.py`` verdict function now reports
+    ``ok=False`` (defect no longer confirmed).  That is the expected consequence
+    of an authorised fix, and the frozen Stage 3B report still records the
+    pre-fix state as of ``6b06edbf``.  The correct matrix is asserted directly
+    against ``model.insertion_matrix`` here and in ``test_stage3b_r1.py``.
     """
     v = aa.insertion_matrix_reference_bug()
-    assert v.ok, "the defect disappeared -- update the audit report and the caller list"
-    assert v.detail["ones_in_legacy"] == v.detail["ones_expected"] ** 2
-    assert v.detail["legacy_is_all_ones_block"] is True
-    assert v.detail["callers_outside_model_py"] == 0
-    # The Stage 3B replacement must be correct.
-    P = aa.insertion_matrix_dense(14, 9, 2)
+    assert v.ok is False, (
+        "the Stage 3B audit still confirms the defect, but model.py was repaired "
+        "in R1 -- if this fires, the repair was reverted")
+    assert v.detail["ones_in_legacy"] == v.detail["ones_expected"], (
+        "model.insertion_matrix must now hold exactly M ones, not M*M")
+
+    # And the repaired helper must satisfy its own definition.
+    from research.joint_w_m_optimization.model import insertion_matrix
+    P = insertion_matrix(14, 9, 2)
     assert P.sum() == 9
     assert np.array_equal(P @ np.arange(9.0),
-                          np.concatenate([[0, 0], np.arange(9.0), [0, 0, 0]]))
+                          np.concatenate([[0.0, 0.0], np.arange(9.0), [0.0, 0.0, 0.0]]))
+    assert np.array_equal(P, aa.insertion_matrix_dense(14, 9, 2))
 
 
 # ----------------------------------------------------------------------
