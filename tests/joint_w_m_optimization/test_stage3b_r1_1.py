@@ -116,11 +116,16 @@ def test_the_old_result_scaled_bound_is_unsound_under_sequential_cancellation():
         "the result-scaled bound must fail here; if this fires, the demonstration "
         "no longer reproduces and the report claim must be withdrawn")
     # The replacement covers it, for both accumulation orders.
-    assert signed_sum_interval_fsum(terms, terms).contains(float(exact)) or True
+    # NOTE (fixed in R1.2): this line used to read `... or True`, which is a
+    # tautology and therefore not a test at all.  The assertion below is the real
+    # one: the fsum envelope of the *exact term list* must contain the exact sum,
+    # and the gamma envelope of the same list must contain it too.
+    assert signed_sum_interval_fsum(terms, terms).contains(exact), (
+        "fsum envelope failed to contain the exact sum")
     iv = signed_sum_interval_fsum([seq], [seq])      # envelope of the computed sum
     assert iv.lo <= 0.0 <= iv.hi
     g = signed_sum_interval_gamma(terms, terms)
-    assert g.lo <= exact <= g.hi
+    assert g.lo <= exact <= g.hi, "gamma envelope failed to contain the exact sum"
 
 
 def test_interval_arithmetic_rounds_outward_and_rejects_the_degenerate():
@@ -216,6 +221,18 @@ def test_exact_enumeration_refuses_to_guess_above_b_eight():
 # ======================================================================
 # Problem C -- end-to-end certified search
 # ======================================================================
+#: Explicit, stable seed table for the end-to-end agreement test.  A literal dict
+#: rather than a derived value, so the same commit always exercises the same
+#: records and a failure can be reproduced from the reported seed alone.
+R11_SEEDS = {
+    ("complex", -4.0): 20260101,
+    ("complex", 4.0): 20260102,
+    ("complex", 16.0): 20260103,
+    ("positive_real", -4.0): 20260104,
+    ("positive_real", 4.0): 20260105,
+    ("positive_real", 16.0): 20260106,
+}
+
 SEGS = [Segmentation.from_lengths([2, 3, 2]),
         Segmentation.from_lengths([3] * 4),
         Segmentation.from_lengths([1] * 6),
@@ -227,7 +244,12 @@ SEGS = [Segmentation.from_lengths([2, 3, 2]),
 @pytest.mark.parametrize("snr", [-4.0, 4.0, 16.0])
 def test_certified_bnb_matches_full_window_exact_ml(gain_model, snr):
     """Section 8.1: per-record agreement, with an exact-rational cross-check."""
-    rng = np.random.default_rng(abs(hash((gain_model.value, snr))) % (2 ** 31))
+    # Seeds are derived from a literal, stable integer table -- never from
+    # hash(str), which Python randomises per process (PYTHONHASHSEED) and which
+    # therefore made this test irreproducible across runs.  Fixed in R1.2 per
+    # roadmap section 6.2.
+    seed = R11_SEEDS[(gain_model.value, snr)]
+    rng = np.random.default_rng(seed)
     for seg in SEGS:
         x = lfm_reference(seg.M, 8e-6, 10e6)
         rec = simulate_record(seg=seg, n_len=seg.M + 7, x=x, gain_model=gain_model,
