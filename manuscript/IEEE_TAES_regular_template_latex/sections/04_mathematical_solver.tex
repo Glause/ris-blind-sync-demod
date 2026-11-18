@@ -31,7 +31,7 @@ k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
 \end{aligned}
 \label{eq:stci_statistic}
 \end{equation}
-The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$.
+The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$. The implementation agrees with \eqref{eq:stci_statistic} for $W>1$. Its separate $W=1$ branch accumulates prefix-sum energy and is outside the configuration evaluated here.
 
 \subsection{Exact Gated Correlation Localization}
 Given the current modulation estimate, form
@@ -45,7 +45,7 @@ with $G=\lfloor M/2\rfloor$. The confirmed receiver directly computes
 k_{\rm raw}=\arg\max_{k\in\mathcal G(k_c)}|v_k|^2.
 \label{eq:raw_delay}
 \end{equation}
-Indices outside the gate are ineligible; a zero-energy gate returns its current centre, and other ties use the smallest index.
+Indices outside the gate are ineligible. The implementation returns the current centre if $\sum_{k\in\mathcal G}|v_k|^2<10^{-20}$ and uses the smallest index for ties in the maximization.
 
 To explain this simplification, consider the previously used delay-simplex objective
 \begin{equation}
@@ -146,7 +146,7 @@ The first-difference Gram matrix is tridiagonal:
 \end{equation}
 Its product with $\bm m$ is evaluated using adjacent samples, so the regularization gradient costs $O(M)$ rather than requiring a dense matrix multiplication.
 
-At each inner iteration, the curvature scale is
+The gain update, curvature bound, and step size use $\epsilon=10^{-8}$. At each inner iteration, the curvature scale is
 \begin{equation}
 C_g=|g|^2\max_i|x[i]|^2+4\alpha+\epsilon,
 \label{eq:ls_curvature}
@@ -156,9 +156,13 @@ and the homotopy coefficient is selected using~\eqref{eq:homotopy_schedule}. The
 \beta_r=\frac{1}{C_g+|\lambda_r|+\epsilon}.
 \label{eq:ls_step_size}
 \end{equation}
-The initial modulation vector is obtained from fourth-power phase compensation. For a correctly aligned noiseless window, the dechirped signal approximately satisfies $y_k[i]x^*[i]=g m[i]$. Since $m[i]^4=1$, the phase of the sum of fourth powers provides an estimate of the global gain phase modulo $\pi/2$. After compensating this phase, the signs of the real and imaginary components provide an initialization. This initialization is not necessarily feasible in $\mathcal D^M$; the first projected update maps it into the convex hull.
+For each initialized window, set $z_i=y_k[i]x^*[i]$, $\phi=\tfrac14\arg(\sum_i z_i^4)$, and $u_i=z_i e^{-j\phi}$. The fourth powers eliminate the QPSK symbols in an aligned noiseless window. The initialization is
+\begin{equation}
+m_i^{(0)}=\operatorname{sgn}(\Re u_i)+j\operatorname{sgn}(\Im u_i).
+\end{equation}
+The implementation takes $\arg(0)=0$ and replaces each zero entry of $\bm m^{(0)}$ by $1+j$. The first projected update places the iterate in $\mathcal D^M$.
 
-The gain update and the prescribed sequence of projected modulation updates are repeated for two outer refinement passes, with 60 inner iterations in each pass in the final preset. After refinement, each component is mapped to its nearest axis point in the alphabet:
+The gain update and the prescribed sequence of projected modulation updates are repeated for two outer refinement passes, with 60 inner iterations in each pass in the final preset. After the final search round, each component of the selected continuous estimate is mapped to its nearest axis point in the alphabet:
 \begin{equation}
 \widehat m[i]=
 \begin{cases}
@@ -178,9 +182,9 @@ S_{\rm reg}(k)=\frac{|c_k|^2}{2d_k}-\frac{\alpha}{2}\|\bm D\bm m_k\|^2,
 \qquad d_k>0.
 \label{eq:refined_candidate_score}
 \end{equation}
-This is the negative full-record gain-profiled residual and quadratic prior, up to the common constant $-\|\bm y\|^2/2$. Its analytical evaluation uses the exact zero-stabilizer profile; a zero template gives zero data improvement. The stabilized gain is still used inside modulation fitting. The EXPP coefficient is not inserted into cross-candidate ranking, since its curvature-based value varies with candidate gain.
+This is the negative full-record gain-profiled residual and quadratic prior, up to the common constant $-\|\bm y\|^2/2$. Its analytical evaluation uses the exact zero-stabilizer profile; the implementation sets the data improvement to zero when $d_k\le10^{-30}$. The stabilized gain is still used inside modulation fitting. The EXPP coefficient is not inserted into cross-candidate ranking, since its curvature-based value varies with candidate gain.
 
-Controlled comparisons also retain raw $|c_k|^2$, stabilized profile $|c_k|^2/(d_k+\epsilon)$, and a score computed after hard QPSK quantization and exact gain refitting. They are separately defined criteria, not magnitudes to compare on one common score axis. In the final procedure, the highest $S_{\rm reg}$ candidate supplies $k$ and the continuous $\bm m$ for the next of three outer rounds. Hard quantization is applied after the final round. The search is still approximate: it evaluates a screened subset and finite modulation updates, and does not globally minimize the joint inverse problem.
+Controlled comparisons also retain raw $|c_k|^2$, stabilized profile $|c_k|^2/(d_k+\epsilon)$, and a score computed after hard QPSK quantization and exact gain refitting. They are separately defined criteria, not magnitudes to compare on one common score axis. In the final procedure, the highest $S_{\rm reg}$ candidate supplies $k$ and the continuous $\bm m$ for the next of three outer rounds. The implementation reverses the ascending NumPy argsort for screening and keeps the first encountered candidate at a tied refined score. Hard quantization is applied after the final round. The search is still approximate: it evaluates a screened subset and finite modulation updates, and does not globally minimize the joint inverse problem.
 
 \subsection{Complete Mathematical Solver}
 Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. It distinguishes the inexpensive delay screening stages from the candidate-wise modulation optimization and makes explicit where the convex-hull projection and final discrete quantization are applied.
@@ -196,7 +200,7 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
 \State $\bm m\gets$ fourth-power phase-compensated initialization from $\bm y_k$
 \For{$a=1,\ldots,A$}
     \State $\bm v\gets\bm Y^H(\bm x\odot\bm m)$; gate $\bm v$ around $k$
-    \State $k_{\mathrm{raw}}\gets\arg\max_{\ell\in\mathcal G(k)}|v_\ell|^2$ (centre fallback for a zero-energy gate)
+    \State $k_{\mathrm{raw}}\gets\arg\max_{\ell\in\mathcal G(k)}|v_\ell|^2$ (centre fallback at the energy threshold)
     \State Form $\mathcal K_{\mathrm{loc}}=\{\ell\in\mathcal K:|\ell-k_{\mathrm{raw}}|\leq H\}$
     \State Retain the $K$ candidates with largest $S_{\mathrm{fast}}(\ell)$
     \State $S_{\max}\gets-\infty$

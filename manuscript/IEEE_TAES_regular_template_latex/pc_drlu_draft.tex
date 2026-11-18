@@ -20,6 +20,7 @@
 \paper{1234567}
 \pubyear{2026}
 \doiinfo{TAES.2026.Doi Number}
+\input{sections/consolidated_numbers}
 \begin{document}
 \raggedbottom
 \title{Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search}
@@ -31,7 +32,7 @@
 \markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
 \maketitle
 \begin{abstract}
-Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. The mathematical receiver obtains 88.26\% and 87.44\% pooled modulation accuracy in the two gain conditions, respectively. On a matched subset, full-delay EXPP-I achieves comparable accuracy and slightly higher delay hit by evaluating all 2881 legal windows, at substantially greater computational cost than local candidate refinement. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
+Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. The mathematical receiver obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit when the two gain conditions are weighted equally. On a matched subset, full-delay EXPP-I achieves comparable accuracy and slightly higher delay hit. It evaluates all 2881 legal windows and takes substantially more time than local candidate refinement. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
 \end{abstract}
 \begin{IEEEkeywords}
 Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
@@ -45,9 +46,12 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \input{sections/06_convergence_complexity}
 \input{sections/07_experiments}
 \input{sections/08_conclusion}
-% Keep whole reference items at the final page and column breaks.
-\IEEEtriggeratref{11}
-\IEEEtriggercmd{\newpage\IEEEtriggeratref{24}\IEEEtriggercmd{\newpage}}
+\clearpage
+\input{sections/10_phase_appendix}
+\twocolumn
+% Explicit column breaks keep bibliography entries together.
+\IEEEtriggeratref{1}
+\IEEEtriggercmd{\interlinepenalty=10000\IEEEtriggeratref{12}\IEEEtriggercmd{\newpage\IEEEtriggeratref{24}\IEEEtriggercmd{\newpage}}}
 \bibliographystyle{IEEEtaes}
 \bibliography{references}
 \end{document}

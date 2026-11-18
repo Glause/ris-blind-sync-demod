@@ -51,6 +51,8 @@ Under the single-pulse, single-complex-gain model, the observation is
 where $g\in\mathbb C$ is an unknown complex propagation coefficient and
 $\bm w\sim\mathcal{CN}(\bm 0,\sigma_w^2\bm I_N)$ is circular complex Gaussian noise. The present study assumes one isolated pulse, a constant complex gain over the pulse, and zero intra-pulse Doppler. No multipath, clutter, carrier-frequency offset, phase noise, or nonideal RIS-state model is included in the experiments.
 
+The model represents one effective RIS-modulated return observed against a known LFM reference. The complex scalar $g$ absorbs the net gain and common phase of that return over the pulse. The synthetic record contains no separate direct-path or unmodulated echo component. This model specifies neither the geometry of a physical deployment nor a front-end cancellation procedure.
+
 For a candidate delay $k$, applying $\bm P_k^H$ to the full record gives
 \begin{equation}
 \bm y_k=g\bm X\bm m+\bm n_k
@@ -66,7 +68,7 @@ g\bm X\bm m
 \frac{g}{q}\bm X(q\bm m).
 \label{eq:global_phase_ambiguity}
 \end{equation}
-Thus, the recovered sequence is identifiable only up to a common four-state rotation. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~\ref{sec:experiments} maximizes symbol agreement over all four possible global rotations.
+For $g\ne0$, the noiseless return occupies exactly the $M$ consecutive samples beginning at $k_0$, because both the reference and the discrete modulation have unit modulus. This support identifies $k_0$. Dividing by the known reference then identifies $|g|$ and the relative modulation phases, with the remaining fourfold ambiguity in~\eqref{eq:global_phase_ambiguity}. If $g=0$, the observation law is independent of $k_0$ and $\bm m$. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~\ref{sec:experiments} maximizes symbol agreement over all four possible global rotations.
 
 \subsection{Likelihood and a Profiled Delay Criterion}
 Under the Gaussian noise model, the negative log-likelihood, up to an additive constant and a positive scale, is

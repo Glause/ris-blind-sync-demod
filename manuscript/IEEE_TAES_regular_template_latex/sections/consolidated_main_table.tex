@@ -1,0 +1,20 @@
+\begin{table*}[!t]
+\centering\small
+\caption{Gain-averaged natural-completion performance with pointwise 95\% intervals. Full: 2400 observations, 200 seed clusters. Matched: 936 observations, 78 seed clusters.}
+\label{tab:paired_main}
+\begin{tabular}{llccc}
+\toprule
+Cohort & Receiver & Accuracy (\%) & Hit (\%) & MAE (samples)\\
+\midrule
+Full & Proposed & 87.85 [87.01, 88.65] & 83.21 [81.75, 84.63] & 0.680 [0.591, 0.775]\\
+Full & GA & 64.92 [63.10, 66.69] & 34.91 [30.65, 39.23] & 2.506 [1.904, 3.257]\\
+Full & MF & 33.58 [32.43, 34.84] & 2.75 [1.00, 4.79] & 10.268 [9.385, 11.158]\\
+Full & STCI & 58.32 [56.87, 59.74] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499]\\
+Full & STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499]\\
+Matched & Proposed & 88.97 [87.87, 90.01] & 85.15 [82.91, 87.29] & 0.606 [0.484, 0.736]\\
+Matched & GA & 66.19 [63.36, 68.92] & 37.29 [30.55, 44.12] & 2.135 [1.341, 3.170]\\
+Matched & AM-DP & 74.63 [73.13, 76.26] & 61.22 [58.87, 63.78] & 3.579 [3.034, 4.122]\\
+Matched & Full-delay EXPP-I & 88.82 [87.59, 89.98] & 85.68 [83.44, 87.82] & 0.827 [0.658, 1.004]\\
+\bottomrule
+\end{tabular}
+\end{table*}

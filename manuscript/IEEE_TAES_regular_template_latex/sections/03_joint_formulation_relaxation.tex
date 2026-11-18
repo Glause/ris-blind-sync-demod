@@ -31,7 +31,7 @@ For fixed $k$ and $\bm m$, the gain can be eliminated analytically. Since the di
 The remaining discrete search is still combinatorial. The proposed solver therefore adopts a structured approximation: obtain a coarse delay estimate, refine the gated correlation peak, retain several candidate windows, and solve a continuous modulation-recovery subproblem for each retained candidate. This procedure is not an exact decomposition of~\eqref{eq:joint_discrete_problem}; it is a physics-guided local search designed to reduce the combinatorial burden while preserving the known waveform and alphabet structure.
 
 \subsection{Convex-Hull Geometry of the Two-Bit Alphabet}
-The four points in $\mathcal Q$ are the vertices of a diamond in the complex plane. Their convex hull is
+The four points in $\mathcal Q$ are the vertices of the diamond shown in Fig.~\ref{fig:qpsk_hull}. Their convex hull is
 \begin{equation}
 \begin{aligned}
 \mathcal D
@@ -121,7 +121,7 @@ $\bm H_g-\lambda\bm I$ negative definite, so the quadratic function is strictly 
 The proposition explains why the convex-hull relaxation can remain effective: the relaxed set makes projection tractable, while a sufficiently strong negative quadratic penalty makes the global minimizer of the fixed-gain subproblem occur at a vertex. It does not establish that the joint problem in $(g,\bm m)$ is globally solved, nor that a finite number of projected-gradient steps reaches the global minimizer. For weaker penalties, the relaxed minimizer may remain non-discrete. The final hard quantizer is therefore retained as an explicit feasibility-restoration step.
 
 \subsection{Homotopy Strategy}
-Applying a large positive $\lambda$ from the first iteration can overemphasize the extreme-point term before the data-fit and smoothness terms establish a useful initialization. The implemented continuation begins with a negative penalty and gradually increases it. For inner iteration $r$,
+Applying a large positive $\lambda$ from the first iteration can overemphasize the extreme-point term before the data-fit and smoothness terms establish a useful initialization. The implemented continuation begins with a negative penalty and gradually increases it. For inner iteration $r$ with $I_L\ge2$,
 \begin{equation}
 \rho_r=-1+\frac{6(r-1)}{I_L-1},\quad r=1,\ldots,I_L,
 \qquad

@@ -1,16 +1,20 @@
 \section{Experimental Results}\label{sec:experiments}
 
-\subsection{Experimental Setup}
-The LFM pulse has duration $T_p=8~\mu$s and bandwidth $B=10$ MHz. It is sampled at $f_s=40$ MHz, giving $M=320$ pulse samples; the received record contains $N=3200$ samples. The target range is drawn uniformly from $[5,6)$ km and converted to an integer delay. The simulator generates a length-$M$ two-bit phase sequence over $\mathcal Q=\{1,j,-1,-j\}$ according to its configured modulation process. The receiver operates on the resulting samplewise modulation vector. The complex noise is circular Gaussian with unit variance. The primary propagation gain is positive real with magnitude $10^{\mathrm{SNR}/20}$; a paired control applies an independent constant phase uniformly distributed over $(-\pi,\pi]$ while preserving the clean pulse, noise realization, range, and modulation sequence.
+\subsection{Signal Generation and Paired Design}
+The reference has $T_p=8~\mu$s, $B=10$ MHz, and $f_s=40$ MHz ($M=320$, $N=3200$). The simulator maps an effective range $R\sim\mathcal U[5,6)$ km to the nearest sample of the equivalent round-trip delay $2R/c$. In the frozen generator, the phase state is drawn independently and uniformly from $\mathcal Q$ at each 20-sample update and held between updates. Adjacent draws can coincide. The generator sets this interval using the configured modulation frequency of 1 MHz and $\lfloor 2T_p f_{\mathrm{mod}}\rfloor=16$ draws. The receiver estimates a samplewise sequence without access to the generator's number of draws, update interval, or boundaries.
 
-The test set contains 200 record seeds at each of six SNRs, $-4,-2,0,2,4,$ and $6$ dB. Reusing each record seed across SNRs gives 1200 observations per gain condition and 200 independent record-seed clusters. Both gain-phase conditions are evaluated, for 2400 paired observations in total. The new test seeds are 1001000--1001199, selected after a repository-wide audit and frozen before test generation. All methods use the same saved observations. The test set is not used to select algorithm parameters, CNN checkpoints, or training families.
+The power ratio is the in-pulse sample SNR, $10\log_{10}(|g|^2/\sigma_w^2)$, with $\sigma_w^2=1$. Each seed supplies matched delay, RIS state sequence, and noise for the two gain conditions at every SNR. The positive-real gain is $|g|$ and the other gain is $|g|e^{j\phi}$, with one independent $\phi$ drawn uniformly on $(-\pi,\pi]$ for each seed and reused across SNRs. Only the noiseless return is rotated. This phase is the common propagation phase of the return and leaves its RIS states unchanged.
 
-The mathematical receiver uses the locked configuration $\alpha=6$, gate half-width $G=\lfloor M/2\rfloor$, local search radius $H=8$, $K=8$ retained candidates, three outer search rounds, and two modulation-refinement passes of 60 projected updates each. The independent GA uses a population of 64, at most 500 generations, a 100-generation stall limit, and five optimizer seeds. AM-DP uses five optimizer seeds and is evaluated with a complete scan over all $L=N-M+1=2881$ legal delays on a prespecified matched subset. Full-delay EXPP-I also evaluates all 2881 delays on that subset. The subset contains 78 records per SNR and gain-phase condition (468 per condition); its record IDs were fixed before test outcomes were examined. These complete scans are finite algorithmic procedures, not global solutions of the joint delay--modulation problem.
+The frozen test set contains seeds 1001000--1001199 at $-4,-2,0,2,4,6$ dB. Its 2400 observations form 200 independent record-seed clusters, each containing 12 observations. Both complete-scan baselines use the same locked subset of 78 seeds (936 observations). Each of the six CNN checkpoints is evaluated separately with its original training family and fixed weights.
 
-MF, STCI-only, and STCI+LS are included as conventional synchronization references. MF and STCI-only use the same direct QPSK slicer; STCI+LS applies the common LS-EXPP-I demodulator to the STCI-selected window. The fixed-window SciPy \texttt{trust-constr} experiment is an inner-solver control, not an end-to-end blind-synchronization baseline. It uses only three records per SNR and gain-phase condition (36 records in total), with matched windows and initialization for comparison against the projected-gradient solver.
+\subsection{Receivers and Comparison Objectives}
+The proposed mathematical receiver uses $\alpha=6$, gate half-width $\lfloor M/2\rfloor$, local radius $H=8$, $K=8$ retained candidates, three search rounds, and two modulation passes of 60 projected steps. MF chooses the peak of the unmodulated-reference correlation. STCI-only uses the STCI peak. Both then remove the fourth-power phase estimate and slice to QPSK. STCI+LS runs LS-EXPP-I at the STCI peak.
 
-The six existing CNN checkpoints in the positive-real and phase-augmented training families are evaluated without test-time family switching. Each family has three independent training initializations. Training and validation records are split before constructing correlated views; the checkpoint hashes and record-level splits are verified against their provenance. The three-network family mean is a summary across training initializations, not an ensemble prediction.
+For the discrete baselines, the common cost $J(k,\bm m)$ is the objective in~\eqref{eq:joint_discrete_problem} evaluated with its exact profiled gain and hard QPSK sequence. GA encodes the delay and $M$ four-state genes. One initial chromosome uses the STCI delay and a fourth-power compensated slicer. The remaining chromosomes sample legal delays and phase genes. The population is 64, with two elites, three-way tournaments, uniform crossover, global delay mutation with probability 0.3 and per-phase-gene mutation with probability $1/M$. Each of five seeded runs returns its best evaluated chromosome after at most 500 generations or 100 stalled generations.
 
+AM-DP scans delays in descending STCI order. It starts each window from the deterministic fourth-power compensated slicer and performs at most six alternating updates, with exact LS for $g$ and four-state dynamic programming for $\bm m$. For fixed $g$, the DP recurrence adds the unary cost $|y_k[i]-gx[i]q|^2/2$ to the minimum predecessor cost plus $\alpha|q-q'|^2/2$. The scan ranks window solutions by $J$. The five repeated runs use the same deterministic start. A time cutoff can change how far a repeat scans.
+
+Full-delay EXPP-I visits the same 2881 legal windows in STCI order at natural completion. At each window it runs the same LS-EXPP-I refinement, hard-quantizes, refits the gain exactly, and ranks the resulting pairs by $J$. The comparison with Proposed therefore combines different search coverage and different ranking criteria.
 \subsection{Metrics and Statistical Analysis}
 For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. We report delay mean absolute error (MAE) and exact-delay hit rate,
 \begin{equation}
@@ -23,157 +27,39 @@ Modulation accuracy is computed after optimizing over the four possible common Q
 \frac{1}{M}\sum_t\mathbb I\{q\widehat m_i[t]=m_i[t]\}.
 \label{eq:modulation_accuracy}
 \end{equation}
-This is sample-level phase-state accuracy, not decoded message-bit accuracy. Own-hit conditional accuracy is evaluated on each method's own exact-delay subset; common-hit accuracy uses the intersection of exact-delay records. Their denominators are reported separately and are not interchangeable with unconditional accuracy.
+This is sample-level phase-state accuracy, not decoded message-bit accuracy. Own-hit conditional accuracy is evaluated on each method's own exact-delay subset; common-hit accuracy uses the intersection of exact-delay records. Table~\ref{tab:conditional} reports their denominators in runs and are not interchangeable with unconditional accuracy.
 
-All confidence intervals use 10000 paired bootstrap replicates with seed 1729. For an individual SNR, matched records are resampled jointly. Pooled intervals resample the 200 record-seed clusters while retaining all six SNR observations within each cluster. Optimizer seeds and CNN training initializations are nested within signal records and are not counted as additional independent observations. The eight prespecified pooled comparisons of Proposed against GA and AM-DP use Holm family-wise error control at 0.05. The finite number of bootstrap replicates limits the resolution of very small $p$-values; the reported minimum uncorrected value is approximately $10^{-4}$.
+For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 clusters in the full cohort or 78 in the complete-scan subset. Each draw retains all paired observations in the sampled seed. Gain-averaged results are descriptive. Appendix~\ref{app:phase} retains the eight prespecified phase-specific contrasts and the Holm correction. Their two-sided approximate $p$ values use a null-centred paired cluster bootstrap with a minimum resolvable value of $1/10001$.
 
-\subsection{Comparison With Independent Baselines}
-Table~\ref{tab:main_campaign} reports the full-cohort results. Proposed obtains 84.08\% and 82.33\% exact-delay hit rates under positive-real and random-phase gains, respectively, with corresponding modulation accuracies of 88.26\% and 87.44\%. Under the locked GA configuration, the corresponding accuracies are 65.04\% and 64.79\%. The paired Proposed--GA differences are 23.22 percentage points in modulation accuracy (95\% CI [20.97,25.52]) and 48.43 points in exact-delay hit rate (95\% CI [42.87,53.90]) under positive-real gain. Under random phase, the corresponding differences are 22.65 points ([20.60,24.71]) and 48.17 points ([42.75,53.58]). All four prespecified comparisons remain significant after Holm correction ($p_{\mathrm{Holm}}\approx 8.0\times10^{-4}$). The SNR-wise trends for the two paired gain conditions are shown in Fig.~\ref{fig:campaign_full_cohort}.
+\subsection{Mathematical Receiver Performance}
+Table~\ref{tab:paired_main} and Fig.~\ref{fig:paired_performance} summarize the gain-averaged results. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit on the full cohort. On the matched subset, full-delay EXPP-I achieves slightly higher hit and similar modulation accuracy, while the proposed search has lower mean absolute error. The baseline uses a different final score, so this comparison does not isolate the effect of scan coverage. GA configuration selection used one validation seed across the 12 conditions. A post-lock sensitivity check used nine other historical validation seeds and found 64.96\% accuracy with energy initialization versus 59.95\% with STCI initialization. The test comparisons use the original locked STCI configuration.
 
-\begin{table*}[t]
+\input{sections/consolidated_main_table}
+\begin{figure*}[!t]
 \centering
-\caption{Full-cohort blind-synchronization results over six SNRs. Each gain condition contains 1200 observations from 200 record-seed clusters. Accuracy and hit are percentages; MAE is in samples.}
-\label{tab:main_campaign}
-\small
-\begin{tabular}{llrrrr}
-\toprule
-Gain condition & Method & Hit (\%) & Accuracy (\%) & MAE & $n$\\
-\midrule
-Positive real & Proposed & \textbf{84.08} & \textbf{88.26} & \textbf{0.613} & 1200\\
-& GA (five optimizer seeds) & 35.65 & 65.04 & 2.488 & 1200\\
-& MF + direct slicing & 2.58 & 33.26 & 10.510 & 1200\\
-& STCI-only + direct slicing & 35.75 & 58.43 & 1.329 & 1200\\
-& STCI + LS-EXPP-I & 35.75 & 69.75 & 1.329 & 1200\\
-\midrule
-Random constant phase & Proposed & 82.33 & 87.44 & 0.748 & 1200\\
-& GA (five optimizer seeds) & 34.17 & 64.79 & 2.525 & 1200\\
-& MF + direct slicing & 2.92 & 33.90 & 10.026 & 1200\\
-& STCI-only + direct slicing & 34.17 & 58.21 & 1.398 & 1200\\
-& STCI + LS-EXPP-I & 34.17 & 69.24 & 1.398 & 1200\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The GA result should be interpreted as the performance of the prespecified implementation and configuration, rather than as an upper bound on a fully tuned genetic algorithm. Configuration selection initially used one independent validation record-seed cluster across the 12 SNR/phase conditions. A post-lock sensitivity audit on nine additional historical validation seeds found that an alternative energy-based initialization achieved higher mean validation accuracy than the selected STCI initialization (64.96\% versus 59.95\%). The frozen test configuration was not changed after this audit. This sensitivity limits broad claims about GA and is retained as an explicit baseline-selection limitation.
-
-Table~\ref{tab:matched_scans} compares the complete-delay methods on their common, prespecified subset. Full-delay EXPP-I evaluates every legal delay and obtains hit rates of 85.68\% in both gain conditions. Its modulation accuracy (88.71\% and 88.93\%) is close to that of Proposed on the same subset (88.99\% and 88.95\%). Its hit rate is slightly higher, consistent with the broader delay coverage of the full scan. However, the two receivers also use different cross-window ranking rules: the full-delay baseline selects using the hard-decision exact-gain objective, whereas Proposed uses the continuous regularized profile. This comparison therefore reflects the combined effect of search coverage and candidate scoring and does not isolate either factor. It supports a performance--computation tradeoff, not a claim that local search is more accurate than exhaustive delay enumeration. AM-DP is also evaluated over all legal delays, but its finite alternating gain/sequence updates yield lower accuracy on this subset. The paired Proposed--AM-DP differences on this subset are 14.09 percentage points in modulation accuracy (95\% CI [11.74,16.34]) and 23.72 points in exact-delay hit ([19.44,27.56]) under positive-real gain; under random phase they are 14.58 points ([12.41,16.62]) and 24.15 points ([20.30,27.78]), respectively. The fixed-gain DP step is exact for its conditional discrete subproblem; this does not make the complete alternating receiver globally optimal.
-
-\begin{table*}[t]
-\centering
-\caption{Matched comparison on the prespecified complete-scan subset. Each gain condition contains 468 observations from 78 record-seed clusters. Full-delay methods visit all 2881 legal delays. Accuracy and hit are percentages; MAE is in samples.}
-\label{tab:matched_scans}
-\small
-\begin{tabular}{llrrr}
-\toprule
-Gain condition & Method & Hit (\%) & Accuracy (\%) & MAE\\
-\midrule
-Positive real & Proposed & 85.47 & \textbf{88.99} & 0.556\\
-& GA (five optimizer seeds) & 33.55 & 65.46 & 1.919\\
-& Full-delay AM-DP & 61.75 & 74.89 & 3.735\\
-& Full-delay EXPP-I & \textbf{85.68} & 88.71 & 0.868\\
-\midrule
-Random constant phase & Proposed & 84.83 & \textbf{88.95} & 0.656\\
-& GA (five optimizer seeds) & 41.03 & 66.92 & 2.350\\
-& Full-delay AM-DP & 60.68 & 74.37 & 3.423\\
-& Full-delay EXPP-I & \textbf{85.68} & 88.93 & 0.786\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-The Full-delay EXPP-I comparison is descriptive and was not included in the eight prespecified primary hypothesis tests; the Proposed--AM-DP comparisons on this matched subset are included in the prespecified tests. Its main implication is computational. Proposed constructs a local set of at most 17 windows and refines at most eight candidates per round, whereas Full-delay EXPP-I refines all 2881 legal delays. In natural runs, Proposed required a mean of approximately 0.258 s per record. Full-delay EXPP-I required approximately 14.3 s per record on its separately locked scan subset. These measurements indicate the cost of full-window refinement, but they are not presented as a strict equal-deadline speedup: the scan methods use a smaller record cohort, and the natural runs do not impose a common hard per-record deadline.
-
-\begin{figure*}[t]
-\centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_positive_real.pdf}\label{fig:campaign_full_positive}}\par\medskip
-\subfloat[Random constant phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/full_cohort_uniform_phase.pdf}\label{fig:campaign_full_phase}}
-\caption{Full-cohort performance across the six SNRs for the proposed receiver and full-cohort baselines. The two gain-phase conditions use paired signal records.}
-\label{fig:campaign_full_cohort}
+\includegraphics[width=\textwidth]{consolidated/main_performance.pdf}
+\caption{Gain-averaged mathematical receiver performance across SNR. Shading denotes pointwise 95\% seed-cluster bootstrap intervals. The full cohort and the matched complete-scan subset are shown separately.}
+\label{fig:paired_performance}
 \end{figure*}
 
-\subsection{Candidate Search and Ranking Ablations}
-The exact gated correlation maximizer and the historical projected delay iteration produce identical final outputs under both gain conditions in this campaign. The iterative delay update therefore provides no observed final-performance gain and is omitted from the confirmed receiver. This is a result for the tested configuration, not a general equivalence claim for arbitrary modulation estimates.
+\subsection{Search and Optimization Ablations}
+Figure~\ref{fig:paired_ablation} combines the penalty, candidate count, radius and round ablations. The scheduled penalty gives higher accuracy than the fixed terminal penalty or no negative quadratic penalty. Increasing the number of candidates from one to eight gives a large gain. Expanding to 17 gives a smaller additional gain with more refinements. Radius four remains competitive with the locked radius eight. Three rounds give a modest gain over two. The exact gated maximizer and the historical projected delay iteration give the same hard outputs in the frozen cases. The regularized ranking improves accuracy relative to raw correlation, stabilized profiling, and scoring after hard quantization. Appendix~\ref{app:phase} retains the individual gain results and detailed curves.
 
-The candidate score is a major determinant of performance. Under positive-real gain, raw correlation, stabilized profile scoring, and hard-quantized exact-gain scoring all obtain 83.07\% modulation accuracy, whereas the full-record regularized profile obtains 88.26\%. Under random phase, the corresponding values are 83.13\% and 87.44\%. The regularized score therefore improves accuracy by 5.20 and 4.31 percentage points, respectively, over the non-regularized score variants in this campaign. The result supports including the quadratic variation prior in the refined full-record candidate ranking; normalization or hard refitting alone does not explain the observed gain.
-
-\begin{table}[t]
+\begin{figure*}[!t]
 \centering
-\caption{Candidate-score ablation. Entries are pooled modulation accuracy (\%) over 1200 observations per gain condition.}
-\label{tab:score_ablation}
-\begin{tabular}{lrr}
-\toprule
-Candidate score & Positive real & Random phase\\
-\midrule
-Raw correlation & 83.07 & 83.13\\
-Stabilized profile & 83.07 & 83.13\\
-Hard-quantized exact-gain profile & 83.07 & 83.13\\
-Full-record regularized profile & \textbf{88.26} & \textbf{87.44}\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The homotopy penalty is also important. Without the negative quadratic modulation penalty, modulation accuracy falls to 53.55\% and 54.86\% for the two gain conditions. Replacing the homotopy with a fixed terminal penalty gives 74.30\% and 73.47\%, whereas the prescribed homotopy obtains 88.26\% and 87.44\%. These results show that the tested continuation schedule is substantially more effective than either removing the extreme-point promotion or applying only its terminal value. The corresponding SNR-wise ablation curves are reported in Fig.~\ref{fig:campaign_penalty}.
-
-\begin{figure*}[t]
-\centering
-\subfloat[Penalty schedule, positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_positive_real.pdf}}\par\medskip
-\subfloat[Penalty schedule, random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_penalty_uniform_phase.pdf}}
-\caption{Effect of the modulation penalty schedule on delay hit and modulation accuracy.}
-\label{fig:campaign_penalty}
+\includegraphics[width=\textwidth]{consolidated/optimization_ablations.pdf}
+\caption{Gain-averaged modulation accuracy for four optimization ablations at the six test SNRs. Other solver settings follow the locked configuration.}
+\label{fig:paired_ablation}
 \end{figure*}
 
-The candidate-count and search-radius ablations reveal a tradeoff between the number of refined hypotheses and the reliability of local coverage. Increasing $K$ from 1 to 8 improves modulation accuracy from 69.75\% to 88.26\% under positive-real gain and from 69.27\% to 87.44\% under random phase. Increasing $K$ to 17 gives only a small additional accuracy change (88.53\% and 88.56\%) while nearly doubling the number of candidate refinements. A radius of four samples is competitive with the selected radius of eight in this test set; these ablations are reported as sensitivity analyses and are not used to retune the frozen configuration. The candidate-count and search-radius trends are shown in Figs.~\ref{fig:campaign_topk} and~\ref{fig:campaign_radius}, respectively. The third outer round yields a modest improvement over two rounds, with a corresponding increase in computation; Fig.~\ref{fig:campaign_rounds} reports the corresponding curves.
+Figure~\ref{fig:paired_recall} separates local window coverage, Top-8 screening and the selected estimate over the three rounds. In the third round, the true window is lost at generation in 34 observations and at screening in 144. In a further 225 observations it survives screening but loses at final ranking. These counts identify failure stages over the 2400 paired observations.
 
-\begin{figure*}[t]
+\begin{figure}[!t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_positive_real.pdf}}\par\medskip
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_topK_uniform_phase.pdf}}
-\caption{Sensitivity to the number of retained candidates.}
-\label{fig:campaign_topk}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_positive_real.pdf}}\par\medskip
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_radius_uniform_phase.pdf}}
-\caption{Sensitivity to the local search radius.}
-\label{fig:campaign_radius}
-\end{figure*}
-
-\begin{figure*}[t]
-\centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_positive_real.pdf}}\par\medskip
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/ablation_rounds_uniform_phase.pdf}}
-\caption{Effect of the number of outer candidate-refinement rounds.}
-\label{fig:campaign_rounds}
-\end{figure*}
-
-\subsection{Candidate Recall and Failure Decomposition}
-Candidate recall separates local-window generation, fast screening, and final refined ranking. In the third round, the true delay lies in the local set for 99.08\% of positive-real records and 98.08\% of random-phase records. It survives Top-8 screening on 93.58\% and 91.58\%, respectively, while final exact-delay hit rates are 84.08\% and 82.33\%. The round-wise recall curves are shown in Fig.~\ref{fig:campaign_recall}. Thus, the remaining errors arise not only from local candidate generation but also from fast screening and candidate-wise refinement/ranking. The third-round misses are decomposed into 11/23 local-generation failures, 66/78 screening failures, and 114/111 ranking failures for positive-real/random-phase conditions.
-
-\begin{table}[t]
-\centering
-\caption{Third-round candidate recall and failure counts. Recall values are percentages over 1200 observations; failures are counts in the order generation/screening/ranking.}
-\label{tab:campaign_recall}
-\setlength{\tabcolsep}{3.5pt}
-\small
-\begin{tabular}{lrrrc}
-\toprule
-Condition & Local & Top-8 & Selected & Failures (G/S/R)\\
-\midrule
-Positive real & 99.08 & 93.58 & 84.08 & 11/66/114\\
-Random phase & 98.08 & 91.58 & 82.33 & 23/78/111\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure*}[t]
-\centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_positive_real.pdf}}\par\medskip
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/recall_uniform_phase.pdf}}
-\caption{Candidate recall and refined selection across the outer search rounds.}
-\label{fig:campaign_recall}
-\end{figure*}
-
+\includegraphics[width=\columnwidth]{consolidated/candidate_recall.pdf}
+\caption{Candidate recall and selection by round (top) and third-round failure counts (bottom).}
+\label{fig:paired_recall}
+\end{figure}
 \subsection{CNN Enhancement and Phase Generalization}
 Table~\ref{tab:campaign_cnn} summarizes the two CNN training families. The positive-only family achieves 91.49\% accuracy on positive-real tests but drops to 70.08\% under random constant phase. The phase-augmented family obtains 90.72\% and 90.60\% under the two conditions. Its training-seed standard deviations are 0.28 and 0.19 percentage points, respectively. These results show that the IQ correction network is sensitive to the gain-phase distribution represented during training; the phase-augmented family generalizes substantially better to the tested random constant-phase condition.
 
@@ -197,45 +83,25 @@ The fix/harm analysis further shows why average accuracy alone is insufficient. 
 
 On common exact-delay records, the same corrected window is passed to the same physical demodulator. The CNN changes the synchronization hypothesis rather than the aligned-window phase estimator. The oracle-window diagnostic obtains 93.89\% and 94.10\% modulation accuracy under positive-real and random-phase gains, respectively. It supplies the true delay but still uses finite phase recovery, and is therefore a diagnostic reference rather than a strict accuracy upper bound.
 
-\begin{figure*}[t]
+
+\subsection{Computational Efficiency}
+The campaign used an Intel Xeon Gold 5317 at 3.00 GHz, Python 3.11.15, NumPy 2.2.6, SciPy 1.15.3, Numba 0.68.1, and PyTorch 2.10.0 with CPU inference. There were up to 24 concurrent workers pinned to separate physical cores, each limited to one compute thread. Timings include per-call initialization and monitoring. They exclude worker warmup and I/O. Proposed timings include trace and profiling overhead. RSS is sampled every 10 ms and includes process libraries and loaded models, so the samples may miss transient peaks.
+
+The natural mean runtime of Proposed is 258.13 ms with positive-real gain and 252.26 ms with random gain phase. Figure~\ref{fig:paired_efficiency} compares natural times over the matched subset and shows the budget curves for the full cohort. GA timing is per optimizer run and AM-DP timing is per deterministic repeat. The three cooperative budgets are 0.161, 0.483, and 1.609 s. Proposed completes its fixed schedule and serves as a natural-run reference. Figure~\ref{fig:paired_efficiency} retains incomplete scans and failures without incumbents. Hit and accuracy assign zero to those failures, and MAE and objective averages use feasible returns. Historical CNN training wall time is unavailable. The natural comparison measures the cost of the tested implementations and search schedules. The budget curves use cooperative termination and permit deadline overrun.
+
+\begin{figure*}[!t]
 \centering
-\subfloat[Positive-real gain.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_positive_real.pdf}}
-\caption{Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy \texttt{trust-constr} inner-solver control.}
-\label{fig:campaign_fixed_window}
+\includegraphics[width=\textwidth]{consolidated/computational_efficiency.pdf}
+\caption{Natural per-run wall time on the matched subset, and accuracy and scan coverage under cooperative budgets on the full cohort. The horizontal reference is the full-schedule Proposed result. GA does not enumerate the delay domain, so scan coverage is reported for the two full-delay baselines.}
+\label{fig:paired_efficiency}
 \end{figure*}
 
-\begin{figure*}[t]
-\ContinuedFloat
+\subsection{Validation Record}
+Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA with optimizer seed 0 and the first deterministic AM-DP run have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The positive-only CNN prediction for this record leaves the mathematical delay unchanged. The left panels compare recovered phase states with the reference after a single QPSK rotation. The right panels show the magnitude of the same received record and the true and estimated window boundaries. Both proposed estimates recover the pulse support and most of its phase states. The comparison uses positive-only checkpoint initialization 0 and validation record seed 120000.
+
+\begin{figure*}[!t]
 \centering
-\subfloat[Random phase.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/fixed_window_control_uniform_phase.pdf}}
-\caption[]{Fixed-window comparison between the projected-gradient EXPP-I update and the SciPy \texttt{trust-constr} inner-solver control (continued).}
-\end{figure*}
-
-The fixed-window NLP experiment contains only 36 records (three per SNR and gain-phase condition). Across these runs, 28 of 36 natural \texttt{trust-constr} executions had at least one homotopy stage without a normal convergence exit; 81 of 4320 attempted stages had a non-success status. The terminal diamond-constraint violation was zero, but a feasible hard quantization does not establish convergence of every continuous stage. The natural \texttt{trust-constr} runtime was approximately 20.7--22.1 s per record, compared with approximately 5--6 ms for the matched projected-gradient path. Given the small fixed-window sample and incomplete stage convergence, this experiment is retained as a solver diagnostic and is not used to claim general superiority over generic nonlinear optimization. The paired solver-control results are shown in Fig.~\ref{fig:campaign_fixed_window}.
-
-\subsection{Runtime, Computational Budget, and Limitations}
-The proposed receiver has a natural mean runtime of approximately 258 ms per record on the campaign CPU. The corresponding natural runs average approximately 5.17 s for each GA optimizer seed, 1.56--1.58 s for each AM-DP optimizer seed on the complete-scan subset, and 14.3 s for Full-delay EXPP-I on that subset. These are measured per-record runtimes under the recorded single-thread worker configuration. They are not strict equal-deadline comparisons: the complete-scan methods use a smaller cohort, and the proposed receiver executes its fixed full schedule rather than terminating at the low-budget cutoff.
-
-Under the cooperative low/medium/high time budgets, AM-DP and Full-delay EXPP-I complete only a fraction of their natural scans. At the high budget, their mean scan coverage is approximately 93.5\% and 11.3\%, respectively. The incomplete scans and cases without a feasible incumbent are retained in the reported budget statistics. Proposed is not claimed to satisfy the low-budget hard deadline on every record. Process RSS is sampled every 10 ms and includes imported libraries and loaded CNN models; it is not an isolated allocator-level peak for each algorithm. The historical CNN training wall-clock time was unavailable and is not estimated. The measured accuracy--budget and scan-coverage trends are shown in Fig.~\ref{fig:campaign_budget}.
-
-\begin{figure*}[t]
-\centering
-\subfloat[Accuracy under time budgets.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/accuracy_budget_positive_real.pdf}}\par\medskip
-\subfloat[Scan coverage and sampled memory.]{\includegraphics[width=.98\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/coverage_memory_positive_real.pdf}}
-\caption{Accuracy--budget behavior, scan coverage, and sampled process memory under positive-real gain. Budget termination is cooperative; incomplete scans are retained.}
-\label{fig:campaign_budget}
-\end{figure*}
-
-Figure~\ref{fig:campaign_single_record} provides a validation-record illustration selected before the test outcomes were examined. At $-2$ dB, the true delay is 1432 samples. Proposed estimates the delay exactly and obtains 94.38\% modulation accuracy; GA and AM-DP with optimizer seed 0 have delay errors of $+1$ and $-1$ samples and modulation accuracies of 51.88\% and 49.38\%, respectively. The positive-only CNN prediction for this record leaves the mathematical delay unchanged. This example is illustrative and does not replace the aggregate statistics.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.88\textwidth]{../../results/taes_baseline_redesign_campaign_4f604720fec2/analysis/figures/validation_single_record_phase_window.pdf}
+\includegraphics[width=.98\textwidth]{consolidated/validation_record.pdf}
 \caption{Validation-record phase and window comparison at $-2$ dB. The record was fixed before opening the test results; the positive-only CNN correction leaves the mathematical estimate unchanged in this example.}
 \label{fig:campaign_single_record}
 \end{figure*}
-
-The conclusions are limited to the tested single-pulse synthetic model, ideal four-state phase modulation, constant complex gain over the pulse, zero intra-pulse Doppler, and circular Gaussian noise. Multipath, clutter, oscillator impairments, nonideal RIS hardware, and measured radar data remain outside the present evaluation. The random-phase experiment covers a constant phase over each pulse and does not establish robustness to time-varying phase.
-
-% Flush experimental floats before the conclusion and bibliography.
-\clearpage
