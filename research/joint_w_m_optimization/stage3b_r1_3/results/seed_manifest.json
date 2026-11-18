@@ -1,0 +1,276 @@
+{
+  "manifest_name": "stage3b_r1_3_benchmark",
+  "schema_version": "stage3b-r1_3-seed-manifest/1",
+  "purpose": "Frozen configuration and seed table for the R1.3 five-way smoke benchmark. Written before the run; the result records this manifest's SHA-256.",
+  "n_records_per_cell": 3,
+  "methods": [
+    "exact_ml",
+    "legacy_b1",
+    "r1_1",
+    "r1_2",
+    "r1_3"
+  ],
+  "gain_models": [
+    "complex",
+    "positive_real"
+  ],
+  "memory_cells": [
+    [
+      "production_b16",
+      -4.0
+    ],
+    [
+      "production_b16",
+      0.0
+    ]
+  ],
+  "configs": [
+    {
+      "name": "production_b16",
+      "lengths": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "n_len": 3200,
+      "B": 16,
+      "M": 320,
+      "L": 2881,
+      "snrs": [
+        -4.0,
+        0.0,
+        12.0
+      ],
+      "note": "production geometry: M=320, N=3200, L=2881, B=16, q=20"
+    },
+    {
+      "name": "nonuniform_short_tail",
+      "lengths": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        23,
+        21
+      ],
+      "n_len": 640,
+      "B": 14,
+      "M": 320,
+      "L": 321,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "B=14, unequal blocks, short tail"
+    },
+    {
+      "name": "samplewise_b32",
+      "lengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n_len": 320,
+      "B": 32,
+      "M": 32,
+      "L": 289,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "S = I_M, B = M = 32, every q_r = 1"
+    },
+    {
+      "name": "constructive_q1",
+      "lengths": [
+        1
+      ],
+      "n_len": 12,
+      "B": 1,
+      "M": 1,
+      "L": 12,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "q=1 constructed case (task book section 10 item 4)"
+    },
+    {
+      "name": "constructive_q2",
+      "lengths": [
+        2
+      ],
+      "n_len": 14,
+      "B": 1,
+      "M": 2,
+      "L": 13,
+      "snrs": [
+        0.0,
+        12.0
+      ],
+      "note": "q=2 constructed case"
+    }
+  ],
+  "seeds": {
+    "production_b16|complex|-4.0|0": 1860058129,
+    "production_b16|complex|-4.0|1": 10336055,
+    "production_b16|complex|-4.0|2": 1083158640,
+    "production_b16|complex|+0.0|0": 1049141726,
+    "production_b16|complex|+0.0|1": 1741318715,
+    "production_b16|complex|+0.0|2": 670844543,
+    "production_b16|complex|+12.0|0": 1451713124,
+    "production_b16|complex|+12.0|1": 365188571,
+    "production_b16|complex|+12.0|2": 941308071,
+    "production_b16|positive_real|-4.0|0": 2070096372,
+    "production_b16|positive_real|-4.0|1": 613048839,
+    "production_b16|positive_real|-4.0|2": 1538280530,
+    "production_b16|positive_real|+0.0|0": 1232284945,
+    "production_b16|positive_real|+0.0|1": 96267738,
+    "production_b16|positive_real|+0.0|2": 262527540,
+    "production_b16|positive_real|+12.0|0": 984100200,
+    "production_b16|positive_real|+12.0|1": 235543653,
+    "production_b16|positive_real|+12.0|2": 1801387440,
+    "nonuniform_short_tail|complex|+0.0|0": 106078309,
+    "nonuniform_short_tail|complex|+0.0|1": 1980804610,
+    "nonuniform_short_tail|complex|+0.0|2": 525336441,
+    "nonuniform_short_tail|complex|+12.0|0": 2032789211,
+    "nonuniform_short_tail|complex|+12.0|1": 217124377,
+    "nonuniform_short_tail|complex|+12.0|2": 809579338,
+    "nonuniform_short_tail|positive_real|+0.0|0": 1872138496,
+    "nonuniform_short_tail|positive_real|+0.0|1": 189952487,
+    "nonuniform_short_tail|positive_real|+0.0|2": 1933387086,
+    "nonuniform_short_tail|positive_real|+12.0|0": 310994843,
+    "nonuniform_short_tail|positive_real|+12.0|1": 935490210,
+    "nonuniform_short_tail|positive_real|+12.0|2": 1691470789,
+    "samplewise_b32|complex|+0.0|0": 414469540,
+    "samplewise_b32|complex|+0.0|1": 1501702539,
+    "samplewise_b32|complex|+0.0|2": 819921286,
+    "samplewise_b32|complex|+12.0|0": 699473688,
+    "samplewise_b32|complex|+12.0|1": 500162079,
+    "samplewise_b32|complex|+12.0|2": 669644714,
+    "samplewise_b32|positive_real|+0.0|0": 1990170383,
+    "samplewise_b32|positive_real|+0.0|1": 1070391375,
+    "samplewise_b32|positive_real|+0.0|2": 373378656,
+    "samplewise_b32|positive_real|+12.0|0": 437454012,
+    "samplewise_b32|positive_real|+12.0|1": 1350124909,
+    "samplewise_b32|positive_real|+12.0|2": 1726699591,
+    "constructive_q1|complex|+0.0|0": 745479122,
+    "constructive_q1|complex|+0.0|1": 1250162103,
+    "constructive_q1|complex|+0.0|2": 1689433501,
+    "constructive_q1|complex|+12.0|0": 841500554,
+    "constructive_q1|complex|+12.0|1": 1546746968,
+    "constructive_q1|complex|+12.0|2": 674449132,
+    "constructive_q1|positive_real|+0.0|0": 1138664799,
+    "constructive_q1|positive_real|+0.0|1": 1578588745,
+    "constructive_q1|positive_real|+0.0|2": 1358037760,
+    "constructive_q1|positive_real|+12.0|0": 2093909839,
+    "constructive_q1|positive_real|+12.0|1": 381741223,
+    "constructive_q1|positive_real|+12.0|2": 1963791104,
+    "constructive_q2|complex|+0.0|0": 1346767500,
+    "constructive_q2|complex|+0.0|1": 1534906068,
+    "constructive_q2|complex|+0.0|2": 1221161017,
+    "constructive_q2|complex|+12.0|0": 311059063,
+    "constructive_q2|complex|+12.0|1": 817916004,
+    "constructive_q2|complex|+12.0|2": 195229609,
+    "constructive_q2|positive_real|+0.0|0": 975114550,
+    "constructive_q2|positive_real|+0.0|1": 877917954,
+    "constructive_q2|positive_real|+0.0|2": 1772870004,
+    "constructive_q2|positive_real|+12.0|0": 1783937126,
+    "constructive_q2|positive_real|+12.0|1": 1260481796,
+    "constructive_q2|positive_real|+12.0|2": 940942820
+  },
+  "n_cells": 22,
+  "n_records_total": 66,
+  "excluded_by_design": [
+    "Stage 3A 108-cell campaign (section 10 forbids re-running it)",
+    "Stage 3B 240-record samplewise campaign (likewise)"
+  ],
+  "git": {
+    "branch": "research/joint-w-m-optimization",
+    "head": "acfc472865fade4bdb0b8106695fe94c85948a9a",
+    "head_subject": "research: add Stage 3B-R1.3, repairing the outer bound of the certification chain",
+    "dirty": true,
+    "dirty_files": [
+      "?? research/joint_w_m_optimization/stage3a_run.log"
+    ],
+    "remote_tracking": "def72783bbad63fed5d6ad91898ff7d36a30bfac",
+    "repository_root": "D:\\0gzh\\RL_cbm_extract",
+    "dirty_files_excluded": [
+      "research/joint_w_m_optimization/stage3b_r1_3/results/ (this stage's own output)"
+    ]
+  },
+  "source_sha256": {
+    "model.py": "57e285bda1b4db4fe16e4586bc7a44ae91cece0bbee7fac4c661169544e8ce6f",
+    "segmentation.py": "ea321fa2ca2b5f7c140e9a955529b3558ac95063e7fa51ad85c3219c830f7116",
+    "fast_scan.py": "d431f7eb6b155e34ff17ae218f154bbd13d3ad2a695972f9e809e323155a0c40",
+    "phase_sweep.py": "4ac97a10191ecc514edb9e0ef5c6afa8cd964331f9088612e8a35b3ad1659a15",
+    "multihypothesis.py": "3e1d24ea81deef5a6b4630a7075c88e05be7b68ed7dbd3984286f098a783f7fd",
+    "stage3b_r1/legacy.py": "0fd809e8aa7013f46a0467311ed58bc93cac855101f8e416bda6044892796e76",
+    "stage3b_r1_1/certified_bnb.py": "4c6fd9b45b16462f09136dbe5765ce8093e0744bc5ee48c12c05d93e25a0da66",
+    "stage3b_r1_1/exact_rational.py": "f8160ad75eb2b4e9ad5948511184ac87cd6f944aa1f245d627aebc235d54e6fc",
+    "stage3b_r1_1/tie_record.py": "248f87e5f5204edda25b5cca19299d8a0f573d27715cf4e888386bba75e1daba",
+    "stage3b_r1_2/certified_bnb.py": "61e098b71e35dad700201d0d8563de2a09172445acdb2e95961f02e69bdb0a38",
+    "stage3b_r1_2/correlation_bounds.py": "278c298ecf71bd3d125642625c13d30abf227d560026372af31052b3cc743ebb",
+    "stage3b_r1_2/exact_rational.py": "4224a1268a1d5786e95c7f10be847889e1bb0374528ed200f77f40b1fc10a053",
+    "stage3b_r1_2/exact_phase_sweep.py": "4b59e522df0dceee395061eb11bd34514ccdece1cf151ffe13aaabf2b4610bc9",
+    "stage3b_r1_3/certified_bnb.py": "01a7ba7d73c806fa03e5857bcc57ae3430d322b5b031048b3d537a653aabe4cf",
+    "stage3b_r1_3/correlation_bounds.py": "d0bbb30ff9949854490f71e5c12f557cc4ef7755a2dd684e8904cc2d49aec30c",
+    "stage3b_r1_3/exact_rational.py": "ae62d3cc8bdca5c6401256cfd7a7dc90d2b3259a6816835603f6fe3a64017333",
+    "stage3b_r1_3/interval_sum.py": "3e3733d23c19cafcb7b66e0ad0c138a68b0002d1ec8347f75d97699a96b3ca88",
+    "stage3b_r1_3/benchmark.py": "1a8fbca84e92049eca65ba6f726e1fff2228a8e09b271c9d0b0b9a785f7e552b"
+  },
+  "python": "3.12.9",
+  "numpy": "2.4.3",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "manifest_sha256": "f06ce5bedb98ef8828a211541db1ce9fcdb922605f57307d6ea1fdcb69c5a3e7"
+}

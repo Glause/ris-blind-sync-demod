@@ -272,17 +272,40 @@ def mul_up_nonneg(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return np.where((a > 0.0) & (b > 0.0), np.nextafter(p, np.inf), 0.0)
 
 
+def _tree_reduce(arr: np.ndarray, op) -> np.ndarray:
+    """Explicit pairwise tree reduction with a directed rounding at every node.
+
+    The order is written here, not inherited from numpy: at each level adjacent pairs
+    are combined with ``op`` (which rounds outward or inward as appropriate), and an odd
+    tail element is carried up unchanged.  By induction over the levels the result bounds
+    the exact sum of all terms, because every internal node bounds the exact sum of its
+    own subtree.  **No assumption about numpy's internal summation order is made** --
+    that is the whole point of doing the tree explicitly.
+
+    Cost is ``O(log n)`` vectorised passes instead of ``n`` scalar-step passes.  A chain
+    accumulation over N=3200 samples cost 97.5 ms inside ``norm2_interval`` -- 55% of the
+    entire search -- for a quantity that is only reported.  The tree gives the identical
+    guarantee at ~1/100 of the cost, so this is an implementation fix, not a relaxation.
+    """
+    cur = arr
+    while cur.shape[0] > 1:
+        n = cur.shape[0]
+        half = n // 2
+        paired = op(cur[:2 * half:2], cur[1:2 * half:2])
+        if n % 2:
+            cur = np.concatenate([paired, cur[-1:]])
+        else:
+            cur = paired
+    return cur
+
+
 def sum_up_nonneg(terms) -> np.ndarray:
-    """Outward upper bound of a sum of non-negative terms, accumulated term by term.
+    """Outward upper bound of a sum of non-negative terms, by an explicit directed tree.
 
-    ``terms`` is a sequence of arrays of identical shape (or a 2-D array summed along
-    axis 0).  By induction, after step ``j`` the accumulator is ``>=`` the exact sum of
-    the first ``j`` terms, because each step adds one non-negative term with a single
-    rounding and then steps outward.  **No pairwise-summation assumption is used**, and
-    no ``gamma`` inflation is needed: the outward step covers the whole error of that
-    step, in the normal and the subnormal range alike.
-
-    Cost is one pass per term, i.e. the same order as the accumulation it replaces.
+    ``terms`` is a 2-D array summed along axis 0 (a 1-D array is read as one term).
+    Every node rounds outward, so the result dominates the exact sum by induction, in
+    the normal and the subnormal range alike, with no ``gamma`` inflation and no
+    pairwise-summation assumption.  See :func:`_tree_reduce` for the cost argument.
     """
     arr = np.asarray(terms, dtype=np.float64)
     if arr.ndim == 1:
@@ -290,10 +313,10 @@ def sum_up_nonneg(terms) -> np.ndarray:
     if arr.shape[0] == 0:
         raise UnderflowEnvironmentError("cannot sum an empty term list")
     _check_nonneg(arr, "terms")
-    acc = np.zeros(arr.shape[1], dtype=np.float64)
-    for j in range(arr.shape[0]):
-        acc = add_up_nonneg(acc, arr[j])
-    return acc
+    # Squeeze the reduced axis so the result has shape (n_columns,), matching what
+    # callers index.  The tree leaves a leading axis of length 1; without this a (N, 1)
+    # input would return (1, 1) and `result[0]` would be an array, not a scalar.
+    return _tree_reduce(arr, add_up_nonneg).reshape(arr.shape[1])
 
 
 def add_down_nonneg(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -326,18 +349,15 @@ def mul_down_nonneg(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def sum_down_nonneg(terms) -> np.ndarray:
-    """Inward lower bound of a sum of non-negative terms, term by term.  See
-    :func:`sum_up_nonneg` for why no pairwise-summation assumption is needed."""
+    """Inward lower bound of a sum of non-negative terms, by an explicit directed tree.
+    See :func:`sum_up_nonneg`; the guarantee and the cost argument are the same."""
     arr = np.asarray(terms, dtype=np.float64)
     if arr.ndim == 1:
         arr = arr[None, :]
     if arr.shape[0] == 0:
         raise UnderflowEnvironmentError("cannot sum an empty term list")
     _check_nonneg(arr, "terms")
-    acc = np.zeros(arr.shape[1], dtype=np.float64)
-    for j in range(arr.shape[0]):
-        acc = add_down_nonneg(acc, arr[j])
-    return acc
+    return _tree_reduce(arr, add_down_nonneg).reshape(arr.shape[1])
 
 
 # ----------------------------------------------------------------------

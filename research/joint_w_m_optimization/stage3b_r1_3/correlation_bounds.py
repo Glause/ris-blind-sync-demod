@@ -194,7 +194,12 @@ class CorrelationBound:
     n_invalid: int
     invalid_reasons: tuple
     max_q: int
+    #: Number of (window, block) entries with at least one subnormal raw T term.
+    #: Diagnostic only -- these windows are NOT invalidated, because the ETA floor
+    #: makes the bound provable there.
     n_subnormal_windows: int
+    #: Number of (window, block) entries with at least one T term that flushed to zero
+    #: despite both factors being positive.  Also diagnostic only, for the same reason.
     n_underflow_terms: int
 
     def all_valid(self) -> bool:
@@ -245,16 +250,25 @@ def correlation_error_bound_r13(y: np.ndarray, x: np.ndarray, seg) -> Correlatio
         floor = float_up(_floor_term(n_ops, ETA, 1 + gamma_exact(q + 1)))
 
         # S_upper: outward T terms, accumulated outward one at a time.
+        # The raw product is computed ONCE and reused for both the outward term and the
+        # diagnostics; an earlier revision multiplied twice per term and ran four
+        # count_nonzero reductions per term, which made the bound cost 44.7 ms at
+        # L=2881 -- more than the correlation itself.
         acc = np.zeros(L, dtype=np.float64)
+        under_win = np.zeros(L, dtype=bool)
+        sub_win = np.zeros(L, dtype=bool)
         for j in range(q):
-            tj = mul_up_nonneg(np.full(L, ax[lo + j]), ay[lo + j:lo + j + L])
+            axj = ax[lo + j]
+            ayj = ay[lo + j:lo + j + L]
+            with np.errstate(over="ignore", under="ignore"):
+                raw = axj * ayj
+                both_pos = (axj > 0.0) & (ayj > 0.0)
+                tj = np.where(both_pos, np.nextafter(raw, np.inf), 0.0)
             acc = add_up_nonneg(acc, tj)
-            # diagnostics only: how many terms underflowed or are subnormal
-            with np.errstate(under="ignore"):
-                raw = ax[lo + j] * ay[lo + j:lo + j + L]
-            n_under += int(np.count_nonzero((ax[lo + j] > 0) &
-                                            (ay[lo + j:lo + j + L] > 0) & (raw == 0)))
-            n_sub += int(np.count_nonzero((raw > 0) & (raw < SMALLEST_NORMAL)))
+            under_win |= both_pos & (raw == 0.0)
+            sub_win |= (raw > 0.0) & (raw < SMALLEST_NORMAL)
+        n_under += int(np.count_nonzero(under_win))
+        n_sub += int(np.count_nonzero(sub_win))
 
         with np.errstate(over="ignore"):
             rel = acc * g

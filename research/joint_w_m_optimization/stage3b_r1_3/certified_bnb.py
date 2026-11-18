@@ -284,11 +284,14 @@ def certified_bnb_r1_3(y, x, seg: Segmentation, gain_model, *,
 
     # ---- DEFECT A FIX: partition first, then two explicit phases ----
     t = time.perf_counter()
-    invalid_ks = [k for k in range(L) if not cb.window_valid(k)]
-    valid_ks = [k for k in range(L) if cb.window_valid(k)]
-    # Descending bound, ties by ascending k.  An explicit k tiebreak makes this a total
-    # order, so the result does not depend on sort stability or on dict ordering.
-    valid_order = sorted(valid_ks, key=lambda k: (-float(upper[k]), k))
+    valid_mask = cb.valid.all(axis=1)
+    invalid_ks = [int(k) for k in np.flatnonzero(~valid_mask)]
+    valid_ks = np.flatnonzero(valid_mask)
+    # Descending bound, ties by ascending k.  np.lexsort's LAST key is primary, so
+    # (indices, -upper) gives exactly that total order, in C rather than through a
+    # Python key function called once per window (which cost 14 ms at L=2881).
+    valid_order = [int(k) for k in
+                   valid_ks[np.lexsort((valid_ks, -upper[valid_ks]))]]
     t_sort = time.perf_counter() - t
 
     solved: list[SolvedWindow] = []
