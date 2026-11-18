@@ -1,0 +1,170 @@
+{
+  "algorithm": {
+    "chunk": 1,
+    "chunk_justification": "measured in pre-flight: at B=320 chunk=1 is both faster (15.2 s vs 27.2 s) and 500x smaller (7.2 MiB vs 3683 MiB) than chunk=512",
+    "float64_margin": "none; safety comes from the envelopes, not a margin",
+    "gauge": "complex: canonical b_0 = 1 with the gain co-rotated; positive-real: no gauge, never rotated",
+    "lower_envelope": "J_lower from certified_incumbent evaluated on a verified-feasible b in Q^B; None (no bound) if b is not exactly an alphabet point",
+    "methods": [
+      "reference:fast_scan.exact_ml_scan(chunk=1)",
+      "certified:stage3b.certified.certified_bnb(certify=True)",
+      "stage3a_plain:multihypothesis.bound_driven_full_prune"
+    ],
+    "model": "y = g P_k X S b + w with S = I_M, B = M (samplewise)",
+    "pruning_rule": "prune iff max_remaining U_upper < J_lower (STRICT)",
+    "tie_break": "smallest k among exactly equal explained energies",
+    "upper_envelope": "U_upper from certified_upper_bound: gamma_{q_r+2} on each block correlation, gamma_B on the sum of moduli, one ulp on each |c| and on the square and the division"
+  },
+  "cells": [
+    {
+      "M": 160,
+      "N": 1600,
+      "cell": "samplewise_M160_N1600",
+      "gain_model": "complex",
+      "nm_ratio": 10.0
+    },
+    {
+      "M": 160,
+      "N": 1600,
+      "cell": "samplewise_M160_N1600",
+      "gain_model": "positive_real",
+      "nm_ratio": 10.0
+    },
+    {
+      "M": 160,
+      "N": 3200,
+      "cell": "samplewise_M160_N3200",
+      "gain_model": "complex",
+      "nm_ratio": 20.0
+    },
+    {
+      "M": 160,
+      "N": 3200,
+      "cell": "samplewise_M160_N3200",
+      "gain_model": "positive_real",
+      "nm_ratio": 20.0
+    },
+    {
+      "M": 320,
+      "N": 3200,
+      "cell": "samplewise_M320_N3200",
+      "gain_model": "complex",
+      "nm_ratio": 10.0
+    },
+    {
+      "M": 320,
+      "N": 3200,
+      "cell": "samplewise_M320_N3200",
+      "gain_model": "positive_real",
+      "nm_ratio": 10.0
+    },
+    {
+      "M": 320,
+      "N": 6400,
+      "cell": "samplewise_M320_N6400",
+      "gain_model": "complex",
+      "nm_ratio": 20.0
+    },
+    {
+      "M": 320,
+      "N": 6400,
+      "cell": "samplewise_M320_N6400",
+      "gain_model": "positive_real",
+      "nm_ratio": 20.0
+    }
+  ],
+  "environment": {
+    "machine": "AMD64",
+    "numpy": "2.4.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.9"
+  },
+  "extra": {
+    "n_records_per_cell": 10,
+    "preflight_measured": {
+      "M320_N3200_bound_ms": 3.3,
+      "M320_N3200_correlation_ms": 19.93,
+      "M320_N3200_full_batched_chunk1_s": 15.22,
+      "M320_N3200_full_batched_chunk512_peak_mib": 3682.9,
+      "M320_N3200_full_batched_chunk512_s": 27.15,
+      "M320_N3200_one_scalar_sweep_ms": 8.53,
+      "M320_N3200_positive_real_batched_ms": 9.38,
+      "M320_N3200_sort_ms": 0.12
+    },
+    "seed_base": 20261117,
+    "seed_rule": "sha256(seed_base | cell | gain_model | snr | index) mod 2**31"
+  },
+  "frozen_utc": "2026-11-17T12:29:32Z",
+  "git": {
+    "branch": "research/joint-w-m-optimization",
+    "dirty": true,
+    "dirty_files": [
+      "M research/joint_w_m_optimization/stage3b/certified.py",
+      " M research/joint_w_m_optimization/stage3b/samplewise.py",
+      "?? research/joint_w_m_optimization/stage3a_run.log",
+      "?? research/joint_w_m_optimization/stage3b/manifests/",
+      "?? research/joint_w_m_optimization/stage3b/memprobe.py",
+      "?? stage3b_run.err"
+    ],
+    "head": "6b06edbfa0c8ac6dbe4d4a557dfc641b203e89fe",
+    "head_subject": "research: add Stage 3B audit, certified B1 and samplewise driver",
+    "remote_tracking": "e2a3eaf1ad9813c191dc4990a0d4a3d90fb9b028",
+    "repository_root": "D:\\0gzh\\RL_cbm_extract"
+  },
+  "manifest_name": "stage3b_samplewise",
+  "n_cells_expected": 8,
+  "n_records_per_cell": 10,
+  "purpose": "pre-registration; written before any result was inspected and never edited afterwards",
+  "schema_version": "stage3b-manifest/1",
+  "seeds": [
+    279123283,
+    1964084590,
+    7655298,
+    1593741702,
+    1854136664,
+    647554798,
+    319857851,
+    984639312,
+    813761102,
+    1865340174,
+    1588965754,
+    109540708,
+    1978793308,
+    1016688416,
+    1514564564,
+    541833054,
+    1059963672,
+    1538082705,
+    2003524843,
+    182744581,
+    100885014,
+    668222994,
+    1422086168,
+    1486963796
+  ],
+  "snr_db": [
+    -4.0,
+    2.0,
+    10.0
+  ],
+  "source_sha256": {
+    "research/joint_w_m_optimization/exact_ml.py": "5b0ca2ea9e207894048568586352124d1f1ed9da253b66f0edb569d2e2716228",
+    "research/joint_w_m_optimization/fast_scan.py": "d431f7eb6b155e34ff17ae218f154bbd13d3ad2a695972f9e809e323155a0c40",
+    "research/joint_w_m_optimization/model.py": "7e0a54c70d297cf811ee20573d8ba9c93aa9471b2d6fe6de7a435ad4870269bd",
+    "research/joint_w_m_optimization/multihypothesis.py": "3e1d24ea81deef5a6b4630a7075c88e05be7b68ed7dbd3984286f098a783f7fd",
+    "research/joint_w_m_optimization/phase_sweep.py": "4ac97a10191ecc514edb9e0ef5c6afa8cd964331f9088612e8a35b3ad1659a15",
+    "research/joint_w_m_optimization/profile_likelihood.py": "3fca4c3cafdd6d4d2bc27c7a5faa93b8b7f5527c1d5c163bb4ef0dd73bc2403d",
+    "research/joint_w_m_optimization/segmentation.py": "ea321fa2ca2b5f7c140e9a955529b3558ac95063e7fa51ad85c3219c830f7116",
+    "research/joint_w_m_optimization/stage3b/audit_algebra.py": "aafb9876483a9ea5637738ae529326a820032526515a83410fee0777c49b793a",
+    "research/joint_w_m_optimization/stage3b/certified.py": "f5a9d9c9f67f3ad7d406115fd8d4f338a9b48c58d1e42515e5a28b86e7853840",
+    "research/joint_w_m_optimization/stage3b/exhaustive_oracle.py": "d589243326bb84fb4b3f9ba8b45ed81fdad219fbc8c220175c9a68f8acc885ea",
+    "research/joint_w_m_optimization/stage3b/samplewise.py": "04526bc6b503ebef5dc0e086fed85a9b42042ba3036b8214012c89483142e13c",
+    "research/joint_w_m_optimization/stage3b/statistics.py": null
+  },
+  "statistics_method": {
+    "binary": "Wilson score interval, 95%; Clopper-Pearson also reported",
+    "continuous": "paired bootstrap on the record-level difference, 2000 draws",
+    "note": "a 100/100 bootstrap interval is degenerate and is not reported as if it carried no uncertainty",
+    "pairing": "the same record is fed to every method; never reshuffled"
+  }
+}
