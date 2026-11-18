@@ -17,11 +17,11 @@ AM-DP scans delays in descending STCI order. It starts each window from the dete
 Full-delay EXPP-I enumerates all 2881 legal delays in STCI order. For each delay it runs the same LS-EXPP-I modulation solver as Proposed, quantizes the sequence, and refits the gain exactly. It returns the delay and sequence with the lowest $J$ among those fitted windows. Proposed instead refines a small set of candidate windows and ranks them before quantization.
 \begin{figure*}[!t]
 \centering
-\subfloat[Modulation recovery.]{\includegraphics[width=.98\textwidth]{consolidated/performance_1.pdf}}
+\subfloat[Modulation recovery.]{\includegraphics[width=.43\textwidth]{consolidated/performance_1.pdf}}
 \par\smallskip
-\subfloat[Exact delay recovery.]{\includegraphics[width=.485\textwidth]{consolidated/performance_2.pdf}}\hfill
-\subfloat[Delay error.]{\includegraphics[width=.485\textwidth]{consolidated/performance_3.pdf}}
-\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS use the same delay estimate and therefore share one curve in (b) and (c).}
+\subfloat[Exact delay recovery.]{\includegraphics[width=.43\textwidth]{consolidated/performance_2.pdf}}\hspace{.045\textwidth}
+\subfloat[Delay error.]{\includegraphics[width=.43\textwidth]{consolidated/performance_3.pdf}}
+\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. The legend in (a) applies to all panels. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b) and (c).}
 \label{fig:paired_performance}
 \end{figure*}
 

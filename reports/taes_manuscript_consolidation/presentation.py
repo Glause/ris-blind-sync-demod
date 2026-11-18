@@ -156,44 +156,31 @@ def plot_main(paired, budgets):
     def get(method, snr="pooled", *, budget="natural"):
         return paired[f"all|{method}|{budget}|{snr}"]
 
-    markers = ("o", "s", "^", "D", "v", "P", "X")
-    dashes = ("-", "--", "-.", ":", (0, (6, 2)), (0, (3, 1, 1, 1)), (0, (1, 1)))
+    markers = ("o", "s", "^", "D", "v", "P", "o")
+    dashes = ("-", "--", "-.", ":", (0, (6, 2)), (0, (4, 4)), (4, (4, 4)))
     for j, metric in enumerate(METRICS):
-        if j == 0:
-            fig = plt.figure(figsize=(7.15, 1.92), layout="constrained")
-            grid = fig.add_gridspec(1, 2, width_ratios=(5.1, 1.25))
-            ax = fig.add_subplot(grid[0])
-            key_ax = fig.add_subplot(grid[1])
-            key_ax.axis("off")
-        else:
-            fig, ax = plt.subplots(figsize=(3.62, 1.93), layout="constrained")
-            for snr in SNRS:
-                assert get("STCI-only", snr)[metric] == get("STCI+LS", snr)[metric]
+        fig, ax = plt.subplots(figsize=(3.42, 3.42), layout="constrained")
+        ax.set_box_aspect(1)
 
-        handles = {}
+        handles = []
         for i, method in enumerate(TEST_METHODS):
-            if j > 0 and method == "STCI+LS":
-                continue
             rows = [get(method, snr)[metric] for snr in SNRS]
             point = [row["estimate"] for row in rows]
             low, high = np.array([row["CI95"] for row in rows]).T
             color = COLORS[i]
-            ax.fill_between(SNRS, low, high, color=color, alpha=.09, linewidth=0, zorder=1)
+            ax.fill_between(SNRS, low, high, color=color, alpha=.08, linewidth=0, zorder=1)
+            open_marker = i in (3, 6)
             line, = ax.plot(SNRS, point, color=color, linestyle=dashes[i], marker=markers[i],
-                            markerfacecolor="none" if i in (3, 5, 6) else color,
-                            markeredgewidth=.85, markersize=5.5 if i in (3, 5, 6) else 3.3,
-                            zorder=4 if i in (3, 5, 6) else 3)
-            handles[method] = line
+                            markerfacecolor="none" if open_marker else color,
+                            markeredgewidth=.85, markersize=6.5 if i == 6 else 5.5 if i == 3 else 3.4,
+                            zorder=4 if open_marker else 3)
+            handles.append(line)
         ax.set(xlabel="SNR (dB)", ylabel=METRICS[metric], xticks=SNRS)
         if j == 0:
-            ax.set_ylim(24, 105)
-            key_ax.legend(handles.values(), [LABELS[m] for m in handles], loc="center left",
-                          fontsize=8, borderaxespad=0, frameon=False)
-        elif j == 1:
-            ax.legend([handles["STCI-only"]], ["STCI and STCI + LS"],
-                      loc="lower right", bbox_to_anchor=(.99, .06), fontsize=7)
-        else:
-            ax.legend([handles["STCI-only"]], ["STCI and STCI + LS"], loc="upper right", fontsize=7)
+            ax.set_ylim(0, 105)
+            ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="lower right",
+                      ncol=2, fontsize=7.4, columnspacing=.8, handletextpad=.45,
+                      borderaxespad=.65)
         save(fig, f"performance_{j+1}")
 
     for factor, _, settings in FACTORS:
