@@ -767,11 +767,9 @@ AM-DP scans delays in descending STCI order. It starts each window from the dete
 Full-delay EXPP-I enumerates all 2881 legal delays in STCI order. For each delay it runs the same LS-EXPP-I modulation solver as Proposed, quantizes the sequence, and refits the gain exactly. It returns the delay and sequence with the lowest $J$ among those fitted windows. Proposed instead refines a small set of candidate windows and ranks them before quantization.
 \begin{figure*}[!t]
 \centering
-\subfloat[Modulation recovery.]{\includegraphics[width=.43\textwidth]{consolidated/performance_1.pdf}}
-\par\smallskip
-\subfloat[Exact delay recovery.]{\includegraphics[width=.43\textwidth]{consolidated/performance_2.pdf}}\hspace{.045\textwidth}
-\subfloat[Delay error.]{\includegraphics[width=.43\textwidth]{consolidated/performance_3.pdf}}
-\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. The legend in (a) applies to all panels. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b) and (c).}
+\subfloat[Modulation recovery.]{\includegraphics[width=.40\textwidth]{consolidated/performance_1.pdf}}\hspace{.045\textwidth}
+\subfloat[Exact delay recovery.]{\includegraphics[width=.40\textwidth]{consolidated/performance_2.pdf}}
+\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b).}
 \label{fig:paired_performance}
 \end{figure*}
 
@@ -792,7 +790,14 @@ This is sample-level phase-state accuracy, not decoded message-bit accuracy.
 For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals.
 
 \subsection{Synchronization and Demodulation Performance}
-Table~\ref{tab:paired_main} and Fig.~\ref{fig:paired_performance} summarize the gain-averaged results. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records.
+Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{consolidated/performance_3.pdf}
+\caption{Delay MAE across SNR over all 200 seeds and both gain conditions. Line styles and markers follow Fig.~\ref{fig:paired_performance}(a). STCI and STCI + LS overlap.}
+\label{fig:delay_mae}
+\end{figure}
 
 % BEGIN GENERATED: main-table
 \begin{table*}[!t]
