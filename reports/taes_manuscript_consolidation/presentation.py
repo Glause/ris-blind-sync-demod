@@ -174,7 +174,7 @@ def plot_main(paired, budgets):
     markers = ("o", "s", "^", "D", "v", "P", "o")
     dashes = ("-", "--", "-.", ":", (0, (6, 2)), (0, (4, 4)), (4, (4, 4)))
     for j, metric in enumerate(METRICS):
-        fig, ax = plt.subplots(figsize=(3.42, 2.14), layout="constrained")
+        fig, ax = plt.subplots(figsize=(3.42, 2.55 if j < 2 else 2.14), layout="constrained")
 
         handles = []
         for i, method in enumerate(TEST_METHODS):
@@ -195,6 +195,11 @@ def plot_main(paired, budgets):
             ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="lower right",
                       ncol=3, fontsize=6.8, columnspacing=.7, handletextpad=.35,
                       labelspacing=.24, borderaxespad=.55)
+        elif j == 2:
+            ax.set_ylim(bottom=-.55, top=17)
+            ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="upper right",
+                      ncol=3, fontsize=6.8, columnspacing=.65, handletextpad=.32,
+                      labelspacing=.22, borderaxespad=.5)
         save(fig, f"performance_{j+1}")
 
     for factor, _, settings in FACTORS:
