@@ -44,7 +44,7 @@ def table(caption, label, columns, headings, rows):
     return "\n".join([
         r"\begin{table*}[!t]", r"\centering\small", rf"\caption{{{caption}}}",
         rf"\label{{{label}}}", rf"\begin{{tabular}}{{{columns}}}", r"\toprule",
-        headings + r"\\", r"\midrule", *(row + r"\\" for row in rows),
+        headings + r"\\", r"\midrule", *(row if row == r"\midrule" else row + r"\\" for row in rows),
         r"\bottomrule", r"\end{tabular}", r"\end{table*}", "",
     ])
 
@@ -57,14 +57,17 @@ def format_interval(row, metric, precision):
 
 def write_tables(paired, summary):
     main_rows = []
-    for scope, caption, methods in [("all", "Full", FULL), ("matched", "Matched", MATCHED)]:
+    for scope, caption, methods in [("all", "All 200 test seeds", FULL), ("matched", "Same 78 seeds for all four methods", MATCHED)]:
+        if main_rows:
+            main_rows.append(r"\midrule")
+        main_rows.append(rf"\multicolumn{{4}}{{l}}{{\itshape {caption}}}")
         for method in methods:
             row = paired[f"{scope}|{method}|natural|pooled"]
             metrics = [format_interval(row, key, p) for key, p in zip(METRICS, (2, 2, 3))]
-            main_rows.append(" & ".join([caption, LABELS[method], *metrics]))
+            main_rows.append(" & ".join([LABELS[method], *metrics]))
     main = table(
-        r"Gain-averaged natural-completion performance with pointwise 95\% intervals. Full: 2400 observations, 200 seed clusters. Matched: 936 observations, 78 seed clusters.",
-        "tab:paired_main", "llccc", r"Cohort & Receiver & Accuracy (\%) & Hit (\%) & MAE (samples)", main_rows)
+        r"Test results averaged over both gain conditions, with pointwise 95\% intervals. The two groups contain 2400 and 936 observations, respectively.",
+        "tab:paired_main", "lccc", r"Method & Modulation accuracy (\%) & Delay hit (\%) & Delay MAE (samples)", main_rows)
     (SECTIONS / "consolidated_main_table.tex").write_text(main)
     point = paired["all|Proposed|natural|pooled"]
     (SECTIONS / "consolidated_numbers.tex").write_text(
@@ -92,8 +95,8 @@ def write_tables(paired, summary):
             conditional.append(f"{phase_name} & {LABELS.get(method, method)} & {own_acc:.2f} ({own}) & "
                                f"{common_acc:.2f} / {proposed_acc:.2f} ({common}) & {row['mean_discrete_objective']:.1f}")
     detail = table(
-        r"Conditional phase accuracy (\%) on each method's delay hits and on hits shared with Proposed. Common-hit cells show receiver / Proposed on the same run-weighted subset. Parentheses give run counts. The last column gives the mean common hard-decision objective over feasible returns. Complete scans use the matched cohort.",
-        "tab:conditional", "llrrr", "Gain & Receiver & Own hit & Common hit & Mean objective", conditional)
+        r"Conditional phase accuracy (\%) on each method's delay hits and on hits shared with Proposed. Common-hit cells show receiver / Proposed on the same run-weighted subset. Parentheses give run counts. The last column gives the mean common hard-decision objective over feasible returns. Methods that test every delay use the 78-seed test subset.",
+        "tab:conditional", "llrrr", "Gain & Method & Own hit & Common hit & Mean objective", conditional)
     (SECTIONS / "consolidated_appendix_tables.tex").write_text(primary + detail)
 
 
@@ -113,8 +116,18 @@ def plot_curves(axes, methods, metrics, values, *, bands=False):
     return handles
 
 
+def curve_label(method):
+    if method.startswith("topK:"):
+        return rf"$K={method.split(':')[1]}$"
+    if method.startswith("radius:"):
+        return rf"$H={method.split(':')[1]}$"
+    if method.startswith("rounds:"):
+        return f"{method.split(':')[1]} rounds" if method != "rounds:1" else "1 round"
+    return LABELS.get(method, method)
+
+
 def legend(fig, handles, methods, columns):
-    fig.legend(handles, [LABELS.get(m, m.split(":")[-1]) for m in methods],
+    fig.legend(handles, [curve_label(m) for m in methods],
                loc="outside lower center", ncol=columns)
 
 
@@ -122,57 +135,58 @@ def plot_main(paired, recall, budgets):
     def get(method, snr="pooled", *, scope="all", budget="natural"):
         return paired[f"{scope}|{method}|{budget}|{snr}"]
 
-    fig = plt.figure(figsize=(7.2, 4.75), layout="constrained")
-    subfigures = fig.subfigures(2, 1, hspace=.05)
-    for i, (scope, methods, title) in enumerate([
-        ("all", FULL, "(a) Full cohort"), ("matched", MATCHED, "(b) Matched complete-scan subset"),
-    ]):
-        panel = subfigures[i]
-        axes = panel.subplots(1, 3)
+    for scope, methods in [("all", FULL), ("matched", MATCHED)]:
+        fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.05), layout="constrained")
         handles = plot_curves(axes, methods, METRICS,
                               lambda m, snr: get(m, snr, scope=scope), bands=True)
-        panel.suptitle(title, fontsize=9)
-        panel.legend(handles, [LABELS[m] for m in methods], fontsize=7.2,
-                     ncol=len(methods), loc="outside lower center")
-    save(fig, "main_performance")
+        legend(fig, handles, methods, len(methods))
+        save(fig, f"performance_{scope}")
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.2, 4.4), layout="constrained")
-    for i, (ax, (factor, title, settings)) in enumerate(zip(axes.flat, FACTORS)):
-        methods = [f"{factor}:{s}" for s in settings]
+    for factor, _, settings in FACTORS:
+        fig, ax = plt.subplots(figsize=(3.5, 1.65), layout="constrained")
+        methods = [f"{factor}:{value}" for value in settings]
         handles = plot_curves([ax], methods, ["Modulation_Accuracy"], get)
-        ax.set_title(f"({chr(97+i)}) {title}")
-        ax.legend(handles, [LABELS.get(m, m.split(":")[-1]) for m in methods], loc="lower right", ncol=2)
-    save(fig, "optimization_ablations")
+        legend(fig, handles, methods, len(methods))
+        save(fig, f"optimization_{factor}")
 
-    fig, axes = plt.subplots(2, 1, figsize=(3.4, 3.45), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.5, 1.58), layout="constrained")
     for i, (key, label) in enumerate([("local", "Local set"), ("top8", "Top 8"), ("selected", "Selected")]):
-        axes[0].plot([r["round"] for r in recall], [100*r[key]/r["n"] for r in recall], "o-",
-                     color=COLORS[i], label=label)
-    axes[0].set(xlabel="Search round", ylabel="Recall / hit (%)", xticks=[1, 2, 3])
-    axes[0].legend(loc="lower right", ncol=3)
-    bars = axes[1].bar(["Generation", "Screening", "Ranking"], recall[-1]["failures"], color=COLORS[:3])
-    axes[1].bar_label(bars, padding=3)
-    axes[1].set(ylabel="Missed observations", ylim=(0, 267))
-    save(fig, "candidate_recall")
+        ax.plot([r["round"] for r in recall], [100*r[key]/r["n"] for r in recall], "o-",
+                color=COLORS[i], label=label)
+    ax.set(xlabel="Search round", ylabel="Recall / hit (%)", xticks=[1, 2, 3])
+    fig.legend(loc="outside lower center", ncol=3)
+    save(fig, "recall_by_round")
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.42), layout="constrained")
+    fig, ax = plt.subplots(figsize=(3.5, 1.40), layout="constrained")
+    bars = ax.bar(["Generation", "Screening", "Ranking"], recall[-1]["failures"], color=COLORS[:3])
+    ax.bar_label(bars, padding=3)
+    ax.set(ylabel="Missed observations", ylim=(0, 267))
+    save(fig, "recall_failures")
+
+    fig, ax = plt.subplots(figsize=(2.4, 1.95), layout="constrained")
     times = [get(m, scope="matched")["Runtime_mean_ms"]/1000 for m in MATCHED]
-    axes[0].barh([LABELS[m] for m in MATCHED], times, color=COLORS[:4])
-    axes[0].invert_yaxis()
-    axes[0].set_xscale("log")
-    axes[0].set(xlabel="Wall time (s)", title="(a) Natural runs")
+    ax.barh([LABELS[m] for m in MATCHED], times, color=COLORS[:4])
+    ax.invert_yaxis()
+    ax.set_xscale("log")
+    ax.set(xlabel="Wall time (s)")
+    save(fig, "efficiency_time")
+
     x = [budgets[key] for key in ("low", "medium", "high")]
-    for i, method in enumerate(MATCHED[1:], start=1):
-        rows = [get(method, budget=key) for key in ("low", "medium", "high")]
-        axes[1].plot(x, [r["Modulation_Accuracy"]["estimate"] for r in rows], "o-", color=COLORS[i], label=method)
-        if method != "GA":
-            axes[2].plot(x, [100*r["mean_scan_coverage"] for r in rows], "o-", color=COLORS[i], label=method)
-    axes[1].axhline(get("Proposed")["Modulation_Accuracy"]["estimate"], color=COLORS[0], linestyle="--", label="Proposed")
-    for ax, key, title in zip(axes[1:], ["Accuracy (%)", "Coverage (%)"], ["(b) Budgeted accuracy", "(c) Scan coverage"]):
-        ax.set(xlabel="Budget (s)", ylabel=key, title=title, xticks=x, xticklabels=["0.16", "0.48", "1.61"])
-        handles, labels = axes[1].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncol=4, fontsize=7.3)
-    save(fig, "computational_efficiency")
+    for metric, name, ylabel in [("Modulation_Accuracy", "accuracy", "Accuracy (%)"),
+                                 ("mean_scan_coverage", "coverage", "Windows tested (%)")]:
+        fig, ax = plt.subplots(figsize=(2.4, 2.05), layout="constrained")
+        for i, method in enumerate(MATCHED[1:], start=1):
+            if name == "coverage" and method == "GA":
+                continue
+            rows = [get(method, budget=key) for key in ("low", "medium", "high")]
+            values = [r[metric]["estimate"] if name == "accuracy" else 100*r[metric] for r in rows]
+            ax.plot(x, values, "o-", color=COLORS[i], label=method)
+        if name == "accuracy":
+            ax.axhline(get("Proposed")["Modulation_Accuracy"]["estimate"],
+                       color=COLORS[0], linestyle="--", label="Proposed")
+        ax.set(xlabel="Time budget (s)", ylabel=ylabel, xticks=x, xticklabels=["0.16", "0.48", "1.61"])
+        fig.legend(loc="outside lower center", fontsize=6.5, ncol=2)
+        save(fig, f"efficiency_{name}")
 
 
 def plot_qualitative(lock):
@@ -182,33 +196,36 @@ def plot_qualitative(lock):
             sources.update({key: arrays[key] for key in arrays.files})
     truth, y, k0 = sources["truth"], sources["y"], int(sources["k_true"])
     assert k0 == 1432 and len(truth) == 320
-    fig, axes = plt.subplots(4, 2, figsize=(7.0, 5.6), sharex="col", layout="constrained")
-    state = lambda array: np.rint(np.angle(array)/(np.pi/2)).astype(int) % 4
+
+    def state(array):
+        return np.rint(np.angle(array)/(np.pi/2)).astype(int) % 4
+
     rows = []
-    for (left, right), (key, label) in zip(axes, [
+    for key, label in [
         ("proposed", "Proposed"), ("GA", "GA, seed 0"),
         ("AMDP", "AM-DP, first repeat"), ("CNN", "Proposed + positive-only CNN, seed 0"),
-    ]):
+    ]:
         seq, k = sources[key], int(sources[key + "_k"])
         aligned = max((q*seq for q in [1, 1j, -1, -1j]), key=lambda a: np.mean(abs(a-truth)<1e-3))
         mismatch = np.flatnonzero(abs(aligned-truth)>=1e-3)
         accuracy = 100*(len(truth)-len(mismatch))/len(truth)
-        left.step(np.arange(len(truth)), state(truth), where="post", color="#222222", label="Reference")
-        left.step(np.arange(len(truth)), state(aligned), where="post", color=COLORS[0], ls="--", label="Recovered")
-        left.scatter(mismatch, state(aligned)[mismatch], marker="x", s=8, c=COLORS[1], linewidths=.7)
-        left.set(title=f"{label}  |  {accuracy:.2f}%", ylabel="Phase state", yticks=[0, 1, 2, 3])
-        right.plot(abs(y), color="#737373", lw=.38)
-        for start, color, ls, name in [(k0, "#222222", "-", "True"), (k, COLORS[1], "--", "Estimated")]:
+        fig, (left, right) = plt.subplots(1, 2, figsize=(7.16, 1.55), layout="constrained")
+        for ax in (left, right):
+            ax.grid(False)
+        left.step(np.arange(len(truth)), state(truth), where="post", color="k", label="True")
+        left.step(np.arange(len(truth)), state(aligned), where="post", color="#1f77b4", ls="--", label="Recovered")
+        left.scatter(mismatch, state(aligned)[mismatch], marker="x", s=7, c="#c7252c", linewidths=.7, zorder=4)
+        left.set(xlabel="Pulse sample", ylabel="Phase state", yticks=[0, 1, 2, 3])
+        right.plot(abs(y), color=".6", lw=.4)
+        for start, color, ls, name in [(k0, "k", "-", "True"), (k, "#d95f02", "--", "Estimated")]:
             right.axvline(start, color=color, ls=ls, label=name)
             right.axvline(start+len(truth), color=color, ls=ls)
-        right.set(title=f"Delay {k}  |  error {k-k0:+d} samples", ylabel="Magnitude")
+        right.set(xlabel="Received record sample", ylabel="Magnitude")
+        if key == "proposed":
+            left.legend(loc="lower left", fontsize=7, ncol=2)
+            right.legend(loc="upper right", fontsize=7, ncol=2)
+        save(fig, f"validation_{key.lower()}")
         rows.append(dict(method=label, delay=k, signed_error=k-k0, accuracy_percent=accuracy))
-    handles = axes[0, 0].get_legend_handles_labels()[0] + axes[0, 1].get_legend_handles_labels()[0]
-    fig.legend(handles, ["Reference phase", "Recovered phase", "True window", "Estimated window"],
-               loc="outside upper center", ncol=4)
-    axes[-1, 0].set_xlabel("Pulse sample")
-    axes[-1, 1].set_xlabel("Received record sample")
-    save(fig, "validation_record")
     checkpoint = next(c for c in lock["checkpoints"] if c["family"]=="positive_real" and c["training_seed"]==0)
     (OUT/"qualitative_identity.json").write_text(json.dumps(dict(
         seed=120000, snr_db=-2, gain="positive_real", true_delay=k0, outputs=rows,
@@ -247,15 +264,15 @@ def plot_appendix(summary, matched):
             axes[-1].legend(fontsize=6.4)
             save(fig, f"{name}_{phase}")
         rows = read(ROOT/"analysis/candidate_recall_failure.json")
-        fig, axes = plt.subplots(1, 2, figsize=(5.75, 2.0), layout="constrained")
-        for ax, number in zip(axes, [1, 3]):
+        for number in (1, 3):
+            fig, ax = plt.subplots(figsize=(3.5, 1.67), layout="constrained")
             points = [next(r for r in rows if r["phase"]==phase and r["snr"]==s and r["round"]==number) for s in SNRS]
             for i, (key, label) in enumerate(zip(["true_in_local", "top1", "top4", "top8", "selected_hit"],
                                                 ["Local set", "Top 1", "Top 4", "Top 8", "Selected"])):
                 ax.plot(SNRS, [r[key] for r in points], "o-", color=COLORS[i], label=label)
-            ax.set(title=f"Round {number}", xlabel="SNR (dB)", ylabel="Recall / hit (%)")
-        axes[-1].legend(fontsize=6.3, ncol=2)
-        save(fig, f"recall_{phase}")
+            ax.set(xlabel="SNR (dB)", ylabel="Recall / hit (%)", xticks=SNRS)
+            fig.legend(loc="outside lower center", fontsize=6.7, ncol=5)
+            save(fig, f"recall_round_{number}_{phase}")
 
         fig, ax = plt.subplots(figsize=(4, 2.32), layout="constrained")
         for name, label in [("LS-EXPP-I fixed window", "Projected gradient"), ("Trust-constr fixed window", "Trust-constr")]:

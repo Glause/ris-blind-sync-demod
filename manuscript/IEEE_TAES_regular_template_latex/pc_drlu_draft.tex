@@ -21,6 +21,14 @@
 \pubyear{2026}
 \doiinfo{TAES.2026.Doi Number}
 \input{sections/consolidated_numbers}
+\makeatletter
+% Restore a full text column after the class flushes wide floats.
+\newcommand{\starttextpage}{%
+  \clearpage
+  \global\@colht=\textheight
+  \global\@colroom=\textheight
+  \global\vsize=\textheight}
+\makeatother
 \begin{document}
 \raggedbottom
 \title{Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search}
@@ -32,13 +40,13 @@
 \markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
 \maketitle
 \begin{abstract}
-Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. The mathematical receiver obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit when the two gain conditions are weighted equally. On a matched subset, full-delay EXPP-I achieves comparable accuracy and slightly higher delay hit. It evaluates all 2881 legal windows and takes substantially more time than local candidate refinement. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
+Joint estimation of the integer delay and two-bit phase sequence of a linear-frequency-modulated (LFM) pulse is challenging because synchronization and demodulation are coupled. We develop a physics-guided candidate-search receiver combining short-time coherent localization, exact gated correlation, candidate-wise LS-EXPP-I refinement, and full-record regularized ranking. The QPSK constraint is relaxed to its diamond convex hull, and a homotopy negative quadratic penalty promotes discrete solutions. Experiments cover six SNRs, 200 record seeds per SNR, and paired positive-real and random constant-phase gains. The mathematical receiver obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit when the two gain conditions are weighted equally. On the same 78 test seeds, full-delay EXPP-I achieves comparable accuracy and slightly higher delay hit. It evaluates all 2881 legal windows and takes substantially more time than local candidate refinement. Phase-augmented CNN training yields 90.60\% accuracy under random phase, whereas positive-only training falls to 70.08\%. These results demonstrate a performance--computation tradeoff and are limited to the stated synthetic single-pulse model.
 \end{abstract}
 \begin{IEEEkeywords}
 Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
 \end{IEEEkeywords}
-\input{sections/01_introduction}
 \input{sections/09_framework_figure}
+\input{sections/01_introduction}
 \input{sections/02_physical_model}
 \input{sections/03_joint_formulation_relaxation}
 \input{sections/04_mathematical_solver}
@@ -46,12 +54,13 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \input{sections/06_convergence_complexity}
 \input{sections/07_experiments}
 \input{sections/08_conclusion}
-\clearpage
+\starttextpage
 \input{sections/10_phase_appendix}
-\twocolumn
-% Explicit column breaks keep bibliography entries together.
-\IEEEtriggeratref{1}
-\IEEEtriggercmd{\interlinepenalty=10000\IEEEtriggeratref{12}\IEEEtriggercmd{\newpage\IEEEtriggeratref{24}\IEEEtriggercmd{\newpage}}}
+\starttextpage
+% Distribute all 35 entries across four columns at entry boundaries.
+\IEEEtriggeratref{10}
+\IEEEtriggercmd{\newpage\IEEEtriggeratref{19}%
+  \IEEEtriggercmd{\newpage\IEEEtriggeratref{28}\IEEEtriggercmd{\newpage}}}
 \bibliographystyle{IEEEtaes}
 \bibliography{references}
 \end{document}
