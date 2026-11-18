@@ -11,7 +11,7 @@ from aggregate import OUT, ROOT, SNRS, read
 
 TEX = Path("manuscript/IEEE_TAES_regular_template_latex")
 FIGURES = TEX / "figures/consolidated"
-SECTIONS = TEX / "sections"
+MANUSCRIPT = TEX / "pc_drlu_draft.tex"
 LABELS = {
     "Proposed": "Proposed", "GA": "GA", "AM-DP": "AM-DP",
     "Full-delay EXPP-I": "Full-delay EXPP-I", "MF": "MF",
@@ -30,6 +30,21 @@ FACTORS = [
     ("radius", "Search radius (samples)", ("2", "4", "8", "16")),
 ]
 COLORS = ["#126382", "#a14a13", "#624981", "#28704e", "#91526e", "#535353", "#3976b9"]
+
+
+def update_manuscript_block(name, contents):
+    start = f"% BEGIN GENERATED: {name}\n"
+    end = f"% END GENERATED: {name}\n"
+    manuscript = MANUSCRIPT.read_text()
+    if manuscript.count(start) != 1 or manuscript.count(end) != 1:
+        raise ValueError(f"Missing or duplicated generated TeX block: {name}")
+    before, rest = manuscript.split(start, 1)
+    if end not in rest:
+        raise ValueError(f"Invalid generated TeX block boundaries: {name}")
+    _, after = rest.split(end, 1)
+    updated = before + start + contents.rstrip("\n") + "\n" + end + after
+    if manuscript != updated:
+        MANUSCRIPT.write_text(updated)
 
 
 def save(fig, name):
@@ -81,9 +96,9 @@ def write_tables(paired):
         r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.",
         "tab:paired_main", "lcccrr",
         r"Method & Mod. accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)", main_rows)
-    (SECTIONS / "consolidated_main_table.tex").write_text(main)
+    update_manuscript_block("main-table", main)
     point = paired["all|Proposed|natural|pooled"]
-    (SECTIONS / "consolidated_numbers.tex").write_text(
+    update_manuscript_block("numbers",
         "".join(rf"\newcommand{{\Paired{name}}}{{{point[metric]['estimate']:.2f}\%}}" + "\n"
                 for name, metric in [("Accuracy", "Modulation_Accuracy"), ("Hit", "Hit_percent")]))
 
@@ -106,7 +121,7 @@ def write_scan_findings(scans):
         "Objective value and recovery accuracy should be read separately. "
         "The full-delay EXPP-I comparison reflects both its larger set of fitted windows and its different ranking criterion."
     )
-    (SECTIONS / "consolidated_scan_findings.tex").write_text(text + "\n")
+    update_manuscript_block("scan-findings", text)
 
 
 def plot_curves(axes, methods, metrics, values, *, bands=False):
@@ -149,7 +164,7 @@ def write_round_table(paired, recall):
         r"$J$ is evaluated after hard decisions and gain refitting.",
         "tab:search_progress", "rrrrrrr",
         r"Rounds & Local set (\%) & Top 8 (\%) & Delay hit (\%) & Mean $J$ & Modulation accuracy (\%) & Time (ms)", rows)
-    (SECTIONS / "consolidated_rounds_table.tex").write_text(rounds)
+    update_manuscript_block("rounds-table", rounds)
 
 
 def plot_main(paired, budgets):
