@@ -1,0 +1,2786 @@
+[
+  {
+    "snr": 0,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 1.5167177701368928,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44425216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.8264667512848973,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44425216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.2028835276141763,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44425216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.2437412459403276,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44425216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.2986356355249882,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44425216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -4,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 54.6875,
+        "objective": 1636.3721830116763,
+        "gain": [
+          0.30099254140715637,
+          -0.05624056972083605
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 2.1806091777980328,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43838256,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 54.6875,
+        "objective": 1636.3721830116763,
+        "gain": [
+          0.30099254140715637,
+          -0.05624056972083605
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.168442660011351,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43838256,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 54.6875,
+        "objective": 1636.3721830116763,
+        "gain": [
+          0.30099254140715637,
+          -0.05624056972083605
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.3243574723601341,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43838256,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 54.6875,
+        "objective": 1636.3721830116763,
+        "gain": [
+          0.30099254140715637,
+          -0.05624056972083605
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.1498809568583965,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43838256,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 54.6875,
+        "objective": 1636.3721830116763,
+        "gain": [
+          0.30099254140715637,
+          -0.05624056972083605
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.2489603040739894,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43838256,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 4,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 2.231942178681493,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45338832,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.3702889308333397,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45338832,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.284615227021277,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45338832,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.2874082634225488,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45338832,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.3871047496795654,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45338832,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -4,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 1.3448415976017714,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43766800,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.2294087717309594,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43766800,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.360087187960744,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43766800,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.5190927535295486,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43766800,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.4177209716290236,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 43766800,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 0,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 2.9411554001271725,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44420112,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.297030394896865,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44420112,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.228389274328947,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44420112,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.2374421712011099,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44420112,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.5761495865881443,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44420112,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 2,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 2.6103987535461783,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45180608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.3534401040524244,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45180608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.515867006033659,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45180608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.3208125475794077,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45180608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.5185415130108595,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45180608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 2,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.369326774030924,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44813120,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.3038972038775682,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44813120,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.2746234396472573,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44813120,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.3133870139718056,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44813120,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.3909526308998466,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44813120,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 6,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.274645439349115,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45992144,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.2974576288834214,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45992144,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.2740487102419138,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45992144,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.463560446165502,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45992144,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.6874115308746696,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45992144,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 6,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.3759968373924494,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 46431088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.4037511935457587,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 46431088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.4302840987220407,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 46431088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.7823154488578439,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 46431088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.177854827605188,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 46431088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -2,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.6115409787744284,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44149600,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.2306063678115606,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44149600,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.3076819833368063,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44149600,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.3296582633629441,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44149600,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7388059943914413,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44149600,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -2,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.375,
+        "objective": 1656.29523538828,
+        "gain": [
+          0.20957521692250555,
+          -0.4672097782995662
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.2931671673431993,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44022000,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.375,
+        "objective": 1656.29523538828,
+        "gain": [
+          0.20957521692250555,
+          -0.4672097782995662
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.009633796289563,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44022000,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.375,
+        "objective": 1656.29523538828,
+        "gain": [
+          0.20957521692250555,
+          -0.4672097782995662
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.8602539962157607,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44022000,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.375,
+        "objective": 1656.29523538828,
+        "gain": [
+          0.20957521692250555,
+          -0.4672097782995662
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.3680706666782498,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44022000,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.375,
+        "objective": 1656.29523538828,
+        "gain": [
+          0.20957521692250555,
+          -0.4672097782995662
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.1550702974200249,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 44022000,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 4,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 1,
+      "iterations": 6
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 4.005259851925075,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45532784,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.0641870694234967,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45532784,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.0527218198403716,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45532784,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.208377850241959,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45532784,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.144212018698454,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 45532784,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 0,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 2.785285208374262,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74574544,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.152581272646785,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74533712,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.2960827527567744,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74569440,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.9740054812282324,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74549024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 96.25,
+        "objective": 1677.7024420122962,
+        "gain": [
+          1.011339261354099,
+          0.1299445555090256
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7879459643736482,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74538816,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 4,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.1435025492683053,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77381744,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.0384000558406115,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77381744,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.397237779572606,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77412368,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.898072987794876,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77228624,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783978,
+        "gain": [
+          1.578058237520837,
+          0.019634560566463732
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7927215043455362,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77539968,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -2,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.8356184335425496,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73711968,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.8209202168509364,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73701760,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.188679444603622,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73706864,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.7928832257166505,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73722176,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 67.8125,
+        "objective": 1661.6502293464669,
+        "gain": [
+          0.5954891160320731,
+          -0.20014220870612773
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7361173136159778,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73706864,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -4,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.7228632597252727,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73232192,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.0224992418661714,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73232192,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.135792170651257,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73232192,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.801666758954525,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73232192,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 56.25,
+        "objective": 1630.4446658578165,
+        "gain": [
+          0.3393831108928087,
+          -0.05454359277683973
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7474403884261847,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73232192,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 2,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.672003705985844,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76508960,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.153803667984903,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76442608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.1807427275925875,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76417088,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.8278554491698742,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76457920,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 98.75,
+        "objective": 1679.9605980087426,
+        "gain": [
+          1.2533595048361925,
+          0.20301301550096273
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.78115592058748,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76432400,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 2,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 4.020143288187683,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76080224,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 1.9048603968694806,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76131264,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.1734041068702936,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76126160,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.815027792006731,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76115952,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1682.9234970656294,
+        "gain": [
+          1.2521157663349705,
+          0.02389701107705854
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7716616997495294,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 76223136,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 4,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 3.3663098700344563,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77626736,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.4986213659867644,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77718608,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.1918441532179713,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77662464,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.9177866159006953,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77728816,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.375,
+        "objective": 1680.8153905226463,
+        "gain": [
+          1.5705326767470495,
+          0.2632145168957171
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.8282489571720362,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 77585904,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -4,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 43.75,
+        "objective": 1635.389643766714,
+        "gain": [
+          -0.22531286688198326,
+          -0.10786331148123818
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 4.613648470491171,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73273024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 43.75,
+        "objective": 1635.389643766714,
+        "gain": [
+          0.10786331148123818,
+          -0.22531286688198326
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.0045497827231884,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73273024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 43.75,
+        "objective": 1635.389643766714,
+        "gain": [
+          0.22531286688198326,
+          0.10786331148123818
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.183009071275592,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73273024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 43.75,
+        "objective": 1635.389643766714,
+        "gain": [
+          -0.10786331148123818,
+          0.22531286688198326
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.7576888864859939,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73273024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1433,
+        "delay_error": 1,
+        "hit": 0,
+        "accuracy": 43.75,
+        "objective": 1635.389643766714,
+        "gain": [
+          0.10786331148123818,
+          -0.22531286688198326
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7271607480943203,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73273024,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": -2,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.6875,
+        "objective": 1655.9258433015343,
+        "gain": [
+          0.11305090211527427,
+          -0.4628552069059259
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 4.111383454874158,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73569056,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.6875,
+        "objective": 1655.9258433015343,
+        "gain": [
+          0.4628552069059259,
+          0.11305090211527427
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.421269559301436,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73563952,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.6875,
+        "objective": 1655.9258433015343,
+        "gain": [
+          -0.11305090211527427,
+          0.4628552069059259
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 3.105843210592866,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73584368,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.6875,
+        "objective": 1655.9258433015343,
+        "gain": [
+          0.11305090211527427,
+          -0.4628552069059259
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.7743905643001199,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73563952,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 49.6875,
+        "objective": 1655.9258433015343,
+        "gain": [
+          0.4628552069059259,
+          0.11305090211527427
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7294101677834988,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 73574160,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 0,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 4.9433346800506115,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74758288,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.8449973817914724,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74712352,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 2.340651578269899,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74737872,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.7417069785296917,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74712352,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1431,
+        "delay_error": -1,
+        "hit": 0,
+        "accuracy": 67.1875,
+        "objective": 1679.1889194947264,
+        "gain": [
+          0.2611604423009441,
+          -0.7775908867921753
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.7394392732530832,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 74727664,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 6,
+    "seed": 120000,
+    "phase": "positive_real",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 5.285758711397648,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78479104,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.802589933387935,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78525040,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.9179346607998013,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78678160,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.8307137601077557,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78652640,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 100.0,
+        "objective": 1682.9633260783974,
+        "gain": [
+          1.988427360028603,
+          0.019634560566463677
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.8203505259007215,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78616912,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  },
+  {
+    "snr": 6,
+    "seed": 120000,
+    "phase": "uniform_phase",
+    "config": {
+      "starts": 2,
+      "iterations": 12
+    },
+    "runs": [
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 0,
+        "seconds": 5.340760671533644,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78877216,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 1,
+        "seconds": 2.7727555641904473,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78984400,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 2,
+        "seconds": 1.9227526495233178,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 79203872,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 3,
+        "seconds": 1.825136804021895,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78953776,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      },
+      {
+        "k": 1432,
+        "delay_error": 0,
+        "hit": 1,
+        "accuracy": 99.6875,
+        "objective": 1681.5386709608797,
+        "gain": [
+          1.9725768732883204,
+          0.3347807455709367
+        ],
+        "feasible_output": true,
+        "optimizer_seed": 4,
+        "seconds": 1.8227339312434196,
+        "status": "completed",
+        "work": {
+          "dp_transitions": 78953776,
+          "gradients": 0,
+          "delays": 2881
+        },
+        "coverage": 1.0
+      }
+    ]
+  }
+]

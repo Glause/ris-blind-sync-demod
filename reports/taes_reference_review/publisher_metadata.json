@@ -1,0 +1,3009 @@
+{
+  "basar2019wireless": {
+    "DOI": "10.1109/access.2019.2935192",
+    "type": "journal-article",
+    "title": [
+      "Wireless Communications Through Reconfigurable Intelligent Surfaces"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5566-2392",
+        "authenticated-orcid": false,
+        "given": "Ertugrul",
+        "family": "Basar",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marco",
+        "family": "Di Renzo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Julien",
+        "family": "De Rosny",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Merouane",
+        "family": "Debbah",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mohamed-Slim",
+        "family": "Alouini",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Access"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019
+        ]
+      ]
+    },
+    "volume": "7",
+    "page": "116753-116773",
+    "URL": "https://doi.org/10.1109/access.2019.2935192"
+  },
+  "diRenzo2020smart": {
+    "DOI": "10.1109/jsac.2020.3007211",
+    "type": "journal-article",
+    "title": [
+      "Smart Radio Environments Empowered by Reconfigurable Intelligent Surfaces: How It Works, State of Research, and The Road Ahead"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-0772-8793",
+        "authenticated-orcid": false,
+        "given": "Marco",
+        "family": "Di Renzo",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2581-939X",
+        "authenticated-orcid": false,
+        "given": "Alessio",
+        "family": "Zappone",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Merouane",
+        "family": "Debbah",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4827-1793",
+        "authenticated-orcid": false,
+        "given": "Mohamed-Slim",
+        "family": "Alouini",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9307-2120",
+        "authenticated-orcid": false,
+        "given": "Chau",
+        "family": "Yuen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Julien",
+        "family": "de Rosny",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4738-9987",
+        "authenticated-orcid": false,
+        "given": "Sergei",
+        "family": "Tretyakov",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Journal on Selected Areas in Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          11
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          11
+        ]
+      ]
+    },
+    "volume": "38",
+    "issue": "11",
+    "page": "2450-2525",
+    "URL": "https://doi.org/10.1109/jsac.2020.3007211"
+  },
+  "wuZhang2019joint": {
+    "DOI": "10.1109/twc.2019.2936025",
+    "type": "journal-article",
+    "title": [
+      "Intelligent Reflecting Surface Enhanced Wireless Network via Joint Active and Passive Beamforming"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-0043-3266",
+        "authenticated-orcid": false,
+        "given": "Qingqing",
+        "family": "Wu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8729-8393",
+        "authenticated-orcid": false,
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Wireless Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          11
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          11
+        ]
+      ]
+    },
+    "volume": "18",
+    "issue": "11",
+    "page": "5394-5409",
+    "URL": "https://doi.org/10.1109/twc.2019.2936025"
+  },
+  "huang2019energy": {
+    "DOI": "10.1109/twc.2019.2922609",
+    "type": "journal-article",
+    "title": [
+      "Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8398-8437",
+        "authenticated-orcid": false,
+        "given": "Chongwen",
+        "family": "Huang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2581-939X",
+        "authenticated-orcid": false,
+        "given": "Alessio",
+        "family": "Zappone",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6587-1371",
+        "authenticated-orcid": false,
+        "given": "George C.",
+        "family": "Alexandropoulos",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Merouane",
+        "family": "Debbah",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9307-2120",
+        "authenticated-orcid": false,
+        "given": "Chau",
+        "family": "Yuen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Wireless Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2019,
+          8
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2019,
+          8
+        ]
+      ]
+    },
+    "volume": "18",
+    "issue": "8",
+    "page": "4157-4170",
+    "URL": "https://doi.org/10.1109/twc.2019.2922609"
+  },
+  "wu2020towards": {
+    "DOI": "10.1109/mcom.001.1900107",
+    "type": "journal-article",
+    "title": [
+      "Towards Smart and Reconfigurable Environment: Intelligent Reflecting Surface Aided Wireless Network"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Qingqing",
+        "family": "Wu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Communications Magazine"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          1
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          1
+        ]
+      ]
+    },
+    "volume": "58",
+    "issue": "1",
+    "page": "106-112",
+    "URL": "https://doi.org/10.1109/mcom.001.1900107"
+  },
+  "bidabadi2025survey": {
+    "DOI": "10.1016/j.comnet.2024.110963",
+    "type": "journal-article",
+    "title": [
+      "Physically-consistent EM models-aware RIS-aided communication — A survey"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-3235-5629",
+        "authenticated-orcid": false,
+        "given": "S.",
+        "family": "Bidabadi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1095-8012",
+        "authenticated-orcid": false,
+        "given": "M.A.",
+        "family": "Ouameur",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Bagaa",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "D.",
+        "family": "Massicotte",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2167-7286",
+        "authenticated-orcid": false,
+        "given": "F.D.",
+        "family": "Figueiredo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A.",
+        "family": "Chaaban",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Computer Networks"
+    ],
+    "publisher": "Elsevier BV",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          2
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          2
+        ]
+      ]
+    },
+    "volume": "257",
+    "page": "110963",
+    "article-number": "110963",
+    "URL": "https://doi.org/10.1016/j.comnet.2024.110963"
+  },
+  "haider2023risisac": {
+    "DOI": "10.3389/frsip.2023.1197240",
+    "type": "journal-article",
+    "title": [
+      "RIS-aided integrated sensing and communication: a mini-review"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Mirza",
+        "family": "Asif Haider",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yimin D.",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Frontiers in Signal Processing"
+    ],
+    "publisher": "Frontiers Media SA",
+    "published": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          5
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2023,
+          5,
+          5
+        ]
+      ]
+    },
+    "volume": "3",
+    "article-number": "1197240",
+    "URL": "https://doi.org/10.3389/frsip.2023.1197240"
+  },
+  "liu2013ambient": {
+    "DOI": "10.1145/2486001.2486015",
+    "type": "proceedings-article",
+    "title": [
+      "Ambient backscatter"
+    ],
+    "subtitle": [
+      "wireless communication out of thin air"
+    ],
+    "author": [
+      {
+        "given": "Vincent",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Aaron",
+        "family": "Parks",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Vamsi",
+        "family": "Talla",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shyamnath",
+        "family": "Gollakota",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Wetherall",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Joshua R.",
+        "family": "Smith",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the ACM SIGCOMM 2013 conference on SIGCOMM"
+    ],
+    "publisher": "ACM",
+    "published": {
+      "date-parts": [
+        [
+          2013,
+          8,
+          27
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2013,
+          8,
+          27
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2013,
+          8,
+          27
+        ]
+      ]
+    },
+    "page": "39-50",
+    "URL": "https://doi.org/10.1145/2486001.2486015"
+  },
+  "huynh2018ambient": {
+    "DOI": "10.1109/comst.2018.2841964",
+    "type": "journal-article",
+    "title": [
+      "Ambient Backscatter Communications: A Contemporary Survey"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7696-0521",
+        "authenticated-orcid": false,
+        "given": "Nguyen",
+        "family": "Van Huynh",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9528-0863",
+        "authenticated-orcid": false,
+        "given": "Dinh Thai",
+        "family": "Hoang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xiao",
+        "family": "Lu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7442-7416",
+        "authenticated-orcid": false,
+        "given": "Dusit",
+        "family": "Niyato",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1599-5480",
+        "authenticated-orcid": false,
+        "given": "Ping",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7711-8072",
+        "authenticated-orcid": false,
+        "given": "Dong In",
+        "family": "Kim",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Communications Surveys &amp; Tutorials"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2018
+        ]
+      ]
+    },
+    "volume": "20",
+    "issue": "4",
+    "page": "2889-2922",
+    "URL": "https://doi.org/10.1109/comst.2018.2841964"
+  },
+  "wang2016ambient": {
+    "DOI": "10.1109/tcomm.2016.2602341",
+    "type": "journal-article",
+    "title": [
+      "Ambient Backscatter Communication Systems: Detection and Performance Analysis"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Gongpu",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Feifei",
+        "family": "Gao",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rongfei",
+        "family": "Fan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Chintha",
+        "family": "Tellambura",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          11
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          11
+        ]
+      ]
+    },
+    "volume": "64",
+    "issue": "11",
+    "page": "4836-4846",
+    "URL": "https://doi.org/10.1109/tcomm.2016.2602341"
+  },
+  "yang2018modulation": {
+    "DOI": "10.1109/tcomm.2017.2772261",
+    "type": "journal-article",
+    "title": [
+      "Modulation in the Air: Backscatter Communication Over Ambient OFDM Carrier"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-3959-4761",
+        "authenticated-orcid": false,
+        "given": "Gang",
+        "family": "Yang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2671-5090",
+        "authenticated-orcid": false,
+        "given": "Ying-Chang",
+        "family": "Liang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8729-8393",
+        "authenticated-orcid": false,
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yiyang",
+        "family": "Pei",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2018,
+          3
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2018,
+          3
+        ]
+      ]
+    },
+    "volume": "66",
+    "issue": "3",
+    "page": "1219-1233",
+    "URL": "https://doi.org/10.1109/tcomm.2017.2772261"
+  },
+  "long2020symbiotic": {
+    "DOI": "10.1109/jiot.2019.2954678",
+    "type": "journal-article",
+    "title": [
+      "Symbiotic Radio: A New Communication Paradigm for Passive Internet of Things"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-0565-0515",
+        "authenticated-orcid": false,
+        "given": "Ruizhe",
+        "family": "Long",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2671-5090",
+        "authenticated-orcid": false,
+        "given": "Ying-Chang",
+        "family": "Liang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8419-150X",
+        "authenticated-orcid": false,
+        "given": "Huayan",
+        "family": "Guo",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3959-4761",
+        "authenticated-orcid": false,
+        "given": "Gang",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8729-8393",
+        "authenticated-orcid": false,
+        "given": "Rui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Internet of Things Journal"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2020,
+          2
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2020,
+          2
+        ]
+      ]
+    },
+    "volume": "7",
+    "issue": "2",
+    "page": "1350-1363",
+    "URL": "https://doi.org/10.1109/jiot.2019.2954678"
+  },
+  "boyer2014backscatter": {
+    "DOI": "10.1109/tcomm.2013.120713.130417",
+    "type": "journal-article",
+    "title": [
+      "— Invited Paper — Backscatter Communication and RFID: Coding, Energy, and MIMO Analysis"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Colby",
+        "family": "Boyer",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sumit",
+        "family": "Roy",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2014,
+          3
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2014,
+          3
+        ]
+      ]
+    },
+    "volume": "62",
+    "issue": "3",
+    "page": "770-785",
+    "URL": "https://doi.org/10.1109/tcomm.2013.120713.130417"
+  },
+  "kellogg2014wifibackscatter": {
+    "DOI": "10.1145/2619239.2626319",
+    "type": "proceedings-article",
+    "title": [
+      "Wi-fi backscatter"
+    ],
+    "subtitle": [
+      "internet connectivity for RF-powered devices"
+    ],
+    "author": [
+      {
+        "given": "Bryce",
+        "family": "Kellogg",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Aaron",
+        "family": "Parks",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shyamnath",
+        "family": "Gollakota",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Joshua R.",
+        "family": "Smith",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "David",
+        "family": "Wetherall",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Washington, Seattle, WA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the 2014 ACM conference on SIGCOMM"
+    ],
+    "publisher": "ACM",
+    "published": {
+      "date-parts": [
+        [
+          2014,
+          8,
+          17
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2014,
+          8,
+          17
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2014,
+          8,
+          17
+        ]
+      ]
+    },
+    "page": "607-618",
+    "URL": "https://doi.org/10.1145/2619239.2626319"
+  },
+  "bharadia2015backfi": {
+    "DOI": "10.1145/2785956.2787490",
+    "type": "proceedings-article",
+    "title": [
+      "BackFi"
+    ],
+    "subtitle": [
+      "High Throughput WiFi Backscatter"
+    ],
+    "author": [
+      {
+        "given": "Dinesh",
+        "family": "Bharadia",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Stanford University, Stanford, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kiran Raj",
+        "family": "Joshi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Stanford University, Stanford, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Manikanta",
+        "family": "Kotaru",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Stanford University, Stanford, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sachin",
+        "family": "Katti",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Stanford University, Stanford, CA, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the 2015 ACM Conference on Special Interest Group on Data Communication"
+    ],
+    "publisher": "ACM",
+    "published": {
+      "date-parts": [
+        [
+          2015,
+          8,
+          17
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2015,
+          8,
+          17
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2015,
+          8,
+          17
+        ]
+      ]
+    },
+    "page": "283-296",
+    "URL": "https://doi.org/10.1145/2785956.2787490"
+  },
+  "klauder1960chirp": {
+    "DOI": "10.1002/j.1538-7305.1960.tb03942.x",
+    "type": "journal-article",
+    "title": [
+      "The Theory and Design of Chirp Radars"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "J. R.",
+        "family": "Klauder",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A. C.",
+        "family": "Price",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "S.",
+        "family": "Darlington",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "W. J.",
+        "family": "Albersheim",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Bell System Technical Journal"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          1960,
+          7
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1960,
+          7
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2013,
+          7,
+          29
+        ]
+      ]
+    },
+    "volume": "39",
+    "issue": "4",
+    "page": "745-808",
+    "URL": "https://doi.org/10.1002/j.1538-7305.1960.tb03942.x"
+  },
+  "levanon2004radarsignals": {
+    "DOI": "10.1002/0471663085",
+    "type": "monograph",
+    "title": [
+      "Radar Signals"
+    ],
+    "author": [
+      {
+        "given": "Nadav",
+        "family": "Levanon",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Eli",
+        "family": "Mozeson",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "publisher": "Wiley",
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          7,
+          9
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          7,
+          9
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2004,
+          8,
+          18
+        ]
+      ]
+    },
+    "edition-number": "1",
+    "ISBN": [
+      "9780471473787",
+      "9780471663089"
+    ],
+    "URL": "https://doi.org/10.1002/0471663085"
+  },
+  "richards2014radar": {
+    "title": [
+      "Fundamentals of Radar Signal Processing"
+    ],
+    "author": [
+      {
+        "given": "Mark A.",
+        "family": "Richards"
+      }
+    ],
+    "publisher": "McGraw-Hill Education",
+    "edition-number": "2",
+    "published": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780071798327"
+    ]
+  },
+  "roberton2003chirped": {
+    "DOI": "10.1109/mwsym.2003.1211013",
+    "type": "proceedings-article",
+    "title": [
+      "Integrated radar and communications based on chirped spread-spectrum techniques"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "M.",
+        "family": "Roberton",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "E.R.",
+        "family": "Brown",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE MTT-S International Microwave Symposium Digest, 2003"
+    ],
+    "publisher": "IEEE",
+    "volume": "1",
+    "page": "611-614",
+    "URL": "https://doi.org/10.1109/mwsym.2003.1211013"
+  },
+  "sturm2011waveform": {
+    "DOI": "10.1109/jproc.2011.2131110",
+    "type": "journal-article",
+    "title": [
+      "Waveform Design and Signal Processing Aspects for Fusion of Wireless Communications and Radar Sensing"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Christian",
+        "family": "Sturm",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Werner",
+        "family": "Wiesbeck",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Proceedings of the IEEE"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          7
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          7
+        ]
+      ]
+    },
+    "volume": "99",
+    "issue": "7",
+    "page": "1236-1259",
+    "URL": "https://doi.org/10.1109/jproc.2011.2131110"
+  },
+  "zhang2025ncdcft": {
+    "DOI": "10.1109/taes.2024.3445321",
+    "type": "journal-article",
+    "title": [
+      "Uninformed Parameter Estimation for Passive Reception of Data Modulated LFM Waveforms"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0008-2392-8780",
+        "authenticated-orcid": false,
+        "given": "Kaiyu",
+        "family": "Zhang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Institute for Digital Communications, School of Engineering, University of Edinburgh, Edinburgh, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2299-2648",
+        "authenticated-orcid": false,
+        "given": "Fraser Kenneth",
+        "family": "Coutts",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute for Digital Communications, School of Engineering, University of Edinburgh, Edinburgh, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4605-9708",
+        "authenticated-orcid": false,
+        "given": "John",
+        "family": "Thompson",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute for Digital Communications, School of Engineering, University of Edinburgh, Edinburgh, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Aerospace and Electronic Systems"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          2
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          2
+        ]
+      ]
+    },
+    "volume": "61",
+    "issue": "1",
+    "page": "135-150",
+    "URL": "https://doi.org/10.1109/taes.2024.3445321"
+  },
+  "proakis2008digital": {
+    "title": [
+      "Digital Communications"
+    ],
+    "author": [
+      {
+        "given": "John G.",
+        "family": "Proakis"
+      },
+      {
+        "given": "Masoud",
+        "family": "Salehi"
+      }
+    ],
+    "publisher": "McGraw-Hill",
+    "edition-number": "5",
+    "published": {
+      "date-parts": [
+        [
+          2008
+        ]
+      ]
+    },
+    "ISBN": [
+      "9780072957167"
+    ]
+  },
+  "gardner1986timing": {
+    "DOI": "10.1109/tcom.1986.1096561",
+    "type": "journal-article",
+    "title": [
+      "A BPSK/QPSK Timing-Error Detector for Sampled Receivers"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "F.",
+        "family": "Gardner",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          1986,
+          5
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1986,
+          5
+        ]
+      ]
+    },
+    "volume": "34",
+    "issue": "5",
+    "page": "423-429",
+    "URL": "https://doi.org/10.1109/tcom.1986.1096561"
+  },
+  "mueller1976timing": {
+    "DOI": "10.1109/tcom.1976.1093326",
+    "type": "journal-article",
+    "title": [
+      "Timing Recovery in Digital Synchronous Data Receivers"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "K.",
+        "family": "Mueller",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "M.",
+        "family": "Muller",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          1976,
+          5
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1976,
+          5
+        ]
+      ]
+    },
+    "volume": "24",
+    "issue": "5",
+    "page": "516-531",
+    "URL": "https://doi.org/10.1109/tcom.1976.1093326"
+  },
+  "oerder1988digital": {
+    "DOI": "10.1109/26.2750",
+    "type": "journal-article",
+    "title": [
+      "Rejection of multiple narrow-band interference in both BPSK and QPSK DS spread-spectrum systems"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Y.-C.",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "L.B.",
+        "family": "Milstein",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Communications"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          1988,
+          2
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          1988,
+          2
+        ]
+      ]
+    },
+    "volume": "36",
+    "issue": "2",
+    "page": "195-204",
+    "URL": "https://doi.org/10.1109/26.2750"
+  },
+  "nasir2016timing": {
+    "DOI": "10.1186/s13638-016-0670-9",
+    "type": "journal-article",
+    "title": [
+      "Timing and carrier synchronization in wireless communication systems: a survey and classification of research in the last 5 years"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Ali A.",
+        "family": "Nasir",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Salman",
+        "family": "Durrani",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hani",
+        "family": "Mehrpouyan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Steven D.",
+        "family": "Blostein",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Rodney A.",
+        "family": "Kennedy",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "EURASIP Journal on Wireless Communications and Networking"
+    ],
+    "publisher": "Springer Science and Business Media LLC",
+    "published": {
+      "date-parts": [
+        [
+          2016,
+          8,
+          4
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2016,
+          12
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2016,
+          8,
+          4
+        ]
+      ]
+    },
+    "volume": "2016",
+    "issue": "1",
+    "article-number": "180",
+    "URL": "https://doi.org/10.1186/s13638-016-0670-9"
+  },
+  "boyd2004convex": {
+    "DOI": "10.1017/cbo9780511804441",
+    "type": "monograph",
+    "title": [
+      "Convex Optimization"
+    ],
+    "author": [
+      {
+        "given": "Stephen",
+        "family": "Boyd",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lieven",
+        "family": "Vandenberghe",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "publisher": "Cambridge University Press",
+    "published": {
+      "date-parts": [
+        [
+          2004,
+          3,
+          8
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2004,
+          3,
+          8
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2013,
+          8,
+          5
+        ]
+      ]
+    },
+    "edition-number": "1",
+    "ISBN": [
+      "9780521833783",
+      "9780511804441"
+    ],
+    "URL": "https://doi.org/10.1017/cbo9780511804441"
+  },
+  "boyd2011admm": {
+    "DOI": "10.1561/2200000016",
+    "type": "journal-article",
+    "title": [
+      "Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Stephen",
+        "family": "Boyd",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Electrical Engineering Department, Stanford University , Stanford, 94305,",
+            "place": [
+              "CA, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Neal",
+        "family": "Parikh",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science Department, Stanford University , Stanford, 94305,",
+            "place": [
+              "CA, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Eric",
+        "family": "Chu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Electrical Engineering Department, Stanford University , Stanford, 94305,",
+            "place": [
+              "CA, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Borja",
+        "family": "Peleato",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Electrical Engineering Department, Stanford University , Stanford, 94305,",
+            "place": [
+              "CA, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jonathan",
+        "family": "Eckstein",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Management Science and Information Systems Department and RUTCOR, Rutgers University , Piscataway, 08854,",
+            "place": [
+              "NJ, USA"
+            ]
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Foundations and Trends® in Machine Learning"
+    ],
+    "publisher": "Emerald",
+    "published": {
+      "date-parts": [
+        [
+          2011,
+          7,
+          26
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2011,
+          7,
+          26
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2011,
+          7,
+          26
+        ]
+      ]
+    },
+    "volume": "3",
+    "issue": "1",
+    "page": "1-122",
+    "URL": "https://doi.org/10.1561/2200000016"
+  },
+  "liu2024exppI": {
+    "DOI": "10.1109/tsp.2024.3458008",
+    "type": "journal-article",
+    "title": [
+      "Extreme Point Pursuit—Part I: A Framework for Constant Modulus Optimization"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6521-4227",
+        "authenticated-orcid": false,
+        "given": "Junbin",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0005-9912-3186",
+        "authenticated-orcid": false,
+        "given": "Ya",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7314-3537",
+        "authenticated-orcid": false,
+        "given": "Wing-Kin",
+        "family": "Ma",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0659-5765",
+        "authenticated-orcid": false,
+        "given": "Mingjie",
+        "family": "Shao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Information Science and Engineering, Shandong University, Qingdao, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2588-7851",
+        "authenticated-orcid": false,
+        "given": "Anthony Man-Cho",
+        "family": "So",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Systems Engineering and Engineering Management, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Signal Processing"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "volume": "72",
+    "page": "4541-4556",
+    "URL": "https://doi.org/10.1109/tsp.2024.3458008"
+  },
+  "liu2024exppII": {
+    "DOI": "10.1109/tsp.2024.3458015",
+    "type": "journal-article",
+    "title": [
+      "Extreme Point Pursuit—Part II: Further Error Bound Analysis and Applications"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-6521-4227",
+        "authenticated-orcid": false,
+        "given": "Junbin",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0005-9912-3186",
+        "authenticated-orcid": false,
+        "given": "Ya",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7314-3537",
+        "authenticated-orcid": false,
+        "given": "Wing-Kin",
+        "family": "Ma",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electronic Engineering, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0659-5765",
+        "authenticated-orcid": false,
+        "given": "Mingjie",
+        "family": "Shao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Information Science and Engineering, Shandong University, Qingdao, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2588-7851",
+        "authenticated-orcid": false,
+        "given": "Anthony",
+        "family": "Man-Cho So",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Systems Engineering and Engineering Management, The Chinese University of Hong Kong, Hong Kong SAR, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Signal Processing"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2024
+        ]
+      ]
+    },
+    "volume": "72",
+    "page": "4557-4572",
+    "URL": "https://doi.org/10.1109/tsp.2024.3458015"
+  },
+  "xu2025coa": {
+    "DOI": "10.1109/tap.2025.3567818",
+    "type": "journal-article",
+    "title": [
+      "An Optimization-Based Deconvolution Approach for Recovering Time-Varying Phase Modulation Signal of Metasurface"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-4418-8960",
+        "authenticated-orcid": false,
+        "given": "Hong",
+        "family": "Xu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Hangzhou Institute of Technology, Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yunhao",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Hangzhou Institute of Technology, Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0006-8918-1101",
+        "authenticated-orcid": false,
+        "given": "Zhibin",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Hangzhou Institute of Technology, Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3555-687X",
+        "authenticated-orcid": false,
+        "given": "Qin",
+        "family": "Pan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Remote Sensing Science and Technology, Xi&#x2019;an Key Laboratory of Advanced Remote Sensing, and Shaanxi Innovation Center for Multi-Source Fusion Detection and Recognition, School of Information Mechanics and Sensing Engineering, Xidian University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6541-9441",
+        "authenticated-orcid": false,
+        "given": "Yinghui",
+        "family": "Quan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Remote Sensing Science and Technology, Xi&#x2019;an Key Laboratory of Advanced Remote Sensing, and Shaanxi Innovation Center for Multi-Source Fusion Detection and Recognition, School of Information Mechanics and Sensing Engineering, Xidian University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Antennas and Propagation"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          8
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          8
+        ]
+      ]
+    },
+    "volume": "73",
+    "issue": "8",
+    "page": "5993-6007",
+    "URL": "https://doi.org/10.1109/tap.2025.3567818"
+  },
+  "guo2025hmo": {
+    "DOI": "10.1109/jsen.2025.3582073",
+    "type": "journal-article",
+    "title": [
+      "Homotopy Manifold Optimization Algorithm for Extracting Multiplicative Phase Modulation Signals"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0009-0003-6848-7361",
+        "authenticated-orcid": false,
+        "given": "Ziheng",
+        "family": "Guo",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4418-8960",
+        "authenticated-orcid": false,
+        "given": "Hong",
+        "family": "Xu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Yunhao",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Hangzhou Research Institute of Xidian University, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6541-9441",
+        "authenticated-orcid": false,
+        "given": "Yinghui",
+        "family": "Quan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Remote Sensing Science and Technology, School of Information Mechanics and Sensing Engineering, Xi&#x2019;an Key Laboratory of Advanced Remote Sensing and the Key Laboratory of Collaborative Intelligence Systems, Ministry of Education, Xidian University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Sensors Journal"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          1
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2025,
+          8,
+          1
+        ]
+      ]
+    },
+    "volume": "25",
+    "issue": "15",
+    "page": "28585-28596",
+    "URL": "https://doi.org/10.1109/jsen.2025.3582073"
+  },
+  "absil2008optimization": {
+    "DOI": "10.1515/9781400830244",
+    "type": "edited-book",
+    "title": [
+      "Optimization Algorithms on Matrix Manifolds"
+    ],
+    "subtitle": [
+      ""
+    ],
+    "author": [
+      {
+        "given": "P.-A.",
+        "family": "Absil",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "R.",
+        "family": "Mahony",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "R.",
+        "family": "Sepulchre",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "publisher": "Princeton University Press",
+    "published": {
+      "date-parts": [
+        [
+          2008,
+          12,
+          31
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2008,
+          12,
+          31
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2008,
+          12,
+          31
+        ]
+      ]
+    },
+    "ISBN": [
+      "9781400830244"
+    ],
+    "URL": "https://doi.org/10.1515/9781400830244"
+  },
+  "oshea2016radio": {
+    "DOI": "10.1007/978-3-319-44188-7_16",
+    "type": "book-chapter",
+    "title": [
+      "Convolutional Radio Modulation Recognition Networks"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "given": "Timothy J.",
+        "family": "O’Shea",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Johnathan",
+        "family": "Corgan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "T. Charles",
+        "family": "Clancy",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "Communications in Computer and Information Science",
+      "Engineering Applications of Neural Networks"
+    ],
+    "publisher": "Springer International Publishing",
+    "published": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2016
+        ]
+      ]
+    },
+    "published-online": {
+      "date-parts": [
+        [
+          2016,
+          8,
+          19
+        ]
+      ]
+    },
+    "page": "213-226",
+    "ISBN": [
+      "9783319441870",
+      "9783319441887"
+    ],
+    "URL": "https://doi.org/10.1007/978-3-319-44188-7_16"
+  },
+  "oshea2017deepwireless": {
+    "DOI": "10.1109/tccn.2017.2758370",
+    "type": "journal-article",
+    "title": [
+      "An Introduction to Deep Learning for the Physical Layer"
+    ],
+    "subtitle": [],
+    "author": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2467-220X",
+        "authenticated-orcid": false,
+        "given": "Timothy",
+        "family": "O'Shea",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0438-967X",
+        "authenticated-orcid": false,
+        "given": "Jakob",
+        "family": "Hoydis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "container-title": [
+      "IEEE Transactions on Cognitive Communications and Networking"
+    ],
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+    "published": {
+      "date-parts": [
+        [
+          2017,
+          12
+        ]
+      ]
+    },
+    "published-print": {
+      "date-parts": [
+        [
+          2017,
+          12
+        ]
+      ]
+    },
+    "volume": "3",
+    "issue": "4",
+    "page": "563-575",
+    "URL": "https://doi.org/10.1109/tccn.2017.2758370"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "full_window_inference_phase_sweeps": 51864,
+  "full_window_inference_expected_windows": 51864,
+  "separate_untimed_selected_window_trace_sweeps": 24,
+  "actual_stage_b_worker_phase_sweeps": 51888,
+  "positive_closed_form_inference_calls": 25932,
+  "independent_tiny_reference_warmup_windows": 192,
+  "scope": "Inference scans use exactly one solve per legal window. After the inference timer, each complex worker separately reconstructs the winning-window trace; this extra call never changes the selected solution. Reference warmup uses only independent M3 algebra, time disclosed separately."
+}

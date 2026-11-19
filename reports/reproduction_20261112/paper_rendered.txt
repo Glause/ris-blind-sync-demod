@@ -1,0 +1,393 @@
+                                                                        have combined least-squares data ﬁtting, variation regu-
+                                                                        larization, and constraints on the modulation signal, with
+                                                                        alternating minimization and ADMM used to estimate
+Blind Synchronization and                                               the complex propagation coefﬁcient and phase sequence
+                                                                        [1]. Related manifold-based methods exploit the constant-
+Two-Bit Demodulation of                                                 modulus structure and a homotopy strategy to handle
+                                                                        discrete phase states [2]. These studies provide the op-
+RIS-Assisted Ambient                                                    timization foundations for the present work, but assume
+                                                                        that the pulse segment is already aligned or focus on the
+Backscatter LFM Signals via                                             modulation recovery subproblem.
+                                                                            When the pulse location is unknown, the receiver must
+Physics-Guided Candidate                                                estimate the time window and phase sequence jointly. A
+                                                                        shifted window misaligns the LFM reference and corrupts
+Search                                                                  demodulation. Conversely, an inaccurate modulation es-
+                                                                        timate can distort delay discrimination. This coupling is
+                                                                        particularly severe at low signal-to-noise ratios (SNRs),
+                                                                        where a coarse delay statistic may select a nearby but
+                                                                        incorrect peak. The aligned-window methods cannot be
+Zi-Heng Guo                                                             applied directly until a reliable delay hypothesis has been
+[Department], [Institution], [City], China                              identiﬁed.
+                                                                            This paper studies blind synchronization and two-
+     Abstract— Recovering an RIS-imposed two-bit phase sequence         bit demodulation for a single RIS-assisted ambient-
+requires estimating both the unknown pulse delay and mod-               backscatter LFM pulse. Rather than replacing the entire
+ulation sequence. These variables are coupled: a delay error
+                                                                        inverse problem with a black-box network, this work
+destroys LFM coherence, while a modulation error can mislead
+synchronization. We formulate the task as a joint mixed discrete–       retains the physical signal structure and uses learning only
+continuous inverse problem and develop a physics-guided candidate-      to correct residual delay errors that remain difﬁcult for the
+search method. Coarse localization is followed by an extreme-point-     analytical solver.
+promoting simplex search, local candidate screening, and alternat-          The contributions are:
+ing gain/modulation reﬁnement. The discrete alphabet is relaxed to
+its convex hull for tractable projection, while a homotopy-controlled      1) We formulate the unknown-delay and unknown-
+negative quadratic penalty promotes extreme-point solutions. A ﬁnal           phase-sequence task as a joint mixed discrete–
+hard quantizer restores the physical alphabet. We also study a
+residual CNN that predicts a bounded delay correction and returns
+                                                                              continuous optimization problem. We explain why
+the corrected window to the same model-based demodulator. Under               the convex hull is a useful continuous feasible
+the single-pulse synthetic model, the mathematical solver obtains             superset and introduce an explicit extreme-point-
+47.32%, 62.46%, 88.40% modulation accuracy at -4, -2, and 0 dB,               promoting penalty, distinguishing convexiﬁcation
+respectively; the CNN-assisted pipeline obtains 68.05%, 81.35%,               from discrete enforcement.
+94.03%, respectively. The experiments identify delay estimation as
+the main low-SNR bottleneck.
+                                                                           2) We develop a physics-guided solver that screens
+                                                                              local delay candidates after short-time coherent
+   Index Terms— Ambient backscatter, blind synchronization,
+                                                                              integration and a one-dimensional simplex search
+LFM, phase modulation, reconﬁgurable intelligent surface, two-bit
+demodulation.                                                                 with an extreme-point penalty, then reﬁnes the
+                                                                              modulation estimate.
+                                                                           3) We derive the alternating updates for the complex
+I. Introduction                                                               gain and relaxed modulation sequence, describe
+    A reconﬁgurable intelligent surface (RIS) can ap-                         the homotopy penalty, and state the limits of the
+ply programmable phase changes to an incident radar                           nonconvex optimization guarantees.
+waveform. The multiplicative phase sequence alters the                     4) We introduce a residual CNN that predicts a
+phase history assumed by a conventional matched ﬁlter.                        bounded integer delay correction from a dechirped
+Recovering this sequence is an inverse problem involving                      IQ context. The corrected window is processed by
+a known probing waveform and an unknown modula-                               the same model-based demodulator.
+tion process. Optimization-based deconvolution methods                     5) We evaluate the mathematical and CNN-assisted
+                                                                              estimators using matched synthetic records, syn-
+Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000;                   chronization diagnostics and paired Monte Carlo
+accepted XXXXX 00, 0000. Corresponding author: Zi-Heng Guo (e-                uncertainty estimates.
+mail: [email]).
+Author addresses and funding information will be completed before
+submission.
+
+
+0018-9251 © 2026 IEEE
+
+IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                        VOL. XX, No. XX    XXXXX 2026                         1
+II. Signal Model and Problem Formulation                       correlation and is a heuristic for this coupled problem. The
+                                                               quadratic variation term is a smoothness prior; it does not
+A. LFM and two-bit modulation
+                                                               impose discrete alphabet membership. Since QM contains
+    For a pulse of duration Tp , bandwidth B , and sampling    4M sequences, direct enumeration is impractical.
+interval Ts , let M = ⌊Tp /Ts ⌋. The known complex-                The convex hull of the four alphabet points is
+baseband LFM reference is
+                                                                      D = conv(Q) = {z ∈ C : |ℜz| + |ℑz| ≤ 1}.          (4)
+        x[i] = exp(jπµt2i ),   ti = iTs ,   µ = B/Tp .   (1)
+                                                               Because Q ⊂ D, replacing QM by DM enlarges the
+The RIS modulation alphabet is Q = {1, j, −1, −j}. Let         feasible set and makes Euclidean projection tractable. It
+N be the received-record length and k0 ∈ {0, . . . , N −M }    is only a relaxation: points on the diamond edges between
+the unknown integer delay. Under the single-pulse, single-     adjacent vertices are feasible in D but are not valid two-bit
+complex-gain model,                                            symbols. Convexiﬁcation alone therefore does not solve
+    y[n] = gx[n − k0 ]m[n − k0 ]1{k0 ≤n<k0 +M } + w[n], (2)    the discrete problem.
+                                                                   To bias relaxed solutions toward alphabet vertices, we
+where g ∈ C and w[n] ∼ CN (0, σw      2
+                                        ). In the reported     use
+experiments, intra-pulse Doppler is zero. For candidate                           1
+delay k , deﬁne yk = [y[k], . . . , y[k + M − 1]]T and            Fk (m, g; λ) = ∥yk − gXm∥22
+                                                                                  2
+X = diag(x), At the true delay, yk0 = gXm + nk0 . For                                α             λ
+an incorrect candidate window, truncation and reference                           + ∥Dm∥22 − ∥m∥22 , m ∈ DM .
+                                                                                     2             2
+misalignment introduce model mismatch in addition to                                                                     (5)
+receiver noise.                                                For every z ∈ D, |z| ≤ 1, with equality at the four
+                                                               vertices Q. Hence ∥m∥22 ≤ M , and the negative norm
+                                                               term rewards larger component magnitudes, encouraging
+B. Relation to phase-modulation recovery                       extreme points. It does not certify exact alphabet mem-
+   formulations                                                bership: the coupled nonconvex problem can still have
+    The composite optimization approach in [1] studies         non-discrete stationary points. A ﬁnal hard quantizer is
+phase-sequence recovery from an aligned echo using             required. A homotopy schedule progressively increases
+least-squares deconvolution, a total-variation term, and an    λ, allowing data ﬁtting and smoothness to establish an
+imaginary-part constraint, with alternating minimization       initialization before stronger extreme-point promotion.
+and ADMM used for the complex propagation coefﬁcient           Thus, convexiﬁcation provides a tractable superset, while
+and modulation variables. The manifold-based homotopy          the negative quadratic term counteracts interior-valued
+approach in [2] instead exploits the constant-modulus          solutions; neither step alone proves equivalence to the
+geometry and progressively enforces discrete phase states.     original discrete problem.
+These works motivate the present use of structured opti-           There is also a four-fold global phase ambiguity:
+mization and continuation, but the unknown integer delay       (g, m) and (g/q, qm) generate the same noiseless obser-
+introduces an additional synchronization variable that         vation for any q ∈ Q. Modulation accuracy is evaluated
+must be resolved before the aligned-window modulation          after maximizing over the four common rotations.
+problem can be applied.
+    The regularizer used here is deliberately written as a
+                                                               III. Physics-Guided Candidate Search
+quadratic variation term ∥Dm∥22 , matching the present
+solver, rather than being described as the ℓ1 total varia-     A. Coarse localization
+tion used in the COA formulation. Likewise, the QPSK               Let L = N −M +1 and Y = [y0 , . . . , yL−1 ] ∈ CM ×L .
+alphabet is handled through its diamond convex hull and        For each window, dechirp the known reference, zk [i] =
+an explicit negative quadratic extreme-point penalty; this     Y [i, k]x[i]. A short moving integration of length W gives
+is not the same as projecting directly onto a constant-                                       2
+modulus manifold. Keeping these formulations distinct is                  X W
+                                                                            X −1
+
+important for an accurate account of the objective and its       J[k] =              zk [i + r] ,   kinit = arg max J[k].
+                                                                                                                k
+optimization properties.                                                   i   r=0
+                                                                                                                       (6)
+                                                               This statistic is an inexpensive initialization, not a ﬁnal
+C. Exact problem and convex-hull relaxation                    low-SNR decision.
+     The ideal aligned-window estimator is
+                      1                 α                      B. One-dimensional EXPP localization
+           min          ∥yk − gXm∥22 + ∥Dm∥22 ,          (3)
+     k∈K, m∈Q , g∈C
+              M       2                 2                         Given a current modulation estimate, form v =
+where K = {0, . . . , N − M } and D is the ﬁrst-difference     Y H (x ⊙ m). Let ∆L = {u ∈ RL : u ≥ 0, 1T u = 1}.
+operator. This candidate-window criterion is a model-          The EXPP-style delay objective is
+ing objective, rather than a full-record likelihood. The                         max |v H u|2 + γ∥u∥22 ,                (7)
+practical search below ranks reconstructed candidates by                         u∈∆L
+
+
+2                        IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS               VOL. XX, No. XX   XXXXX 2026
+with v restricted to a local gate. On the simplex, ∥u∥22 ≤      search over a restricted candidate set, not an exact solution
+1, with equality at a one-hot vector; the second term           of (3).
+promotes concentrated delay hypotheses. In the imple-
+mented continuation, γ is initialized to 10−4 ∥v∥22 , mul-
+                                                                IV. CNN Residual Delay Correction
+tiplied by 1.2 after each iteration, and capped at 2∥v∥22 .
+The objective is generally nonconcave as a maximization             The CNN predicts ∆k ∈ {−8, . . . , 8} rather than
+problem. We use accelerated projected-gradient iterations       estimating the modulation sequence. For candidate cen-
+as a practical extreme-point search, not as a globally          tre kc , a shifted LFM reference is placed at kc and
+convergent convex method. Simplex projection is applied         conjugately multiplied with the received record. A 321-
+at every iteration, and kraw = arg maxk uk .                    sample dechirped context centred at the pulse centre is
+                                                                extracted, zero padded at record boundaries, separated
+                                                                into I/Q channels, and normalized. The network has three
+C. Candidate screening                                          convolutional blocks with 32, 64, and 128 channels,
+   To avoid committing to one potentially incorrect peak,       adaptive temporal pooling, and a 17-class classiﬁer. Its
+deﬁne                                                           output is
+    Kloc = {k : |k − kraw | ≤ H} ∩ {0, . . . , L − 1}.    (8)    k̂CNN = clip(kmath + arg       max        pθ (d|r), 0, L − 1),
+                                                                                            d∈{−8,...,8}
+Candidates are screened using                                                                                          (14)
+                                                                where kmath is the ﬁnal mathematical solver estimate. The
+                Sfast (k) = |ykH (x ⊙ m)|2 ,              (9)
+                                                                corrected window is passed back to LS-EXPP-I; the CNN
+and the top K are retained. The ﬁnal conﬁguration uses          never directly predicts the phase sequence.
+H = 8 and K = 8. The same correlation score selects                 Each original signal provides two views, centred at the
+among the reﬁned candidates. This ranking need not              fast EXPP estimate and the ﬁnal mathematical estimate.
+minimize the ideal objective in (3).                            Labels are the true delay minus the selected centre,
+                                                                clipped to [−8, 8]. Since both views originate from the
+                                                                same signal, splitting must be performed at the original-
+D. Alternating modulation and gain reﬁnement
+                                                                record level before expanding views. Inference is centred
+   For ﬁxed m, the least-squares gain update is                 at kmath , not at the raw EXPP estimate. The same context
+                           m H X H yk                           extraction and joint I/Q normalization are used in training
+               g(m) = H H                .               (10)   and inference.
+                       m X Xm + ϵ
+For ﬁxed g , the modulation gradient of (5) is
+ ∇m Fk = |g|2 X H Xm − gX H yk + αD H Dm − λm.                  V. Convergence and Computational Considerations
+                                            (11)                    For ﬁxed k , g , and λ, the modulation objective is
+The update is                                                   quadratic. Its Hessian contains |g|2 X H X +αD H D −λI .
+         m(r+1) = ProjDM (m(r) − βr ∇m Fk ).             (12)   For sufﬁciently small λ, it may be positive semideﬁnite
+                                               jπ/4             and the ﬁxed-gain subproblem is convex over DM . As
+Projection is separable. Multiplication by e      maps the
+                                                                λ increases, the negative quadratic term can make it
+diamond |a| +√|b| ≤ 1 to the square with coordinates
+                                                                nonconvex. Thus, a global convex convergence guarantee
+bounded by 1/ 2. Projection is implemented by rotation,
+                                                                does not apply to the entire homotopy path. Standard
+coordinate clipping, and inverse rotation. The matrix
+                                                                projected-gradient descent statements apply only to a
+D H D is tridiagonal, with diagonal entries one at the
+                                                                ﬁxed-parameter convex subproblem, not to the complete
+boundaries and two in the interior, and adjacent off-
+                                                                algorithm with changing penalty, alternating gain updates,
+diagonal entries −1. Its action is evaluated in O(M ) time.
+                                                                nonconvex localization, and local candidate search.
+   The homotopy coefﬁcient follows
+                                                                    Let L = N − M + 1, H be the local half-width, K
+  λr = ρr Lmax /2 − 1,     ρr ∈ linspace(−1, 5, IL ),    (13)   the retained candidate count, and IE , IA , IL , IO denote
+where Lmax = |g| maxi |x[i]| + 4α + ϵ bounds the
+                     2            2                             the localization and modulation iteration counts. Sliding-
+curvature of the data and quadratic variation terms. The        window construction and vectorized coarse statistics re-
+schedule begins with a negative λr , which initially shrinks    quire O(N M ) arithmetic. Each one-dimensional EXPP
+the relaxed sequence, before promoting extreme points in        iteration is linear in L after correlation formation. Local
+its positive part. The step size is βr = (Lmax +|λr |+ϵ)−1 .    screening requires O(HM ) per outer iteration. Modula-
+After reﬁnement, each component is quantized to its             tion reﬁnement costs O(IO IL M ) per candidate because
+nearest axis point in Q. The initial modulation uses            the difference operator is tridiagonal. The CNN adds a
+fourth-power phase compensation followed by signs of its        ﬁxed-size forward pass and one additional modulation
+real and imaginary parts; it can lie outside the diamond        reﬁnement.
+before the ﬁrst projected step. The outer solver alternates
+between delay localization, candidate screening, modu-
+lation reﬁnement, and candidate selection. It is a local
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                               3
+VI. Experimental Results                                                                    100
+
+A. Simulation and metrics                                                                            90
+
+
+
+
+                                                              Modulation accuracy (%)
+    The experiments use a single-pulse synthetic model                                               80
+with Tp = 8 µs, B = 10 MHz, fs = 40 MHz, M = 320,
+and N = 3200. Range is sampled uniformly from [5, 6)                                                 70
+
+km and mapped to integer delay. The nominal 1-MHz                                                    60
+modulation setting divides the pulse into 16 blocks of
+20 samples, with independent uniform four-state phases.                                              50
+Noise is circular complex Gaussian with unit variance and                                            40
+the simulated gain is g = 10SNR/20 . Thus SNR refers to                                                                                                 Mathematical
+in-pulse signal power relative to noise power. Intra-pulse                                           30                                                 With CNN
+
+Doppler is zero.
+                                                                                                               −4         −2         0         2         4          6
+    The test SNRs are −4, −2, 0, 2, 4, 6 dB, each with 200                                                                           SNR (dB)
+records. The same 200 seeds, 9999–10198, are reused
+across SNRs. Both methods process the identical received                  Fig. 1. Matched-test modulation accuracy; bars indicate marginal
+arrays. Training seeds 20000–22399 are disjoint from test-                  pointwise 95% Bootstrap intervals over 200 records per SNR.
+ing. No test record is excluded, and no seed or checkpoint
+is chosen using test performance. The solver uses α = 6,                                    100
+
+
+
+
+                                                              Exact-delay hit rate (%)
+three outer search iterations, 60 EXPP iterations, gate                                              80
+half-width M/2, H = 8, K = 8, and two modulation-
+reﬁnement passes of 60 iterations each.                                                              60
+    We report delay MAE in samples, exact-delay hit
+                                                                                                     40
+rate, and modulation accuracy after maximizing over the
+four common phase rotations. Conditional modulation                                                  20                                                 Mathematical
+accuracy is the mean over each method’s own exact-                                                                                                      With CNN
+                                                                                                          0
+delay records; it is undeﬁned if that subset is empty.
+                                                                                                          4
+These conditional subsets can differ between methods.
+                                                                                    Delay MAE (samples)
+
+
+
+
+The modulation accuracy is a sample-level phase-state
+                                                                                                          3
+accuracy rather than a decoded message-bit accuracy.
+                                                                                                          2
+B. Training and checkpoint selection
+                                                                                                          1
+    The CNN uses 2400 original records, with 600 at each
+training SNR of -4, -2, 0, and 2 dB. An 85/15 record-
+                                                                                                          0
+level split gives 2040 training and 360 validation records,                                                    −4         −2         0         2         4          6
+expanded to 4080 and 720 views. Training uses Adam                                                                                   SNR (dB)
+with learning rate 10−3 , batch size 64, random seed 0, and
+15 epochs. The ﬁrst epoch attaining the highest validation    Fig. 2.                                         Exact-delay hit rate and delay MAE for both methods on the
+view accuracy is selected (epoch 14). Its validation view                                                                         same records.
+accuracy is 90.14%, with offset MAE 0.307 samples.
+Validation accuracy on ﬁnal-estimate-centred views is         D. Paired uncertainty
+88.06%; this measures the clipped 17-class offset target          We use 10000 percentile Bootstrap replicates with
+rather than end-to-end test delay accuracy. There are 142     resampling seed 1729. Each SNR resamples matched
+views with residuals outside the correction range; they       records jointly across methods. Pooled results resample
+remain in the dataset with clipped labels. Checkpoint         complete seed clusters, retaining the dependence induced
+selection uses only validation records.                       by reusing a seed across all six SNRs. Conditional means
+                                                              are recomputed with each method’s own hit count in
+C. Matched test comparison                                    every paired replicate. Table II reports differences for
+                                                              all planned metrics, including decreases. Intervals are
+   Table I reports all four metrics for both methods.         pointwise and do not claim simultaneous coverage across
+Fig. 1 shows modulation accuracy with marginal point-         metrics or SNRs. Fig. 3 plots the paired modulation-
+wise intervals; Fig. 2 separates synchronization hit rate     accuracy intervals directly. Across all 1200 records, mean
+from average delay error.                                     modulation accuracy is 82.15% for the mathematical
+                                                              solver and 89.84% with CNN correction. The paired mean
+                                                              difference is +7.69 [+6.71, +8.73] percentage points. Its
+                                                              interval resamples the 200 independent seed clusters,
+
+
+4                      IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                                                         VOL. XX, No. XX      XXXXX 2026
+                                                                                                TABLE I
+                                    Matched test results: 200 records per SNR. MAE is in samples; other metrics are percentages. Conditional accuracy uses each method’s
+                                                                                            exact-delay subset.
+
+                                                                                   Mathematical solver                                  With CNN
+
+                                                        SNR (dB)       MAE         Hit   Accuracy      Conditional      MAE       Hit    Accuracy     Conditional
+
+                                                             -4        3.930    16.5           47.32           85.40    1.625    63.5       68.05           82.52
+                                                             -2        2.450    38.5           62.46           93.15    0.860    78.5       81.35           90.79
+                                                              0        0.625    86.5           88.40           96.28    0.165    95.5       94.03           96.08
+                                                              2        0.140    98.5           97.02           97.96    0.120    98.5       97.27           97.97
+                                                              4        0.060    99.0           98.38           99.04    0.015    99.5       98.70           99.05
+                                                              6        0.025    99.5           99.35           99.67    0.000   100.0       99.67           99.67
+
+                                                               TABLE II
+Paired differences (CNN minus mathematical), with pointwise 95% percentile Bootstrap intervals. Accuracy and hit differences are in percentage
+                                                  points; MAE differences are in samples.
+
+                                           SNR (dB)                    Delay MAE                             Hit rate      Modulation accuracy         Conditional accuracy
+                                                -4           -2.305 [-2.720, -1.880]     +47.00 [+40.00, +54.00]        +20.73 [+17.68, +23.87]      -2.878 [-5.474, +0.056]
+                                                -2           -1.590 [-1.925, -1.260]     +40.00 [+33.00, +47.00]        +18.88 [+15.66, +22.17]       -2.359 [-3.586, -1.289]
+                                                0            -0.460 [-0.685, -0.260]       +9.00 [+5.00, +13.50]           +5.63 [+3.47, +8.06]       -0.204 [-0.513, -0.002]
+                                                2           -0.020 [-0.145, +0.095]          +0.00 [-1.50, +1.50]           +0.25 [-0.22, +0.98]    +0.008 [+0.000, +0.020]
+                                                4           -0.045 [-0.120, +0.000]         +0.50 [+0.00, +1.50]           +0.33 [+0.00, +0.98]     +0.002 [+0.000, +0.006]
+                                                6           -0.025 [-0.075, +0.000]         +0.50 [+0.00, +1.50]           +0.32 [+0.00, +0.96]     +0.000 [-0.000, +0.001]
+                                              Pooled        -0.741 [-0.855, -0.632]      +16.17 [+14.08, +18.33]           +7.69 [+6.71, +8.73]      -2.102 [-2.510, -1.719]
+
+
+
+                                    25                                                                            of the conditional subset, while leaving aligned-window
+Accuracy gain (percentage points)
+
+
+
+
+                                                                                                                  demodulation unchanged when the delay is unchanged.
+                                    20
+
+                                                                                                                  E. Scope of the comparison
+                                    15
+                                                                                                                      The experiment compares the ﬁxed mathematical
+                                                                                                                  candidate-search method with its residual CNN extension.
+                                    10
+                                                                                                                  Both use the same modulation reﬁnement and four-state
+                                                                                                                  quantizer. The CNN may change an already correct de-
+                                     5
+                                                                                                                  lay, and its bounded correction cannot recover arbitrary
+                                                                                                                  coarse-localization failures. Gains or losses must therefore
+                                     0                                                                            be assessed using the matched end-to-end metrics, rather
+                                         −4            −2          0           2           4             6        than validation offset accuracy alone.
+                                                                    SNR (dB)                                          Historical small-sample baseline comparisons and pa-
+                                                                                                                  rameter ablations have not been reproduced for the present
+                                    Fig. 3. Paired modulation-accuracy differences, CNN minus                     implementation and are excluded from the experimental
+                                        mathematical, with pointwise 95% Bootstrap intervals.
+                                                                                                                  claims. No result here establishes robustness to multipath,
+                                                                                                                  clutter, oscillator impairments, nonideal RIS states, or
+retaining all six SNRs within each cluster. The same                                                              measured radar data.
+records and seed clusters are used for both methods.
+    At -4 dB, conditional modulation accuracy is 85.40%
+                                                                                                                  VII. Discussion
+over 33 exact-delay records for the mathematical solver,
+and 82.52% over 127 exact-delay records for the CNN-                                                                  Within the considered model, low-SNR performance
+assisted method. These conditional means describe dif-                                                            is primarily limited by delay estimation. Candidate search
+ferent selected subsets and should not be interpreted                                                             delays the ﬁnal decision until modulation reconstruc-
+as a direct causal effect on demodulation. The pooled                                                             tion has evaluated several plausible windows. The CNN
+conditional difference is -2.10 [-2.51, -1.72] percentage                                                         further improves residual delay estimation without tak-
+points. On the 874 records where both methods have                                                                ing over modulation reconstruction. The current study
+exact delay, both achieve 97.38% accuracy. The correction                                                         considers a single pulse, one complex gain, zero intra-
+therefore changes synchronization and the composition                                                             pulse Doppler, and additive complex Gaussian noise. It
+                                                                                                                  does not establish robustness to multipath, clutter, carrier-
+
+GUO: BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION                                                                                                                             5
+frequency offset, phase noise, nonideal RIS states, or     single-pulse synthetic model, the CNN-assisted method
+measured radar data; such conditions require separate      is particularly beneﬁcial at low SNR.
+models and controlled experiments.
+                                                           REFERENCES
+VIII. Conclusion
+                                                           [1] H. Xu, Y. Zhang, Z. Chen, Q. Pan, and Y. Quan
+    This paper formulates blind synchronization and two-       An optimization-based deconvolution approach for recovering
+bit demodulation of an RIS-assisted ambient-backscatter        time-varying phase modulation signal of metasurface
+LFM pulse as a coupled inverse problem. The physics-           IEEE Transactions on Antennas and Propagation, vol. 73,
+                                                               no. 8, pp. 5993–6007, Aug 2025. [Online]. Available: http:
+guided candidate-search method combines coarse co-             //dx.doi.org/10.1109/TAP.2025.3567818
+herent localization, extreme-point-promoting simplex op-   [2] Z. Guo, H. Xu, Y. Zhang, and Y. Quan
+timization, local candidate screening, and homotopy-           Homotopy manifold optimization algorithm for extracting
+controlled modulation reﬁnement over the convex hull of        multiplicative phase modulation signals
+the two-bit alphabet. A residual CNN predicts a bounded        IEEE Sensors Journal, vol. 25, no. 15, pp. 28 585–28 596, Aug
+                                                               2025. [Online]. Available: http://dx.doi.org/10.1109/JSEN.2025.
+delay correction and returns the corrected window to           3582073
+the same model-based demodulator. Under the current
+
+
+
+
+6                     IEEE TRANSACTIONS ON AEROSPACE AND ELECTRONIC SYSTEMS                VOL. XX, No. XX      XXXXX 2026
+

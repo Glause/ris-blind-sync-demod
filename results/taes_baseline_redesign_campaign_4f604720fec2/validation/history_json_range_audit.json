@@ -1,0 +1,11 @@
+{
+  "historical_ref_snapshot": [
+    "416f584",
+    "main",
+    "research/expp-i-ii-window-search",
+    "origin/research/joint-w-m-optimization"
+  ],
+  "json_blobs": 447,
+  "seed_ranges_examined": 6,
+  "overlaps": []
+}

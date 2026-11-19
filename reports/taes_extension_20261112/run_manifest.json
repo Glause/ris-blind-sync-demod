@@ -1,0 +1,122 @@
+{
+  "base_manuscript_commit": "6783c58",
+  "frozen_protocol_commit": "67a574c",
+  "protocol_sha256": "fba4b483c277202e7d52496ef36fdd194ad10247a4f6faf80874a8038c570eb4",
+  "experiments": {
+    "baselines": {
+      "provenance": {
+        "utc": "2026-11-12T11:55:53.402425+00:00",
+        "git_commit": "868ef9ad0f2824c7ec26dd5201a0f8fd44868c8d",
+        "git_dirty": false,
+        "python": "3.11.15",
+        "numpy": "2.2.6",
+        "torch": "2.10.0+cu128",
+        "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+        "torch_threads": 1
+      },
+      "json_sha256": "934b60197fa9b30f8ba66d59ebf3db48c8c5207b3e965e29fbd91540584eb3fa"
+    },
+    "ablation": {
+      "provenance": {
+        "utc": "2026-11-12T11:55:54.793872+00:00",
+        "git_commit": "868ef9ad0f2824c7ec26dd5201a0f8fd44868c8d",
+        "git_dirty": false,
+        "python": "3.11.15",
+        "numpy": "2.2.6",
+        "torch": "2.10.0+cu128",
+        "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+        "torch_threads": 1
+      },
+      "json_sha256": "85df4469155ab5a41af45799092debb79d6016a2bfa61a54906faaba4ea084b6"
+    },
+    "cnn_centres": {
+      "provenance": {
+        "utc": "2026-11-12T11:59:29.662855+00:00",
+        "git_commit": "446c8e1a920e42c66261c2c003fade960b41466e",
+        "git_dirty": false,
+        "python": "3.11.15",
+        "numpy": "2.2.6",
+        "torch": "2.10.0+cu128",
+        "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+        "torch_threads": 1
+      },
+      "json_sha256": "6186105fa10e5d260be0774eb7625aaed292b68d7e2e56d60739934c3a7da949"
+    },
+    "timing": {
+      "provenance": {
+        "utc": "2026-11-12T12:02:43.852671+00:00",
+        "git_commit": "ea20f4852b91df2cf0b5c895c8004fc707523adc",
+        "git_dirty": false,
+        "python": "3.11.15",
+        "numpy": "2.2.6",
+        "torch": "2.10.0+cu128",
+        "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+        "torch_threads": 1
+      },
+      "json_sha256": "e234e9f771262abe249ec876765a8ebb6965c30bedab6028443c58848e0e5e08"
+    },
+    "cases": {
+      "provenance": {
+        "utc": "2026-11-12T11:59:46.591590+00:00",
+        "git_commit": "446c8e1a920e42c66261c2c003fade960b41466e",
+        "git_dirty": false,
+        "python": "3.11.15",
+        "numpy": "2.2.6",
+        "torch": "2.10.0+cu128",
+        "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+        "torch_threads": 1
+      },
+      "json_sha256": "7fe89a3a372f5ec84a9f492792649fb0418f3fe1965587d6c90ac9b2effcb7aa"
+    }
+  },
+  "runtime_sources": {
+    "src/ris_blind_sync/__init__.py": "073d29ce50d84f695a1751da0c645ac3b72a80c7c40539153a9e7ca073998f62",
+    "src/ris_blind_sync/config.py": "d65ae66b573f71159310481e4f85704585ed009ae8189784eb7c388cbb871391",
+    "src/ris_blind_sync/evaluation/__init__.py": "84be4023aa10a8de17cfaeb106a83ccc0607aa3dc778f82392ce29226bc0a2ce",
+    "src/ris_blind_sync/evaluation/metrics.py": "3c672091791129630d2dadb7b832c0b778a97760e9dd2f86ca47c42cb9fbb8a9",
+    "src/ris_blind_sync/experiments/__init__.py": "c054ea9c23a38043d9a04ac8c4b662ce9c7bdaf0cbb26705c2d406b2228a5a0a",
+    "src/ris_blind_sync/experiments/diagnostics.py": "08c891fa11f77dc17dc11a5dc5c43d625fa1f1892f9a12a7991b273959e56872",
+    "src/ris_blind_sync/experiments/evaluate.py": "141d0031cc2c385b0efb8a4206bb6fc8112bb301dc879b6b933e48236421f6c8",
+    "src/ris_blind_sync/experiments/evaluate_centres.py": "57bd14ae574f88bf5b15ff5df81c37e179a55261f3a4f3ca7a00a17ab6004359",
+    "src/ris_blind_sync/experiments/taes_extension.py": "0d0535a3cce6f053e358df38ea1e43028b433c1ef1b028ad0b5003861ebb9ae4",
+    "src/ris_blind_sync/experiments/train_centres.py": "92d495f9640563f098d3f054d412fda17f6a9bb12f7baa189bb5b309ef1bc562",
+    "src/ris_blind_sync/learning/__init__.py": "16d6ad0eebd96714cd8b39d6f9d5a2915ea8c8db6329f53af8ae8f8394bc79c9",
+    "src/ris_blind_sync/learning/cnn.py": "ca39ae3d459825490366cb95dc67b455a0358c923589a7e6775dcf42b77db37e",
+    "src/ris_blind_sync/learning/features.py": "15b4495c70d7ac900d23d76f1779bf97465155d16b3cb6d235a3e6d0ad251417",
+    "src/ris_blind_sync/learning/inference.py": "5312e5b6e2b05981d5d20cc14bba8220def0a3d00ea52bb047440a376646d0ac",
+    "src/ris_blind_sync/learning/train.py": "af71ec36eb033e8abe70de5e40c12a5b43257a0805244046a114023e036d4a4e",
+    "src/ris_blind_sync/provenance.py": "dc944cea078326ea6cb5c5adac1e87bcd3ddc7d378b7a88aa8a3b1122a3656db",
+    "src/ris_blind_sync/simulation.py": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac",
+    "src/ris_blind_sync/solver/__init__.py": "34b69c1bb55dece5679a81a5312e66b6633d3bcbed2c3a867b9556cd0f90fc69",
+    "src/ris_blind_sync/solver/candidate_search.py": "7d2b81c108f27018f3465c5afa73c1b0ff30470ad726b5755f00bc2100689501",
+    "src/ris_blind_sync/solver/core.py": "eb5b79e7eba09460241791b883bb5adafd9ebaec821089aa9e0ebb83347cf2de"
+  },
+  "pdf_sha256": "d48e1eabe62f72d7024fb891cc086374a9863acd6cb4623cb7aafe94da10a619",
+  "ieee_files": {
+    "IEEEtaes.cls": "7b3e3d4553f4f871a3e9e3be13c063ea36b21f698a48f6584127b290f86dd7d4",
+    "IEEEtaes.bst": "ce2e0493ddd76454e21ebff5a4fa923211332b3a172711b22ea9e8d7f0714b8c",
+    "IEEE_TAES_regular_template_latex.tex": "ac0f5d255420a1e5fea24860aa3a4a75e1f24bc6f0f27cf80c99415040c688cf"
+  },
+  "paper_sources": {
+    "manuscript/IEEE_TAES_regular_template_latex/IEEE_TAES_regular_template_latex.tex": "ac0f5d255420a1e5fea24860aa3a4a75e1f24bc6f0f27cf80c99415040c688cf",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/overall_framework.tex": "6cf48a22d5132d76238a658163144d24cfc14e80b70390d7dbd75a35745eb031",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/overall_framework_standalone.tex": "ed8cb363e2bc6df7a873f24ee9f4618840d79818b26f0b01f81baa65c0073c44",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/qpsk_convex_hull.tex": "091697ade2949f34cc99c94ef64b780025d399568e4feff07a1c34005f89fe4e",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/qpsk_convex_hull_standalone.tex": "945c84096b017ca948f8e404b711310eed8a4501a8da92844c3b70b0652db730",
+    "manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.tex": "2a4e3dc6522066b15668bbca3725dddcdb4be67032b0875ce4c6b6224aea7224",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/01_introduction.tex": "683533ada2e3e6bbe7843f7153d2f31159a42208dbe0dc359480a800ed2e52a5",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/02_physical_model.tex": "5523d3886eba5f6406d02188bb6d02adbb99f3bcd43b87cf06a0e0bc56a6dfa2",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/03_joint_formulation_relaxation.tex": "496bf1d1807265f40e4de9589c2c75283191a0dc523d543f87df658c4cb80a22",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/04_mathematical_solver.tex": "c68d0d744db70f66199e4d6156870dc7580c217e2d58a5cec7c85f5aaeafe8cf",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/05_cnn_residual.tex": "93300469fd762e4c606386aeeb0dbc8a147bab1b63d83e129e3a04ed82e41141",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/06_convergence_complexity.tex": "f3d59b74ae189821f8510491f3070d6dab8f1db2799b53ef36661c9cd31933b9",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/07_experiments.tex": "bb760e73f8a2b34b69dede3e8977fe3921f8a676b9680ad63de626af49922fee",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/08_conclusion.tex": "5b1f2ca0d52ae1e4522691ea9481049ae4ca7d7bcff995f968d333e8503cfc79",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/09_framework_figure.tex": "401bdc13442e6462ab7caab1ee746433579a82e1592c9ec6e6d0a8135d9534f5",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_abstract_results.tex": "c41a1b36b6183a1454d6b6dc7d331c833ed577776b361fb9cbfc73ad8b8fa4fa",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_extension_tables.tex": "ca0ea3b85fabbf4f8b8ee7eecb48504a1b226e9b4c827e87dfdc7be0c683cb73",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_result_text.tex": "047f50578ca80f57dc696cc3c654b794712837bf875884a9c035229910debd9f",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_tables.tex": "801dadf783488dbd5b0c84424b481b65abe535486f8f822965586fcf27750224",
+    "manuscript/IEEE_TAES_regular_template_latex/sections/generated_training.tex": "b975d52f000386cfdcef8a6e9fc08060217cf764ad12c017aa3e64c4e8e239f2"
+  }
+}

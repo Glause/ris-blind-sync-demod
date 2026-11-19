@@ -1,0 +1,59 @@
+Run from repository root, branch refactor/taes-paper-and-cleanup.
+
+Python executable used:
+/home/gzh/miniconda3/envs/radardiffusion/bin/python
+Python packages: environment_freeze.txt (existing environment; no dependency upgrades).
+Set OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 for the Python
+commands below. Set MPLCONFIGDIR=/tmp/ris-matplotlib for plotting.
+
+Verification:
+python -m pytest -q
+python main.py demo --snr 0 --seed 42
+
+Dataset generation and initial GPU attempt (failed before first optimizer step):
+CUDA_VISIBLE_DEVICES=2 CUBLAS_WORKSPACE_CONFIG=:4096:8 python -u main.py train-cnn --output checkpoints/cnn_record_split_seed0.pth --epochs 15 --seed 0
+The complete dataset/partition was retained; training_gpu_attempt.log gives reason.
+
+Completed strict deterministic CPU training:
+python -u main.py train-cnn --output checkpoints/cnn_record_split_seed0.pth --epochs 15 --seed 0 --device cpu --dataset checkpoints/cnn_record_split_seed0_training/dataset.npz
+For a clean reproduction without the saved dataset, omit --dataset; use --device cpu.
+
+Full matched evaluation (mathematical solver is run on each record once):
+python -u main.py evaluate --samples 200 --seed-start 9999 --checkpoint checkpoints/cnn_record_split_seed0.pth --output results/reproduction_20261112/evaluation.json
+
+Manuscript figures and numerical synchronization:
+python manuscript/IEEE_TAES_regular_template_latex/make_figures.py
+python manuscript/IEEE_TAES_regular_template_latex/update_results.py
+python manuscript/IEEE_TAES_regular_template_latex/update_results.py --check
+
+Compilation, from manuscript/IEEE_TAES_regular_template_latex/:
+tectonic --keep-logs --keep-intermediates pc_drlu_draft.tex
+This run used Tectonic 0.17.0, static Linux musl build. GNU build was incompatible
+with glibc 2.31. Automatic dependency downloads encountered TLS errors through the
+host proxy, so a loopback adapter fetched exact byte ranges from the official
+2022.0r0 TeX bundle, without changing source packages or the supplied class/style.
+Existing IEEEtaes.cls and IEEEtaes.bst are retained byte-for-byte.
+The equivalent conventional TeX workflow is:
+pdflatex pc_drlu_draft.tex
+bibtex pc_drlu_draft
+pdflatex pc_drlu_draft.tex
+pdflatex pc_drlu_draft.tex
+
+Source provenance:
+Core Python code was clean at training/evaluation start. git_dirty=true in the
+run reports also includes manuscript work in progress. Both training and evaluation
+use the solver/simulation/features from df4c2ed; 3725d7a adds only checked cache
+reuse and an explicit device option. See source_manifest.json for exact hashes.
+No V1/V2 sources were restored; solver numerical functions remain unchanged.
+
+Final offline compile used after caching dependencies:
+XDG_CACHE_HOME=/tmp/ris-tex-cache /tmp/ris-tectonic/tectonic -C -b http://127.0.0.1:18763/tex.tar -Z search-path=/tmp/ris-tex-check --keep-logs --keep-intermediates pc_drlu_draft.tex
+The loopback adapter had already stopped; -C makes this fully offline. The single
+remaining balance.sty file was fetched from the same bundle using its index byte
+range 201030656..201034021 and placed on the temporary search path. A normal TeX
+installation provides this package; it is not a repository-specific style.
+
+Final interface-only follow-up (955a458):
+The implicit training-device default is now CPU. This does not affect the completed
+run, which explicitly specified --device cpu. The exact measured source remains
+recorded under runtime_source_commit in source_manifest.json.

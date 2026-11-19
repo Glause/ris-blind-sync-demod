@@ -1,0 +1,10 @@
+Converting DOI 1/5: 10.1109/TAES.2024.3445321
+Error: Request failed for 10.1109/TAES.2024.3445321: HTTPSConnectionPool(host='doi.org', port=443): Max retries exceeded with url: /10.1109/TAES.2024.3445321 (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1028)')))
+Converting DOI 2/5: 10.1109/TAP.2025.3567818
+Converting DOI 3/5: 10.1109/JSEN.2025.3582073
+Converting DOI 4/5: 10.1109/TSP.2024.3458008
+Converting DOI 5/5: 10.1109/TSP.2024.3458009
+Error: DOI not found: 10.1109/TSP.2024.3458009
+Successfully wrote 3 entries to reports/taes_final_review/references/metadata.bib
+
+Converted 3/5 DOIs (60.0%)

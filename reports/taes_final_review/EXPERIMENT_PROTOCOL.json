@@ -1,0 +1,23 @@
+{
+  "baseline": "856170c6a98d47c407047811940c8c7827e8419d",
+  "phase1_commit": "90d337a",
+  "snrs": [-4,-2,0,2,4,6],
+  "validation_seeds": [120000,120049],
+  "test_seeds": [130000,130199],
+  "phase_conditions": ["positive_real","uniform_phase"],
+  "phase_pairing": "Same original range, RIS states and complex noise; rotate only clean signal. phi from independent SeedSequence([seed, 271828]), uniform(-pi,pi). Same phi across SNRs.",
+  "delay_methods": ["native_expp","direct_argmax"],
+  "scores": ["raw","profile","regularized","hard"],
+  "modulations": ["samplewise","blockwise"],
+  "budget": {"alpha":6.0,"AM":3,"delay_steps":60,"gate_half":160,"H":8,"K":8,"gain_passes":2,"phase_steps":60},
+  "blockwise": {"blocks":16,"repeat":20,"known_alignment":true,"regularizer":"alpha/2 ||D_16 q||^2 equals sample transition energy of Rq","penalty":"lambda_q=rho*Cq/2-1; Cq=|g|^2 max block energy +4alpha+eps; independent curvature normalization, not same numerical sample lambda","initialization":"block averages of shared raw sign initialization"},
+  "tie_rule": "Frozen reference retains NumPy argsort convention and strict > first-winner. Controlled variants use same screening order for matched replay. Direct argmax excludes outside gate, first index on nonzero ties; energy<1e-20 returns current centre.",
+  "validation_selection": "On positive-real samplewise validation choose score by largest pooled modulation accuracy, then hit, then smallest MAE; prefer raw on exact metric ties. For each score choose direct over native only if accuracy and hit do not decrease and MAE does not increase; prefer direct on complete equality. No K/H/alpha tuning. Blockwise is privileged prior diagnostic and cannot silently replace samplewise main method.",
+  "test_policy": "Commit protocol, selected config and code/checkpoint hashes before generating test arrays. Evaluate all named fixed contrasts once; only validation-selected config is confirmatory primary. No test-based checkpoint/score/centre/phase augmentation choice.",
+  "oracle": "Run true-window samplewise/blockwise at both gain phases before full blind comparisons, identical gain passes and update counts; record variable counts/FLOP caveat.",
+  "CNN": {"initialization_seeds":[0,1,2],"split_seed":0,"fixed_record_ids":true,"records":"original 20000..22399, 600 at SNR -4,-2,0,2","views":"raw native 30-step centre and selected mathematical centre, split records before views","epochs":15,"batch":64,"Adam_lr":0.001,"selection":"first max validation view accuracy","phase_training":["positive_real","phase_augmented"],"phase_augmentation":"prespecified control always trained, selected only by independent random-phase validation; never triggered by held-out test","inference_centre":"selected mathematical final delay","frozen_reference_checkpoint":"checkpoints/cnn_record_split_seed0.pth","uncertainty":"report all 3 initialization results and min/mean/max separately from record/seed-cluster bootstrap"},
+  "metrics": ["Delay MAE","exact hit","modulation accuracy four-way phase aligned","own-hit accuracy","common-hit accuracy","raw delay error","gated/local/Top1/4/8 recall","ranking hit conditional on truth surviving","runtime","norms and gain diagnostics"],
+  "bootstrap": {"replicates":10000,"seed":1729,"per_snr":"paired records","pooled":"paired seed clusters across six SNRs","coverage":"pointwise descriptive; no test selection from diagnostic multiplicity"},
+  "output": "results/taes_final_review; exclusive new paths and checkpoints, preserve all old artifacts",
+  "publication_gate": "Review numerical evidence and validation decisions before updating either manuscript. Keep official class/style bytes unchanged, W research excluded."
+}

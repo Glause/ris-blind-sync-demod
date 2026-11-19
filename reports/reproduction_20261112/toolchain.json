@@ -1,0 +1,12 @@
+{
+  "engine": "Tectonic 0.17.0 (XeTeX + BibTeX + xdvipdfmx)",
+  "release": "https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.17.0",
+  "bundle": "https://data1b.fullyjustified.net/tlextras-2022.0r0.tar",
+  "hashes": {
+    "tectonic_musl_tar_gz": "8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7",
+    "bundle_index_gz": "979a52178eb353c803dde1f66efe43ff7ae2ab908000323d4fef29e98e382ebd",
+    "IEEEtaes.cls": "7b3e3d4553f4f871a3e9e3be13c063ea36b21f698a48f6584127b290f86dd7d4",
+    "IEEEtaes.bst": "ce2e0493ddd76454e21ebff5a4fa923211332b3a172711b22ea9e8d7f0714b8c",
+    "balance.sty": "063690ff413626e220816e86b5b48ab37c169995d9d0a39b2dbf5278718a9163"
+  }
+}

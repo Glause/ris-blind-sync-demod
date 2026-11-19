@@ -1,0 +1,149 @@
+{
+  "baseline": "65a2f23ec5c7496360929d6cf390e99c3fbe7a63",
+  "pages": 16,
+  "pdf_bytes": 406403,
+  "pdf_sha256": "311e1dc67c907377f18b97402e4b5f072572bfa003bbe9e8287645652d1035ff",
+  "bibtex_entries": 35,
+  "unique_intro_references": 35,
+  "unique_full_manuscript_references": 35,
+  "doi_fields": 30,
+  "rendered_bibliography_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "no_duplicate_keys_dois_titles": true,
+  "no_unused_or_undefined_citation_keys": true,
+  "all_cross_references_resolve": true,
+  "labels": 80,
+  "cross_references": 35,
+  "numbered_equations": 54,
+  "in_citation_numbers": [
+    "31",
+    "32",
+    "21",
+    "26"
+  ],
+  "no_double_brackets": true,
+  "bibtex_warnings": 0,
+  "final_underfull_warnings": [
+    "Underfull \\hbox (badness 2941) in paragraph at lines 40--41",
+    "Underfull \\hbox (badness 10000) in paragraph at lines 57--58"
+  ],
+  "no_overfull_missing_characters_or_compile_errors": true,
+  "all_fonts_embedded": true,
+  "figures_vector": true,
+  "all_page_text_inside_bounds": true,
+  "bbox_math_transport_controls_filtered": 10,
+  "all_698_baseline_files_byte_identical_before_pdf_copy": true,
+  "protected_refs": {
+    "main": "507ef8cc4d6d120b2a55dcd11d68b470d5237c4a",
+    "research/expp-i-ii-window-search": "0612f65cf9d427eb2423a5380885fd014702b46e"
+  },
+  "objects": {
+    "sec:introduction": [
+      "I",
+      "1"
+    ],
+    "sec:physical": [
+      "II",
+      "4"
+    ],
+    "sec:formulation": [
+      "III",
+      "4"
+    ],
+    "sec:solver": [
+      "IV",
+      "6"
+    ],
+    "sec:cnn": [
+      "V",
+      "8"
+    ],
+    "alg:math_solver": [
+      "1",
+      "8"
+    ],
+    "alg:cnn_correction": [
+      "2",
+      "9"
+    ],
+    "sec:analysis": [
+      "VI",
+      "9"
+    ],
+    "sec:experiments": [
+      "VII",
+      "10"
+    ],
+    "fig:final_confirmation": [
+      "3",
+      "12"
+    ],
+    "fig:final_recall": [
+      "4",
+      "12"
+    ],
+    "fig:single_record_comparison": [
+      "5",
+      "13"
+    ],
+    "fig:final_controls": [
+      "6",
+      "14"
+    ],
+    "sec:conclusion": [
+      "VIII",
+      "14"
+    ]
+  },
+  "protected_chinese": {
+    "manuscript/中文学位论文扩展稿.md": "ddefae412c41e7ade4a5e5775e0737088c2962e3ec3c16be8cc25e47408448ae",
+    "manuscript/中文论文.md": "c510a40ee789047364b1b01fb187657fc54469aeec9ca8a2efc56c06dc7e5b3c"
+  },
+  "changed_baseline_files": [
+    "manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf"
+  ],
+  "other_697_baseline_files_byte_identical": true,
+  "metadata_counts": {
+    "bibtex_entries": 35,
+    "DOI_fields": 30,
+    "DOIs_registered": 30,
+    "DOIs_matching_intended_article": 29,
+    "DOI_wrong_work": 1,
+    "book_entries": 5
+  }
+}

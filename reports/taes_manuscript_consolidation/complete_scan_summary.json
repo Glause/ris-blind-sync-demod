@@ -1,0 +1,2786 @@
+{
+  "lock_id": "4f604720fec2",
+  "reused_observations": 936,
+  "new_observations": 1464,
+  "groups": {
+    "Proposed|pooled": {
+      "Hit_percent": {
+        "estimate": 83.20833333333336,
+        "CI95": [
+          81.75,
+          84.62604166666672
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 87.8529947916666,
+        "CI95": [
+          87.00517578125003,
+          88.6477994791667
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.6804166666666664,
+        "CI95": [
+          0.5908333333333329,
+          0.7749999999999992
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 96.90238482724085,
+        "CI95": [
+          96.73743058533911,
+          97.06740663080028
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 96.90238482724085,
+        "CI95": [
+          96.73743058533911,
+          97.06740663080028
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 96.90238482724085,
+        "CI95": [
+          96.73743058533911,
+          97.06740663080028
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 2400,
+      "optimizer_or_network_runs": 2400,
+      "own_hit_denominator_runs": 1997,
+      "common_hit_denominator_runs": 1997,
+      "feasible_runs": 2400,
+      "status_counts": {
+        "completed": 2400
+      },
+      "mean_discrete_objective": 1698.7323706978536,
+      "Runtime_mean_ms": 255.19125004997477,
+      "Runtime_P50_ms": 250.12892438098788,
+      "Runtime_P95_ms": 333.1604326143861,
+      "sampled_peak_RSS_mean_MiB": 749.0272330729167,
+      "sampled_increment_mean_MiB": 41.657687174479165,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1694.3042436321355,
+        1703.1807815075804
+      ]
+    },
+    "GA|pooled": {
+      "Hit_percent": {
+        "estimate": 34.908333333333346,
+        "CI95": [
+          30.649791666666662,
+          39.23333333333334
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 64.91604166666667,
+        "CI95": [
+          63.10248958333333,
+          66.68635677083336
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 2.5064166666666674,
+        "CI95": [
+          1.9035770833333319,
+          3.2567520833333314
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 90.01014561947959,
+        "CI95": [
+          89.14291218521987,
+          90.94516640679177
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 91.92915820857651,
+        "CI95": [
+          91.25380876336857,
+          92.64114030389212
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 97.71132009642224,
+        "CI95": [
+          97.44835076554389,
+          97.9704595919237
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 2400,
+      "optimizer_or_network_runs": 12000,
+      "own_hit_denominator_runs": 4189,
+      "common_hit_denominator_runs": 3941,
+      "feasible_runs": 12000,
+      "status_counts": {
+        "completed": 12000
+      },
+      "mean_discrete_objective": 1859.23798253817,
+      "Runtime_mean_ms": 5166.628214548186,
+      "Runtime_P50_ms": 5170.3307665884495,
+      "Runtime_P95_ms": 6687.247381359338,
+      "sampled_peak_RSS_mean_MiB": 292.25224251302086,
+      "sampled_increment_mean_MiB": 66.4245732421875,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 471.95391666666666,
+        "duplicate_rejections": 338.10083333333336,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 29599.243666666665,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 943.9078333333333,
+        "line_searches": 0.0,
+        "objective_evaluations": 29325.142833333335,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 1.8844019848398825,
+      "Objective_CI95": [
+        1853.250407887446,
+        1865.298543491602
+      ]
+    },
+    "AM-DP|pooled": {
+      "Hit_percent": {
+        "estimate": 61.87499999999998,
+        "CI95": [
+          60.541666666666664,
+          63.20833333333334
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 75.20195312500003,
+        "CI95": [
+          74.29609049479166,
+          76.0882942708333
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 3.4825,
+        "CI95": [
+          3.142489583333331,
+          3.838749999999996
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 98.36279461279452,
+        "CI95": [
+          98.16060093262735,
+          98.54913959283644
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 98.52028997940965,
+        "CI95": [
+          98.35824269553915,
+          98.66920519824029
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 98.54366849691132,
+        "CI95": [
+          98.46464418112419,
+          98.62276806985523
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 2400,
+      "optimizer_or_network_runs": 12000,
+      "own_hit_denominator_runs": 7425,
+      "common_hit_denominator_runs": 7285,
+      "feasible_runs": 12000,
+      "status_counts": {
+        "completed": 12000
+      },
+      "mean_discrete_objective": 1674.516047222087,
+      "Runtime_mean_ms": 1573.0064718024028,
+      "Runtime_P50_ms": 1413.865368347615,
+      "Runtime_P95_ms": 2361.935491487382,
+      "sampled_peak_RSS_mean_MiB": 269.3440218098958,
+      "sampled_increment_mean_MiB": 66.3990673828125,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 29140.36375,
+        "dp_calls": 8753.12125,
+        "gain_fits": 23268.2425,
+        "dp_transitions": 44675930.86
+      },
+      "optimizer_seed_accuracy_SD_mean": 2.0522282333510792e-16,
+      "Objective_CI95": [
+        1670.3955104350816,
+        1678.7004623158691
+      ]
+    },
+    "Full-delay EXPP-I|pooled": {
+      "Hit_percent": {
+        "estimate": 84.29166666666663,
+        "CI95": [
+          82.91666666666671,
+          85.62500000000003
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 88.25247395833335,
+        "CI95": [
+          87.49075520833334,
+          89.00794596354166
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.8354166666666668,
+        "CI95": [
+          0.7258333333333329,
+          0.946666666666666
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 96.95100098863078,
+        "CI95": [
+          96.79785160164042,
+          97.10177184478566
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 97.05776803861788,
+        "CI95": [
+          96.90187088815796,
+          97.21371547436594
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 97.05776803861788,
+        "CI95": [
+          96.90187088815796,
+          97.21371547436594
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 2400,
+      "optimizer_or_network_runs": 2400,
+      "own_hit_denominator_runs": 2023,
+      "common_hit_denominator_runs": 1968,
+      "feasible_runs": 2400,
+      "status_counts": {
+        "completed": 2400
+      },
+      "mean_discrete_objective": 1697.4104105748277,
+      "Runtime_mean_ms": 14348.348584983032,
+      "Runtime_P50_ms": 13060.579726938158,
+      "Runtime_P95_ms": 22537.987056048576,
+      "sampled_peak_RSS_mean_MiB": 269.7013932291667,
+      "sampled_increment_mean_MiB": 66.500927734375,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1692.986685268464,
+        1701.835951738324
+      ]
+    },
+    "Proposed|-4": {
+      "Hit_percent": {
+        "estimate": 36.0,
+        "CI95": [
+          31.25,
+          40.75
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 59.84609375,
+        "CI95": [
+          57.37341796874998,
+          62.249296875
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 2.55,
+        "CI95": [
+          2.2249999999999974,
+          2.892499999999996
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 88.16189236111111,
+        "CI95": [
+          87.36906858214343,
+          88.92364804964534
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 88.16189236111111,
+        "CI95": [
+          87.36906858214343,
+          88.92364804964534
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 88.16189236111111,
+        "CI95": [
+          87.36906858214343,
+          88.92364804964534
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 144,
+      "common_hit_denominator_runs": 144,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1727.0578408282465,
+      "Runtime_mean_ms": 262.6154532725923,
+      "Runtime_P50_ms": 259.70490416511893,
+      "Runtime_P95_ms": 347.41328335367126,
+      "sampled_peak_RSS_mean_MiB": 748.054248046875,
+      "sampled_increment_mean_MiB": 42.892900390625,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1722.5048292965944,
+        1731.6119459254767
+      ]
+    },
+    "GA|-4": {
+      "Hit_percent": {
+        "estimate": 17.2,
+        "CI95": [
+          13.200000000000001,
+          21.3
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 44.23078125,
+        "CI95": [
+          42.843437499999986,
+          45.61068359374999
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 9.483500000000001,
+        "CI95": [
+          5.901137499999993,
+          13.935512499999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 62.490915697674424,
+        "CI95": [
+          60.65937216092624,
+          64.17136394824661
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 66.72407670454545,
+        "CI95": [
+          65.52719349103273,
+          68.02973173851802
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 88.64879261363635,
+        "CI95": [
+          87.33329326923078,
+          89.93285585153481
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 344,
+      "common_hit_denominator_runs": 176,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1976.6887066941401,
+      "Runtime_mean_ms": 5749.20676013967,
+      "Runtime_P50_ms": 5690.608683973551,
+      "Runtime_P95_ms": 7139.398387167603,
+      "sampled_peak_RSS_mean_MiB": 289.746142578125,
+      "sampled_increment_mean_MiB": 66.5032109375,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 499.8645,
+        "duplicate_rejections": 249.988,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 31241.587,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 999.729,
+        "line_searches": 0.0,
+        "objective_evaluations": 31055.599,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 2.9439816006847663,
+      "Objective_CI95": [
+        1972.0594740168049,
+        1981.343378324035
+      ]
+    },
+    "AM-DP|-4": {
+      "Hit_percent": {
+        "estimate": 1.25,
+        "CI95": [
+          0.25,
+          2.75
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 38.14921875,
+        "CI95": [
+          37.03123046875002,
+          39.3281640625
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 9.76,
+        "CI95": [
+          8.882499999999995,
+          10.667499999999992
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 76.93749999999999,
+        "CI95": [
+          62.187499999999986,
+          90.46875
+        ],
+        "undefined_bootstrap_replicates": 189
+      },
+      "Common_hit_accuracy": {
+        "estimate": null,
+        "CI95": [
+          null,
+          null
+        ],
+        "undefined_bootstrap_replicates": 10000
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": null,
+        "CI95": [
+          null,
+          null
+        ],
+        "undefined_bootstrap_replicates": 10000
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 25,
+      "common_hit_denominator_runs": 0,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1644.7267684470287,
+      "Runtime_mean_ms": 1559.9556419076398,
+      "Runtime_P50_ms": 1408.8470237329602,
+      "Runtime_P95_ms": 2277.3762789554894,
+      "sampled_peak_RSS_mean_MiB": 267.562431640625,
+      "sampled_increment_mean_MiB": 66.2931640625,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 28548.115,
+        "dp_calls": 8555.705,
+        "gain_fits": 22873.41,
+        "dp_transitions": 43668318.32
+      },
+      "optimizer_seed_accuracy_SD_mean": 3.674150546805964e-16,
+      "Objective_CI95": [
+        1641.0114779128705,
+        1648.4947255851987
+      ]
+    },
+    "Full-delay EXPP-I|-4": {
+      "Hit_percent": {
+        "estimate": 35.0,
+        "CI95": [
+          30.25,
+          40.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 57.940625,
+        "CI95": [
+          55.340566406250005,
+          60.59222656249999
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 3.6375,
+        "CI95": [
+          3.164999999999996,
+          4.115062499999997
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 88.56919642857143,
+        "CI95": [
+          87.87945241261392,
+          89.2314933000782
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 88.59623015873015,
+        "CI95": [
+          87.86457257231396,
+          89.29761940933389
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 88.59623015873015,
+        "CI95": [
+          87.86457257231396,
+          89.29761940933389
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 140,
+      "common_hit_denominator_runs": 126,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1723.6013052771002,
+      "Runtime_mean_ms": 14609.50446052244,
+      "Runtime_P50_ms": 13281.633640639484,
+      "Runtime_P95_ms": 22819.35679819435,
+      "sampled_peak_RSS_mean_MiB": 268.33591796875,
+      "sampled_increment_mean_MiB": 66.071171875,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1719.1302734509995,
+        1728.0589113555168
+      ]
+    },
+    "Proposed|-2": {
+      "Hit_percent": {
+        "estimate": 70.5,
+        "CI95": [
+          66.0,
+          75.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 78.17109375,
+        "CI95": [
+          75.68750000000001,
+          80.55394531249996
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 1.2125,
+        "CI95": [
+          0.9724999999999994,
+          1.4724999999999986
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 93.06294326241135,
+        "CI95": [
+          92.63715507441087,
+          93.45703776041658
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 93.06294326241135,
+        "CI95": [
+          92.63715507441087,
+          93.45703776041658
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 93.06294326241135,
+        "CI95": [
+          92.63715507441087,
+          93.45703776041658
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 282,
+      "common_hit_denominator_runs": 282,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1708.8952799078872,
+      "Runtime_mean_ms": 261.6128311865032,
+      "Runtime_P50_ms": 251.93651439622045,
+      "Runtime_P95_ms": 333.03049108944833,
+      "sampled_peak_RSS_mean_MiB": 749.101767578125,
+      "sampled_increment_mean_MiB": 41.44546875,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1704.0811236022098,
+        1713.7346995070743
+      ]
+    },
+    "GA|-2": {
+      "Hit_percent": {
+        "estimate": 22.0,
+        "CI95": [
+          17.5,
+          26.5
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 52.09609375,
+        "CI95": [
+          50.29080078125002,
+          53.883781249999984
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 1.8925,
+        "CI95": [
+          1.6824999999999972,
+          2.1175624999999965
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 73.578125,
+        "CI95": [
+          71.88499939083819,
+          75.1440945008581
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 75.52,
+        "CI95": [
+          74.3433533160991,
+          76.60810973232847
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 93.325,
+        "CI95": [
+          92.14553947012963,
+          94.2741001674107
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 440,
+      "common_hit_denominator_runs": 375,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1926.729467291705,
+      "Runtime_mean_ms": 5614.666857836302,
+      "Runtime_P50_ms": 5570.491725113243,
+      "Runtime_P95_ms": 6936.666793981566,
+      "sampled_peak_RSS_mean_MiB": 292.620052734375,
+      "sampled_increment_mean_MiB": 66.985734375,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 499.644,
+        "duplicate_rejections": 281.6225,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 31259.5505,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 999.288,
+        "line_searches": 0.0,
+        "objective_evaluations": 31041.928,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 2.390531397275504,
+      "Objective_CI95": [
+        1921.456181623607,
+        1931.947946770049
+      ]
+    },
+    "AM-DP|-2": {
+      "Hit_percent": {
+        "estimate": 9.75,
+        "CI95": [
+          6.5,
+          13.25
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 42.7703125,
+        "CI95": [
+          40.84761718750001,
+          44.805566406249966
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 7.7725,
+        "CI95": [
+          6.952437499999991,
+          8.642562499999991
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 86.25,
+        "CI95": [
+          82.59895198170733,
+          89.6267903645833
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 86.63306451612902,
+        "CI95": [
+          82.96875000000001,
+          89.94616558908045
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 94.52620967741936,
+        "CI95": [
+          93.66477272727272,
+          95.25862838669951
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 195,
+      "common_hit_denominator_runs": 155,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1664.871168299975,
+      "Runtime_mean_ms": 1563.067050085403,
+      "Runtime_P50_ms": 1414.1067857854068,
+      "Runtime_P95_ms": 2356.5895495470613,
+      "sampled_peak_RSS_mean_MiB": 269.60670703125,
+      "sampled_increment_mean_MiB": 66.6440625,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 28715.5825,
+        "dp_calls": 8611.5275,
+        "gain_fits": 22985.055,
+        "dp_transitions": 43953236.36
+      },
+      "optimizer_seed_accuracy_SD_mean": 6.355287432313019e-16,
+      "Objective_CI95": [
+        1660.9792275002137,
+        1668.8449108832515
+      ]
+    },
+    "Full-delay EXPP-I|-2": {
+      "Hit_percent": {
+        "estimate": 73.25,
+        "CI95": [
+          68.75,
+          77.75
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 79.4890625,
+        "CI95": [
+          76.97171874999998,
+          81.93361328124999
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 1.26,
+        "CI95": [
+          0.9724999999999987,
+          1.5774999999999981
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 93.23378839590444,
+        "CI95": [
+          92.85942310118146,
+          93.58996732229782
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 93.26056985294116,
+        "CI95": [
+          92.89228171370812,
+          93.61372700663094
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 93.26056985294116,
+        "CI95": [
+          92.89228171370812,
+          93.61372700663094
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 293,
+      "common_hit_denominator_runs": 272,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1706.518849391755,
+      "Runtime_mean_ms": 14457.79485941166,
+      "Runtime_P50_ms": 13274.358945898712,
+      "Runtime_P95_ms": 22168.291181698434,
+      "sampled_peak_RSS_mean_MiB": 269.8365234375,
+      "sampled_increment_mean_MiB": 66.76453125,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1701.8197266159445,
+        1711.2555162206027
+      ]
+    },
+    "Proposed|0": {
+      "Hit_percent": {
+        "estimate": 93.75,
+        "CI95": [
+          91.0,
+          96.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 92.815625,
+        "CI95": [
+          91.18750000000004,
+          94.2156640625
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.2725,
+        "CI95": [
+          0.1549999999999999,
+          0.4124999999999998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 96.49166666666666,
+        "CI95": [
+          96.31216386404584,
+          96.66887347017114
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 96.49166666666666,
+        "CI95": [
+          96.31216386404584,
+          96.66887347017114
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 96.49166666666666,
+        "CI95": [
+          96.31216386404584,
+          96.66887347017114
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 375,
+      "common_hit_denominator_runs": 375,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1693.8267442746755,
+      "Runtime_mean_ms": 253.80288146203384,
+      "Runtime_P50_ms": 252.54619168117642,
+      "Runtime_P95_ms": 329.8589223530142,
+      "sampled_peak_RSS_mean_MiB": 749.1926953125,
+      "sampled_increment_mean_MiB": 41.442021484375,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1689.18577027904,
+        1698.4266332760758
+      ]
+    },
+    "GA|0": {
+      "Hit_percent": {
+        "estimate": 29.0,
+        "CI95": [
+          24.0,
+          34.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 60.60265625,
+        "CI95": [
+          58.433726562499984,
+          62.83411328124998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 1.4025,
+        "CI95": [
+          1.2499999999999982,
+          1.564999999999998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 84.72737068965517,
+        "CI95": [
+          83.74760193566203,
+          85.62048137626259
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 85.2920353982301,
+        "CI95": [
+          84.63578828942073,
+          85.95126789848233
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 96.60674778761063,
+        "CI95": [
+          96.30733324695656,
+          96.9008311748655
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 580,
+      "common_hit_denominator_runs": 565,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1870.6849631007115,
+      "Runtime_mean_ms": 5373.030124051031,
+      "Runtime_P50_ms": 5274.43403378129,
+      "Runtime_P95_ms": 6643.701269198209,
+      "sampled_peak_RSS_mean_MiB": 292.215181640625,
+      "sampled_increment_mean_MiB": 66.269859375,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 497.7695,
+        "duplicate_rejections": 324.9665,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 31186.6755,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 995.539,
+        "line_searches": 0.0,
+        "objective_evaluations": 30925.709,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 2.0738823229170573,
+      "Objective_CI95": [
+        1864.5054072104542,
+        1876.723419851733
+      ]
+    },
+    "AM-DP|0": {
+      "Hit_percent": {
+        "estimate": 60.75,
+        "CI95": [
+          54.75,
+          66.5
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 72.91953125,
+        "CI95": [
+          69.16562500000002,
+          76.47359375000002
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 3.2825,
+        "CI95": [
+          2.6624999999999988,
+          3.949999999999996
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 96.43904320987654,
+        "CI95": [
+          95.99886039002791,
+          96.83594917206172
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 96.4183728448276,
+        "CI95": [
+          95.96053790546036,
+          96.82997908601867
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 96.77128232758622,
+        "CI95": [
+          96.55997932648174,
+          96.9839891884444
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 1215,
+      "common_hit_denominator_runs": 1160,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1680.611891026473,
+      "Runtime_mean_ms": 1568.6841803002171,
+      "Runtime_P50_ms": 1404.1162584908307,
+      "Runtime_P95_ms": 2372.413045726716,
+      "sampled_peak_RSS_mean_MiB": 269.49226953125,
+      "sampled_increment_mean_MiB": 66.387603515625,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 28939.3,
+        "dp_calls": 8686.1,
+        "gain_fits": 23134.2,
+        "dp_transitions": 44333854.4
+      },
+      "optimizer_seed_accuracy_SD_mean": 2.2839314209874913e-16,
+      "Objective_CI95": [
+        1676.3917774982149,
+        1684.8807995190555
+      ]
+    },
+    "Full-delay EXPP-I|0": {
+      "Hit_percent": {
+        "estimate": 97.5,
+        "CI95": [
+          95.75,
+          99.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 95.1203125,
+        "CI95": [
+          94.17890625,
+          95.92343749999998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.115,
+        "CI95": [
+          0.03499999999999998,
+          0.22499999999999984
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 96.48397435897436,
+        "CI95": [
+          96.30326969352805,
+          96.6612292515454
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 96.49481951871657,
+        "CI95": [
+          96.31488990488705,
+          96.67352110018489
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 96.49481951871657,
+        "CI95": [
+          96.31488990488705,
+          96.67352110018489
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 390,
+      "common_hit_denominator_runs": 374,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1692.3598264314578,
+      "Runtime_mean_ms": 14346.372935462277,
+      "Runtime_P50_ms": 13220.499916002154,
+      "Runtime_P95_ms": 22003.80563354119,
+      "sampled_peak_RSS_mean_MiB": 270.1462109375,
+      "sampled_increment_mean_MiB": 66.9358984375,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1687.8123375096616,
+        1696.938357653322
+      ]
+    },
+    "Proposed|2": {
+      "Hit_percent": {
+        "estimate": 99.25,
+        "CI95": [
+          98.25,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 97.64765625,
+        "CI95": [
+          96.99451171874999,
+          98.14611328125002
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0325,
+        "CI95": [
+          0.0,
+          0.07499999999999994
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 98.15333753148614,
+        "CI95": [
+          98.04824109170444,
+          98.25736449109763
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 98.15333753148614,
+        "CI95": [
+          98.04824109170444,
+          98.25736449109763
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 98.15333753148614,
+        "CI95": [
+          98.04824109170444,
+          98.25736449109763
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 397,
+      "common_hit_denominator_runs": 397,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1688.3290933521168,
+      "Runtime_mean_ms": 247.76382943615317,
+      "Runtime_P50_ms": 241.78533907979727,
+      "Runtime_P95_ms": 321.22793211601675,
+      "sampled_peak_RSS_mean_MiB": 749.182373046875,
+      "sampled_increment_mean_MiB": 41.352060546875,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1683.8491983390852,
+        1692.8291220582041
+      ]
+    },
+    "GA|2": {
+      "Hit_percent": {
+        "estimate": 35.5,
+        "CI95": [
+          30.5,
+          40.75
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 69.1203125,
+        "CI95": [
+          66.78025390625004,
+          71.42455078125005
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 1.0325,
+        "CI95": [
+          0.922499999999999,
+          1.1474999999999984
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 92.99867957746478,
+        "CI95": [
+          92.45450536146657,
+          93.46669630739325
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 92.99867957746478,
+        "CI95": [
+          92.45450536146657,
+          93.46669630739325
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 98.10959507042254,
+        "CI95": [
+          97.91935000965809,
+          98.29122340425525
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 710,
+      "common_hit_denominator_runs": 710,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1823.0819308756752,
+      "Runtime_mean_ms": 5179.239971193951,
+      "Runtime_P50_ms": 5081.194436643273,
+      "Runtime_P95_ms": 6449.15288365446,
+      "sampled_peak_RSS_mean_MiB": 292.557236328125,
+      "sampled_increment_mean_MiB": 66.236666015625,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 488.207,
+        "duplicate_rejections": 370.77,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 30639.604,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 976.414,
+        "line_searches": 0.0,
+        "objective_evaluations": 30332.834,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 1.7001076832464093,
+      "Objective_CI95": [
+        1815.7610605231305,
+        1830.5009396356083
+      ]
+    },
+    "AM-DP|2": {
+      "Hit_percent": {
+        "estimate": 99.5,
+        "CI95": [
+          98.75,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 98.240625,
+        "CI95": [
+          97.68982421875002,
+          98.62109375
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.08,
+        "CI95": [
+          0.0,
+          0.19999999999999987
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 98.57490577889448,
+        "CI95": [
+          98.47274436090221,
+          98.6738379396984
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 98.57278481012658,
+        "CI95": [
+          98.47009971252945,
+          98.67187499999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 98.15981012658227,
+        "CI95": [
+          98.05494332493699,
+          98.26415394402028
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 1990,
+      "common_hit_denominator_runs": 1975,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1684.6644439745214,
+      "Runtime_mean_ms": 1554.8659890200943,
+      "Runtime_P50_ms": 1393.8964530825615,
+      "Runtime_P95_ms": 2361.0310963820657,
+      "sampled_peak_RSS_mean_MiB": 269.5901796875,
+      "sampled_increment_mean_MiB": 66.314109375,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 29245.2925,
+        "dp_calls": 8788.0975,
+        "gain_fits": 23338.195,
+        "dp_transitions": 44854449.64
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1680.2549115300508,
+        1689.1263291986181
+      ]
+    },
+    "Full-delay EXPP-I|2": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 98.15625,
+        "CI95": [
+          98.05154296874996,
+          98.26015625
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 98.15625,
+        "CI95": [
+          98.05154296874989,
+          98.26015624999992
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 98.15333753148614,
+        "CI95": [
+          98.04824109170444,
+          98.25736449109763
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 98.15333753148614,
+        "CI95": [
+          98.04824109170444,
+          98.25736449109763
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 400,
+      "common_hit_denominator_runs": 397,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1687.9252826863344,
+      "Runtime_mean_ms": 14204.602248498704,
+      "Runtime_P50_ms": 12938.278643414378,
+      "Runtime_P95_ms": 22290.72970929555,
+      "sampled_peak_RSS_mean_MiB": 269.403681640625,
+      "sampled_increment_mean_MiB": 66.013046875,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1683.4437744972904,
+        1692.4448828419272
+      ]
+    },
+    "Proposed|4": {
+      "Hit_percent": {
+        "estimate": 99.75,
+        "CI95": [
+          99.25,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 98.9390625,
+        "CI95": [
+          98.55625000000002,
+          99.15546875000003
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.015,
+        "CI95": [
+          0.0,
+          0.04499999999999997
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 399,
+      "common_hit_denominator_runs": 399,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1687.4280816083733,
+      "Runtime_mean_ms": 252.0634568016976,
+      "Runtime_P50_ms": 246.9213455915451,
+      "Runtime_P95_ms": 325.3367697820067,
+      "sampled_peak_RSS_mean_MiB": 749.280498046875,
+      "sampled_increment_mean_MiB": 41.414111328125,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1682.8957750780246,
+        1691.9004962003278
+      ]
+    },
+    "GA|4": {
+      "Hit_percent": {
+        "estimate": 47.25,
+        "CI95": [
+          41.75,
+          52.75
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 78.32703125,
+        "CI95": [
+          75.91714843750002,
+          80.63222656250004
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.7275,
+        "CI95": [
+          0.6374999999999995,
+          0.824999999999999
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 97.36871693121694,
+        "CI95": [
+          97.20832686335403,
+          97.52788851351343
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 97.36871693121694,
+        "CI95": [
+          97.20832686335403,
+          97.52788851351343
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.05588624338624,
+        "CI95": [
+          98.96990595337795,
+          99.14189189189183
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 945,
+      "common_hit_denominator_runs": 945,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1787.1614627052095,
+      "Runtime_mean_ms": 4952.616622772533,
+      "Runtime_P50_ms": 4911.688514053822,
+      "Runtime_P95_ms": 6431.739432550967,
+      "sampled_peak_RSS_mean_MiB": 293.194751953125,
+      "sampled_increment_mean_MiB": 66.515982421875,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 458.384,
+        "duplicate_rejections": 407.1475,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 28826.9555,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 916.768,
+        "line_searches": 0.0,
+        "objective_evaluations": 28483.808,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 1.2985740481718233,
+      "Objective_CI95": [
+        1778.3615966590858,
+        1796.2048453949644
+      ]
+    },
+    "AM-DP|4": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 99.359375,
+        "CI95": [
+          99.30234375000003,
+          99.41640624999998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.359375,
+        "CI95": [
+          99.30234374999996,
+          99.41640624999991
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.35855263157895,
+        "CI95": [
+          99.30197864321595,
+          99.41515684036516
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 2000,
+      "common_hit_denominator_runs": 1995,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1685.7423375075005,
+      "Runtime_mean_ms": 1598.756854655221,
+      "Runtime_P50_ms": 1437.4325308017433,
+      "Runtime_P95_ms": 2409.6541619859636,
+      "sampled_peak_RSS_mean_MiB": 269.873802734375,
+      "sampled_increment_mean_MiB": 66.439611328125,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 29535.91,
+        "dp_calls": 8884.97,
+        "gain_fits": 23531.94,
+        "dp_transitions": 45348886.88
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1681.297226135389,
+        1690.214955536146
+      ]
+    },
+    "Full-delay EXPP-I|4": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 99.11015625,
+        "CI95": [
+          99.04687500000003,
+          99.17265625000005
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.11015625,
+        "CI95": [
+          99.04687499999996,
+          99.17265624999997
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.10870927318295,
+        "CI95": [
+          99.04601130653262,
+          99.17136591478693
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 400,
+      "common_hit_denominator_runs": 399,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1687.2000154464965,
+      "Runtime_mean_ms": 14335.543340221047,
+      "Runtime_P50_ms": 13100.300101097673,
+      "Runtime_P95_ms": 22837.434107949935,
+      "sampled_peak_RSS_mean_MiB": 270.18388671875,
+      "sampled_increment_mean_MiB": 66.6458203125,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1682.7250558477588,
+        1691.6867899000101
+      ]
+    },
+    "Proposed|6": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999993,
+          99.73046875
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 400,
+      "common_hit_denominator_runs": 400,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1686.8571842158226,
+      "Runtime_mean_ms": 253.28904814086854,
+      "Runtime_P50_ms": 246.94499466568232,
+      "Runtime_P95_ms": 339.5400859881191,
+      "sampled_peak_RSS_mean_MiB": 749.35181640625,
+      "sampled_increment_mean_MiB": 41.399560546875,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "candidate_fits": 24.0,
+        "gradients": 2880.0,
+        "delay_iterations": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1682.3896361928905,
+        1691.340026527338
+      ]
+    },
+    "GA|6": {
+      "Hit_percent": {
+        "estimate": 58.5,
+        "CI95": [
+          52.75,
+          64.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 85.119375,
+        "CI95": [
+          82.86950390624999,
+          87.186890625
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.5,
+        "CI95": [
+          0.42999999999999994,
+          0.5749999999999998
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.14262820512822,
+        "CI95": [
+          99.0802029855037,
+          99.20636312176538
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.14262820512822,
+        "CI95": [
+          99.0802029855037,
+          99.20636312176538
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.68616452991454,
+        "CI95": [
+          99.64476495726493,
+          99.72656249999999
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 1170,
+      "common_hit_denominator_runs": 1170,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1771.081364561577,
+      "Runtime_mean_ms": 4131.008951295633,
+      "Runtime_P50_ms": 4105.828299652785,
+      "Runtime_P95_ms": 6005.930933961644,
+      "sampled_peak_RSS_mean_MiB": 293.18008984375,
+      "sampled_increment_mean_MiB": 66.035986328125,
+      "mean_scan_coverage": null,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "generations_completed": 387.8545,
+        "duplicate_rejections": 394.1105,
+        "initializations": 64.0,
+        "gradients": 0.0,
+        "dp_cost_checks": 0.0,
+        "offspring_proposals": 24441.0895,
+        "delays_completed": 0.0,
+        "delays_started": 0.0,
+        "fitness_cache_hits": 775.709,
+        "line_searches": 0.0,
+        "objective_evaluations": 24110.979,
+        "dp_states": 0.0,
+        "dp_calls": 0.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.8993348567437376,
+      "Objective_CI95": [
+        1760.6074339919699,
+        1782.052995708553
+      ]
+    },
+    "AM-DP|6": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 99.77265625,
+        "CI95": [
+          99.74453124999994,
+          99.80078124999996
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.77265625,
+        "CI95": [
+          99.74453124999987,
+          99.80078124999989
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.77265625,
+        "CI95": [
+          99.74453124999987,
+          99.80078124999989
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 2000,
+      "own_hit_denominator_runs": 2000,
+      "common_hit_denominator_runs": 2000,
+      "feasible_runs": 2000,
+      "status_counts": {
+        "completed": 2000
+      },
+      "mean_discrete_objective": 1686.479674077026,
+      "Runtime_mean_ms": 1592.7091148458421,
+      "Runtime_P50_ms": 1425.0708725303411,
+      "Runtime_P95_ms": 2364.4789658952504,
+      "sampled_peak_RSS_mean_MiB": 269.938740234375,
+      "sampled_increment_mean_MiB": 66.315853515625,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 0.0,
+        "delays": 2881.0,
+        "objective_evaluations": 29857.9825,
+        "dp_calls": 8992.3275,
+        "gain_fits": 23746.655,
+        "dp_transitions": 45896839.56
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1682.0240472364324,
+        1690.9604662301633
+      ]
+    },
+    "Full-delay EXPP-I|6": {
+      "Hit_percent": {
+        "estimate": 100.0,
+        "CI95": [
+          100.0,
+          100.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Modulation_Accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999993,
+          99.73046875
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Delay_MAE": {
+        "estimate": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Own_hit_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "Common_hit_Proposed_accuracy": {
+        "estimate": 99.6984375,
+        "CI95": [
+          99.66562499999986,
+          99.73046874999993
+        ],
+        "undefined_bootstrap_replicates": 0
+      },
+      "record_seed_clusters": 200,
+      "signal_observations": 400,
+      "optimizer_or_network_runs": 400,
+      "own_hit_denominator_runs": 400,
+      "common_hit_denominator_runs": 400,
+      "feasible_runs": 400,
+      "status_counts": {
+        "completed": 400
+      },
+      "mean_discrete_objective": 1686.8571842158226,
+      "Runtime_mean_ms": 14136.273665782064,
+      "Runtime_P50_ms": 12922.350409906358,
+      "Runtime_P95_ms": 22699.207017896686,
+      "sampled_peak_RSS_mean_MiB": 270.302138671875,
+      "sampled_increment_mean_MiB": 66.57509765625,
+      "mean_scan_coverage": 1.0,
+      "incomplete_scans": 0,
+      "mean_work": {
+        "gradients": 345720.0,
+        "delays": 2881.0,
+        "objective_evaluations": 2881.0,
+        "dp_calls": 0.0,
+        "gain_fits": 11524.0,
+        "dp_transitions": 0.0
+      },
+      "optimizer_seed_accuracy_SD_mean": 0.0,
+      "Objective_CI95": [
+        1682.3896361928905,
+        1691.340026527338
+      ]
+    }
+  },
+  "paired_differences_ci95": {
+    "GA|pooled": {
+      "Hit_percent": [
+        43.9833333333333,
+        52.62499999999994
+      ],
+      "Modulation_Accuracy": [
+        21.171512369791657,
+        24.714169270833324
+      ],
+      "Delay_MAE": [
+        -2.563016666666664,
+        -1.2375645833333313
+      ],
+      "Objective": [
+        -165.04029811825785,
+        -156.08963017298788
+      ]
+    },
+    "AM-DP|pooled": {
+      "Hit_percent": [
+        19.416666666666664,
+        23.208333333333314
+      ],
+      "Modulation_Accuracy": [
+        11.515361328125032,
+        13.764986979166677
+      ],
+      "Delay_MAE": [
+        -3.1516666666666637,
+        -2.471666666666666
+      ],
+      "Objective": [
+        23.348615187482572,
+        25.08383654263252
+      ]
+    },
+    "Full-delay EXPP-I|pooled": {
+      "Hit_percent": [
+        -2.000000000000014,
+        -0.2083333333333428
+      ],
+      "Modulation_Accuracy": [
+        -1.0433626302083128,
+        0.20364583333338332
+      ],
+      "Delay_MAE": [
+        -0.26501041666666697,
+        -0.044156250000000175
+      ],
+      "Objective": [
+        1.0443658453014053,
+        1.622171034451804
+      ]
+    },
+    "GA|-4": {
+      "Hit_percent": [
+        13.100000000000001,
+        24.549999999999997
+      ],
+      "Modulation_Accuracy": [
+        13.177339843750012,
+        18.047851562500004
+      ],
+      "Delay_MAE": [
+        -11.329537499999999,
+        -3.3742749999999977
+      ],
+      "Objective": [
+        -253.01422539319898,
+        -246.15672466783684
+      ]
+    },
+    "AM-DP|-4": {
+      "Hit_percent": [
+        29.75,
+        39.75
+      ],
+      "Modulation_Accuracy": [
+        18.951562499999994,
+        24.335996093750012
+      ],
+      "Delay_MAE": [
+        -8.137562499999994,
+        -6.3199999999999985
+      ],
+      "Objective": [
+        80.04920163889565,
+        84.59150540753554
+      ]
+    },
+    "Full-delay EXPP-I|-4": {
+      "Hit_percent": [
+        -1.75,
+        3.75
+      ],
+      "Modulation_Accuracy": [
+        -0.020332031250002894,
+        3.7437890624999777
+      ],
+      "Delay_MAE": [
+        -1.5725000000000002,
+        -0.6049999999999991
+      ],
+      "Objective": [
+        2.706491941959757,
+        4.27166674735755
+      ]
+    },
+    "GA|-2": {
+      "Hit_percent": [
+        42.75,
+        54.25
+      ],
+      "Modulation_Accuracy": [
+        23.476503906250013,
+        28.63719140625
+      ],
+      "Delay_MAE": [
+        -0.9074999999999978,
+        -0.4474374999999987
+      ],
+      "Objective": [
+        -221.53658380745034,
+        -214.1491148789435
+      ]
+    },
+    "AM-DP|-2": {
+      "Hit_percent": [
+        55.25,
+        66.0
+      ],
+      "Modulation_Accuracy": [
+        32.44132812499997,
+        38.311738281250015
+      ],
+      "Delay_MAE": [
+        -7.404999999999996,
+        -5.749999999999992
+      ],
+      "Objective": [
+        41.77093515077446,
+        46.26904988377979
+      ]
+    },
+    "Full-delay EXPP-I|-2": {
+      "Hit_percent": [
+        -5.5,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        -3.185957031250022,
+        0.49613281249999885
+      ],
+      "Delay_MAE": [
+        -0.3350624999999999,
+        0.24499999999999933
+      ],
+      "Objective": [
+        1.6316100254201502,
+        3.212130992124372
+      ]
+    },
+    "GA|0": {
+      "Hit_percent": [
+        59.25,
+        70.0
+      ],
+      "Modulation_Accuracy": [
+        29.912937500000083,
+        34.44375781249998
+      ],
+      "Delay_MAE": [
+        -1.2849999999999984,
+        -0.9749999999999989
+      ],
+      "Objective": [
+        -181.31070118625763,
+        -172.24358642454615
+      ]
+    },
+    "AM-DP|0": {
+      "Hit_percent": [
+        26.75,
+        39.25
+      ],
+      "Modulation_Accuracy": [
+        16.119414062500034,
+        23.800078124999995
+      ],
+      "Delay_MAE": [
+        -3.6799999999999957,
+        -2.382499999999999
+      ],
+      "Objective": [
+        11.874027678485714,
+        14.645301252806915
+      ]
+    },
+    "Full-delay EXPP-I|0": {
+      "Hit_percent": [
+        -6.0,
+        -1.75
+      ],
+      "Modulation_Accuracy": [
+        -3.8625195312500247,
+        -0.9453124999999997
+      ],
+      "Delay_MAE": [
+        0.0025000000000000022,
+        0.31999999999999984
+      ],
+      "Objective": [
+        0.8034667883480153,
+        2.239762638189819
+      ]
+    },
+    "GA|2": {
+      "Hit_percent": [
+        58.5,
+        69.0
+      ],
+      "Modulation_Accuracy": [
+        26.180140625000078,
+        30.912351562499992
+      ],
+      "Delay_MAE": [
+        -1.1149999999999987,
+        -0.8899999999999991
+      ],
+      "Objective": [
+        -140.78723856025158,
+        -128.77545302321883
+      ]
+    },
+    "AM-DP|2": {
+      "Hit_percent": [
+        -1.25,
+        0.75
+      ],
+      "Modulation_Accuracy": [
+        -1.3484960937500585,
+        0.12890625
+      ],
+      "Delay_MAE": [
+        -0.17999999999999988,
+        0.047499999999999966
+      ],
+      "Objective": [
+        3.14443025645823,
+        4.263421658896959
+      ]
+    },
+    "Full-delay EXPP-I|2": {
+      "Hit_percent": [
+        -1.75,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        -1.1899023437500083,
+        0.0
+      ],
+      "Delay_MAE": [
+        0.0,
+        0.07499999999999994
+      ],
+      "Objective": [
+        0.0,
+        0.9294909772311257
+      ]
+    },
+    "GA|4": {
+      "Hit_percent": [
+        47.0,
+        58.0
+      ],
+      "Modulation_Accuracy": [
+        18.303210937499983,
+        23.03198046875001
+      ],
+      "Delay_MAE": [
+        -0.807499999999999,
+        -0.6199999999999998
+      ],
+      "Objective": [
+        -107.60629363042835,
+        -91.97811346697611
+      ]
+    },
+    "AM-DP|4": {
+      "Hit_percent": [
+        -0.75,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        -0.7922070312499535,
+        -0.21249999999997726
+      ],
+      "Delay_MAE": [
+        0.0,
+        0.04499999999999997
+      ],
+      "Objective": [
+        1.3468323074210786,
+        2.245775367564721
+      ]
+    },
+    "Full-delay EXPP-I|4": {
+      "Hit_percent": [
+        -0.75,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        -0.5132812499999915,
+        0.0
+      ],
+      "Delay_MAE": [
+        0.0,
+        0.04499999999999997
+      ],
+      "Objective": [
+        0.0,
+        0.6841984856309864
+      ]
+    },
+    "GA|6": {
+      "Hit_percent": [
+        36.0,
+        47.25
+      ],
+      "Modulation_Accuracy": [
+        12.50684374999994,
+        16.83174609374994
+      ],
+      "Delay_MAE": [
+        -0.5749999999999998,
+        -0.42999999999999994
+      ],
+      "Objective": [
+        -94.3416871860694,
+        -74.69904570766697
+      ]
+    },
+    "AM-DP|6": {
+      "Hit_percent": [
+        0.0,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        -0.10000000000000853,
+        -0.048437500000005684
+      ],
+      "Delay_MAE": [
+        0.0,
+        0.0
+      ],
+      "Objective": [
+        0.3137342031528192,
+        0.4441345939203188
+      ]
+    },
+    "Full-delay EXPP-I|6": {
+      "Hit_percent": [
+        0.0,
+        0.0
+      ],
+      "Modulation_Accuracy": [
+        0.0,
+        0.0
+      ],
+      "Delay_MAE": [
+        0.0,
+        0.0
+      ],
+      "Objective": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "phase_differences": {
+    "Proposed": {
+      "Hit_percent": {
+        "positive_real": 84.08333333333336,
+        "uniform_phase": 82.33333333333337,
+        "delta_CI95": [
+          -4.583333333333385,
+          1.1666666666666576
+        ]
+      },
+      "Modulation_Accuracy": {
+        "positive_real": 88.2640625,
+        "uniform_phase": 87.4419270833333,
+        "delta_CI95": [
+          -2.389121093749939,
+          0.7281315104166715
+        ]
+      },
+      "Delay_MAE": {
+        "positive_real": 0.6133333333333334,
+        "uniform_phase": 0.7475000000000002,
+        "delta_CI95": [
+          -0.03583333333333316,
+          0.3041874999999993
+        ]
+      }
+    },
+    "GA": {
+      "Hit_percent": {
+        "positive_real": 35.649999999999984,
+        "uniform_phase": 34.16666666666666,
+        "delta_CI95": [
+          -7.733333333333334,
+          4.916666666666668
+        ]
+      },
+      "Modulation_Accuracy": {
+        "positive_real": 65.04312500000003,
+        "uniform_phase": 64.7889583333333,
+        "delta_CI95": [
+          -2.81133984374995,
+          2.209882812500032
+        ]
+      },
+      "Delay_MAE": {
+        "positive_real": 2.4876666666666662,
+        "uniform_phase": 2.5251666666666663,
+        "delta_CI95": [
+          -1.2057666666666669,
+          1.4094083333333307
+        ]
+      }
+    },
+    "AM-DP": {
+      "Hit_percent": {
+        "positive_real": 61.74999999999993,
+        "uniform_phase": 61.99999999999994,
+        "delta_CI95": [
+          -1.2500000000000284,
+          1.750000000000007
+        ]
+      },
+      "Modulation_Accuracy": {
+        "positive_real": 75.20729166666669,
+        "uniform_phase": 75.19661458333331,
+        "delta_CI95": [
+          -0.942975260416658,
+          0.9049609374999894
+        ]
+      },
+      "Delay_MAE": {
+        "positive_real": 3.531666666666666,
+        "uniform_phase": 3.4333333333333353,
+        "delta_CI95": [
+          -0.37999999999999856,
+          0.1841666666666684
+        ]
+      }
+    },
+    "Full-delay EXPP-I": {
+      "Hit_percent": {
+        "positive_real": 84.08333333333334,
+        "uniform_phase": 84.50000000000006,
+        "delta_CI95": [
+          -2.1666666666666288,
+          2.9187500000000566
+        ]
+      },
+      "Modulation_Accuracy": {
+        "positive_real": 88.12473958333331,
+        "uniform_phase": 88.38020833333334,
+        "delta_CI95": [
+          -1.079973958333295,
+          1.5666861979166473
+        ]
+      },
+      "Delay_MAE": {
+        "positive_real": 0.8524999999999998,
+        "uniform_phase": 0.8183333333333332,
+        "delta_CI95": [
+          -0.2333541666666668,
+          0.16666666666666674
+        ]
+      }
+    }
+  },
+  "round_objective_directions": [
+    {
+      "previous_round": 1,
+      "next_round": 2,
+      "tolerance": 1e-08,
+      "decreased": 160,
+      "unchanged": 2240,
+      "increased": 0
+    },
+    {
+      "previous_round": 2,
+      "next_round": 3,
+      "tolerance": 1e-08,
+      "decreased": 13,
+      "unchanged": 2387,
+      "increased": 0
+    }
+  ]
+}

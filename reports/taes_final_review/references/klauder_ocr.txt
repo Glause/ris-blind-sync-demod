@@ -1,0 +1,8433 @@
+THE BELL SYSTEM 
+
+TECHNICAL JOURNAL 
+
+VOLUME XXXIX July 1960 number 4 
+
+Copyright 19B0, American Telephone and Telegraph Company 
+
+The Theory and Design of Chirp Radars 
+
+By J. R. KLAUDER, A. C. PRICE, 
+S. DARLINGTON and W. J. ALBERSHEIM 
+
+(Manuscript received April 5, 1960) 
+
+A new radar technique has been developed that provides a solution for the 
+conflicting requirements of simultaneous long-range and high-resolution per- 
+formance in radar systems. This technique, called Chirp at Bell Telephone 
+Laboratories, recognizes that resolution depends on the transmitted pulse 
+bandwidth. A long high-duty -factor transmitted pulse, with suitable modula- 
+tion {linear frequency modulation in the case of Chirp), which covers a 
+frequency interval many times the inherent bandwidth of the envelope, is 
+employed. The receiver is designed to make optimum use of the additional 
+signal bandwidth. This paper contains many of the important analytical 
+methods required for the design of a Chirp radar system. The details of two 
+signal generation methods are considered and the residting signal wave- 
+forms and power spectra are calculated. The required receiver character- 
+istics are derived and the receiver output waveforms are presented. The 
+time-bandwidth product is introduced and related to the effective increase 
+in the performance of Chirp systems. The concept of a matched filter is pre- 
+sented and used as a reference standard in receiver design. The effect of am- 
+plitude and phase distortion is analyzed by the method of paired echoes. One 
+consequence of the signal design is the presence of time side lobes on the 
+receiver output pulse analogous to the spatial side lobes in antenna theory. 
+A method to reduce the time side lobes by weighting the pulse energy spectrum 
+is explained in terms of paired echoes. The weighting process is described, 
+and calculated pulse envelopes, weighting network characteristics and dele- 
+
+745 
+
+
+
+746 THE BELL SYSTEM TECHNICAL JOUItNAL, JULY 1960 
+
+terious effects are 'presented. The effects of quadratic phase distortion are 
+analyzed and the resultant pidse envelopes are presented. The receiver re- 
+sponse characteristics in the presence of Doppler -shifted signals from moving 
+targets are examined. Schematic ambiguity diagrams are presented for cur- 
+rent signal designs. 
+
+Foreword 
+
+A recent declassification makes it possible to publish information con- 
+cerning an important advance in military electronics that has been pur- 
+sued in classified work at Bell Telephone Laboratories since 1951. 
+
+Traditionally, warfare has been a continuing competition between 
+armament and firepower. This competition has carried over to the elec- 
+tronics of warfare. In particular, radar has been hard put to keep pace 
+with the requirements determined by faster and higlier-flying aircraft 
+and missiles and the various radar countermeasures that they require. 
+Therefore, anything that enhances the capability of radar, either in 
+range, range resolution or rate of acquisition has always been most wel- 
+come. 
+
+Simple pulsed radar is limited in range by the average power radiated, 
+in resolution by the pulse length and in acquisition time by the beam 
+width. The design of any radar involves a compromise among these 
+three factors^range, resolution and speed. Anything that eases this 
+compromise is of great interest. 
+
+During most of the war, the principal emphasis in development of 
+radar techniques and components was centered on increasing range and 
+range resolution performance by increasing transmitter peak power and 
+reducing pulse length. Thus, shortly after the end of the war, transmit- 
+ting tubes were in existence with average power capabilities in excess of 
+100 times that which could be used in straightforward short-pulse opera- 
+tion. At about this time a number of investigators realized that targets 
+separated in range by a distance AR could be resolved by using an ap- 
+propriately modulated pulse provided that c/2A/ ^ AR, where c is the 
+velocity of propagation and Af is the width of the frequency spectrum of 
+the transmitted pulse. The familiar case of short-pulse transmission 
+where the free-space wave train is of the order of twice the distance be- 
+tween targets to be resolved satisfies this condition. The important point 
+is that this criterion can also be satisfied with a variety of other signal 
+waveforms. Thus, a linearly frequency-modulated pulse with frequency 
+span set by the resolution required and with duration set by the energy 
+required in the pulse for range performance is at once suggested. By 
+transmitting a modulated pulse, it is possible to obtain range resolutions 
+
+
+
+THE THEORY AND DESIGX OF CHIRP RADARS 747 
+
+that are smaller than the transmitted pulse length by very large factors. 
+
+The range resolution is inherently limited to approximately the recipro- 
+cal of the signal bandwidth, and one can (in retrospect) imagine many 
+methods of pulse modulation that utilize a given bandwidth as effi- 
+ciently as does a short pulse, but that do not involve the high peak pow- 
+ers of a verj' short pulse. 
+
+Such considerations led to early theoretical and experimental work on 
+various types of radar signals. Some of this w^ork was concerned pri- 
+marily with frequency -modulated pulses. At Bell Telephone Laboratories 
+this followed ideas that were first proposed in 1947 by Darhngton in 
+connection with w^aveguide transmission, and were later covered by a 
+patent.^ This approach is also to be found in the work of Htittman,- 
+Sproule and Hughes,^ Cauer,^ and Dicke.^ * The early experimental 
+work at Boll Telephone Laboratories by A. F. Dietrich and O. E. De 
+Lange and by W. J. Albersheim in 1951 utilized a reflex klystron to 
+obtain the frequency -modulated or "Chirped" f transmitted signal. The 
+receiver was modified to obtain the resolution compatible with the trans- 
+mitted bandwidth. 
+
+Other work by C. C. Cutler envisaged more elaborate signals which 
+included frequency -modulated pulses as a special case. Analytical work 
+by A. W. Schelling clarified the ideas involved and clearly pointed up 
+the problems of "side lobes in range" which arise from pulse and spec- 
+trum shaping. 
+
+The fact that the pulse compression idea, so valuable to radar, grew 
+out of the work of a mathematician on a problem in waveguide commu- 
+nication is an illustration of how each branch of our complex technology 
+supports the other. 
+
+Fundamental work in this field has been supported since the Spring 
+of 1955 by the Weapons Guidance Laboratory of Wright Air Develop- 
+ment Division in Dayton, Ohio. 
+
+Today, the pulse compression technique is in use in a variety of very 
+important radar applications. Through its use, these radars transmit a 
+pulse with about 100 times the energy of a short pulse with equivalent 
+resolution and peak power. The paper that follows covers in detail the 
+design and analysis necessarj"" in applying this technique, and a second 
+paper by Idauder^ covers an aspect of this technique that is still evolv- 
+ing: the synthesis of a signal function to provide a specified ambiguity 
+diagram. It is interesting to note that here, too, the technique has been 
+
+
+
+* An investigation based on this patent is reported by Cook." 
+t The appellation "Chirp" was first used by B. M. Oliver in an internal Bell 
+Laboratories Memorandum, "Not with a Bang, but a Chirp", in 1951. 
+
+
+
+748 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+advanced because Klauder recognized the similarity between the proc- 
+esses of synthesis of a signal function to get a specified ambiguity dia- 
+gram and a method for the generation of quantum-mechanical wave 
+functions developed by E. Wigner. 
+
+I. INTRODUCTION 
+
+The specifications of modern, highly complex communication and de- 
+fense systems continually require more powerful and more sophisticated 
+radar or radar-like systems. Such radars must be capable of detecting 
+very small targets at greater ranges and with gi-eater range and angular 
+resolution than ever before. To satisfy these demands, unusual innova- 
+tions in radar techniques have been required. This paper is devoted to 
+some of the theoretical and design considerations of one such innovation, 
+the so-called "Chirp" system, which has proved highly successful. 
+
+A familiar and intuitive figure of merit on the performance of a radar 
+is provided by the average transmitted power : the higher the transmitted 
+power, the greater the range of detectable targets, other things being 
+equal. Suppose one regards the pulse repetition frequency (PRF) as 
+being essentially fixed and seeks ways to profitably mcrease the trans- 
+mitted power in each pulse. Clearly, an amplification of each transmitted 
+signal constitutes the natural way to increase this power. However, the 
+usefulness of this approach is fixed by fundamental equipment limitations, 
+which frequently take the form of component breakdown. Furthermore, 
+this presents such a serious limitation that it is necessary to seek addi- 
+tional means of raising the transmitted power to satisfy the requirements 
+of modern systems. 
+
+To accomplish this it is necessary to use the only "dimension" re- 
+maining available: the time. One can surely increase the average power 
+if the duration of each pulse is increased. Again, this technique has its 
+limitations. First, there will be a maximum obtainable pulse width 
+limited typically by duty factor considerations, i.e., the fraction of time 
+the transmitting tubes will actually be in operation. However, there is a 
+second limitation dictated by the desired range resolution of the over-all 
+system, which determines the ability to separate multiple targets clus- 
+tered closely together. In numerous present and projected systems it is 
+an unportant fact that the pulse-width limitation unposed by the de- 
+sired range resolution may be several orders of magnitude less than the 
+limitation imposed by the present "state-of-the-art" in high duty-factor 
+tubes. Thus, high-power, high-resolution radars are, in principle, not 
+limited in a fundamental way by equipment breakdown. Rather, they 
+are affected by poor "signal design". What is required is a transmitted 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+749 
+
+
+
+signal that combines the large amplitude and long pulse width available 
+vnth existing apparatus, but retains the range resolution capabilities 
+inherent in a pulse of much shorter duration. 
+
+One solution to this problem was recognized by Darlington.^ Although 
+his precise technique will not be pursued in detail, it does provide an 
+intuitive picture of the operation of an actual Chirp system. The follow- 
+ing section presents Darlington's model and a survey of the remaining 
+sections of the present paper. 
+
+II. DISCUSSION OF A SIMPLE CHIRP MODEL; SURVEY AND SUMMARY OF 
+REMAINING SECTIONS 
+
+It is the large-frequency content, or bandwidth, of a short radar pulse 
+that accounts for its high resolution capabilities. It follows, as a conse- 
+quence of Fourier analysis, that a long pulse of constant carrier fre- 
+quency contains a narrow bandwidth and, therefore, possesses poor 
+resolution properties. However, the spectrum of this long signal can be 
+significantly broadened by introducing modulation. To utilize the trans- 
+mitting tubes efficiently, this modulation must take the form of fre- 
+quency modulation (FM). By this method one can introduce the fre- 
+quency-spread characteristic of a short pulse within the envelope of a 
+long-duration signal. The linearity of a radar system permits one to 
+realize the potential of this shorter pulse by a suitable phase equalization 
+in the radar receiver. Darlington's model for such a system is illustrated 
+in Fig. 1. The transmitted signal consists of a sequence of adjacent pulses 
+each possessing a unique carrier frequency, /„ [see Fig. 1(a)]. To realize 
+the short pulse potential, one imagines that the received signal is passed 
+
+
+
+t 
+
+
+
+
+
+Ca 
+
+
+) 
+
+
+
+
+^^ 
+
+
+h 
+
+
+h 
+
+
+U 
+
+
+h 
+
+
+
+
+
+TIME - 
+
+
+
+
+'I '2 '3 
+
+FREQUENCY 
+
+
+
+Fig. 1 — (a) Model Chirp radar signal composed of five adjacent pulses each 
+possessing a unique frequency, (b) Suitable delay equalizer for the signal in (a). 
+The output of this network is qualitatively a pulse of increased amplitude with a 
+pulse width of t seconds. The network is illustrated for the particular case where 
+
+
+
+7r>o 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+tliioLigh a network possessing a delay versus frequency character, as 
+illustrated in Fig. 1(b). Although the frequency /i is the first to be re- 
+ceived, it is just this frequency that is delayed the longest amount by 
+the network. In this manner each pulse of distinct carrier frequency is 
+made to "wait" until the highest-frequency component arrives, where- 
+upon all the short pulses emerge simultaneously. Thus, following the 
+delay equahzation, the original signal of Fig. 1(a) will be compressed in 
+time, and, by energy conservation, the collapsed signal will be necessarily 
+increased in amplitude. 
+
+VoY several practical as well as theoretical reasons the signal chosen 
+for the Chirp system is characterized by a linear FM illustrated, for 
+example, by Fig. 2. This important case consists of a rectangular en- 
+velope of T sec(nids duration [sec Fig. 2(a)]. Within this envelope the 
+
+
+
+
+
+
+
+
+^ T 1- 
+
+
+
+
+
+
+
+
+tb) 
+
+
+
+
+T " 
+
+
+j/^ 
+
+
+in 
+
+So. 
+
+to 
+
+z 
+
+
+1 
+1 
+1 
+
+1 
+
+
+h T J 
+
+
+
+
+
+
+Fig. 2 — (ji) Ideal envelope of actuiil Chirp signal, of T seconds duration and 
+chosen to be of unit amplitude, (b) Instantaneous frequency vs. time characteris- 
+tic of Chirp signal ; a band of frequencies, A, centered at/o is linearly swept during 
+the pulse duration, (e) Schematic diagram of a signal having the properties indi- 
+cated in (a) and (b). 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+7ol 
+
+
+
+instantaneous frequency' is modulated in a linear manner covering a 
+band of frequencies A, centered at a frequency /o [see Fig. 2(b)]. Fig. 
+2(c) schematically illustrate.^ a signal possessing a linear FM. It is 
+clear that this signal is a limiting form of the one illustrated in Fig. 
+1(a). A suitable delay-equalizing network for the signal with linear FM 
+is given, therefore, by a limiting form of the equalizer in Fig. 1(b). The 
+delay characteristic of this limiting network is shown in Fig. 3(a). The 
+response of the delay network to the rectangular pulse with linear FM 
+is discussed in Section 3.1 of this paper. This response envelope is given 
+analytically by the absolute value of \/D[(sin TA0/(7rA()] and is 
+
+
+
+
+
+^ 1 
+
+
+I 
+
+
+1 
+1 
+
+
+\ 
+
+
+>- 
+< 
+
+_J 
+
+Q 
+
+
+1 
+1 
+
+T 
+
+
+\ 
+
+
+a. 
+o 
+
+
+\ 
+1 
+1 
+1 
+
+
+\ 
+
+
+
+
+\<- A *| 
+
+
+
+(a) 
+
+
+
+FREQUENCr 
+
+
+
+
+Fig. 3 — (a) Network delay vs. frequencj' characteristic suitable for phase 
+emiiilization of the Chirp .signal in Fig. 2; ideallj', this network is chosen to have 
+El flat loHs characteristic, (b) Envelope of output reaponae from the network in 
+(a); this pulwe now has a pulse width about 1/Ji and an amplitude increase given 
+by \^D, where D = TAis called the dispersion factor. 
+
+
+
+752 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+illustrated in Fig. 3(b). In this expression, D, called the dispersion factor, 
+is defined by the product TA and represents a parameter of fundamental 
+significance. The collapsed pulse width, r, is of the order of 1/A. Conse- 
+quently, there has been a pulse width reduction given by the ratio 
+
+T/t c^TA = D, 
+
+and a signal amplification given by -y/D. Useful systems already pro- 
+posed will possess dispersion factors of 100, and even greater! Experi- 
+mental measurements already made exhibit output signals such as Fig. 
+3(b) for D = 120. 
+
+Along with the problem of constructing delay networks having the 
+characteristics shown in Fig. 3(a) there is also the problem of actually 
+generating a signal having the properties illustrated in Fig. 2. Two 
+techniques have been devised that are basically equivalent. First, an 
+"active" generation scheme may be used ; for example, such a signal may 
+be obtained by suitable modulation of a voltage-tunable device. It was an 
+active generation technique that was used in early demonstrations of the 
+Chirp principle by A. F. Dietrich and O. E. DeLange and by W. J. 
+Albersheim in 1951. The second generation scheme, which will be called 
+"passive" generation, relies on using another network that will perform 
+the inverse operation of the network in Fig. 3(a), That is, the additional 
+network should generate a long FM output pulse from a very short 
+input pulse. Of course, the long pulse achieved in this manner may then 
+be amplified to achieve the desired transmission level. Both of these 
+important generation schemes will be considered from an analytical 
+point of view in this paper. 
+
+In Section 3.3 a brief review of "matched filter" theory is presented. 
+This theory provides a linear filtermg scheme which yields the largest 
+obtainable signal-to-noise ratio (S/N), and serves principally as a 
+standard of comparison. Fortunately, there is a rather broad maximum 
+in the S/N, and filters based on the one illustrated in Fig. 3(a) provide 
+an excellent approximation to the "optimum" filter. Such approximate 
+filters or receivers are eminently more desirable from a practical point 
+of view. 
+
+In compressing the rectangular Chirp pulse, one unfortunately intro- 
+duces an undesirable feature, which is illustrated in Fig. 3(b) : the spuri- 
+ous signals on both sides of the central pulse generally present unwanted 
+ambiguities. Curves of this shape occur as antenna patterns in the 
+theory of antenna design. By analogy, these spurious signals shall be 
+referred to as side lobes. Techniques for reducing the relative side-lobe 
+level have been extensively studied in antenna design. The analysis pre- 
+sented in Sections 3.3 and 3.4 to reduce the side lobes of the Chirp signal 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 753 
+
+will draw heavily on these antenna analogs. In particular, considerable 
+side-lobe reduction may be obtained by properly attenuating the fre- 
+quencies at the edges of the band A. Such a reduction is acconapanied 
+by a slight, but inevitable, increase in the pulse width. 
+
+The design of a practical radar system is not complete unless it is 
+accompanied by a set of acceptable equipment tolerances; Section 3.4 
+discusses this important problem. The basis of the analytical study in 
+this section is the paired echo concept introduced by MacColL Following 
+a review of MacCoU's treatment of the problem, there is a discussion of 
+the effect on the collapsed pulse of phase and amplitude distortions. 
+Also in Section 3.4 there appears a detailed discussion of spectrum 
+shaping networks to reduce the side-lobe level based on Taylor's ap- 
+proximation to the "ideal" Dolph-Tchebycheff signal. To present a clear 
+and intuitive picture, Taylor's model is analyzed with the help of paired- 
+echo theory. Effects on the pulse width and side-lobe level are presented, 
+as well as a discussion of the influence of Taylor weighting on the S/N. 
+
+The final section of this paper, Section 3.5, is devoted to the unusual 
+effects produced by targets moving in a radial direction with respect to 
+the radar. As is well knowm, this relative motion gives rise to a small 
+frequency shift of the returning signal; this phenomena is known as the 
+Doppler effect. The principle quahtative effect of this frequency shift 
+may be obtained by referring to Fig. 3(a), which shows the delay versus 
+frequency characteristic of the receiver network. One sees from this 
+figure that a uniform shift of the returning spectrum upwards (or down- 
+wards) in frequency will produce a collapsed pulse that will lead (or lag) 
+the unaffected signal's output time. These effects will be discussed in 
+terras of ambiguity diagrams introduced by Woodward. 
+
+III. DETAILED ANALYSIS 
+
+The practical reahzation of any radar, including the Chirp radar, 
+involves an enormous amount of complex equipment. It is gratifying 
+that analysis of the radar need not include the bulk of these details. 
+Much of the following analysis, therefore, deals with highly simplifiGd 
+ideal transmission and reception processes. However, one must always 
+be sure that the ideal process can be essentially realized, at least in 
+principle. This is not the case for the frequently made replacement of 
+the true transmitted signal, which of course must be real, by a signal 
+that is a complex function of time. The validity of considering complex 
+signals is a simple consequence of the assumed linearity of the system. 
+However, complex signals are useful, not only because the system is 
+linear but also because they permit important simplifications regarding 
+
+
+
+754 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+the assumed receiving network characteristics to be made. In particular, 
+the analysis in Section 3.1 will be concerned only with the positive fre- 
+quency portion of signals and with networks having desired characteris- 
+tics in this frequency range. The true signal output is obtained as usual 
+by taking, say, the real part of the complex response. 
+
+The initial part of the analysis is devoted to studying the rectangular 
+signal with linear FM. Crudely speaking, this may be regarded as 
+assuming an "active" generation scheme; i.e., the problem of obtaining 
+the signal illustrated in Fig. 2 is left to the engineer. However, this is 
+not an accurate statement because, from an analytical point of view, 
+consideration of the long rectangular signal in no way prejudges its 
+means of generation. The discussion on the very important "passive" 
+technique to generate the long-duration signal can then draw on the 
+preceding analysis regarding the collapse process of a long FM pulse. 
+Furthermore, there are two related reasons why an intrinsic study of the 
+rectangular .signal has special .significance: (a) the rectangular envelope 
+represents the most efficient use of transmitting tubes (as remarked in 
+Section I), and (b) even the signals passively generated, which, for eco- 
+onomical tube operation are again subjected to amplitude-limiting, seem 
+to approach the characteristics of the ideal rectangular signal. 
+
+3.1 Analytical Discussion of the Reception and Collapse of the Chirp Radar 
+Signal 
+
+Let ei{t) denote the analytical waveform of a single pulse received 
+from an Isolated, stationary point target. This real signal is chosen for 
+convenience to be the real part of a complex waveform ei(/), where 
+
+e,(/) = rect(Ay--<^o'+^'=/^ (1) 
+
+As customary, /o denotes some suitable carrier frequency. The function, 
+rect z, introduced by Woodward, is defined by the following relations: 
+
+rect 2=1, if I 3 1 < I 
+
+(2) 
+= 0, if i^i > i. 
+
+Therefore, the received signal (1) is conveniently, but arbitarily, selected 
+to be of unit amplitude. The particular phase characteristic in this 
+signal is chosen to duplicate the linear FM properties illustrated in Fig. 
+2. With the phase of (1) represented by <p ^ 'Iirifot + l'f/2), the in- 
+stantaneous signal frequency is defined, as usual, by 
+
+f.^l'^^f. + U. (3) 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 755 
+
+Thus, during the r-secoud interval of the pulse, the instantaneous 
+frequency changes in a hnear fashion from /o — A'T/2 to fa + kT/2 
+[see Fig. 2(b)]. The net frequency sweep, A, is then the difference of 
+these two values, or kT. This frequency interval A provides a con- 
+venient means to introduce natural units into the Chirp radar problem. 
+The natural variables in which to measure time and frequency are ex- 
+pressed as follows : 
+
+// = (A, a "time" variable, (4a) 
+
+X ^ //A, a "frequency" variable. (4b) 
+
+In conjunction with these natural variables the dimensionless product 
+TA frequently appears. This product is called the dispersion factor and 
+is denoted by D: 
+
+D ^ TA. (5) 
+
+The complex received waveform ( 1 ) takes the following form when ex- 
+pressed in terms of the natural time and frequency variables: 
+
+^i(;y)-rect(^)e^-<-^''^'^"\ (6) 
+
+where xo = /o/A and k = A/T have been used. This signal is now D 
+units of "time" in duration. 
+
+The signal illustrated in (1) or (6) possesses, by construction, the 
+characteristics of Fig. 2. However, the qualitative argument regarding 
+the instantaneous frequency does not necessarily provide an accurate 
+description of the signal's frequency content. Such an accurate picture 
+is obtained by studying the signal's Fourier transform. Let A(f) denote 
+the Fourier transform of an arbitrary function of time, A(t). 
+
+The transform of the signal in (1) becomes 
+
+
+
+i(/) = I ^i(t)e 
+
+
+
+-It iff 
+
+
+
+L 
+
+
+
+dt 
+
+
+
+Til 
+
+
+
+(7a) 
+
+
+
+J-r/2 
+Following some algebraic manipulations, (7a) becomes 
+
+^i(/) - y'^e^''""'"'''l2(«2) - Z(uO], (7b) 
+
+where Z(u) is the complex Fresnel integral: 
+
+Z(u) = C(u) + iS(u) = f e''"''^ da. (8) 
+
+
+
+756 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+The arguments M2 and ui are defined by 
+
+U2 - -2(/-/o) 
+
+
+
+T 
+
+
+
+m= -2(/-/o) i/^- 
+
+
+
+2A 
+
+
+
+^ i/^ 
+
+
+
+2 
+
+TA 
+2 
+
+
+
+(9a) 
+(9b) 
+
+
+
+The shape of the frequency spectrum, as would be determined, for 
+example, by a spectrum analyser, contains only the amplitude informa- 
+tion. The amplitude of the signal spectrum in (7) is obtained simply by 
+taking the absolute value : 
+
+
+
+h(f) i = 
+
+
+
+^ I ziu2) - zM 
+
+
+
+T 
+
+
+
+(10a) 
+
+
+
+^ {[CM - cMr + [SM - sMr}\ 
+
+
+
+where C{u) and S(u) are defined in (8) as the real and imaginary part 
+of Z(u). In estabhshing the relative frequency content, a normalized 
+form of (10a) is used. Figs. 4, 5 and 6 illustrate various spectra obtained 
+by plotting 
+
+:^ {[CM - Ciu,)f + [SM - SM]y, (lOb) 
+
+where W2 and ui appear in {9a) and (9b). Inspection of (9a) and (9b) 
+
+
+
+2 1.0 — 
+
+
+
+b 0.5 
+
+
+
+
+0.2 
+
+
+
+0.4 0.6 
+
+(f-fo)A 
+
+
+
+Fig. 4 — Spectral amplitude of a rectangular Chirp signal for D = 10.125. The 
+shape is symmetric about the point (/ — /o)/A = 0. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+757 
+
+
+
+
+0.2 
+
+
+
+0.4 0.6 
+
+tf-fJ/A 
+
+
+
+O.B 
+
+
+
+Fig. 5 — Spectral amplitude of a rectangular Chirp signal for D = 60.5. 
+
+shows that the dispersion factor, D, is the only auxiUary variable present 
+besides the "frequency" a; — Xo , i.e. (/ — /o)/A. The values of D chosen 
+for the curves in Figs. 4, 5 and 6 were selected so that \/2Z) would be 
+rational. In this manner full use (no interpolation) was made of the ex- 
+
+
+
+
+Fig. 6 — Spectral amplitude of a rectangular Chirp signal for D = 120.125. 
+
+
+
+758 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+cellent Fresnel integral tables compiled by Van Wijngaarden and 
+Schoen." Since Z{—u) = — Z(m), it is easily established that the spec- 
+trum amplitude function in (lOb) is an even function of the frequency 
+variable x — xa ■ Thus, in Figs. 4, 5 and 6 the spectrum shape is il- 
+lustrated only for frequencies greater than the carrier /o ; a symmetric 
+reflection provides the spectrum for frequencies / below /o . Qualitatively, 
+these curves show that, as the dispersion factor D is hicreased, the 
+spectrum shape becomes more nearly rectangular, with a total band- 
+width approaching A. For smaller D values, there appears, from Fig. 4, 
+to be consideral)le frequency content outside a band A wide centered at 
+/o . However, a numerical integration has shown that almost 95 per cent 
+of the spectral energy is contained in the band A for Z)'s as low as 10; 
+when D becomes 100, approximately 98 to 99 per cent of the energy is 
+confined between /o — A/2 and /o + A/2. Only for extremely large D 
+values will the intuitive instantaneous frequency picture yield results 
+for the frequency spectrum with any quantitative accuracy. In practice, 
+the value of /n , \vhether at radio frequency (rf) or some intermediate 
+frequency (ir), will always be at least several times the approximate 
+bandwidth A. So long as /o continues to be several times A, Fourier 
+analysis shows that the complex radar signal in ( 1 ) contains only posi- 
+tive frequencies to a very high degree of accuracy. As stated previously, 
+simplified receiver network characteristics may be assumed when the 
+ideal received waveform contains only positive frequencies. 
+
+The function of the receiving network may be conveniently divided 
+into two parts. First, there is a phase-equalizing network whose functicm 
+is to cancel the phase distortion intentionally introduced in the Chirp 
+signal illustrated in Fig. 2 and described analytically above. The char- 
+acteristics of the phase-equaUzing network arc showm in Fig. 3(a). For 
+an input given by (1), the response of this network will have a form, 
+illustrated in Fig. 3(b), that possesses a multiple-side-lobe (in time) 
+structure. The second function of the receiving network, then, will be to 
+reduce the relative amplitudes of these side lobes. This important second 
+network i'uneti(m will be discussed in detail in Section 3.4.2. It will be 
+found that the necessary corrective networks need Eiffect only the ampli- 
+tude and not the phase characteristic of the signal spectrum. Thus, there 
+is also a natural splitting of the network characteristics from an ana- 
+lytical viewpoint. 
+
+The following expression is chosen for the analytical specification of a 
+network admittance function possessing a linear delay characteristic: 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 759 
+
+This network is given a uniform amplitude characteristic with the par- 
+ticular amplitude value of unity. To see that the chosen phase charac- 
+teristic represents the linear delay property, it is necessary to investigate 
+the instantaneous delay of Y(f). The instantaneous delay is propor- 
+tional to the phase ^J/ ^ irp(f — faf differentiated with respect to fre- 
+quency. Let td denote the instantaneous delay; then 
+
+t,^ ^^f= -p(/-/o). (12) 
+
+It should be noted that this linear delay characteristic has been chosen 
+so as to give zero delay to a frequency / equal to the carrier /q . This 
+choice is made for analytical convenience only, and a linear phase is 
+frequently ignored, since it gives rise only to a uniform, distortionless 
+signal delay. When p = k~^, the differential delay over the band A is 
+given by pA = A/k = T. It is this particular case that is illustrated in 
+Fig. 3(a). Throughout this paper only this optimum case is considered: 
+
+Y(f) = ^-'/-/«''''\ (13) 
+
+The detailed response of the lossless phase equalizer to the input Chirp 
+signal, (1), will now be hivestigated. The complex response function will 
+be denoted by e(t) and its l-'onrier transform by e(/). The true, real 
+response c(0 is obtained, as usual, by taking the real part of e(t): 
+e{t) ^ Re e{t). From the definition of the network admittance function, 
+the output spectrum is given by 
+
+-e(.f) = Y(f)i,(f). (14) 
+
+A well-known result of Fourier analysis permits the response e(/) to be 
+defined according to 
+
+e(0 - Y(t)*e,(t). (15) 
+
+Here 7(0. the network impulse response, is simply the Fourier trans- 
+form of the network function in (13). The star (*) denotes the convolu- 
+tion operation, which is defined for two arbitrary functions as follows: 
+
+f(z)*g(z) - [ f(z - w)g(w) dw, (16a) 
+
+or equivalently 
+
+f{z)*g(^) = ( f(v)g{z - v)dv. (16b) 
+
+J— =0 
+
+
+
+(17) 
+
+
+
+7G0 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+It is somewhat easier to calculate the response e{t) by using (15). First, 
+the impulse response, Y(t), must be computed: 
+
+Yit) = f Y{S)i''^Uf 
+
+J— 00 
+
+^ /* 2jril/i+(/-/o)V2fc] ^^ 
+
+J— to 
+
+This is a well-known integral, f and (17) is evaluated as 
+
+Y{i) = ^|e-</o'-V«_ ^g^ 
+
+The complex output, e(0, is obtained by forming the convolution 
+product of Y{t) and ei(0 given, respectively, in (18) and (1). Thus, 
+
+.r/2 
+
+
+
+2»-{[/o(+fcTV2-tU-T)2/21 
+
+
+
+y T j-Tii 
+
+
+
+which simplifies considerably, due to cancellations in the exponent, to 
+
+y 1 J-T/2 
+
+Carrying out the elementary integral that remains, 
+
+which, when regrouped becomes 
+
+This response assumes the following form when expressed in terms of the 
+natural time variable y — At: 
+
+Try 
+
+Following Woodward's nomenclature^" it is useful to introduce 
+
+sin Try ,^, . 
+
+smc y = (21) 
+
+Try 
+
+as a convenient shorthand. The functions sine y and rect x are Fourier 
+transforms of one another. The envelope of the complex response is 
+given by the absolute value of (19) and takes the form 
+
+t This transform is number 708.0 in Campbell and Foster.^* 
+
+
+
+THE THEORY AND DESIGN OP CHIRP RADARS 7G1 
+
+sin irAt 
+
+
+
+Vd 
+
+
+
+rM 
+
+
+
+- Vd I sine A( I . (22) 
+
+
+
+It is this envelope that is shown in Fig. 3(b) : this collapsed pulse has an 
+amplitude increase of VD over the input pulse and a new pulse width 
+T -^ 1/A, measured at the half-power points (3-db points). 
+
+There are two important facts to be noted regarding the complex re- 
+sponse signal given in (19) and (20). First, there exists a residual FM 
+after phase equalization. By comparing (19) mth the input signal fi{t) 
+in (1) one easily sees that the residual FM occurs at the same rate, but 
+is reversed in sense. Otherwise stated, if A- > 0, then the frequency of 
+the transmitted pulse rises during the pulse period, while the instan- 
+taneous frequency of the collapsed signal (19) falls, but at the same 
+absolute rate. This effect has been observed in a laboratory model for a 
+low dispersion factor (D ^ 10). One would expect to observe this effect 
+principally for low D's, as may be seen from the following qualitative 
+argument. Using (20), the instantaneous "frequency" is given by 
+Xo — y/D. Now, about 90 per cent of the signal energy is confined in the 
+"time" interval \y \ < 1 by the envelope sine y. If attention is c(tnfined 
+to this region of pronounced signal amplitude, the frequency will vary 
+only between xq + l/D and Xo — 1/D. From the discussion following 
+(10b), the value of Xo = /o/A will be seen to lie generally in the range 
+Xq > 2. For large D, the frequency in the significant region of the out- 
+put signal remains constant to an accuracy of about I/Dxq . As D be- 
+comes larger, deviations from a constant frequency are therefore nearly 
+undetectable. A slight reservation to this point will be noted in Section 
+3.3 but, for the most part (especially in studying the side-lobe re- 
+duction in Section 3.4.2), the re.sidual FM in the response will be ignored. 
+
+The second important point to be noted regarding the output signal 
+(19) pertains to the envelope, sine M. Although the initial envelope, 
+rect {l/T), and the final one, sine A(, are both functions of time, there 
+does appear to be a Fourier transform relation between the junctional 
+form of these envelopes. The two points just stressed above will now be 
+shown to be consequences of an important result of greater generality. 
+
+Assume for the moment that, instead of (1), the following complex 
+signal is transmitted: 
+
+€'(0 = E{t)e-"^^'''^'""'-\ (23) 
+
+This signal differs from (1) insofar as the envelope rect {t/T) has been 
+replaced by an arbitrary envelope denoted by E(t). The linear FM 
+characteristic remains unchanged. Attention is now turned to finding the 
+
+
+
+702 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1950 
+
+response of the same lossless network given before in ( 13 ) to the modified 
+input, t'(t). The spectrum of the new output signal is given liy 
+
+f(j) - Yifn'if) 
+
+
+
+■^''i[(/o-nr+kT-i/2+i/-/o)^m] 
+
+
+
+(24a) 
+
+
+
+J— » 
+
+The terms in the brackets constitute a perfect square, so that 
+
+f(f) = r E(r)e"'"''^^'-''>'-'''^' dr. (24b) 
+
+J— DO 
+
+By applying another Fourier transform, the output signal e (0 is 
+generated : 
+
+i"(0 = r r E(r)e"''"-"^''--^^'-''^'-''''dfdr. (25) 
+
+The integration over/ is similar to one carried out previously, and (25) 
+becomes 
+
+fit) = Vlde'''^'^'^'''^'^ r E{r)e""-"' dr. (20) 
+
+J— 00 
+
+The remaining integral in (2(i) essentially defmes the Fourier transform 
+of E(t)^ so tiiat our final expression for e (0 becomes 
+
+e"(0 = ^/kiEi-kDi^''^"'-'"'''. (27) 
+
+This result shows that the two pomts stressed above are special cases of 
+an exceedingly general result. That is, the output response in (27) 
+possesses the same linear FM property as the input signal but with the 
+reversed sense, and the Fourier-transform functional relation between 
+input and output envelopes is established as a general rule. 
+
+The preceding general analysis for the arbitrary envelope E{i) pro- 
+vides an excellent inluitive picture for the next topic to be discussed: 
+the generation of the long transmitted pulse by passive means. 
+
+3.2 Passive Generation of the Long FM Transmitter Signal 
+
+In any scheme of generating the long-duration FM signal, the fore- 
+most objective is to secure a signal whose properties are similar to those 
+illustrated in Fig. 2. The passive generation means described in this 
+section can lie no exception to this rule. 
+
+The previous section concluded with a general theorem relating the 
+injjuf and output envelopes of a signal with linear FM when passed 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 763 
+
+through a lossless, lincur delay equalizer. This theorem illustrates how 
+an hiput signal with a long-duration envelope becomes transformed by 
+the equalizer to a signal whose new envelope is much shorter in dura- 
+tion. In addition, implicitly contained in this theorem is the ettcct pro- 
+duced by an hiput signal that possesses a very s/torf-duration envelope. 
+Sinee the output and input envelopes are functionally connected through 
+(he Fourier transform, Ihe response envelope will he on(^ of long-duration 
+when a narrow input signal is used. Inspection of ('2'A) and (27) shows 
+that, if the initial envelope E(t) is chosen as sine A^ Ihen the envelope 
+oftheequalizeroulp\itisgivenhy VkE(-l:i) = ■y/k A"S'ect ikt/A) = 
+D'' rect (i/T). The full signal, with its linear FM characteristic, may 
+then be amplified to achieve the proper transmission level. 
+
+There are two points that arise in connection with the passi\'e gen- 
+eration scheme described above. The first deals with the particular 
+characteristics of llio narrow-input signal whose envelope ^(0 = sine 
+At. One of the additional retiuirements for this signal, according to (23), 
+is a linear FM characteristic. In the discussion following (22) it was 
+shown, for all cases of practical instance, that the linear FM characteris- 
+tic would cause only a very slight deviation from a constant frequency. 
+Qualitatively, it appears that the properties of the output signal (27) 
+will remain essentially unchanged if the input, signal (contains no FM; 
+i.e., if (2;^) is replaced by t(l) = (sine M)c-''^"'. Practically, it is of 
+course much easier to generate simply the required short envelope than 
+a signal with such delicate FM properties. It is the neglect of the linear 
+FM characteristic that is responsible for what analytical distinctions 
+there are in studying the passive generation scheme. 
+
+The second issue to be discussed relates to the particular sign of the 
+linear FM .slope in the network output signal in (27). By comparing (27) 
+and (1) it is clear that the response signal's FM is directed oppositely to 
+the FM of the desired input in (1). This means that the same network 
+characteristics cannot be used both to generate the long FM signal in the 
+transmitter and to collapse that signal in the receiver. What is clearly 
+needed, then, is two distinct network characteristics, one with /c > 
+and the other with A- < 0, so that the sum of the delays in these two 
+characteristics is a constant, independent of frequency. If one of these 
+characteristics is used in generating the long FM signal, then the re- 
+maining one represents the appropriate collapsing characteristic. The 
+reciprocal relation existing between these two network characteristics is 
+illustrated in Fig. 7. 
+
+In discussing the generation of the long FM signal by passive means 
+it was stated that, for practical reasons, a short, constant-frequency 
+
+
+
+764 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+
+1 
+
+1 
+
+T 
+1 
+1 
+
+
+^ (b) 
+
+
+
+
+*— -A — -H 
+
+
+
+FREQUENCY 
+
+
+
+fo 
+FREQUENCY 
+
+
+
+Fig. 7 — (a) Equivalent network characteristics for the transmitter in the 
+passive generation scheme; a uniform amplitude characteristic is assumed along 
+with the phase characteristic illustrated, (b) Appropriate receiver network charac- 
+teristic to be used with the passive transmitter network in (a) ; note that the sum 
+of the delay introduced by the triinsmitter and receiver networks is a constant. 
+
+input signal is used whose envelope is given by sine M. The network 
+output envelope will no longer match that shown in Fig. 2, due to the 
+neglect of a small-input FM characteristic. It is important to determine 
+the quantitative effect that this approximation has on the network out- 
+put, since this is the characteristic signal transmitted by the radar. The 
+equivalent transmitter network characteristics are chosen in accord 
+with Fig. 7(a): 
+
+
+
+The complex input to this network is denoted by e^it), where 
+€,(t) = (sine AOe'"^"', 
+
+
+
+(28) 
+
+
+
+(29) 
+
+
+
+and again the shorthand sine y has been used. The response of the trans- 
+mitter network is given by 
+
+
+
+€2 
+
+
+
+2(0 = f e^'^%{J)Y'{J)dJ 
+
+
+
+
+
+
+■/D+i/2 
+
+
+
+(30) 
+
+
+
+2Ti[/i-(/-/o)l/2fc] 
+
+
+
+A/2 
+
+
+
+df. 
+
+
+
+This result, like (7), may be expre.ssed in terms of the complex Fresnel 
+
+integral Z{u) defined in (8): 
+
+
+
+e;(o = 
+
+
+
+1 
+
+
+
+V'2AT 
+
+
+
+,2i-i(/o'+*('/2) 
+
+
+
+{z*{v,) - z*M], 
+
+
+
+(31) 
+
+
+
+where the superscript star (*) denotes complex conjugate. The argu- 
+ments Vi and Vi are given by 
+
+
+
+THE THEORY AND DESIGX OF CHIRP RADARS 765 
+
+v^= V2(^^p-\-\VAfy (32a) 
+
+v.= V2(^p-\VAfy (32b) 
+
+
+
+What is the relation between the desired rectangular envelope and the 
+true one given in (31)? Apart from a scale factor, this envelope is given 
+
+by 
+
+4| {[C(V2) - CMf + [SM - SMf]''. (33) 
+
+Notice that this envelope is of precisely the same functional form as 
+(10b), which describes the amplitude of the frequency spectrum for the 
+rectangular Chirp signal in (1). Consequently, by merely reinterpreting 
+Figs. 4, 5 and 6, curves representing the transmitted signal envelope 
+may be obtained. To facilitate the reinterpretation the definitions of the 
+arguments used in calculating (10b) are repeated here [see (9a) and 
+(9b)]: 
+
+Wa = y -^ -D(x - Xo) + - 
+
+
+
+Ml = 
+
+
+
+\/l [-^(^ - ^«> - f ] ■ 
+
+
+
+A comparison with the new arguments m (32) for the transmitted en- 
+velope shows that the appropriate reinterpretation of the abscissa is 
+given by the transformation: (x - Xo) -^ y/D = t/T. Thus, Fig. 4, for 
+example, shows one-half of the symmetric envelope for the case D = 
+10.125; the abscissa value of 0.5 is to be understood as the value of the 
+parameter t/T. This value of t/T marks the boundary in time of the 
+desired rectangular envelope. The value 1.0 on the ordinate represents 
+the corresponding amplitude of the ideal rectangular envelope. A similar 
+abscissa relabeling and reinterpretation applies to Figs. 5 and 6. These 
+latter two figures illustrate that, as D becomes larger, the transmitted 
+signal envelope approaches the rectangular envelope more closely. The 
+deviation from a rectangular shape is entirely due to the neglect of the 
+small linear FM in the input. 
+
+After the transmitted signal is reflected from, say, a point target, the 
+return signal undergoes phase equalization in the receiver. Although 
+Section 3.1 was devoted to the properties of a collapsed pulse, it is in- 
+structive to see what new shape is obtained when the transmitted en- 
+velope is no longer exactly rectangular. The calculation of the final 
+
+
+
+766 THK BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+response signal is almost immediate. The short, signal in the transmitter 
+is given in (29): (^(t) ^ (sine AOe"'"'^"'. The transmitter network that 
+spreads out this short pulse has a characteristic given in (28): F'(/) = 
+e~*' ^"■^"^ ''. The receiver network characteristic to collapse the trans- 
+mitted signal appears in (13): ?(/) = g"''/-/"i°/*; -|-j^g [^q^\ receiver 
+output, then, is simply 
+
+J QO 
+
+= *2(0. 
+
+That is, the receiver equalizer output equals the short generating signal 
+employed in the transmitter: e2 (t) = (sine M)e'"^'^'. It is to be noted 
+that the envelope of the response, sine Ai, achieved by passive generation 
+is equivalent to the envelope obtained from an "active" generation given 
+in (19) and (22). The only distinction in the two modes of generation 
+rests in the presence or absence of a small, residual linear FM. One pos- 
+sible consequence of this small distinction will be discussed in the next 
+section. 
+
+3.3 Some Signal-to-Noise Considerations in the Study nf Chirp Radars 
+
+Up to this point the analysis has been confined only to uniformly 
+lossless delay-equalizing networks. In practice, of cour.sc, this idealization 
+cannot hold true, nor would one even want it to hold true. For a study 
+of the S/K properties of Chirp radars, additional networks must be used 
+which shape the spectrum by introducing some loss. Spectrum shaping 
+will be discusseil again in Section 3.4.2 from a different point of view. 
+
+3.3.1 Maximum Signal-to-Noise and the Matched Filler 
+
+Since the presence of noise represents a degradation of signal informa- 
+tion, it is important that the ratio of signal to noise be made as large as 
+practical. Woodward^" discusses several different criteria for just which 
+quantity should lie maximized. For this paper, the peak signal power to 
+mean noise power ratio is selected as the definition of S/N. The noise 
+perturljing the ideal Chirp system is assumed to be additive and to have 
+the properties of so-called white gaussian noise. Such noise is (a) sta- 
+tistically independent at each frequency, (b) of uniform mean power 
+density independent of frequency and (c) gaussian in its amplitude dis- 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+7()7 
+
+
+
+tribution at each frequency. With no loss of generality, the mean noise 
+power can he normalized to take the value one. Therefore, the total 
+noise output is given by the noise energy in a "typical" output noise 
+signal whose Fourier transform is denoted by Y{f)n(f), where 1 (/) 
+denotes an arbitrary network characteristic. Using the criteria for mean 
+noise level, the noise power output becomes 
+
+
+
+N 
+
+
+
+^ [\Yif)f\n(n\'df= f\Y(f) 
+
+
+
+dL 
+
+
+
+(Zl 
+
+
+
+when expressed in terms of the arbitrary filter Yif). It is clear that 
+additional spectrnm shaping of the linear delay network is necessary to 
+give meaning to the noise defined by (35). 
+
+In order to make signal-to-noise comparisons meaningful, both the 
+signals and the noise must be normalized. The common practice is to 
+normalize the signal power by dividing it by the total energy content in 
+the signal: / | e(0 1" di = j \ iij) |" dj, where t{t) now denotes an arbi- 
+trary signal chosen, for convenience, to have only positive frequencies. 
+The normalized peak signal power, S, is then defined by 
+
+
+
+S ^ (maximum over 
+
+
+
+}Y(f)e(f)e"'"df 
+
+
+
+f\~^(f)fdf 
+
+
+
+Cifi) 
+
+
+
+Fhially, the S/N is given by 
+
+
+
+s/y - 
+
+
+
+f Y(J)i(f)i-""-^' df 
+
+
+
+}\i(f)fdjj\Y(J)fdf 
+
+
+
+:37) 
+
+
+
+where the maximum of the right-hand side occurs at f — 1m ; Im will in 
+general be a function of both Uf) and Y(f). Suppose now that i(f) is 
+fixed. For which filter Y(f) will the value of S/X achieve its maximum 
+value? This is a problem in the calculus of variations whose solution, for 
+present purposes, is summarized in Ihe well-known Schwarz inequality, 
+which states, for two arbitrary functions /(z) and g(z), that 
+
+
+
+fmg(z) 
+
+
+
+dz 
+
+
+
+f \fiv)\Uv f\g(w)fdw 
+
+
+
+< 1. 
+
+
+
+(38) 
+
+
+
+768 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+The equality holds only when/(2) is proportional to g*{z). Upon apply- 
+ing this theorem to (37), the maximum S/N is achieved when F(/) is 
+proportional to i*(f)e'''^"^''^. The exponential factor merely represents a 
+gross delay without distortion, which will be ignored. Consequently, the 
+matched filler, Y^(f), for the signal e(0 is defined as 
+
+YM) = i*if). (39) 
+
+It should be noticed that the particular value of the maximum S/N is in 
+no way related to which specific signal and matched filter are used; any 
+signal coupled with its matched filter attains the same maximum value 
+of "one". 
+
+It is important to find the specification of the output response when a 
+matched filter is used. According to (39), the complex response em(i) is 
+determined by 
+
+Ut) = r \ e(f) \\''''' df , (40a) 
+
+iZ—tO 
+
+which may be re-expressed with the aid of the convolution operator 
+defined in (16): 
+
+eM = e*(-t)*e(t) 
+
+(40b) 
+
+
+
+= ( e*(T - t)t(T) dr. 
+
+J—K 
+
+
+
+It follows from (40b) that the complex response from a matched filter 
+is determined by a correlation process. As usual, the true, real response 
+is obtained by taking the real part of em(0 in (40a) or (40b). The 
+matched filter for Chirp radars can now be studied with the aid of the 
+general theory just presented. 
+
+3.3.2 Matched Filter for Chirp 
+
+3.3.2.1 Matched Filter for the Active Generation Case. For the case of 
+active generation, the mitial signal is €i(/) in (1), namely, 
+
+
+
+ei(t) = recti — 
+
+
+
+(^) e'-'"' 
+
+
+
+t+kt^/2) 
+
+
+
+where rect z is defined by (2). The matched filter for this signal, Ymiif), 
+may be readily obtained from the analysis of the spectrum of ei{t) in (7) : 
+
+?™»(/) = it(f) 
+
+
+
+i/^. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 769 
+
+where U2 and Ui are given in (9). The matched filter impulse response is 
+also readily obtained by using the general relation: Ym{t) = e*(— 0- 
+Therefore, 
+
+= rect(A)6^"-^'"'-^'''^'. ^^^^ 
+
+The output response when the rectangular Chirp signal is passed through 
+its own matched filter may be computed with the aid of (40b) : 
+
+e.,(0 =i_rect(^^^jrect(^j,J6 dr. 
+
+When ^ t ^ T, 
+
+e.,(0 = c'"'''''^'''"' f' e'"'-' dr. 
+
+Jt-T/2 
+
+Finally, after the remaining integration is performed, 
+
+, (t) = _le'''^"' sinx (ktT - kf). (43) 
+
+■kKI 
+
+It is readily determined that the envelope of €„.i(0 is an even function 
+of time. Therefore, 
+
+sin .(A 1 M - fc^^) (44^) 
+
+n-A I ( I 
+
+represents the envelope of the matched filter response for times \t\ ^ T. 
+For times | ( 1 > 7' the envelope vanishes. When {44a) is expressed in 
+terms of the natural time variable, y = M, the envelope becomes 
+
+^_ sinx(l-/|-|) ^ (44b) 
+
+where a normalization has been chosen so as to facilitate a direct com- 
+paris(m with the response envelope in (22) obtained by usmg the loss- 
+less phase equaUzer [see (13)]. The output from the simple linear delay 
+equalizer, -\/5(sin Try)/inj, is a remarkable approximation to the re- 
+sponse from the more complicated matched filter, Y^^(f), especially as 
+the dispersion factor mcreases. The similarity between the two signals 
+does not mean that they possess similar values of S/N, for, as already 
+noted, the noise energy passed by the ideal linear delay equalizer is 
+infinite. The signal similarity does suggest, however, that a large S/N 
+
+
+
+770 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1000 
+
+value may be obtained by combining with the delay equalizer a shaping 
+network that limits the noise but does not seriously attenuate the strong 
+signal frequencies. 
+
+As an extreme example of sueh a shaping network, the S/N properties 
+will ha investigated when an ideal filter. wOiich suppresses all fi'equencies 
+outside the range \f — ,h\ < A/2, is added to the delay equahzer. The 
+combined network is specified by 
+
+?..(/) -vect(^-^y^'^'-'^'''\ (45) 
+
+The total noise passed through Frcct may be computed from the general 
+
+definition in (35) : 
+
+N.eot - /|fro.t(/) fdf ^ A. (46) 
+
+From symmetry arguments, the peak output signal value should occur 
+at ( = 0. The response at ( = is given by 
+
+ere<,t(0) = / f .eot(/)il(/) df 
+
+(47a) 
+
+
+
+4/^ [ZM -z{u,)]dj. 
+
+
+
+where Ui and mi are linear functions of /. If natm-al variables are intro- 
+duced and a shift of the origin is made, (47a) is transformed into 
+
+where the definition of »2 and Wi is equivalent to that given in (9). The 
+integi'als appearing in (47b) may be evaluated with the aid of the 
+following general formula: 
+
+
+
+/ 
+
+
+
+h . 
+
+Z{ax + &) dx = - [(at + P)Z(ah + ^) - (art + l3)Z(aa + /?)] 
+a 
+
+
+
+If this general formula is applied to the specific calculation required in 
+(47b), it follows that 
+
+
+
+THE THEORY AND DKSIGX OF CHIRP RADARS 771 
+
+w(0) = V2DZ(\/2D) - ' (1 - e''"). (48) 
+
+IT 
+
+It is simpler, and sufficient for present purposes, to confine attention to 
+D values that are even integers. With this restriction, (48) reduces to 
+
+er.ot{0) - ViDZiVW), 
+
+and the peak signal power is given by 
+
+I w(0) I' = 2D\Z(V2D)\'. (49) 
+
+To complete the calculation for the normalized peak signal power, S, 
+it is necessary, according to (36), to divide (49) by / ] ei(0 f dt = 
+J rect (t/T) dl = T. Finally, the S/N is 
+
+(S/N).... = 2 I Z(V2D) r, (50) 
+
+where Z{u) is the complex Fresnel integral defined in (8). Any 
+decrease of S/N below the matched filter maximum value of "one" 
+represents a S/N degradation. In Fig. 8, the S/N degradation m decibels 
+[i.e. units of 10 logio (S/N)] is illustrated for various values of D, the 
+dispersion factor. Only even integral values of D were used in calculating 
+this result; a smooth curve was then drawn between the calculated 
+points. Certainly no qualitative error is made in this process. As antici- 
+pated, Fig. 8 shows that, as D becomes larger, the simple filter charac- 
+teristics specified by Ftcot approach those of the matched filter. The 
+extremely small S/N degradation, especially for large D, shows a clear 
+practical preference for characteristics like those of Frect as compared to, 
+say, the complicated amplitude characteristic required in building a 
+matched filter. According to (39), the matched filter amplitude charac- 
+teristic must match the signal spectrum and, for example, would need 
+to resemble one of the spectra shown in Figs. 4, 5 or 6. 
+
+3.3.2.2 Matched Filter for the Passive Generation Case. Suppose, instead 
+of the rectangular envelope, that the transmitted waveform had an 
+envelope characteristic of the passive generation scheme discussed in 
+Section 3.2. Under ideal circumstances a short signal, (sine M)e^"^''\ is 
+dispersed in the tran.smitter by a suitable linear delay equalizer. The 
+resulting transmitted signal has a spectrum proportional to 
+
+From the definition of a matched filter in (39), the filter ?rL-ot(/) in (45) 
+
+
+
+772 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+0,2 
+0,3 
+
+0.4 
+0.5 
+
+0.6 
+07 
+
+
+
+
+
+
+^ 
+
+
+,^ 
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+80 120 
+
+DISPERSION FACTOR, D 
+
+
+
+200 
+
+
+
+Fig. 8 — DegradatioQ in S/N from ideal ma.\imum when the rectangular Chirp 
+signal passes through a delay equalizer and a sharp cutoff filter of width A. The 
+loss decreases rapidly as the dispersion factor, D, increases, 
+
+iictually represents the matched filter in the case of ideal passive genera- 
+tion. With this filter the response becomes simply (sine AOe^"'"', as 
+was noted in Section 3.2; now it appears that this particular network 
+also yields the maximum S/N value of "one". 
+
+
+
+3.3.3 Signal-to-Noise for a Shaping Network to Reduce Side Lobes 
+
+Frequently there are important advantages to be gained by trading a 
+small amount of S/N for certain desirable signal properties. An impor- 
+tant improvement in signal characteristics is obtained when the relative 
+side-lobe strengths are reduced, and it will be found that substantial 
+reduction in side lobes may be obtained at only a very small cost in S/N. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 773 
+
+Both the active and passive cases are treated simultaneously by assum- 
+ing the shaping-network input signal to be specified by 
+
+(suic. AO e 
+
+To obtain results pertaining to the passive generation, it suffices to set 
+k = 0, which is effectively equivalent to an infinite dispersion factor. 
+
+The specific shaping or weighting network to be studied is gaussian in 
+shape and given by 
+
+f.aJf) =e-"''~'^'\ (51) 
+
+Here, (r is a parameter related to the amount of taper introduced by 
+I^gau(/)- It is more convenient to use two other parameters, L and a, 
+which are linearly related to G: 
+
+L = 20 1ogice"'^''* 
+
+on C52a) 
+
+where 
+
+a ^ Ga\ (52b) 
+
+L represents the loss in decibels, imposed by YmM), at the band edges, 
+i.e. when / = /o ± A/2. Equation (51) may be re^vritten in terms of 
+X = //A and a = Gd^: 
+
+f..u(x) ^ e-'""-^-'\ (53) 
+
+For convenience, the convolution theorem t^^^iy) = Y^^,i{y)*€{ij), will 
+be expressed directly in natural units. For the input e(i/), a normalized 
+response of the linear delay equalizer is employed : 
+
+e(y) = (sincy)^''""'^"''-''''^'". (54) 
+
+The network impulse response, Feaa(y), becomes 
+
+Y,M) = rf...(^)e"'''dx 
+
+(55) 
+
+If this result is combined with (54), the modified complex response is 
+given by 
+
+eUy)--^-e'''"'" f^sinc.).-""'-^^"'+'-^^'°^d.. (5Ga) 
+
+
+
+774 THE BELL SYSTEM TECHNICAL JOURNAL, JULY lOfiO 
+
+The integral in (56a) may be evaluated, and yields the following result 
+
+for egau(y): 
+
+(5fib) 
+
+where c is a complex constant defined by 
+
+c =-+L (57) 
+
+a D 
+
+and "erf" denotes the usual error function. The peak signal, required 
+for a S/N study, is attained at ?/ ^ 0. Since 
+
+
+
+smc'' y dy = 1, 
+
+CO 
+
+
+
+the input energy in (54) has the value 1. Therefore, the peak normalized 
+signal power becomes 
+
+S«„u = I e,au(0) \' =l\ erf (~ /j/^) [ . (58) 
+
+The noise power may be defined as 
+
+N«.u = j\\\Ux)\'dx, (59) 
+
+when expressed in terms of the natural frequency variable. If (53) and 
+(59) are combined, one obtains Nf,„u = \j\/la. From (57) and (58), 
+then, 
+
+(s/NU = y/2|^rfQ/^)r. (00) 
+
+In the case of ideal passive generation the effective value of D is infinity 
+in (54) and, therefore, also in (60). Under these circumstances, (GO) 
+becomes 
+
+(S/N)«.„ = 'j/^[erfQ V'^)!' t<51) 
+
+Actually this result is also quite accurate in the "active" case when Z> 
+remains finite. In practice, a typical value of L, the loss in decibels intro- 
+duced at the band edge-s, is of the order of 15-25 db; it follows from (52a) 
+that a ?t; 3. For high -compression Chirp systems, whose D values are 100 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+775 
+
+
+
+and greater, the S/N in an active generation is well represented by (61 ). 
+Fig. 9 shows a plot of the S/N degradation for a range of different 
+gaussian weighting networks. It is noticed that there is a minimum loss 
+of about 0.5 db when L w 8.(i db. A detailed study of the full response 
+signal, (56b), has been made for the passive case; the results are approxi- 
+mately correct for actively generated pulses. Two gross signal features 
+have been studied: (a) the output pulse width measured at the 3-db 
+level and (b) the relative level between the main signal peak and the 
+first adjacent side-lobe peak. The results of this study are summarized 
+in Figs. 10(a) and 10(b). Qualitatively, as the loss introduced at the 
+band edges by the gaussian network is increased, there is (a) a cor- 
+responding inei-ease in pulse width and (b) an increase in side-lobe dis- 
+crimination. The marked impi'ovement in side-lobe discrimination is well 
+worth the slight pulse-width increase and the small cost in S/N. This 
+example illustrates that the maximum S/N attained only by a matched 
+filter is, in reality, a very broad maximum. This general principle is ex- 
+ploited in Section 3.4.2, where the primary aim of weighting networks 
+wiU be to improve signal properties using other networks more efficient 
+than the simple gaussian one studied here. 
+
+The gaussian case does provide a qualitative picture of the effect 
+produced by the residual FM in the active generation scheme. Suppose 
+
+
+
+2 1- — 
+
+3 1 L , 
+
+
+
+d 8 12 
+
+LOSS AT BAND EDGES IN DECIBELS 
+
+
+
+Fig. 9 — Degrjxdiitioii in S/N from ideal maximum wlicii the rectanguliir Chir|) 
+signal passes through tlie delay equalizer and a smootli, gaussian-taper filter, 
+which introduces a loss of L db at the band edges. 
+
+
+
+770 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+I.OS 
+
+I 
+a 
+
+
+
+
+
+
+(a) 
+
+
+
+
+y 
+
+
+L/ 
+
+
+
+
+
+
+
+
+j> 
+
+
+y 
+
+
+^ 
+
+
+
+
+Ul 
+
+w 
+^0.95 
+
+LIJ 
+
+> 
+
+H 0.90 
+
+_l 
+
+Ul 
+
+a. 
+
+0.85 
+
+0.80 
+
+
+
+
+
+
+/ 
+
+
+y 
+
+
+
+
+
+
+
+
+/ 
+
+
+y 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 26 
+
+m 
+
+o 
+
+Z 
+
+
+
+O 16 
+
+
+
+9 14 
+
+
+
+
+
+
+
+(b) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2 4 6 8 to 12 M 2 4 6 8 10 12 14 
+
+LOSS AT BAND EDGE IN DECIBELS 
+
+Fig. 10 — (a) Half-power pulse width increase vs. L, the gaussian filter band 
+edge loss, (b) The relative amplitude between the maximum of the first adjacent 
+side lobe and the central maximum of the output signal following shaping by a 
+gaussian filter. 
+
+one was so intent on reducing the side-lobe level that L, and conse- 
+quently a, was increased to a point where (61) no longer approximated 
+(60). In fact, consider the other extreme where a :S> D, so that (60) be- 
+comes essentially 
+
+
+
+(S/N). 
+
+
+
+
+(62) 
+
+
+
+- 2 
+
+
+
+The relative change, as compared to (61), is given by 
+
+
+
+[erfgvr„)J 
+
+
+
+which, for large D and consequently large a, is of the order of one. 
+Crudely speaking, therefore, the effect of the residual FM seems to have 
+no significant effect on the S/N. The modification of pulse width and 
+side-lobe level by the residual FM would require a detailed considera- 
+tion of the exact signal in (56b). This study is not warranted in view of 
+the many advantages inherent in passive generation. 
+
+
+
+THE THEORY AND DESIGN' OF CHIRP RADARS 777 
+
+3.4 A Study of Departures from Ideal Chirp Systems 
+
+In this section, deviations from the ideal system behavior will be 
+analyzed. These deviations will include the planned departures, such 
+as the weighting network to reduce side lobes, and random deviations 
+introduced by imperfect system components. A unified approach has 
+been developed to predict the effects of both types of system irregulari- 
+ties. 
+
+The first topic, treated in Section 3.4.1, is the basic analytical tool, 
+"paired-echo theory", which is used in all of the analysis on system 
+distortions. The theory of spectrum weighting, Section 3.4.2, is then 
+presented with the aid of paired-echo theory. The next subject in the 
+sequence, Section 3.4.3, is a con.sideration of quadratic phase distortion 
+or improper equalization of the FM transmitted pulse in the receiver. 
+The last topic, Section 3.4.4, presents a treatment of the effects of mov- 
+ing targets on the collapsed-signal envelope characteristics. Although the 
+effect of moving targets is not strictly a system distortion, the analytical 
+investigation will also be presented with the aid of the paired-echo theory 
+developed in Section 3.4,1. For this reason, it is natural to include the 
+effects of moving targets in the present section . 
+
+3.4.1 Paired-Echo Concept 
+
+When an attempt is made to predict the performance of an actual 
+Chirp radar system (hat includes many elements, a very unwieldy in- 
+tegral is obtained, which can be solved only by numerical methods. This, 
+of course, gives no insight into how various distortiona! effects perturb 
+the system response. It was hoped that a solution could be obtained 
+that would provide a clear picture of the effects of distortion terms. 
+The characteristics of the Chirp signal permit the use of a previous solu- 
+tion to the problem of amplitude and phase distortion in linear trans- 
+mission systems. This solution was obtained in 1931 by MacCoU^ of 
+Bell Telephone Laboratories and amplified in 1939 by Wheeler'^ and 
+Burrows.^* The solution of the distortion problem leads to a result 
+which is interpreted in terms of paired echos. This will be clarified in 
+the next section. 
+
+A linear transmission system is to be studied that has a steady-state 
+transfer admittance, [F{w)], defined as 
+
+f(co) = A{<.)e''"'\ (63) 
+
+where, as usual w = 2irf. The steady-state amplitude response is A(o}) 
+and the steady-state phase characteristic is B((a). In an ideal system, 
+
+
+
+778 THE BELL SYSTEM TECHNICAL JOUUNAL, JULY 1960 
+
+A(o}) would be a constant independent of frequency and B(io) would 
+increase linearly with frequency. The physical system will exhibit vari- 
+ations from the ideal behavior that can be described by a Fourier series 
+expansion about the frecjuency band of interest. Thi.s leads to a descrip- 
+tion of the system by the following equations: 
+
+A(co) = flo + 2 ^" ''o^ '^''^^t (64) 
+
+8(01) = &0W + 2^ b„ .sin iicui. (65) 
+
+If all a„ and b,, were zero except ao and ha , the above equations would 
+describe an ideal transmission system. Any distorting influence arising 
+from a passive element can be described by these equations, as can 
+active elements operated in their linear regions. Thus, ail of the elements 
+of a Unear system can be represented in the.se terms. 
+
+MacCoU's analysi.s^ considers one term of the Fourier expansion given 
+by (64) and (65). The steady-state amplitude and phase characteristic 
+is given by: 
+
+A(io) = 0,0 + fli cos cw, (G6) 
+
+B{(j}) ^ ^0^^ + hi sin ceo. (67) 
+
+Since a linear .system is being considered, superposition will apply; 
+therefore, the resultant output for an input E{t) can be obtained as the 
+sum of the responses to the various terms of the Fourier .series expansion. 
+The analysis obtains an output signal, I{t), for an input signal, E{t), to 
+a system having the characteristics given in (66) and (67) : 
+
+Hi) = aMb,)E(t + bo) + Mh) 
+
+•["(an + ^) E(l + 60 + c) - (ao - ^) E{i + bo - c)1 
+
++ .;,(M [(„, + I') Eit + 6. + 2c) + (a. - f) ^^^^ 
+• E{t + bo- 2c)~\ + J,ih,) (a, + '^^E{t + &o + 3c) 
+
+
+
+/ 3aA 
+
+
+
+-{a,-'^]Eit + K - 3c) 
+
+
+
++ ••■ . 
+
+
+
+The functions ./o(^i) , -^('^1) , J->{bi), ■■• are the u.sual Bessel func- 
+tions; the first four are shown graphically in Fig. 11. 
+
+The soluti<m given in (68) provides -some insight into the perturba- 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+779 
+
+
+
+1.0 
+0.9 
+0.8 
+0.7 
+0.6 
+0.5 
+0.4 
+0.3 
+0.2 
+0.1 
+
+
+
+
+
+
+
+
+' 
+
+
+' — ■ 
+
+
+■-- 
+
+
+^^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+■^ 
+
+
+^ 
+
+
+Jo 
+
+
+Cbi) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"^ 
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+bi/2 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+■^. 
+
+
+(bO 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+;r^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+JaCbi)..^ 
+
+
+- 
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+— 
+
+
+-— 
+
+
+--' 
+
+
+" 
+
+
+
+
+J3(bi) 
+
+
+- 
+
+
+
+
+
+O 0.1 0.2 0.3 0.4 0.5 0.6 0.7 O.B 0.9 1.0 M 1.2 1.3 1.4 
+
+
+
+Fig. 11 — Bessel functions. 
+
+tions produced by distortion in a physical system. It can be seen that, 
+with only one sinusoidal distortion term, the output is composed of a 
+delayed replica of the input signal, E(t -\- bo), modified in amplitude by 
+the coefficient, (h Jo(bi). The output also has an infinite series of terms 
+— echoes that occur in pairs, one preceding and or,e lagging the major 
+response — whose amplitude diminishes according to the Bessel func- 
+tion coefficients and whose separation from the major response is propor- 
+tional to the order of the Bessel functitm. In a well-designed system, 
+the coefficients a^ and bi would be small. This leads to the foUowhig 
+approximation for the Bessel functions: 
+
+
+
+/o(&i) = 1, 
+
+Jn(bi) - 0, for n > 1. 
+
+
+
+(69) 
+(70) 
+(71) 
+
+
+
+These approximations apply when 
+
+bi < 0.4 radians. (72) 
+
+This leads to a considerably simpler expression for the output, /(/): 
+
+
+
+780 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+/(/) ^ a,{E{i + U) + |(ai/ao + hi)E{t + 60 + c) 
+
+(73) 
++ Kai/ao - 6i)-E(i + h, - c)]. 
+
+Thus it can be seen that a small sinusoidal distortion term produces a 
+single pair of echoes, one preceding and one lagging the majorresponse of 
+the system. Notice also that an even function in the amplitude ^(w). 
+i.e., a cosine ripple, gives rise to even symmetry in the echoes in the out- 
+put. This is to say that both amplitude echoes (ai/2oo) will be of the 
+same polarity, either positive or negative. Similarly, an odd function of 
+phase gives rise to odd symmetry in the output echoes, i.e., echoes of 
+opposite polarity. Thus, a condition can be obtained where ai/2ao is 
+equal to | &i and there will be r o echo preceding the main response. This 
+is a very important case and occurs in a minimum-phase network. The 
+phenomena, often called ringing, is familiar to anyone who has observed 
+the response of an unequalized low-pass filter to a very narrow pulse. 
+
+The coefficients of (73) have been calculated and are given in graphical 
+form in Figs. 12 and 13. It is apparent from these results that the design 
+of a system with low residual baseline clutter (or coherent noise) is a 
+difficult problem. If a 40-db baseline clutter level is a design objective, 
+each component, «„ or &„ , of the Fourier series expansion of (64) and 
+(65) would have to be kept below the following low value for a mini- 
+mum phase condition: 
+
+20 logio (1 + ^) < 0-085 db, (74) 
+
+K < 0.57 degrees. (75) 
+
+Thus, it is seen that a 40-db clutter level is indeed extremely difficult to 
+attain. 
+
+3.4.2 Frequency Weighting to Reduce Side-Lohe Levels 
+
+3.4.2.1 Choice of Weighting Scheme. Before proceeding into a detailed 
+discussion of the weighting scheme employed in the present Chup radar 
+system, a simplified qualitative picture of the mechanics of weighting 
+will be presented ; this will permit a clearer understanding of the weight- 
+ing process. The paired-echo theory of the preceding section will be used 
+in the simplified description. 
+
+If a network with a raised-cosine amplitude response (as in Fig. 14) 
+and a linear phase characteristic is excited with a sine Ai input signal, 
+the output signal, shown in Fig. 15, can be derived by paired-echo theory. 
+The resultant output signal is the sum of a main delayed replica of the 
+
+
+
+THE THEORY AND DESIGN OF CHIEF RADARS 
+
+
+
+781 
+
+
+
+S 20 
+Of) 
+
+UJUJ 
+
+mm 
+
+O^ 
+5S30 
+
+
+
+■^§40 
+
+Iff -^ ^ A 
+
+
+
+0.1 
+
+
+
+0.2 
+
+
+
+0.4 
+AMPLITUDE DEVIATION, I 1+ ^ 
+
+
+
+0.6 o.ai.o 
+IN DECIBELS 
+
+
+
+Fig. 12 — Amplitude of echo with amplitude distortion. 
+
+input signal (main response) and two echoes, one leading and one lagging 
+the main response. It is seen that the amplitude of the echoes is equal to 
+a\/2a<i and the time displiiccmcnt of the echoes with respect to the main 
+response is equal to the period of the cosine ripple, 1/A. The sum of the 
+main response and the two echoes gives the resultant output signal, which 
+
+
+
+T Hi 
+
+U*^ 30 
+
+
+
+IL 10 
+
+o 
+
+
+
+40 
+
+
+
+50 
+
+
+
+0.4 0.6 0,8 1.0 2 4 6 a 10 
+
+PHASE DEVIATION, b,. IN DEGREES 
+
+
+
+Fig. 13 — Amplitude of echo with phase distortion. 
+
+
+
+782 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+1.6 
+
+
+
+
+FREQUENCY - — *■ 
+
+Fig. l-i — Network amplitude response. 
+
+has the desired lower side lobes at the expense of a slightly wider main 
+pulse and a small loss in signal-tu-nolse ratio over the matched filter 
+optimum. 
+
+The ideal weighthig scheme should provide maximum attenuation of 
+the sidelobes wdth minimum broadening of the main pulse. An analogous 
+situation occurs in antenna theory with a line source. The antenna 
+designer attempts t minimize the spatial side lobes without broadcniTig 
+the main lobe appreciably. As in the antenna case, Taylor weighting^ 
+of the Chirp signal spectrum ofi'ers a good compromise between side-lobe 
+level and pulse-width increase. 
+
+3.4.2.2 Theory. The optimum weighting function to achieve low side 
+lobes with the least degradation of the pulse length is a so-called Dolph- 
+Tchebychoff^ function, which would give an output pulse of the form 
+
+cos ir a/(AO^ — A- 
+
+
+
+E,{t) - 
+
+
+
+cosh ttA 
+
+
+
+(76) 
+
+
+
+This is a signal of unit peak amplitude which has a uniform side-lobe 
+level, »j = (coshjrA) (expressed in decibels by means of iV = 201ogioT;). 
+This signal possesses mfinite energy and is not physically realizable but 
+provides a suitable standard of comparison. The 3-db pulse width of 
+Efi{i) is given by 
+
+
+
+2 
+
+/3o - - 
+
+TT 
+
+
+
+(cosh ^ 7})' 
+
+
+
+-(cosh-;^M 
+
+
+
+)\- 
+
+
+
+(77) 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+783 
+
+
+
+1.0 
+0.9 
+0.8 
+0.7 
+0.6 
+
+
+
+0.5 
+
+
+
+0.4 
+
+
+
+U 0.3 
+
+
+
+< 0.1 
+
+
+
+-0.2 
+
+
+
+-0.3 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+f 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+
+
+\\ RESULTANT 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1, 
+
+
+
+
+\r 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+f / 
+
+
+
+
+
+
+\\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 / 
+
+
+
+
+
+
+\ 1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 f 
+1 1 
+
+
+
+
+
+
+I V 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LEADING 
+ECHO - 
+
+
+"^ 
+
+
+t 1 
+
+< j 
+
+
+
+
+
+
+\ \ 
+
+
+V^" 
+
+
+LAGGING 
+ECHO 
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+/ 
+
+
+// 
+
+
+1^ 
+
+
+s. 
+
+
+/ 
+
+
+\ 
+
+
+'A 
+
+
+^ 
+
+
+/^ 
+
+
+■N. 
+
+
+
+
+
+
+<= 
+
+
+^^Xl 
+
+
+/>'' 
+
+
+"A 
+
+
+/- 
+
+
+* 
+
+
+1 
+
+
+\ 
+
+
+/ 
+
+
+\ 
+
+
+\ 
+\ 
+
+
+A 
+
+
+h 
+
+
+A 
+
+
+
+
+=»**, 
+
+
+^ 
+
+
+-J 
+
+
+^ 
+
+
+^\\. 
+
+
+// 
+
+
+^ 
+
+
+y 
+
+
+^ 
+
+
+^ 
+
+
+
+
+// 
+
+
+■*==:= 
+
+
+^ 
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+ma'in \ 
+response y 
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+\l 
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-4 
+
+
+
+-3 
+
+
+
+-2 
+
+
+
+-1 1 
+
+NORMALIZED TIME, At 
+
+
+
+Fig. 15 — Weighting mechanics. 
+
+This relationship is plotted in Fig. IG as normalized pulse length, /3o , 
+
+versus TV". 
+
+An approximation of the Dolph-Tchebycheff signal has been derived 
+by Taylor.^ When Taylor weighting functions arc used, the output pulse 
+envelope lakes the form 
+
+
+
+Ei^yU) = sine At 
+
+
+
+ri=l \ 
+
+
+
+A- + (n 
+
+
+
+where A is the same parameter that appears in (76), and 
+
+
+
+(78) 
+
+
+
+A'+ (fi - hr' 
+
+
+
+(79) 
+
+
+
+The parameter, n, will be described presently. The Taylor function, 
+-^'tiLy(0! of (78) is a compromise between the unweighted Chirp output 
+
+
+
+784 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 19G0 
+
+
+
+35 
+
+
+
+_) 30 
+
+
+
+O 15 
+in 
+
+
+
+liJ 
+
+
+
+
+
+WEIGHTING FUNCTIONS 
+A-DOLPH-TCHEBYCHEFF 
+B -TAYLOR Cn = 8) 
+C -TAYLOR {n = 5} 
+D -GAUSSIAN 
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+a/ 
+
+
+y 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+y 
+
+
+^ 
+
+
+^c 
+
+-^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+>• 
+
+
+^ 
+
+
+X 
+
+
+/p 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+y 
+
+
+^ 
+
+
+/ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+^ 
+
+
+>^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+<<^ 
+
+
+^ 
+
+
+^ X 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+0.7 
+
+A 
+
+
+o.a 
+
+
+0.9 1.0 1.1 
+AAA 
+NORMALIZED PULSE WIDTH 
+
+
+1.2 
+A 
+
+
+1.3 
+A 
+
+
+
+Fig. 16 — Pulse widening due to weighting, 
+
+signal envelope, sine td, and the Dolph-Tchebycheff signal envelope of 
+(76). 
+
+The spectrum-weighting function [Fourier transform of .Etay(01 is 
+most easily obtained by techniques similar to sampling theory. The 
+Fourier transform of ^tay(0, ?tay(X), is zero f or j X i > 0.5, where 
+X= (f-U)/A: 
+
+■! 
+
+
+
+-\ JwiXAt 
+
+
+
+J-i 
+Sampling theory suggests the following substitution: 
+
+From this, one finds 
+
+CO 
+
+Et,yit) =X;^4sinc {M - m)]. 
+
+— =0 
+
+It also follows that 
+
+F^ = F{m,A,n). 
+The coefficients, F„, , can be obtained as follows: 
+
+n- 1, 
+
+
+
+(80) 
+
+(81) 
+
+(82) 
+
+(83) 
+(84) 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 785 
+
+F^ ^ F^ ^ ^ 7.-1)-/ . 2x n 1 - 
+
+
+
+n'(--5")" 
+
+
+
+A^ -{- (n- m ' (85) 
+
+
+
+for < \ m\ < n. The prime in (85) means that n 7^ m; the symbol JJ 
+denotes a product of successive terms. Finally, 
+
+F,„ - for 1ml ^ 7i. {86} 
+
+It follows that 
+
+
+
+n-l 
+
+E 
+
+m=I 
+
+
+
+Yt,y(X, A,n) = 1 -\-2Y.F^ cos 2xmX. (87) 
+
+
+
+The weighting network characteristic can be expressed in terms of the 
+parameters of a Chirp system: 
+
+f .„,(/, A, 7i) - 1+ 2 i; F„, cos ^(f ' /o), (88) 
+
+where /o is the center frequency of the if signal if weighting is to be per- 
+formed at other than video frequencies. 
+
+3.4.2.3 Effect of Weighting on the Pulse Shape. In the previous section a 
+parameter, n, was used but has not yet been defined; it is appropriate 
+to discuss it at this time. When a comparison is made of the Dolph- 
+Tchebycheff and Taylor pulse envelopes for the same design side-lobe 
+level (see Fig. 17), there are several important differences: The Taylor 
+pulse width, expressed at the 3-db pulse width, is 
+
+^ = T0,, (89) 
+
+where 00 is the Dolph-Tchebycheff 3-db pulse width given in (77) and the 
+quantity a is defined in (79). An important analytical difference is the 
+location of the zeros uf the two functions. The Dolph-Tchebycheff en- 
+velope has all of its zeros oceurruig at nonintcgral values of the argument 
+At, while the Taylor envelope has two distinct regions: a region of 
+nearly uniform side lobes where the zeros occur at nonintegral values of 
+the argument | A( 1 ^ n — 1, and a region of decaying side lobes where 
+the zeros always occur at integers \ Ai\ ^ n. The central region of near- 
+uniform side lobes approximates the Dolph-Tchebycheff behavior. It is 
+essential to have the remote side lobes decay to keep their energy con- 
+tent down. 
+
+From the previous discussion it is easy to see the significance of the 
+parameter n, since it gives a bound on the region of approximation to 
+Dolph-Tchebycheff behavior. Higher values of n mean a closer approxi- 
+
+
+
+786 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+1.0 
+
+
+
+
+3 4 5 
+
+NORMALIZED TIME, At 
+
+Fig. 17 — Comparison of Taylor and Dolph-Tchebycheff signal envelopes for 
+
+iV = 40 db. 
+
+mation. The upper bound in the antenna case is determined by super- 
+gaining but, for the Chirp case, it is not desirable to use any larger value 
+of n than the minimum permissible. When the minimum value of n is 
+chosen, the required weighting eharaeteristic is easily obtained with a 
+bandpass filter. This is evident from the results presented in Figs. 18 
+and 19, which are plots of the required loss functions for design side-lobe 
+levels of 40 and 47.5 db for various values of n, ranging upward from the 
+minimum permissible value in both cases. In order to obtain the mini- 
+mum permissible value, Taylor employs the rule that, as n is increased 
+by one, the value of <t should not increase. 
+
+The required loss functions for side-lobe levels of 34, 37.5, 40 and 47.5 
+db have been calculated for the minimum value of ?! in each ca.se and 
+are plotted in Fig. 20. The resultant pulse envelopes are shown in Figs. 
+21 through 24. The side-lobe levels have been amplified in some of the 
+figures to show the details. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+787 
+
+
+
+-2 
+
+
+
+Q -8 
+Z -10 
+
+
+
+
+
+■^ 
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--- 
+
+
+
+
+
+
+
+
+X 
+
+
+\, 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+s 
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+s 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+/ 
+
+
+20 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+^ 
+
+
+^14 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+
+NORMALIZED FREQUENCY, 
+
+
+
+0.4 0.5 
+
+Cf-fo) 
+
+
+
+Fig. 18 — Taylor weighting characteristics for N — 40 db. 
+
+
+
+-^0 
+
+
+
+
+
+■^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+N 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+N 
+
+
+
+
+n = 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+f^12 
+■*-10 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+0.2 
+
+
+
+0.3 
+
+
+
+0.4 0.5 
+
+NORMALIZED FREQUENCY, ~— 
+
+
+
+0.6 
+
+
+
+Fig. 19 — Taylor weighting characteristics for jV = 47.5 db. 
+
+
+
+788 
+
+
+
+THE BELL SYSTEM TECHN"ICAL JOURNAL, JULY 19G0 
+
+
+
+
+
+-2 
+-4 
+-6 
+
+LU 
+
+u -10 
+
+HI 
+
+Q 
+
+Z -12 
+
+Z 
+
+< -,4 
+
+m 
+
+I- 
+
+-20 
+
+-22 
+
+-24 
+-26 
+
+
+
+
+
+--^ 
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+N 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+N 
+
+
+^s 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+> 
+
+
+\^ 
+
+
+N. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+'^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\^ 
+
+
+k \ 
+\ \ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+^^ 
+
+
+V. 
+
+
+N=34DB 
+
+n=5 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\^' 
+
+
+N 
+
+
+N=37.5DB 
+
+n = 6 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+V 
+
+
+N = 4CDB 
+n-6 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+N = 47.5DB 
+
+n = 8 
+
+
+
+0.2 
+
+
+
+0.3 
+
+
+
+NORMALIZED FREQUENCY, 
+
+
+
+0.4 0.5 
+
+(f - fo) 
+
+
+
+T"ig. 20 — Taylor weighting characteriatics for various side-lobe levels. 
+
+3.4.2.4 Effect of Weighting on Signal-to-N oise Ratio. The concept of a 
+matched -filter radar has been explamed m Section 3.3. Clearly, this is 
+the goal that one should strive for in the design of a radar system. If a 
+matched -filter receiver were designed using the theory described in 
+earlier parts of this paper, the output pulse would have the side lobes of 
+(sin z)/z, which are undesirable in many applications. The use of Taylor 
+weighting does not seriously effect the system detection capability when 
+compared to a matched-filter radar that utihzes the same transmitted 
+energy. 
+
+The loss in system performance of the Taylor-weighted Chirp radar 
+compared to a matched-filter radar is expressed most easily in terms of 
+the parameters Fm ■ The S/N ratio of a Taylor-weighted signal relative 
+to the S/N ratio of the matched filter optimum is given by 
+
+
+
+(S/N) 
+(S/N) 
+
+
+
+mutRhed 
+
+
+
+- 1 + 2 Z ^. 
+
+
+
+(90) 
+
+
+
+taylor 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+789 
+
+
+
+1.0 
+0.9 
+0.0 
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Q 
+
+D 
+1- 
+_1 
+
+5 0.6 
+< 
+
+< 
+
+Z 
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+o 
+
+N 
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+< 
+
+a. 
+O 
+ZO.3 
+
+0.2 
+
+0.1 
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+01234567B 
+NORMALIZED TIME, At 
+
+Fig. 21 — Taylor weighting pulse envelope for iV = 34 db, n = 5. 
+
+This expression has been evaluated (see Fig. 25) for a number of side- 
+lobe levels and values of the parameter N. A loss in S/N ratio of only 
+1.455 db is obtained when the design side-lobe level, n, is 47.5 db below 
+the peak signal. 
+
+
+
+3.4.3 Tolerance of Chirp Pulses to Quadratic Phase Distortion 
+
+This section is concerned with the unwanted degradation of collapsed 
+Chirp pulses as a result of quadratic phase distortion, which could be the 
+result of an imperfect match of the transmitter and receiver delay-equal- 
+izer slopes. Some experimental evidence exists that heavily weighted 
+pulses possessing very low side lobes can tolerate more of this type of 
+distortion than their unweighted counterparts (sin z)/z. This section 
+
+
+
+790 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+
+0.02 
+
+
+
+3 4 5 
+
+NORMALIZED TIME, At 
+
+
+
+. Fig. 22 — Taylor weighting pulse envelope for iV = 37,5 db, « = 6. 
+
+shows tLiialytically that unweighted pulses are degraded more than 
+heavily weighted pulses. The particular weighting function chosen for 
+this analysis is slightly less efficient than those previously described 
+(Section 3.4.2) but represents the Taylor-weighted optimum to a rea- 
+sonable approximation. It is believed that the general results of this 
+section are appropriate for any heavily weighted pulse. 
+
+3.4.3.1 Analysis of Quadratic Phase Distortion. The weighting scheme 
+described in Section 3.4.2 used a network having a transfer admittance 
+given by 
+
+ft..(/, ^, n) ^ 1 + 2 E F^ cos ^ (/ - /o). (91) 
+
+This network, when excited by the collapsed signal, 
+
+
+
+THE THEOKV AND nESIfJX OF CHIKP RADARS 
+
+
+
+791 
+
+
+
+0.9 
+
+
+
+N 
+
+D 0.4 - 
+
+< 
+
+5 
+
+
+
+0.2 
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+' 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+EX PAN 
+
+
+DED OR 
+
+
+DINATE S 
+
+
+CALE 
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+v^ 
+
+
+A 
+
+
+A 
+
+
+A 
+
+
+A 
+
+
+A 
+
+
+
+012345678 
+NORMALIZED TIME, At 
+
+Fig. 23 — Taylor weighting pulse envelope for iV = 40 clb, n = 6. 
+
+e(0 - cos 'Iirfd sine A/, (92) 
+
+gives rise to an output signal envelope, Ei„y{t), where 
+
+(93) 
+
+
+
+("-1) 
+
+
+
+Eu.y(t) - E F„.mnG(M - m). 
+
+m=-(S-l) 
+
+The desired weighthig-network characteristic is described hy (91), 
+but the coefficients F„ decrease rapidly as ni increases. In the particular 
+ca.se considered in this section, N — 40 db and n — (the minimum 
+permissible value), the following ratios exist: 
+
+
+
+Fr 
+
+
+
+
+F, 
+
+
+
+
+F, 
+
+
+
+
+F- 
+
+
+
+
+< 
+
+
+
+
+< 
+
+
+
+
+<r 
+
+
+— 
+
+
+Fi 
+
+
+
+
+F, 
+
+
+
+
+F, 
+
+
+
+
+Fi 
+
+
+
+-- < 0.025. 
+
+
+
+(94) 
+
+
+
+Thus, it can be .'^een that the echoes introduced in Etay(t) by the second 
+through fifth terms in the expansion in (91 ) are at least an order of mag- 
+
+
+
+
+2 3 4 5 6 
+
+NORMALIZED TIME, At 
+
+
+
+Fig. 24 — Taylor weighting pulse envelope for jV = 47.5 db, n = H. 
+o 
+
+
+
+ffl 
+
+
+n.4 
+
+
+1) 
+
+
+
+
+III 
+
+
+
+
+(J 
+
+
+
+
+z 
+
+
+0.6 
+
+
+Z 
+
+
+
+
+(f) 
+
+
+0.8 
+
+
+11 
+
+
+
+
+o 
+
+
+
+
+z 
+o 
+
+
+1.0 
+
+
+
+
+
+
+
+
+
+
+f I 
+
+
+
+
+< 
+
+
+1.2 
+
+
+
+t.4 
+
+
+
+1.6 
+
+
+
+' 
+
+
+:::^ 
+
+
+^ ' 
+
+
+N = 20DB 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+^~" 
+
+
+^ 
+
+
+^^ 
+
+
+
+
+
+
+\, 
+
+
+
+
+
+
+
+
+-—..«. 
+
+
+
+
+
+
+N = £ 
+
+
+5DB 
+
+
+\ 
+
+
+v^ 
+
+
+
+
+
+
+
+
+"^ 
+
+
+
+
+
+
+
+
+
+
+"^ 
+
+
+S^ = 
+
+
+15 DB 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"^ 
+
+
+\, 
+
+
+
+
+
+
+
+
+
+
+t^ = < 
+
+
+ODB 
+
+
+
+
+
+
+N 
+
+
+«■ 
+
+
+
+
+■ 
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+N = 4 
+
+
+7.5 DB 
+
+
+
+
+
+
+
+
+
+
+
+a 10 12 14 16 1S 20 
+
+n 
+
+
+
+Fig. 25 — Signal-to-noise effects. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+793 
+
+
+
+nitude smaller than the echo introduced by the first term. For this 
+reason and also to simplify the analysis, only the first term of the ex- 
+pansion of (91) will be considered. Specifically, the f(»Ilnwing weighting- 
+network characteristic will be considered; 
+
+
+
+Kyif) = l+2nCOS^(/-/o). 
+
+
+
+(95) 
+
+
+
+This network, when excited with an input pulse of the form of (92), has 
+the output envelope 
+
+ELy(t) = sine (At) + Fi sine (At - 1) -\- Fi sine (At + 1). (96) 
+
+A value of Fi = 0.42 gives an output pulse in which all side lobes are 40 
+
+db or more below the peak signal. This output signal is shown in Fig. 26. 
+
+Let this pulse be subject to a quadratic phase distortion, *d , where 
+
+
+
+HI 0.7 
+
+
+
+0.5 
+
+
+
+< 
+z 
+
+i? 0,4 
+
+
+
+0.3 
+0.2 
+0.1 
+
+
+0.06 
+
+
+
+ui 
+
+
+
+< 
+u 
+to 0.04 
+
+O 
+
+lU 
+
+§ 0.02 
+
+< 
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^^ 
+
+
+/\ 
+
+
+/\ 
+
+
+/^ 
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+3 4 5 6 7 
+
+NORMALIZED TIME, At 
+
+
+
+Fig. 26 — Quadratic phase distortion effects, weighted pulse, v = 0. 
+
+
+
+794 THE BJOLL SYSTEM TECHNICAL JUlJItNAL, JULY 1900 
+
+^d = -|n'(tO - CO,,)'. (97) 
+
+This can he expressed as a hiiear delay distorlioii 
+
+td= -^ ^ Tiioy - m). (98) 
+
+It should be emphasized that the linear delay in (98) represents a 
+distortion over and above the planned linear delay introduced bj' the 
+Chirp receiving nelwork in (13). 
+
+The distorted output-pulse envelope i.s found l)y use of the inverse 
+Fourier tran.sform. Omitting constant values, 
+
+E,M = r YU<J)e'"''e~''"''"'''''''dJ, (99) 
+
+
+
+where 
+
+
+
+and 
+
+
+
+vLyiJ) = 1 +2FiCos^, (100) 
+
+
+
+(w') = {i^- wo)^ (101) 
+
+It is more convenient to express the distortion in terms of the phase 
+.shift at the edge of the band, $, where 
+
+* = .= ^\ (102) 
+
+This transforms (99) into 
+
+/T A 
+i (w )e e du. (103) 
+
+jtA 
+
+The general rcsulf. of (103), apart from a constant, is expres,sed as 
+
+\E,uM:) I ^ I C(P) - C(Q) + iS(P) - iS(Q) 
+
++ F^[C{P + tt) -\-CiP-ir)-C(Q-\-ir)-C(Q-w)] (104) 
+-\-jF,[S(P + tt) + S(P ~ t) - S{Q + x) - S{Q - t)] I, 
+
+where C and S are the Fresnel integrals defined in (8) and the arguments 
+
+are given by 
+
+1 /At \ 
+
+
+
+Vtt \2n 
+
+
+
+THE THEORY AND DESICiN OF CHIRP RADARS 795 
+
+'3 ^7; (I-")' <^"''' 
+
+
+
+n 
+
+
+
+= \/2^. (107) 
+
+
+
+Notice that the echo structure of the signal is unchauged by the dis- 
+tortiou process. The unweighted signal response is found very simply by 
+setting Fi eciual to zero. 
+
+3.4.3.2 Discussion of Results of Quadratic Phase Distortion Analysis. The 
+effect of quadratic phase distortion on weighted and unweighted pulses 
+has been calculated according to (104), and the results are shown in Figs. 
+26 through 36. With no weighting, the side-lobe structure is appreciably 
+distorted with a (juadratic phase distortion as small as * = tt/S = 45° 
+(see Fig. .'U). Moreover, when ^ = 2ir (Fig. 36), the peak signal is 
+attentuated by more than 7 db, the pulse breaks up into two peaks, and 
+the 3-db pulse length increases tenfold. This result agrees with the i-ulc 
+of thumb, long applied by antenna designers to uniformly illuminated 
+aperatures, that near field distortion starts at about tt/S < * < 7r/4. 
+
+On the other hand, the results for quadratic distortion of a heavily 
+weighted pulse (Figs. 26 through 32) bear out the previous observation: 
+heavily woightetl pulses can tolerate much more quadratic phase dis- 
+tortion than can unweighted pulses. At <!> = tt, the peak attenuation is 
+only 1.5 db, the pulse broadening 40 per cent, and the side-lobe level 
+remains less than 38 db (Fig. 31). Even at * = 2jr, the pul.se shape 
+exhibits no breakup. The pulse remains smooth with the peak signal 
+attenuated 4 db and the 3-dli pulse width increased 2.3-fold; the peak 
+side-lobe level remains more than 36 db down. 
+
+In present-day radar systems such as Chirp, the design side-lobe level 
+is less than 40 db. In view of the results of this section, it is believed that 
+a quadratic phase distortion of * = t ^ 180° can be tolerated at the 
+edges of the frequency band. 
+
+3.4.4 Problem of Fixed Weighting in the Reception of Doppler- Shifted 
+Signals 
+
+3.4.4.1 Introduction. The analysis thus far has assumed that there is 
+
+no relative motion between the radar and the target. If the target is 
+moving relative to the radar, the returned signal experiences a slight 
+shift in frequency (kno^nl as the Doppler shift) given by 
+
+v = -fnr, (108) 
+
+c 
+
+
+
+796 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+< 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/ 
+
+
+-- 
+
+
+) 
+
+
+
+
+
+
+
+
+
+
+
+
+— 
+
+
+
+
+
+
+
+-— 
+
+
+y 
+
+
+^ 
+
+
+-- 
+
+
+— 
+
+
+- ■ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+aanindtNv hvnois 
+
+
+
+oaoNVrfxa 
+
+
+
+
+-\n 
+
+
+
+^1 
+
+a. 
+o 
+
+z 
+
+
+
+3anindwv hvndis 
+
+
+
+anvDS oiQNvdxa 
+
+
+
+9- 
+
+p 
+a. 
+
+
+
+THE THEORY AND DESIfiN OF CHIRP RADAHS 
+
+
+
+ro7 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+71 
+
+< 
+
+1- 
+
+N 
+Ij 
+
+^\ 
+
+a. 
+o 
+
+r\i 
+o 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+V 
+
+
+U 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I 
+
+
+C 
+
+.2 
+3 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I 
+
+
+o 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+I 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+) 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+,/ 
+
+
+
+
+.„^ 
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+- 
+
+
+, 
+
+
+^ 
+
+
+-^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+r-" 
+
+
+, — 
+
+
+r' 
+
+
+' 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+. 3- 
+
+
+O 
+
+c 
+
+
+> < 
+
+
+a r 
+i c 
+
+3 
+
+
+(1 
+1 ( 
+
+anm 
+
+
+i 
+
+dN 
+
+
+
+
+n 
+
+
+c 
+
+01 
+
+
+r 
+
+
+r 
+t 
+
+
+1 c 
+> < 
+
+
+3 C 
+
+
+o 
+
+
+I 
+
+
+
+3 
+
+
+< 
+< 
+
+an 
+
+
+> 
+
+3 
+
+OS 
+
+
+S g ° 
+d d 
+
+oaaNVdXi 
+
+
+a 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+J 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+^ ^ 
+
+
+.^ 
+
+
+^ 
+
+
+
+
+■ 
+
+
+■—■ 
+
+
+■ 
+
+
+" ' 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ioniMdwv nvNois 
+
+
+
+N O 
+O 
+
+6 
+3nVDS 
+
+
+9. 
+
+
+a3aNVdx3 
+
+
+9, 
+
+
+
+798 
+
+
+
+THE BELL HYHTEM TECHNICAL JOUnNAL, JULY 19fi0 
+
+
+
+
+o 
+
+
+
+be 
+
+
+
+sn 
+
+
+
+a. 
+
+
+
+-a 
+
+3 
+
+
+
+aanindHv "ivndis 
+
+
+
+BHVDS a3aNVdX3 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\ 
+
+\ 
+
+
+
+
+
+
+( 
+
+
+
+
+
+
+
+
+
+
+
+
+( 
+
+
+
+
+^ 
+
+
+^ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+o 
+
+
+
+sn 
+
+
+
+Si 
+
+
+
+Id 
+
+
+
+aanindwv hvnsis 
+
+
+
+3nvos a3aNVdx3 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 
+
+
+
+799 
+
+
+
+
+o o o o o 
+
+
+
+^i 
+
+
+
+ttz 
+
+
+
+Bonindwv ivNOis 
+
+
+
+CO 9. 
+
+3 
+
+
+
+800 
+
+
+
+THE BELL SYSTEM TECHNICAL JOURNAL, JULY 19G0 
+
+
+
+
+aa 
+
+
+
+Haniiidrtv nvNSis 
+
+
+
+.a 
+p. 
+
+
+
+c3 
+
+i =>> 
+
+. 9- 
+
+'a 
+p. 
+
+
+
+
+
+
+rfl 
+
+
+
+
+bD 
+
+
+01 
+
+
+m 
+
+
+
+
+is 
+
+
+
+
+a 
+
+
+CO 
+
+
+7^ 
+
+
+
+
+
+
+
+
+u 
+
+
+< 
+
+
+01 
+
+in 
+
+
+
+^i 
+
+
+
+o 
+n z 
+
+
+
+o o o o 
+
+aanindHv ivnsis 
+
+
+
+
+
+
+XI 
+3 ■ 
+
+I *^ 
+
+« II 
+
+^ DO 
+1 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 801 
+
+where v is the relative radial velocity between the target and the radar, c 
+is the velocity of light, and /nr is the radio -frequency carrier of the 
+transmitted signal. Actually, each frequency in the transmitted spec- 
+trum will be shifted an amount proportional to that frequency; in prac- 
+tice, the spectrum width is usually such a very small percentage of the 
+RF carrier that it is assumed the entire spectrum is bodily translated an 
+amount v. Negligible error results from this assumption. 
+
+The radar return signal, shifted an amount v, is modulated down to 
+the IP range of the collapsing and weighting networks. The if signal 
+resulting from a moving target has a different center frequency than 
+does the signal from a stationary target. Since the collapsing and 
+weighting networks were optimized for stationary targets, the effect of 
+these collapsing and weighting networks on the Doppler-shifted signals 
+must be calculated. The effect of the linear delay equalizer on Doppler- 
+shifted signals is discussed in Section 3.5. A principal result of that 
+analysis shows that collapsing networks may be constmcted that will 
+not modify the collapsed pulse envelope. The present section considers 
+only the effect of the weighting process on Doppler-shifted signals when 
+the Doppler frequency shift, v, is a small fractional part of the system 
+bandwidth, A. 
+
+3.4.4.2 Analysis. The paired-echo explanation of the weighting process 
+(Section 3. -1.2) suggests another method of realizing the necessary 
+weighting characteristic, in addition to a lo.ss equalizer. The output of 
+the weighting network can be viewed as the superposition of a large 
+major response [delayed repli(^a of the (sin z)/2 input] pulse and a series 
+of ri — 1 leading echoes and ii — 1 lagging echoes. An equivalent realiza- 
+tion of the weigiiting network would be a delay line with [2(n —1)4-1] 
+taps, each with adjustable amplitude and or 180" phase shift, brought 
+together in a central summing network. If the tap spacing is equal to 
+the reciprocal of the signal bandwidth, A, and the amplitude setting of 
+the mth tap is proportional io F^ in the weighting network expansion 
+[see (91)], then the performance of the tapped delay line is identical to 
+the weighting network previously described. The tapped delay line 
+method of synthesizing a loss characteristic has been used in the past, ' ' 
+and the resultant network is known as a tran.sversal filter. The analysis 
+and results of this section are not essentially different from the work of 
+Bellows and Grahani^^ on transversal filters. 
+
+As in Section 3.4.3, the w^eighting characteristic will be considered as 
+
+YLyif) = 1 + 2Fi cos '^(f- /o)- (109) 
+
+
+
+802 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 19G0 
+
+I'Vjr a moving target the mean echo frequency is 
+
+f,. =/o+ I', (110) 
+
+where v has been defined in (108). The spectrum of the received signal 
+is translated and will be constant in the range 
+
+/,„- A/2 </</,„+ A/2, (111) 
+
+and equal to zero elsewliero. With this fact, the output of the weighting 
+network is proportional to 
+
+ELAO = f'"^^ ' \l + 2fi COS ^ (/ - /o)1 e'^-"' flf. (112) 
+
+•>/„-Al2 L A J 
+
+An equivalent result is obtained by the passage of a signal with no 
+Doppler shift through a weighting network with a slightly shifted center 
+frequency. With this interpretation, (112) becomes 
+
+,./(i+A/2 r 9^ 1 
+
+,(/) = 1 + 2^1 cos ^ (J - /o - W c'"" df. (113) 
+
+
+
+E, 
+
+
+
+toyV 
+
+
+
+The envelope of this function is given by 
+
+i ELy(t) I = I sine At + Fn sine (Ai + J ) + F^ sine (A/ - 1 
++ 2Fi2[-sinc (At +1)4- sine (At - l)]\, 
+
+
+
+(114) 
+
+
+
+where 
+
+
+
+and 
+
+
+
+F,i - Ficos (2^*-/^), (115) 
+
+Fy, = Fin'm (2irp/A). (116) 
+
+
+
+For small values of v/A, 
+
+Fn ^ Fx , 
+
+Fi2 = lirvj A. 
+
+
+
+(117) 
+
+
+
+Therefore, the real component of the side lobes remains unchanged. The 
+quadrature echoes become increasingly important as the percentage 
+Doppler shift, v[ A, increases. 
+
+From the results of (114), it can be shown that Doppler shifts of less 
+than 5 per cent of the system bandwidth, A, will cause very little degra- 
+dation of the weighted output pulse. The breakover point for serious 
+effects occurs for values of vj A somewhat greater than 10 per cent. This 
+result has been verified liy an independent calculation of (he output 
+
+
+
+THE THEORY ANO DESIGN OF CHIRP KADARS 
+
+
+
+803 
+
+
+
+pulse shape from a 47.5-dlj weighting network for a 10 per cent Doppler 
+shift. This calculation (Fig. :i7) shows a 0.2-db degradation of the peak 
+pulse amplitude and a 13-db increase in the side-lobe level to 34.5 db. 
+
+3.5 Tfw Influence of Moving Targets on Chirp Sijstems 
+
+This section continues the sludy of the effect of moving targets ini- 
+tiated in Section 3.4.4. Here attention is concentrated on the hifluence 
+of moving targets on the process of compression as oppo-sed to the study 
+in 3.4.4 which was confined to the inflnence of moving targets on the 
+process of weighting. In the study in this section of the effect of moving 
+targets on a Chirp system it is initially assumed that only the linear- 
+delay phase equalizer is present. With this simplified receiver character- 
+istic, the fiuantitativc effect of the Doppler shift may be readily found. 
+Inspection of the receiver network characteristics in Fig. 7(b) reveals 
+that the distort ioidess frequency translation caused by the Doppler 
+shift results in a corresponding time translation of the network output 
+
+
+
+0.9 
+
+
+
+0.9 
+
+
+
+0.7 
+
+
+
+0.6 
+
+
+
+<^ 0.4 
+
+
+
+0.3 
+
+
+
+0.2 
+
+
+
+0.1 
+
+
+
+I 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EXP 
+
+
+*NDED 
+
+
+ORDIN/ 
+
+
+TE SC 
+
+
+^LE 
+
+
+
+
+
+
+1 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+! 
+
+
+'W. 
+
+
+v^ 
+
+
+N^ 
+
+
+~^ 
+
+
+^-^^ 
+
+
+---^^ 
+
+
+,,^_^ 
+
+
+-^ 
+
+
+
+
+
+
+
+0.04 
+
+
+
+0.02 
+
+
+
+Z 4 6 8 10 12 14 16 IB 20 22 
+
+NORMALIZED TIME, At 
+
+
+
+Fig. 37 — Weighting effects on Doppler-shifted signals. 
+
+
+
+804 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+signal. According to the particular network slope illustrated in Fig. 7(b), 
+the response of an approaching target, with positive Doppler shift, will 
+emerge before the response of a hypothetical stationary target at the 
+same range. Likewise, the response of a receding target will lag the 
+hypothetical stationary target response. The amount of time lead or lag 
+may be determined from the following relation: 
+
+~=-l, (118) 
+
+where /; > denotes a time lag and /; < denotes a time lead. If (108) 
+for f is combined with (118), it follows that 
+
+t.^-'-^. (119) 
+
+cA 
+
+It is important to point out that ti is simply proportional to (he relative 
+velocity of the moving target. The time shift given by (119) will give 
+rise to an error in f he indicated range for every moving target. This range 
+error is determined l)y 
+
+«• = !=-'■%■ (120) 
+
+and it has a different value depending on the particular velocity of each 
+individual target. Suppose, for a time interval of the order of ti , that the 
+velocity of each target remains essentially fixed. Because the targets are 
+moving, each one will traverse a range increment of dR in a time 5t, 
+where SR = —v8t, with the minus sign signifying that approaching tar- 
+gets correspond to negative values of 5R. If 5t is chosen equal to T/rf/A, 
+then the range error in the signal at one time equals the range increment 
+incurred in a time 5t = Tfnp/A. Therefore, although the complete output 
+signal at any one time does not represent a true distribution of the target 
+positions corresponding to that time, that same signal does represent a 
+true distribution of what the target positions mil be T/rp/A seconds 
+later. Thus, what might seem to be a complicated mixture of positive 
+and negative range errors can be viewed simply as an "error of inter- 
+pretation of the range data." (This time error is a constant of the radar 
+system and can easily be handled by a computer.) One can hardly over- 
+emphasize the importance of such an extremely simple interpretation to 
+unscramble the Doppler effect on the linear-FM Chirp signal! 
+
+The addition of shaping networks to reduce the side-lobe levels will not 
+modify the above interpretation in any qualitative manner. The return- 
+ing signal that has experienced a Doppler shift no longer passes through 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADAES 805 
+
+the central symmetric region of the weighting network. By forcing the 
+signal to pass through the filter away from the center, an over-all attenu- 
+ation is introduced accompanied by some modification of the signal de- 
+tails (sec Section SAA). The principal feature of concern here is the 
+inevitable signal attenuation and the time lead or lag caused by the 
+receiver delay equalizer. 
+
+A useful pictorial representation of this state of affaiis is afforded by 
+the aml)iguity diagrams of Woodward'" (p. 118). Similar pictorial rep- 
+resentations have been discussed earlier by Gabor'^ and ^'ille,"'' but the 
+interpretation that will be stressed here was first emphasized by Wood- 
+ward. Aml)iguity diagrams are ^OTni-response diagrams in both Doppler 
+frequency and response time. They are most commonly calculated for 
+the case of matched filters but need not be restricted to this ideal situa- 
+tion. Figs. 38(a), 38(b) and 38(c) illustrate, in a qualitative manner, 
+ambiguity diagrams for (a) a long constant-frequency signal, (b) a 
+short constant-frequency signal, and (c) a linear-FM Chirp signal. In 
+each, the matched-filter characteristics, or nearly so, are assumed. The 
+region of heavy shading schematically illustrates the region of strong 
+signal response. The long constant-frequency signal, Fig. 38(a), possesses 
+a good velocity resolution capability but a correspondingly poor range 
+resolution capability. The pattern generated by the short signal shown 
+in Fig. 38(b) has the opposite characteristics: good range resolution and 
+poor velocity resolution. The interpretation to be placed on these am- 
+biguity diagrams may now be readily understood. The shaded region — 
+that is, the region of strong respon.se ^ represents the "distribution of 
+ambiguity" in interpreting the response of a single point target (jr in 
+the ability to distinguish and identify several point targets separated 
+either in range or velocity or both. Fig. 38(c) shows a qualitative 
+ambiguity diagram for a linear-FM Chirp system. The Chirp scheme 
+possesses resolution ambiguities situated along an inclined axis. The in- 
+formation contained in a single returning Chirp signal does not provide 
+an unambiguous determination of both range and velocity, but repre- 
+sents only one quanlity, which is a linear combination of these two 
+variables. Unless the target velocity is known a priori, it is necessary to 
+obtain several return signals .so that a separate velocity determination 
+is possible. For a large class of applications, this method represents an 
+adequate solution to the ambiguity presented either by a Chirp signal 
+or by a short constant -frequency signal. 
+
+The question naturally arises as to why one should be confined to 
+ambiguity diagrams with the properties illustrated in Fig. 38. Why not 
+use a signal leading to a small, concentrated shaded region that possesses 
+
+
+
+80G 
+
+
+
+THK BELL SYSTEM TECHNICAL JOURNAL, JULY 1960 
+
+
+
+(a) 
+
+
+
+Cb) 
+
+
+
+
+t-TIME (range) — * 
+
+Fig. 38 — (a) Schematic ambiguity diagram for a long constant-frequency 
+radar signal; the more shaded portions denote regions of greater signal response 
+with the time, t, and for variously moving targets with Doppler frequency p. 
+(b) Schematic ambiguity diagram for a short constant-frequency radar signal; 
+improved time resolution is secured at the expense of some discrimination against 
+moving targets, (c) Schematic ambiguity diagram for a typical chirp signal; an 
+a2iproaching target with a positive Doppler shift has a response attenuated in 
+amplitude and shifted to an earlier time. 
+
+
+
+THE THEORY AND DESIGN OF CHIRP RADARS 807 
+
+simuUaiwous range and velocity resolution? Although this question is 
+not directly related to the study of Chirp systems, it is a fascinating 
+issue clearly encompassed by t he spirit of the Chirp scheme. A companion 
+paper' considers this question in more detail and investigates an im- 
+portant class of ambiguity diagrams. 
+
+IV. CONCLUSION 
+
+This paj)er has presented in detail the theory and design of Chirp 
+radars. Throughout the paper the FM characteristic intentionally im- 
+posed on the transmitted signal took but one form: a uniform linear 
+FM. Needless to say, such a simple specification as linear FM represents 
+just one of numerous, more complex FM schemes that might be used. 
+However, (be simplicity of the Chirp radai- would perhaps make it 
+easier to construct than any of the hierarchy of alternative melbods. 
+This important feature of ease of construction increases in importance 
+when it is realized that it is theoretically possible to design a high- 
+performance linear-F^I Chirp ladar who.sc efficiency is only slightly be- 
+low the ideal maximum; such is the result of the analysis presented in 
+this paper. 
+
+In summarizing the contents of this paper the following remarks can 
+be made : 
+
+i. Passive generation of the transmitted signal appears to be nearly 
+as efficient as an ideal active generation process. In addition, passive 
+generation is very desirable from a practical standpoint. 
+
+ii. The combination of receiver collapsing and weighting networks 
+provides a good approximation to a matched filter. Moreover, the de- 
+sirable signal property of very low side lobes is obtained by sacrificing 
+only a few decibels in the signal-to-noise ratio. 
+
+iii. Even in the presence of substantial Doppler shifts the output 
+signal maintains low side hplies. The most significant effect on the 
+return signal is a time translation proportional to the velocity of the 
+moving lai'get. But by a simple data "reintcrpretation" it is possible to 
+nullify the cf'fect of this time I ranslation. This significant property follows 
+only hi the case of linear l''M sut^h as in Chirp. 
+
+iv. The design of Chirp radai-s with dispersion factors of 100 is quite 
+reasonable; such radars are presently in the experimental stages of de- 
+velopment. With a dispersion factor of 100, a threefold increase in range 
+is to l)e expected. 
+
+V. ACKNOWLEDGMENTS 
+
+The authors are indebted to C. N. Nebel for his advice and sugges- 
+
+
+
+808 THE BELL SYSTEM TECHNICAL JOURNAL, JULY 1900 
+
+tions during the course of this work. They also take pleasure in acknowl- 
+edging the assistance of the computing personnel and facilities of Bell 
+Telephone Laboratories at both Whippany and Murray Hill, N. J. 
+
+REFERENCES 
+
+1. Durlington, S., U. S. Patent No. 2,678,997, May 18, 1954. 
+
+2. Huttman, E., German Patent No. 768,068, March 22, 1940. 
+
+3. Sproule, D. O. and Hughes, A. J., British Patent No. 604,429, July 5, 1948. 
+
+4. Cauer, W., German Patent No. 892,772, December 19, 1950. 
+
+5. Dicke, R. H., U. S. Patent No. 2,624,876, January 6, 1953. 
+
+6. Cook, 0. E., Proc. I.R.E., 48. 1960, p. 310. 
+
+7. Klauder, J., this issue, p. 809. 
+
+8. MacColl, L. A., unpublished manuscript. 
+
+9. Taylor, T. T., I.R.E. Trans., AP-3, 1955, p. 316. 
+
+10. Woodward, P. M., Probability and Informalion Theory, with Applications to 
+
+Radar, McGraw-Hill, New York, 1953. 
+
+11. Van Wijngaarden, A, and Scheen, W. L., Tables of Fresnel Integrals, N. V. 
+
+Noord-Hollandschc Uitgevers Maatschappij, Amsterdam, 1949, 
+
+12. Campbell, G. A. and Foster, R. M., Fourier Integrals for Praclical Applica- 
+
+tions, D. Van Nostrand Co., New York, 1942. 
+
+13. Wheeler, H. A., Proc. I.R.E., 27, 1939, p. 359. 
+
+14. Burrows, C. R., Proc. I.R.E., 27, 1939, p. 384. 
+
+15. Dolph, C. L., Proc. I.R.E. , 34, 1946, p. 335. 
+
+16. Kallman, H. E., Proc. I.R.E., 28, 1940, p. 302. 
+
+17. Graham, R. S. and Sperry, R. V., U. S. Patent No. 2,760, 164. 
+
+18. Bellows, B. C. and Graham, R. S., B.S.T.J., 36, 1957, p. 1429. 
+
+19. Gabor, D., J.I.E.E., 93, Pt. Ill, 1946, p. 429. 
+
+20. Ville, J., Cables & Trans., 2, 1948, p. 61. 
+
+
+

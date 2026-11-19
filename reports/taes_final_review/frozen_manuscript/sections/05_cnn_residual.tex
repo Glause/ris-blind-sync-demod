@@ -1,0 +1,82 @@
+\section{CNN-Based Residual Delay Correction}\label{sec:cnn}
+The mathematical solver explicitly exploits the known LFM waveform and the two-bit phase alphabet. Its remaining errors at low SNR are dominated by incorrect delay selection rather than by the modulation estimator on an exactly aligned window. We therefore introduce a lightweight CNN to predict a bounded residual delay correction. The CNN is applied after the mathematical solver and does not replace the model-based phase estimator.
+
+\subsection{Residual Classification Formulation}
+Let $\widehat k_{\mathrm{math}}$ denote the delay estimate produced by Algorithm~\ref{alg:math_solver}. For a training view centred at $k_c$, the bounded classification target is
+\begin{equation}
+\begin{aligned}
+\Delta k_{\rm label}&=\operatorname{clip}(k_0-k_c,-R,R),\\
+\Delta k_{\rm label}&\in\{-R,\ldots,R\},
+\end{aligned}
+\label{eq:residual_label}
+\end{equation}
+where the correction radius is $R=8$. Residuals outside this interval are clipped to the nearest boundary class during training. The network therefore performs a $(2R+1)$-class classification task rather than unrestricted delay regression.
+
+\subsection{Dechirped IQ Context}
+For a candidate centre $k_c$, define a shifted reference record
+\begin{equation}
+x_{k_c}[n]=
+\begin{cases}
+x[n-k_c],&k_c\leq n<k_c+M,\\
+0,&\text{otherwise}.
+\end{cases}
+\label{eq:shifted_reference}
+\end{equation}
+The dechirped record is
+\begin{equation}
+z_{k_c}[n]=y[n]x_{k_c}^*[n].
+\label{eq:dechirped_record}
+\end{equation}
+A context of length $2R_c+1=321$, with $R_c=160$, is extracted around the candidate pulse centre $k_c+\lfloor M/2\rfloor$. Samples outside the received record are zero padded. The real and imaginary parts are stacked as two channels and jointly normalized using the mean and standard deviation of the extracted IQ context:
+\begin{equation}
+\bm r=
+\frac{
+\operatorname{Stack}(\operatorname{Re}\{z\},\operatorname{Im}\{z\})-\mu_r
+}{
+\sigma_r+\epsilon
+}.
+\label{eq:iq_feature}
+\end{equation}
+The same feature-construction operation is used in training and inference.
+
+\subsection{Network Architecture and Training}
+The network contains three one-dimensional convolutional blocks with channel widths 32, 64, and 128 and kernel sizes 9, 7, and 5, respectively. The first two blocks are followed by max pooling. Adaptive max pooling maps the final temporal representation to 16 bins. The flattened representation is processed by a fully connected layer of width 128, a ReLU activation, dropout with probability 0.2, and a final 17-class output layer. The predicted residual is
+\begin{equation}
+\widehat{\Delta k}
+=
+\arg\max_{d\in\{-8,\ldots,8\}}
+p_\theta(d\mid\bm r).
+\label{eq:cnn_classifier}
+\end{equation}
+
+Each original record contributes a raw-centre and a final-estimate-centre view. Records are partitioned before expanding views so correlated views cannot cross training and validation. The common budgets and checkpoint-selection rules are specified in Section~\ref{sec:experiments}.
+
+\subsection{Corrected Delay and Model-Based Demodulation}
+At inference, the feature context is centred at the final mathematical estimate $\widehat k_{\mathrm{math}}$, not at the raw EXPP estimate. The corrected delay is
+\begin{equation}
+\widehat k_{\mathrm{CNN}}
+=
+\operatorname{clip}\!\left(
+\widehat k_{\mathrm{math}}+\widehat{\Delta k},
+0,L-1
+\right).
+\label{eq:cnn_delay}
+\end{equation}
+The received window at $\widehat k_{\mathrm{CNN}}$ is then passed through the same LS-EXPP-I modulation recovery procedure, followed by the same hard quantizer. Thus, the CNN changes the synchronization hypothesis only; the final two-bit phase sequence is still obtained from the physical optimization model.
+
+Algorithm~\ref{alg:cnn_correction} summarizes this extension.
+\begin{algorithm}[t]
+\caption{CNN-Assisted Residual Delay Correction}
+\label{alg:cnn_correction}
+\begin{algorithmic}[1]
+\Require Received record $\bm y$, reference $\bm x$, mathematical estimate $(\widehat k_{\mathrm{math}},\widehat{\bm m}_{\mathrm{math}})$, trained network $p_\theta$
+\Ensure Corrected delay $\widehat k_{\mathrm{CNN}}$ and demodulated sequence $\widehat{\bm m}_{\mathrm{CNN}}$
+\State Construct the shifted-reference dechirped IQ context around $\widehat k_{\mathrm{math}}$
+\State $\widehat{\Delta k}\gets\arg\max_{d\in\{-8,\ldots,8\}}p_\theta(d\mid\bm r)$
+\State $\widehat k_{\mathrm{CNN}}\gets\operatorname{clip}(\widehat k_{\mathrm{math}}+\widehat{\Delta k},0,L-1)$
+\State Extract the corrected window $\bm y_{\widehat k_{\mathrm{CNN}}}$
+\State Reinitialize and rerun LS-EXPP-I on the corrected window
+\State Apply the two-bit hard quantizer
+\State \Return $(\widehat k_{\mathrm{CNN}},\widehat{\bm m}_{\mathrm{CNN}})$
+\end{algorithmic}
+\end{algorithm}

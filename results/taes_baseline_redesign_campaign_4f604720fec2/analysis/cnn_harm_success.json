@@ -1,0 +1,842 @@
+[
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 119,
+    "harms_hit": 10,
+    "accuracy_better": 162,
+    "accuracy_worse": 32
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 39,
+    "harms_hit": 4,
+    "accuracy_better": 53,
+    "accuracy_worse": 8
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 116,
+    "harms_hit": 10,
+    "accuracy_better": 156,
+    "accuracy_worse": 35
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 39,
+    "harms_hit": 1,
+    "accuracy_better": 52,
+    "accuracy_worse": 5
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 109,
+    "harms_hit": 4,
+    "accuracy_better": 151,
+    "accuracy_worse": 35
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 34,
+    "harms_hit": 1,
+    "accuracy_better": 48,
+    "accuracy_worse": 9
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 67,
+    "harms_hit": 38,
+    "accuracy_better": 161,
+    "accuracy_worse": 58
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 23,
+    "harms_hit": 12,
+    "accuracy_better": 50,
+    "accuracy_worse": 17
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 71,
+    "harms_hit": 32,
+    "accuracy_better": 153,
+    "accuracy_worse": 54
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 23,
+    "harms_hit": 11,
+    "accuracy_better": 51,
+    "accuracy_worse": 14
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 65,
+    "harms_hit": 45,
+    "accuracy_better": 147,
+    "accuracy_worse": 78
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 24,
+    "harms_hit": 17,
+    "accuracy_better": 47,
+    "accuracy_worse": 25
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 71,
+    "harms_hit": 6,
+    "accuracy_better": 97,
+    "accuracy_worse": 24
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 68,
+    "harms_hit": 9,
+    "accuracy_better": 92,
+    "accuracy_worse": 30
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 67,
+    "harms_hit": 3,
+    "accuracy_better": 91,
+    "accuracy_worse": 26
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 41,
+    "harms_hit": 17,
+    "accuracy_better": 100,
+    "accuracy_worse": 32
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 44,
+    "harms_hit": 13,
+    "accuracy_better": 91,
+    "accuracy_worse": 32
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 36,
+    "harms_hit": 22,
+    "accuracy_better": 88,
+    "accuracy_worse": 47
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 9,
+    "harms_hit": 0,
+    "accuracy_better": 12,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 9,
+    "harms_hit": 0,
+    "accuracy_better": 12,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 8,
+    "harms_hit": 0,
+    "accuracy_better": 12,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 3,
+    "harms_hit": 6,
+    "accuracy_better": 11,
+    "accuracy_worse": 6
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 4,
+    "harms_hit": 6,
+    "accuracy_better": 11,
+    "accuracy_worse": 6
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 5,
+    "harms_hit": 5,
+    "accuracy_better": 12,
+    "accuracy_worse": 5
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 3,
+    "accuracy_better": 0,
+    "accuracy_worse": 3
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 2,
+    "accuracy_better": 0,
+    "accuracy_worse": 2
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 1,
+    "accuracy_better": 0,
+    "accuracy_worse": 1
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:0",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:1",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:positive_real:2",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "positive_real",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 62,
+    "harms_hit": 514,
+    "accuracy_better": 139,
+    "accuracy_worse": 556
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 18,
+    "harms_hit": 77,
+    "accuracy_better": 43,
+    "accuracy_worse": 85
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 56,
+    "harms_hit": 537,
+    "accuracy_better": 143,
+    "accuracy_worse": 581
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 16,
+    "harms_hit": 79,
+    "accuracy_better": 44,
+    "accuracy_worse": 86
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 61,
+    "harms_hit": 510,
+    "accuracy_better": 138,
+    "accuracy_worse": 557
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 16,
+    "harms_hit": 77,
+    "accuracy_better": 41,
+    "accuracy_worse": 86
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 78,
+    "harms_hit": 44,
+    "accuracy_better": 172,
+    "accuracy_worse": 69
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 28,
+    "harms_hit": 15,
+    "accuracy_better": 49,
+    "accuracy_worse": 21
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 90,
+    "harms_hit": 37,
+    "accuracy_better": 173,
+    "accuracy_worse": 60
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 29,
+    "harms_hit": 15,
+    "accuracy_better": 47,
+    "accuracy_worse": 22
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": "pooled",
+    "n": 1200,
+    "fixes_hit": 70,
+    "harms_hit": 37,
+    "accuracy_better": 167,
+    "accuracy_worse": 72
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": -2,
+    "n": 200,
+    "fixes_hit": 24,
+    "harms_hit": 13,
+    "accuracy_better": 48,
+    "accuracy_worse": 20
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 40,
+    "harms_hit": 34,
+    "accuracy_better": 83,
+    "accuracy_worse": 65
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 35,
+    "harms_hit": 36,
+    "accuracy_better": 86,
+    "accuracy_worse": 70
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 38,
+    "harms_hit": 36,
+    "accuracy_better": 85,
+    "accuracy_worse": 71
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 45,
+    "harms_hit": 20,
+    "accuracy_better": 106,
+    "accuracy_worse": 39
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 55,
+    "harms_hit": 11,
+    "accuracy_better": 110,
+    "accuracy_worse": 27
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": -4,
+    "n": 200,
+    "fixes_hit": 39,
+    "harms_hit": 14,
+    "accuracy_better": 104,
+    "accuracy_worse": 40
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 4,
+    "harms_hit": 100,
+    "accuracy_better": 10,
+    "accuracy_worse": 102
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 5,
+    "harms_hit": 104,
+    "accuracy_better": 9,
+    "accuracy_worse": 107
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 6,
+    "harms_hit": 102,
+    "accuracy_better": 9,
+    "accuracy_worse": 104
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 5,
+    "harms_hit": 7,
+    "accuracy_better": 13,
+    "accuracy_worse": 7
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 4,
+    "harms_hit": 6,
+    "accuracy_better": 12,
+    "accuracy_worse": 6
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 0,
+    "n": 200,
+    "fixes_hit": 5,
+    "harms_hit": 7,
+    "accuracy_better": 12,
+    "accuracy_worse": 8
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 101,
+    "accuracy_better": 2,
+    "accuracy_worse": 102
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 107,
+    "accuracy_better": 3,
+    "accuracy_worse": 107
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 1,
+    "harms_hit": 98,
+    "accuracy_better": 2,
+    "accuracy_worse": 99
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 2,
+    "accuracy_better": 3,
+    "accuracy_worse": 2
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 1,
+    "harms_hit": 3,
+    "accuracy_better": 3,
+    "accuracy_worse": 3
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 2,
+    "n": 200,
+    "fixes_hit": 2,
+    "harms_hit": 2,
+    "accuracy_better": 3,
+    "accuracy_worse": 2
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 101,
+    "accuracy_better": 1,
+    "accuracy_worse": 101
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 106,
+    "accuracy_better": 1,
+    "accuracy_worse": 106
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 99,
+    "accuracy_better": 1,
+    "accuracy_worse": 99
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 1,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 1,
+    "harms_hit": 2,
+    "accuracy_better": 1,
+    "accuracy_worse": 2
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 4,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 1,
+    "accuracy_better": 0,
+    "accuracy_worse": 2
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:0",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 101,
+    "accuracy_better": 0,
+    "accuracy_worse": 101
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:1",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 105,
+    "accuracy_better": 0,
+    "accuracy_worse": 105
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:positive_real:2",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 98,
+    "accuracy_better": 0,
+    "accuracy_worse": 98
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:0",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:1",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  },
+  {
+    "phase": "uniform_phase",
+    "method": "CNN:uniform_phase:2",
+    "SNR": 6,
+    "n": 200,
+    "fixes_hit": 0,
+    "harms_hit": 0,
+    "accuracy_better": 0,
+    "accuracy_worse": 0
+  }
+]

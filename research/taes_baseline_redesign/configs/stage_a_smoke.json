@@ -1,0 +1,1 @@
+{"scope":"A1 algebraic checks only; not benchmark-locked parameters","algebraic_seed":20261117,"optimizer_seeds":[0,1,2,3,4],"micro_repeats":3,"warmup_calls":1,"full_delay_safety":{"max_M":32,"max_L":64},"formal_test_data_allowed":false}

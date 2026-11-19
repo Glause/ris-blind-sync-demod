@@ -1,0 +1,16 @@
+........................................................................ [ 25%]
+........................................................................ [ 51%]
+........................................................................ [ 77%]
+............................................................F            [100%]
+=================================== FAILURES ===================================
+________________ test_window_only_residual_is_not_a_delay_score ________________
+
+    def test_window_only_residual_is_not_a_delay_score():
+        r=full_window([0,0,5,5],[1,1],'positive')
+>       assert r['k']==2 and r['explained_energy']==50
+E       assert (2 == 2 and 49.99999999999999 == 50)
+
+research/taes_baseline_redesign/samplewise_exact_ml/tests/test_exact_ml.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED research/taes_baseline_redesign/samplewise_exact_ml/tests/test_exact_ml.py::test_window_only_residual_is_not_a_delay_score
+1 failed, 276 passed in 5.64s

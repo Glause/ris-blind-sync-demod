@@ -1,0 +1,17 @@
+# Campaign data format
+
+Locked identity: 4f604720fec2. Config was committed before input generation. This directory is independent of manuscript assets and historical results.
+
+- `cases/*.npz`: original paired observations, known reference, truth (evaluation only), zero-based true delay and random phase. Input manifest has both numeric-sample and archive hashes.
+- `base/*.json` and `.npz`: all predefined one-factor variants, physical references, Oracle and six CNN outputs. Base NPZ predictions are four-state indices 0..3. Repeated identical parameter configurations reuse the same observed deterministic solve; this is not independent evidence.
+- `independent/*.json`: rows identified by method, signal seed, SNR, phase, optimizer seed, budget and global lock ID. GA's RNG initial state, work counts and every evaluated-incumbent objective are retained. A fixed time budget can produce a different prefix under different machine load; replay against saved evaluation counts is distinct from wall-clock replay.
+- `independent/*.npz`: complex QPSK winner sequences, scan arrays and fixed-window continuous solutions. `window_objectives[k]` is NaN for unvisited k. Corresponding zero-filled hard-state rows are placeholders, NOT predicted sequences. Scan trajectories contain elapsed seconds, incumbent common objective and actual visited delay. Every natural scan must have coverage=1 before it can be treated as complete.
+- AM conditional trajectories have axes (legal delay, initialization, padded update index). Index 0 is initial profiled cost; then each iteration records gain-update, fixed-gain DP, and final gain-refit cost. Unused updates are NaN. Outside-window energy is included in stored scan costs.
+- The validation-selected AM configuration has one observation-based start. Its five natural optimizer-seed runs can therefore be identical. Time-budget differences may reflect different truncation prefixes rather than stochastic variation. These runs are never counted as independent signal samples.
+- Trust-constr's 120-stage attempt flag does not certify convergence of every stage. Inspect per-stage success/status, optimality, constraint violation, and operational status together. Reference preparation is charged. The corresponding LS-EXPP-I control is the same observed window and original initialization, not an end-to-end receiver.
+- Memory fields are 10ms-sampled process RSS, including loaded dependencies/models, plus an observed increment over starting RSS. They can miss short native peaks; worker-lifetime RSS is a separate bound. These measurements are not isolated allocator footprints.
+- `worker_*.json`: pinned logical CPU and measured warmup/model-loading time. Interpreter/module imports completed before initializer timing are not reconstructed. No JIT or checkpoint initialization is silently attributed to per-record solver time.
+- Optimizer seeds 0..4 and training initializations 0..2 stay inside a signal-record cluster. Across SNR, the same seed reuses range, RIS sequence and noise. Bootstrap must preserve these dependencies.
+- Oracle Window is a diagnostic, not a feasible blind-sync method or a strict finite-solver accuracy ceiling. All phase accuracies resolve only the four common QPSK rotations; no temporal shifting is applied.
+
+All figures in this campaign are research-report visualizations. Nothing is copied into the manuscript. Paper revision remains subject to author review.

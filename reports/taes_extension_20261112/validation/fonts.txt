@@ -1,0 +1,32 @@
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+IHAIZV+NimbusSanL-Regu               Type 1C           Custom           yes yes yes      5  0
+BZIVMZ+NimbusRomNo9L-Medi            Type 1C           Custom           yes yes yes      6  0
+IXFAWU+NimbusRomNo9L-Regu            Type 1C           Custom           yes yes yes      7  0
+TQTHRL+NimbusRomNo9L-MediItal        Type 1C           Custom           yes yes yes      8  0
+YEUUOC+NimbusRomNo9L-ReguItal        Type 1C           Custom           yes yes yes      9  0
+AKHCZK+CMMI10                        Type 1C           Builtin          yes yes yes     13  0
+VDVGTR+CMR7                          Type 1C           Builtin          yes yes yes     14  0
+CAFSZL+CMSY10                        Type 1C           Builtin          yes yes yes     24  0
+DDIEWW+CMR10                         Type 1C           Builtin          yes yes yes     25  0
+FKPJSN+CMSY7                         Type 1C           Builtin          yes yes yes     26  0
+PVTTLK+CMMIB10                       Type 1C           Builtin          yes yes yes     27  0
+JAGKKY+CMMI7                         Type 1C           Builtin          yes yes yes     28  0
+NOMARO+CMEX10                        Type 1C           Builtin          yes yes no      29  0
+KPXLOM+MSBM10                        Type 1C           Builtin          yes yes yes     30  0
+UTACNV+CMR5                          Type 1C           Builtin          yes yes yes     31  0
+FZDNHS+CMBX10                        Type 1C           Builtin          yes yes yes     32  0
+DZGKAF+CMMIB8                        Type 1C           Builtin          yes yes yes     36  0
+GJMHKB+CMMI8                         Type 1C           Builtin          yes yes yes     37  0
+NITCSQ+CMEX8                         Type 1C           Builtin          yes yes no      38  0
+UBBQTN+CMR6                          Type 1C           Builtin          yes yes yes     39  0
+LPOGEQ+CMR8                          Type 1C           Builtin          yes yes yes     40  0
+GQYLQL+CMSY8                         Type 1C           Builtin          yes yes yes     41  0
+WXMALW+CMMIB7                        Type 1C           Builtin          yes yes yes     46  0
+XKCNTN+MSAM10                        Type 1C           Builtin          yes yes yes     53  0
+AIBCOH+CMMI5                         Type 1C           Builtin          yes yes yes     55  0
+ALHFJP+CMEX7                         Type 1C           Builtin          yes yes no      81  0
+BXGEVL+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes    103  0
+BXGEVL+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes    149  0
+BXGEVL+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes    169  0
+BXGEVL+DejaVuSerif                   CID TrueType      Identity-H       yes yes yes    195  0

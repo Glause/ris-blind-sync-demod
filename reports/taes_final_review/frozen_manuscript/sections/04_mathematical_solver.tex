@@ -1,0 +1,238 @@
+\section{Physics-Guided Mathematical Solver}\label{sec:solver}
+The joint problem in~\eqref{eq:joint_discrete_problem} contains a global integer delay and a high-dimensional discrete modulation sequence. The proposed solver addresses these variables through a coarse-to-fine procedure. It first constructs all length-$M$ windows, then obtains a coarse delay estimate using short-time coherent integration (STCI). A one-dimensional extreme-point-promoting (EXPP) search refines the delay hypothesis on a probability simplex. Instead of committing to the resulting peak, the method retains a local set of candidate windows, screens them using a low-cost correlation score, and applies the relaxed modulation solver to the top candidates. The candidate with the largest post-refinement correlation score is selected. The stages are detailed below.
+
+\subsection{Sliding-Window Representation}
+Let $L=N-M+1$ be the number of admissible integer delays. The sliding-window matrix is
+\begin{equation}
+\bm Y=
+[\bm y_0,\bm y_1,\ldots,\bm y_{L-1}]
+\in\mathbb C^{M\times L},
+\label{eq:sliding_matrix}
+\end{equation}
+where the $k$th column is the length-$M$ segment beginning at delay $k$. This representation exposes all admissible local observations and allows the coarse statistics and correlation vectors to be evaluated using matrix operations. It does not itself decide which window contains the complete modulated pulse.
+
+\subsection{STCI Coarse Delay Initialization}
+For a candidate window $\bm y_k$, define its dechirped samples
+\begin{equation}
+z_k[i]=y_k[i]x^*[i].
+\label{eq:dechirped_window}
+\end{equation}
+The known LFM phase is removed, leaving the RIS phase sequence, complex gain, and noise when the window is correctly aligned. A short moving coherent integration of length $W$ is then computed:
+\begin{equation}
+\begin{aligned}
+J_{\mathrm{STCI}}[k]
+&=
+\sum_{i=0}^{M-W}
+\left|
+\sum_{r=0}^{W-1}z_k[i+r]
+\right|^2,
+\\
+k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
+\end{aligned}
+\label{eq:stci_statistic}
+\end{equation}
+The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$.
+
+\subsection{One-Dimensional EXPP Delay Localization}
+Given a current modulation estimate $\bm m$, define the correlation vector
+\begin{equation}
+\bm v=\bm Y^H(\bm x\odot\bm m)\in\mathbb C^L.
+\label{eq:delay_correlation}
+\end{equation}
+A large magnitude $|v_k|$ indicates that the $k$th window is correlated with the current modulated reference. To avoid restricting the search to a single index, introduce a nonnegative delay-weight vector
+\begin{equation}
+\Delta_L=
+\left\{\bm u\in\mathbb R^L:
+\bm u\geq\bm0,\ \bm1^T\bm u=1
+\right\}.
+\label{eq:delay_simplex}
+\end{equation}
+The one-dimensional EXPP objective is
+\begin{equation}
+\max_{\bm u\in\Delta_L}
+\quad
+|\bm v^H\bm u|^2+\gamma\|\bm u\|_2^2,
+\label{eq:delay_expp}
+\end{equation}
+where $\gamma>0$ controls the preference for a concentrated delay distribution. Since $\bm u$ is real,
+$|\bm v^H\bm u|^2$ is a convex quadratic function of $\bm u$. The term $\gamma\|\bm u\|_2^2$ is strictly convex for $\gamma>0$. Thus, the objective is strictly convex on the simplex. A strictly convex function over a compact polytope attains its maximum only at an extreme point: if a maximizer were a nontrivial convex combination of two distinct feasible points, strict convexity would make its value smaller than the corresponding convex combination of the endpoint values, contradicting maximality. The extreme points of $\Delta_L$ are the one-hot vectors $\{\bm e_0,\ldots,\bm e_{L-1}\}$. Consequently, the global maximizer of~\eqref{eq:delay_expp} is one-hot.
+
+This property explains the use of the simplex relaxation: the simplex is a tractable continuous superset of the discrete delay-indicator set, while the squared-norm term makes the global maximizer extreme. However, maximizing a convex function is a nonconcave optimization problem. The accelerated projected-gradient procedure used here is a practical heuristic; it does not guarantee that the global maximizing vertex is found. The implementation restricts the correlation vector to a local gate around the current delay estimate and initializes $\bm u$ at the one-hot vector corresponding to that estimate.
+
+The continuation parameter is initialized as
+$\gamma_0=10^{-4}\|\bm v_{\mathcal G}\|_2^2$, where $\bm v_{\mathcal G}$ is the gated correlation vector. At each iteration it is multiplied by $1.2$ and capped at $2\|\bm v_{\mathcal G}\|_2^2$. A projected accelerated-gradient update is applied:
+\begin{equation}
+\begin{aligned}
+\bm a^{(r)}={}&2\operatorname{Re}\!\left(
+\bm v_{\mathcal G}(\bm v_{\mathcal G}^H\bm q^{(r)})\right)
++2\gamma_r\bm q^{(r)},\\
+\bm u^{(r+1)}={}&\operatorname{Proj}_{\Delta_L}
+\left(\bm q^{(r)}+\eta_r\bm a^{(r)}\right).
+\end{aligned}
+\label{eq:delay_expp_update}
+\end{equation}
+where $\bm q^{(r)}$ is the accelerated point and $\eta_r=(2\|\bm v_{\mathcal G}\|_2^2+2\gamma_r+\epsilon)^{-1}$. The gate is applied by setting $v_k=0$ outside $\mathcal G(k_c)=\{k:|k-k_c|\leq G\}$; the projection itself remains onto the full simplex $\Delta_L$, as in the implementation. The acceleration follows $t_{r+1}=(1+\sqrt{1+4t_r^2})/2$ and $\bm q^{(r+1)}=\bm u^{(r+1)}+((t_r-1)/t_{r+1})(\bm u^{(r+1)}-\bm u^{(r)})$, initialized with $t_0=1$. The simplex projection is the Euclidean projection onto nonnegative vectors with unit sum. After the prescribed number of iterations, the raw delay estimate is
+\begin{equation}
+k_{\mathrm{raw}}=\arg\max_k u_k.
+\label{eq:raw_delay}
+\end{equation}
+The current implementation uses 60 iterations and a gate half-width of $\lfloor M/2\rfloor$.
+
+\subsection{Local Candidate Generation and Screening}
+The raw delay estimate is not immediately accepted. Instead, a local candidate set is formed:
+\begin{equation}
+\mathcal K_{\mathrm{loc}}
+=
+\left\{
+k\in\mathcal K:
+|k-k_{\mathrm{raw}}|\leq H
+\right\}.
+\label{eq:local_candidate_set}
+\end{equation}
+For each candidate, a fast modulation-aware correlation score is computed:
+\begin{equation}
+S_{\mathrm{fast}}(k)
+=
+\left|
+\bm y_k^H(\bm x\odot\bm m_{\mathrm{cur}})
+\right|^2,
+\label{eq:fast_candidate_score}
+\end{equation}
+where $\bm m_{\mathrm{cur}}$ is the current modulation estimate. The $K$ candidates with the largest scores are retained for expensive modulation refinement. In the final preset, $H=8$ and $K=8$, so no more than eight of the 17 local windows are refined.
+
+The score in~\eqref{eq:fast_candidate_score} is motivated by the profiled correlation criterion in~\eqref{eq:profile_correlation}. For a discrete constant-modulus sequence, the gain-eliminated data-fit score is proportional to this correlation energy. During the algorithm, however, the current modulation vector can be relaxed and its norm can vary. Therefore, the score is used as a computationally efficient screening heuristic rather than an exact evaluation of the joint MAP objective.
+
+\subsection{Candidate-Wise LS-EXPP-I Modulation Recovery}
+For each retained candidate delay $k$, the solver estimates the complex gain and relaxed modulation vector by alternating minimization of~\eqref{eq:expp_penalized_objective}. Holding $\bm m$ fixed, differentiation of the data term in $g^*$ gives the stabilized gain update
+\begin{equation}
+g^{(s+1)}
+=
+\frac{\bm m^H\bm X^H\bm y_k}
+{\bm m^H\bm X^H\bm X\bm m+\epsilon}.
+\label{eq:gain_update}
+\end{equation}
+With $g$ held fixed, the gradient in the previously specified convention is
+\begin{equation}
+\begin{aligned}
+\nabla_{\bm m}F_k
+={}&|g|^2\bm X^H\bm X\bm m
+-\overline g\,\bm X^H\bm y_k\\
+&+\alpha\bm D^H\bm D\bm m-\lambda\bm m.
+\end{aligned}
+\label{eq:modulation_gradient}
+\end{equation}
+A projected-gradient step is
+\begin{equation}
+\bm m^{(r+1)}
+=
+\operatorname{Proj}_{\mathcal D^M}
+\left(
+\bm m^{(r)}-\beta_r\nabla_{\bm m}F_k
+\right).
+\label{eq:modulation_projected_update}
+\end{equation}
+
+The projection is separable across the $M$ complex components. For $z=a+jb$, the diamond constraint is $|a|+|b|\leq1$. Under the rotation
+\begin{equation}
+z'=e^{j\pi/4}z,
+\label{eq:diamond_rotation}
+\end{equation}
+the diamond maps to the axis-aligned square
+\begin{equation}
+|\operatorname{Re}(z')|\leq\frac{1}{\sqrt2},
+\qquad
+|\operatorname{Im}(z')|\leq\frac{1}{\sqrt2}.
+\label{eq:rotated_square}
+\end{equation}
+Therefore, projection onto $\mathcal D$ is implemented by rotating $z$, clipping its real and imaginary coordinates to $[-1/\sqrt2,1/\sqrt2]$, and applying the inverse rotation. This operation requires constant work per symbol.
+
+The first-difference Gram matrix is tridiagonal:
+\begin{equation}
+\bm D^H\bm D=
+\begin{bmatrix}
+1&-1&&&\\
+-1&2&-1&&\\
+&\ddots&\ddots&\ddots&\\
+&&-1&2&-1\\
+&&&-1&1
+\end{bmatrix}.
+\label{eq:diff_gram}
+\end{equation}
+Its product with $\bm m$ is evaluated using adjacent samples, so the regularization gradient costs $O(M)$ rather than requiring a dense matrix multiplication.
+
+At each inner iteration, the curvature scale is
+\begin{equation}
+C_g=|g|^2\max_i|x[i]|^2+4\alpha+\epsilon,
+\label{eq:ls_curvature}
+\end{equation}
+and the homotopy coefficient is selected using~\eqref{eq:homotopy_schedule}. The step size is
+\begin{equation}
+\beta_r=\frac{1}{C_g+|\lambda_r|+\epsilon}.
+\label{eq:ls_step_size}
+\end{equation}
+The initial modulation vector is obtained from fourth-power phase compensation. For a correctly aligned noiseless window, the dechirped signal approximately satisfies $y_k[i]x^*[i]=g m[i]$. Since $m[i]^4=1$, the phase of the sum of fourth powers provides an estimate of the global gain phase modulo $\pi/2$. After compensating this phase, the signs of the real and imaginary components provide an initialization. This initialization is not necessarily feasible in $\mathcal D^M$; the first projected update maps it into the convex hull.
+
+The gain update and the prescribed sequence of projected modulation updates are repeated for two outer refinement passes, with 60 inner iterations in each pass in the final preset. After refinement, each component is mapped to its nearest axis point in the alphabet:
+\begin{equation}
+\widehat m[i]=
+\begin{cases}
+\operatorname{sgn}(\operatorname{Re}\{m[i]\}),
+&|\operatorname{Re}\{m[i]\}|\geq|\operatorname{Im}\{m[i]\}|,\\
+j\operatorname{sgn}(\operatorname{Im}\{m[i]\}),
+&\text{otherwise},
+\end{cases}
+\label{eq:hard_quantization}
+\end{equation}
+with zero signs assigned consistently to a valid state.
+
+\subsection{Outer Alternation and Final Candidate Selection}
+The complete mathematical solver alternates between delay localization and candidate-wise modulation refinement. It initializes the delay using STCI and initializes the modulation sequence from the corresponding coarse window. At each outer iteration, the current modulation estimate is used to update the EXPP delay distribution. The raw delay is expanded into a local candidate set, which is screened using~\eqref{eq:fast_candidate_score}. Each retained candidate is refined independently by LS-EXPP-I. The candidate with the largest post-refinement correlation score is selected, and its delay and continuous modulation estimate initialize the next outer iteration.
+
+The final preset uses three outer search iterations, 60 EXPP iterations per outer iteration, a gate half-width of $M/2$, local search half-width $H=8$, and $K=8$ retained candidates. The final reported modulation sequence is obtained by hard quantization of the continuous estimate associated with the selected candidate.
+
+\subsection{Complete Mathematical Solver}
+Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. It distinguishes the inexpensive delay screening stages from the candidate-wise modulation optimization and makes explicit where the convex-hull projection and final discrete quantization are applied.
+
+\begin{algorithm}[t]
+\caption{Physics-Guided Candidate-Search Solver}
+\label{alg:math_solver}
+\begin{algorithmic}[1]
+\Require Received record $\bm y$, reference $\bm x$; $\alpha$, $A$, $I_E$, $H$, $K$, $I_O$, $I_L$
+\Ensure Estimated delay $\widehat k$ and two-bit sequence $\widehat{\bm m}$
+\State $L\gets N-M+1$; construct $\bm Y=[\bm y_0,\ldots,\bm y_{L-1}]$
+\State $k\gets\arg\max_{\ell\in\mathcal K}J_{\mathrm{STCI}}[\ell]$
+\State $\bm m\gets$ fourth-power phase-compensated initialization from $\bm y_k$
+\For{$a=1,\ldots,A$}
+    \State $\bm v\gets\bm Y^H(\bm x\odot\bm m)$; gate $\bm v$ around $k$
+    \State Initialize $\bm u=\bm q=\bm e_k$, $t=1$, and $\gamma=10^{-4}\|\bm v\|^2$
+    \For{$r=1,\ldots,I_E$}
+        \State Apply the single projected step~\eqref{eq:delay_expp_update}
+        \State Update accelerated point $\bm q$ and momentum $t$
+        \State $\gamma\gets\min(1.2\gamma,2\|\bm v\|^2)$
+    \EndFor
+    \State $k_{\mathrm{raw}}\gets\arg\max_\ell u_\ell$
+    \State Form $\mathcal K_{\mathrm{loc}}=\{\ell\in\mathcal K:|\ell-k_{\mathrm{raw}}|\leq H\}$
+    \State Retain the $K$ candidates with largest $S_{\mathrm{fast}}(\ell)$
+    \State $S_{\max}\gets-\infty$
+    \ForAll{$k_c$ in the retained candidate set}
+        \State Initialize $\bm m_c$ by fourth-power phase compensation on $\bm y_{k_c}$
+        \State Initialize $g_c$ by the least-squares gain update
+        \For{$s=1,\ldots,I_O$}
+            \For{$r=1,\ldots,I_L$}
+                \State Set $\lambda_r$ by the homotopy schedule
+                \State Compute $\nabla_{\bm m}F_{k_c}$ using~\eqref{eq:modulation_gradient}
+                \State $\bm m_c\gets\operatorname{Proj}_{\mathcal D^M}
+                (\bm m_c-\beta_r\nabla_{\bm m}F_{k_c})$
+            \EndFor
+            \State Update $g_c$ using~\eqref{eq:gain_update}
+        \EndFor
+        \State $S_c\gets|\bm y_{k_c}^H(\bm x\odot\bm m_c)|^2$
+        \If{$S_c>S_{\max}$}
+            \State $(S_{\max},k,\bm m)\gets(S_c,k_c,\bm m_c)$
+        \EndIf
+    \EndFor
+\EndFor
+\State $\widehat k\gets k$; $\widehat{\bm m}\gets\operatorname{Quantize}_{\mathcal Q}(\bm m)$
+\State \Return $(\widehat k,\widehat{\bm m})$
+\end{algorithmic}
+\end{algorithm}

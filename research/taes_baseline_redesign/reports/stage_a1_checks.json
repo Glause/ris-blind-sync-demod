@@ -1,0 +1,1475 @@
+{
+  "scope": "A1 independent algebraic inputs only; not formal experiment",
+  "objective_path_max_error": 1.7763568394002505e-15,
+  "DP_vs_exhaustive_max_error": 8.881784197001252e-16,
+  "joint_symmetry_max_error": 0.0,
+  "GA": [
+    {
+      "seed": 0,
+      "gap": 6.512213389454988,
+      "feasible": true,
+      "replay": true,
+      "work": {
+        "objective_evaluations": 20,
+        "dp_calls": 0,
+        "dp_transitions": 0,
+        "dp_states": 0,
+        "dp_cost_checks": 0,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 8,
+        "generations_completed": 2,
+        "offspring_proposals": 12,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 4
+      }
+    },
+    {
+      "seed": 1,
+      "gap": 7.175964507764524,
+      "feasible": true,
+      "replay": true,
+      "work": {
+        "objective_evaluations": 20,
+        "dp_calls": 0,
+        "dp_transitions": 0,
+        "dp_states": 0,
+        "dp_cost_checks": 0,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 8,
+        "generations_completed": 2,
+        "offspring_proposals": 13,
+        "duplicate_rejections": 1,
+        "fitness_cache_hits": 4
+      }
+    },
+    {
+      "seed": 2,
+      "gap": 12.52586867315834,
+      "feasible": true,
+      "replay": true,
+      "work": {
+        "objective_evaluations": 20,
+        "dp_calls": 0,
+        "dp_transitions": 0,
+        "dp_states": 0,
+        "dp_cost_checks": 0,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 8,
+        "generations_completed": 2,
+        "offspring_proposals": 13,
+        "duplicate_rejections": 1,
+        "fitness_cache_hits": 4
+      }
+    },
+    {
+      "seed": 3,
+      "gap": 5.80661747839496,
+      "feasible": true,
+      "replay": true,
+      "work": {
+        "objective_evaluations": 20,
+        "dp_calls": 0,
+        "dp_transitions": 0,
+        "dp_states": 0,
+        "dp_cost_checks": 0,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 8,
+        "generations_completed": 2,
+        "offspring_proposals": 13,
+        "duplicate_rejections": 1,
+        "fitness_cache_hits": 4
+      }
+    },
+    {
+      "seed": 4,
+      "gap": 6.100979834060741,
+      "feasible": true,
+      "replay": true,
+      "work": {
+        "objective_evaluations": 20,
+        "dp_calls": 0,
+        "dp_transitions": 0,
+        "dp_states": 0,
+        "dp_cost_checks": 0,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 8,
+        "generations_completed": 2,
+        "offspring_proposals": 13,
+        "duplicate_rejections": 1,
+        "fitness_cache_hits": 4
+      }
+    }
+  ],
+  "AM_traces": [
+    {
+      "method": "am_dp_fixed_window",
+      "config_id": "c0e3905656715c6a",
+      "status": "completed",
+      "stop_reason": "all_starts_finished",
+      "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+      "k": 0,
+      "hard": [
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        }
+      ],
+      "output_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "refit_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "common_objective": 6.802774528360489,
+      "initialization_sources": [
+        "observation_fourth_power_slicer",
+        "random_qpsk_start_1"
+      ],
+      "rng": {
+        "optimizer_seed": 0,
+        "origin": "config_seed",
+        "initial_state": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 35399562948360463058890781895381311971,
+            "inc": 87136372517582989555478159403783844777
+          },
+          "has_uint32": 0,
+          "uinteger": 0
+        }
+      },
+      "timing": {
+        "initialization_seconds": 0.00022050458937883377,
+        "solve_seconds": 0.0011547980830073357,
+        "total_seconds": 0.0015273205935955048,
+        "overhead_seconds": 0.00015201792120933533,
+        "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+      },
+      "work": {
+        "objective_evaluations": 14,
+        "dp_calls": 4,
+        "dp_transitions": 256,
+        "dp_states": 80,
+        "dp_cost_checks": 4,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 2,
+        "generations_completed": 0,
+        "offspring_proposals": 0,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 0
+      },
+      "trace": [
+        {
+          "start": 0,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 8.492288375216098
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 1.067147812926542,
+            "imag": -0.6202314739095856
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 19.456964470873267
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 19.456964470873267
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 7.0613635671864134
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.33534541000132967,
+            "imag": -0.5259242654928825
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        }
+      ],
+      "continuous": null,
+      "diagnostics": {
+        "window": 0,
+        "start_stops": [
+          {
+            "start": 0,
+            "reason": "sequence_stable"
+          },
+          {
+            "start": 1,
+            "reason": "sequence_stable"
+          }
+        ],
+        "global_optimality": "fixed gain DP only; finite joint AM has no global certificate",
+        "finalization": "returned incumbent was already charged for exact hard gain refit"
+      }
+    },
+    {
+      "method": "am_dp_fixed_window",
+      "config_id": "b97dfa6ab922658d",
+      "status": "completed",
+      "stop_reason": "all_starts_finished",
+      "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+      "k": 0,
+      "hard": [
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        }
+      ],
+      "output_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "refit_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "common_objective": 6.802774528360489,
+      "initialization_sources": [
+        "observation_fourth_power_slicer",
+        "random_qpsk_start_1"
+      ],
+      "rng": {
+        "optimizer_seed": 1,
+        "origin": "config_seed",
+        "initial_state": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 207833532711051698738587646355624148094,
+            "inc": 194290289479364712180083596243593368443
+          },
+          "has_uint32": 0,
+          "uinteger": 0
+        }
+      },
+      "timing": {
+        "initialization_seconds": 0.00021386239677667618,
+        "solve_seconds": 0.0011449763551354408,
+        "total_seconds": 0.0015005208551883698,
+        "overhead_seconds": 0.00014168210327625275,
+        "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+      },
+      "work": {
+        "objective_evaluations": 14,
+        "dp_calls": 4,
+        "dp_transitions": 256,
+        "dp_states": 80,
+        "dp_cost_checks": 4,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 2,
+        "generations_completed": 0,
+        "offspring_proposals": 0,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 0
+      },
+      "trace": [
+        {
+          "start": 0,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 8.492288375216098
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 1.067147812926542,
+            "imag": -0.6202314739095856
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 25.36754753086432
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 25.36754753086432
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 7.468683304750098
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": -0.5045250583460912,
+            "imag": 0.4126428462334478
+          },
+          "refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          },
+          "refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          }
+        }
+      ],
+      "continuous": null,
+      "diagnostics": {
+        "window": 0,
+        "start_stops": [
+          {
+            "start": 0,
+            "reason": "sequence_stable"
+          },
+          {
+            "start": 1,
+            "reason": "sequence_stable"
+          }
+        ],
+        "global_optimality": "fixed gain DP only; finite joint AM has no global certificate",
+        "finalization": "returned incumbent was already charged for exact hard gain refit"
+      }
+    },
+    {
+      "method": "am_dp_fixed_window",
+      "config_id": "7cf2a8f109c7e129",
+      "status": "completed",
+      "stop_reason": "all_starts_finished",
+      "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+      "k": 0,
+      "hard": [
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        }
+      ],
+      "output_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "refit_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "common_objective": 6.802774528360489,
+      "initialization_sources": [
+        "observation_fourth_power_slicer",
+        "random_qpsk_start_1"
+      ],
+      "rng": {
+        "optimizer_seed": 2,
+        "origin": "config_seed",
+        "initial_state": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 139756322654377766727085075210351969228,
+            "inc": 121863417007658695389390353187995180015
+          },
+          "has_uint32": 0,
+          "uinteger": 0
+        }
+      },
+      "timing": {
+        "initialization_seconds": 0.00020761322230100632,
+        "solve_seconds": 0.00110698863863945,
+        "total_seconds": 0.0014436226338148117,
+        "overhead_seconds": 0.00012902077287435532,
+        "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+      },
+      "work": {
+        "objective_evaluations": 14,
+        "dp_calls": 4,
+        "dp_transitions": 256,
+        "dp_states": 80,
+        "dp_cost_checks": 4,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 2,
+        "generations_completed": 0,
+        "offspring_proposals": 0,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 0
+      },
+      "trace": [
+        {
+          "start": 0,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 8.492288375216098
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 1.067147812926542,
+            "imag": -0.6202314739095856
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 31.7989546974572
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 31.7989546974572
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 7.0351300697693
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.10872408084652259,
+            "imag": -0.49034259518594947
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        }
+      ],
+      "continuous": null,
+      "diagnostics": {
+        "window": 0,
+        "start_stops": [
+          {
+            "start": 0,
+            "reason": "sequence_stable"
+          },
+          {
+            "start": 1,
+            "reason": "sequence_stable"
+          }
+        ],
+        "global_optimality": "fixed gain DP only; finite joint AM has no global certificate",
+        "finalization": "returned incumbent was already charged for exact hard gain refit"
+      }
+    },
+    {
+      "method": "am_dp_fixed_window",
+      "config_id": "8fd7b4e5f685d7ae",
+      "status": "completed",
+      "stop_reason": "all_starts_finished",
+      "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+      "k": 0,
+      "hard": [
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        }
+      ],
+      "output_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "refit_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "common_objective": 6.802774528360489,
+      "initialization_sources": [
+        "observation_fourth_power_slicer",
+        "random_qpsk_start_1"
+      ],
+      "rng": {
+        "optimizer_seed": 3,
+        "origin": "config_seed",
+        "initial_state": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 323726261719206589602543583274561722519,
+            "inc": 222003063171874261427395693950637096479
+          },
+          "has_uint32": 0,
+          "uinteger": 0
+        }
+      },
+      "timing": {
+        "initialization_seconds": 0.00020566489547491074,
+        "solve_seconds": 0.001123698428273201,
+        "total_seconds": 0.0014553330838680267,
+        "overhead_seconds": 0.000125969760119915,
+        "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+      },
+      "work": {
+        "objective_evaluations": 14,
+        "dp_calls": 4,
+        "dp_transitions": 256,
+        "dp_states": 80,
+        "dp_cost_checks": 4,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 2,
+        "generations_completed": 0,
+        "offspring_proposals": 0,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 0
+      },
+      "trace": [
+        {
+          "start": 0,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 8.492288375216098
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 1.067147812926542,
+            "imag": -0.6202314739095856
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 14.166401285943646
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 14.166401285943646
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 7.384770135509389
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": -0.07228015939450168,
+            "imag": 0.31631270852266047
+          },
+          "refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          },
+          "refit_gain": {
+            "real": -0.15434876080550264,
+            "imag": 0.7917735244917601
+          }
+        }
+      ],
+      "continuous": null,
+      "diagnostics": {
+        "window": 0,
+        "start_stops": [
+          {
+            "start": 0,
+            "reason": "sequence_stable"
+          },
+          {
+            "start": 1,
+            "reason": "sequence_stable"
+          }
+        ],
+        "global_optimality": "fixed gain DP only; finite joint AM has no global certificate",
+        "finalization": "returned incumbent was already charged for exact hard gain refit"
+      }
+    },
+    {
+      "method": "am_dp_fixed_window",
+      "config_id": "ed2df240730f8f9b",
+      "status": "completed",
+      "stop_reason": "all_starts_finished",
+      "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+      "k": 0,
+      "hard": [
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        },
+        {
+          "real": 0.0,
+          "imag": 1.0
+        }
+      ],
+      "output_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "refit_gain": {
+        "real": 0.7917735244917601,
+        "imag": 0.15434876080550264
+      },
+      "common_objective": 6.802774528360489,
+      "initialization_sources": [
+        "observation_fourth_power_slicer",
+        "random_qpsk_start_1"
+      ],
+      "rng": {
+        "optimizer_seed": 4,
+        "origin": "config_seed",
+        "initial_state": {
+          "bit_generator": "PCG64",
+          "state": {
+            "state": 157116866060131967321547722503970895716,
+            "inc": 278272906083703887290699702293328866393
+          },
+          "has_uint32": 0,
+          "uinteger": 0
+        }
+      },
+      "timing": {
+        "initialization_seconds": 0.00020068977028131485,
+        "solve_seconds": 0.0011245869100093842,
+        "total_seconds": 0.0014472585171461105,
+        "overhead_seconds": 0.00012198183685541153,
+        "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+      },
+      "work": {
+        "objective_evaluations": 14,
+        "dp_calls": 4,
+        "dp_transitions": 256,
+        "dp_states": 80,
+        "dp_cost_checks": 4,
+        "gradients": 0,
+        "line_searches": 0,
+        "delays_started": 0,
+        "delays_completed": 0,
+        "initializations": 2,
+        "generations_completed": 0,
+        "offspring_proposals": 0,
+        "duplicate_rejections": 0,
+        "fitness_cache_hits": 0
+      },
+      "trace": [
+        {
+          "start": 0,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 40.62086782382634
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 8.492288375216098
+        },
+        {
+          "start": 0,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 1.067147812926542,
+            "imag": -0.6202314739095856
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 0,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 0,
+          "stage": "initial_refit",
+          "objective": 25.273149238149177
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "gain",
+          "objective": 25.273149238149177
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "dp",
+          "objective": 7.040473736766777
+        },
+        {
+          "start": 1,
+          "iteration": 1,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": -0.12805487631531512,
+            "imag": -0.667967752803004
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "gain",
+          "objective": 6.802774528360489
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "dp",
+          "objective": 6.802774528360491
+        },
+        {
+          "start": 1,
+          "iteration": 2,
+          "stage": "final_refit",
+          "objective": 6.802774528360489,
+          "pre_refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          },
+          "refit_gain": {
+            "real": 0.15434876080550264,
+            "imag": -0.7917735244917601
+          }
+        }
+      ],
+      "continuous": null,
+      "diagnostics": {
+        "window": 0,
+        "start_stops": [
+          {
+            "start": 0,
+            "reason": "sequence_stable"
+          },
+          {
+            "start": 1,
+            "reason": "sequence_stable"
+          }
+        ],
+        "global_optimality": "fixed gain DP only; finite joint AM has no global certificate",
+        "finalization": "returned incumbent was already charged for exact hard gain refit"
+      }
+    }
+  ],
+  "scan": {
+    "method": "small_full_delay_am_dp",
+    "config_id": "67d34ed462e9f576",
+    "status": "completed",
+    "stop_reason": "all_delays_finished",
+    "input_id": "1805cfab00eb58ea5f08efa7b4ed31cd2d51abec1a1c23a86d36193e8dd43677",
+    "k": 0,
+    "hard": [
+      {
+        "real": 0.0,
+        "imag": 1.0
+      },
+      {
+        "real": 0.0,
+        "imag": 1.0
+      },
+      {
+        "real": 0.0,
+        "imag": 1.0
+      },
+      {
+        "real": 0.0,
+        "imag": 1.0
+      },
+      {
+        "real": 0.0,
+        "imag": 1.0
+      }
+    ],
+    "output_gain": {
+      "real": 0.7917735244917601,
+      "imag": 0.15434876080550264
+    },
+    "refit_gain": {
+      "real": 0.7917735244917601,
+      "imag": 0.15434876080550264
+    },
+    "common_objective": 6.802774528360489,
+    "initialization_sources": [
+      "observation_fourth_power_slicer",
+      "random_qpsk_start_1",
+      "observation_fourth_power_slicer",
+      "random_qpsk_start_1",
+      "observation_fourth_power_slicer",
+      "random_qpsk_start_1",
+      "observation_fourth_power_slicer",
+      "random_qpsk_start_1",
+      "observation_fourth_power_slicer",
+      "random_qpsk_start_1"
+    ],
+    "rng": {
+      "optimizer_seed": 0,
+      "origin": "config_seed",
+      "initial_state": {
+        "bit_generator": "PCG64",
+        "state": {
+          "state": 35399562948360463058890781895381311971,
+          "inc": 87136372517582989555478159403783844777
+        },
+        "has_uint32": 0,
+        "uinteger": 0
+      }
+    },
+    "timing": {
+      "initialization_seconds": 0.0009961817413568497,
+      "solve_seconds": 0.0058798715472221375,
+      "total_seconds": 0.006990331225097179,
+      "overhead_seconds": 0.00011427793651819229,
+      "time_limit_semantics": "cooperative; current NumPy/native kernel may finish after deadline"
+    },
+    "work": {
+      "objective_evaluations": 70,
+      "dp_calls": 20,
+      "dp_transitions": 1280,
+      "dp_states": 400,
+      "dp_cost_checks": 20,
+      "gradients": 0,
+      "line_searches": 0,
+      "delays_started": 5,
+      "delays_completed": 5,
+      "initializations": 10,
+      "generations_completed": 0,
+      "offspring_proposals": 0,
+      "duplicate_rejections": 0,
+      "fitness_cache_hits": 0
+    },
+    "trace": [],
+    "continuous": null,
+    "diagnostics": {
+      "windows": [
+        {
+          "delay": 0,
+          "status": "completed",
+          "config_id": "c0e3905656715c6a",
+          "hard": [
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            }
+          ],
+          "refit_gain": {
+            "real": 0.7917735244917601,
+            "imag": 0.15434876080550264
+          },
+          "objective": 6.802774528360489,
+          "initializations": [
+            "observation_fourth_power_slicer",
+            "random_qpsk_start_1"
+          ],
+          "stop_reason": "all_starts_finished"
+        },
+        {
+          "delay": 1,
+          "status": "completed",
+          "config_id": "c0e3905656715c6a",
+          "hard": [
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            }
+          ],
+          "refit_gain": {
+            "real": 0.5090916625152015,
+            "imag": 0.19974541381128655
+          },
+          "objective": 7.681915285528399,
+          "initializations": [
+            "observation_fourth_power_slicer",
+            "random_qpsk_start_1"
+          ],
+          "stop_reason": "all_starts_finished"
+        },
+        {
+          "delay": 2,
+          "status": "completed",
+          "config_id": "c0e3905656715c6a",
+          "hard": [
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            }
+          ],
+          "refit_gain": {
+            "real": 0.6506878728367615,
+            "imag": -0.24339692717665937
+          },
+          "objective": 7.223004733441561,
+          "initializations": [
+            "observation_fourth_power_slicer",
+            "random_qpsk_start_1"
+          ],
+          "stop_reason": "all_starts_finished"
+        },
+        {
+          "delay": 3,
+          "status": "completed",
+          "config_id": "c0e3905656715c6a",
+          "hard": [
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            },
+            {
+              "real": 0.0,
+              "imag": 1.0
+            }
+          ],
+          "refit_gain": {
+            "real": 0.12163619802018291,
+            "imag": 0.09949914458135743
+          },
+          "objective": 8.367858052378168,
+          "initializations": [
+            "observation_fourth_power_slicer",
+            "random_qpsk_start_1"
+          ],
+          "stop_reason": "all_starts_finished"
+        },
+        {
+          "delay": 4,
+          "status": "completed",
+          "config_id": "c0e3905656715c6a",
+          "hard": [
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            },
+            {
+              "real": 1.0,
+              "imag": 0.0
+            }
+          ],
+          "refit_gain": {
+            "real": 0.10394911943223609,
+            "imag": 0.29744445499152194
+          },
+          "objective": 8.181400105391383,
+          "initializations": [
+            "observation_fourth_power_slicer",
+            "random_qpsk_start_1"
+          ],
+          "stop_reason": "all_starts_finished"
+        }
+      ],
+      "visited_delays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "coverage": 1.0,
+      "complete_scan": true,
+      "joint_global_optimality": false
+    }
+  },
+  "performance_archive_access": "blocked by audit hook",
+  "execution_head": "7df24a57366833cda5df3ea75b4b837033f677d9"
+}

@@ -1,0 +1,31 @@
+baselines 50 /1200 6.8s
+baselines 100 /1200 8.8s
+baselines 150 /1200 10.8s
+baselines 200 /1200 13.1s
+baselines 250 /1200 15.4s
+baselines 300 /1200 17.6s
+baselines 350 /1200 19.6s
+baselines 400 /1200 22.0s
+baselines 450 /1200 24.0s
+baselines 500 /1200 26.1s
+baselines 550 /1200 28.0s
+baselines 600 /1200 30.1s
+baselines 650 /1200 31.9s
+baselines 700 /1200 34.0s
+baselines 750 /1200 36.1s
+baselines 800 /1200 38.2s
+baselines 850 /1200 40.0s
+baselines 900 /1200 42.2s
+baselines 950 /1200 44.4s
+baselines 1000 /1200 46.4s
+baselines 1050 /1200 48.2s
+baselines 1100 /1200 50.2s
+baselines 1150 /1200 52.3s
+baselines 1200 /1200 54.0s
+saved /home/gzh/project/ris-blind-sync-demod/results/taes_extension_20261112/baselines.json
+unmodulated_mf {"delay_mae": 12.41, "hit_rate_percent": 2.9166666666666665, "modulation_accuracy_percent": 33.50442708333333, "conditional_accuracy_percent": 70.5625, "n_exact_delay": 35, "marginal_bootstrap": {"delay_mae": {"ci95": [11.404125, 13.422541666666666], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [1.1666666666666667, 5.0], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [32.336451822916665, 34.75968098958334], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [63.773737980769226, 75.62527901785714], "defined_replicates": 10000}}, "delay_error_median": 11.0, "delay_error_max": 36}
+stci_only {"delay_mae": 1.4108333333333334, "hit_rate_percent": 32.25, "modulation_accuracy_percent": 57.48854166666667, "conditional_accuracy_percent": 80.3609496124031, "n_exact_delay": 387, "marginal_bootstrap": {"delay_mae": {"ci95": [1.2575, 1.57], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [27.166666666666668, 37.583333333333336], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [55.635410156249996, 59.275553385416664], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [79.02606951871658, 81.84208113633493], "defined_replicates": 10000}}, "delay_error_median": 1.0, "delay_error_max": 13}
+stci_ls {"delay_mae": 1.4108333333333334, "hit_rate_percent": 32.25, "modulation_accuracy_percent": 68.12890625, "conditional_accuracy_percent": 95.80910852713178, "n_exact_delay": 387, "marginal_bootstrap": {"delay_mae": {"ci95": [1.2575, 1.57], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [27.166666666666668, 37.583333333333336], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [65.51063802083334, 70.71328125], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [94.94204078679915, 96.63996316758747], "defined_replicates": 10000}}, "delay_error_median": 1.0, "delay_error_max": 13}
+v3 {"delay_mae": 1.205, "hit_rate_percent": 73.08333333333333, "modulation_accuracy_percent": 82.1546875, "conditional_accuracy_percent": 97.36673318129989, "n_exact_delay": 877, "marginal_bootstrap": {"delay_mae": {"ci95": [1.0541458333333333, 1.365], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [71.0, 75.16666666666667], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [80.89501953125, 83.4125], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [97.12999996185869, 97.58892372206658], "defined_replicates": 10000}}, "delay_error_median": 0.0, "delay_error_max": 17}
+v3_cnn {"delay_mae": 0.46416666666666667, "hit_rate_percent": 89.25, "modulation_accuracy_percent": 89.84479166666667, "conditional_accuracy_percent": 95.26493930905696, "n_exact_delay": 1071, "marginal_bootstrap": {"delay_mae": {"ci95": [0.3441458333333334, 0.5975], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [87.16666666666667, 91.16666666666667], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [88.87186848958333, 90.77059895833334], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [94.88061746690398, 95.62115747573414], "defined_replicates": 10000}}, "delay_error_median": 0.0, "delay_error_max": 24}
+oracle {"delay_mae": 0.0, "hit_rate_percent": 100.0, "modulation_accuracy_percent": 94.0, "conditional_accuracy_percent": 94.0, "n_exact_delay": 1200, "marginal_bootstrap": {"delay_mae": {"ci95": [0.0, 0.0], "defined_replicates": 10000}, "hit_rate_percent": {"ci95": [100.0, 100.0], "defined_replicates": 10000}, "modulation_accuracy_percent": {"ci95": [93.55674479166666, 94.41796875], "defined_replicates": 10000}, "conditional_accuracy_percent": {"ci95": [93.55674479166666, 94.41796875], "defined_replicates": 10000}}, "delay_error_median": 0.0, "delay_error_max": 0}

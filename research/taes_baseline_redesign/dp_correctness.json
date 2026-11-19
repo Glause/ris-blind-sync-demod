@@ -1,0 +1,50 @@
+{
+  "scope": "algebraic toy correctness, not a TAES benchmark",
+  "fixed_gain_cases": 63,
+  "max_DP_vs_exhaustive_objective_gap": 2.220446049250313e-16,
+  "tested_lengths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "tested_alpha": [
+    0.0,
+    0.5,
+    6.0
+  ],
+  "AM_objective_nonincreasing": true,
+  "AM_objective_trajectory": [
+    475.94588128909504,
+    443.5746190320061,
+    75.03527452493348,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753,
+    73.63157732430753
+  ],
+  "profiled_QPSK_symmetry_gap": 0.0,
+  "fixed_gain_optimality_does_not_imply_joint_global_optimality": true,
+  "original_simulation_data_or_default_solver_modified": false
+}

@@ -1,0 +1,2058 @@
+{
+  "conditions": {
+    "positive_real": {
+      "pooled": {
+        "oracle_samplewise": {
+          "n": 300,
+          "delay_mae": 0.0,
+          "hit": 100.0,
+          "accuracy": 94.26770833333333,
+          "conditional": 94.26770833333333,
+          "runtime": 0.004085676086445649
+        },
+        "oracle_blockwise": {
+          "n": 300,
+          "delay_mae": 0.0,
+          "hit": 100.0,
+          "accuracy": 91.52083333333333,
+          "conditional": 91.52083333333333,
+          "runtime": 0.003343569116356472
+        },
+        "samplewise__native_expp__raw": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.17645041391408692
+        },
+        "samplewise__native_expp__profile": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.1748615753573055
+        },
+        "samplewise__native_expp__regularized": {
+          "n": 300,
+          "delay_mae": 0.7933333333333333,
+          "hit": 83.66666666666667,
+          "accuracy": 87.246875,
+          "conditional": 96.67330677290836,
+          "runtime": 0.17192533260211348
+        },
+        "samplewise__native_expp__hard": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.16962617964949459
+        },
+        "samplewise__direct_argmax__raw": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.14618623149891694
+        },
+        "samplewise__direct_argmax__profile": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.14595032994945845
+        },
+        "samplewise__direct_argmax__regularized": {
+          "n": 300,
+          "delay_mae": 0.7933333333333333,
+          "hit": 83.66666666666667,
+          "accuracy": 87.246875,
+          "conditional": 96.67330677290836,
+          "runtime": 0.14552479656568418
+        },
+        "samplewise__direct_argmax__hard": {
+          "n": 300,
+          "delay_mae": 1.1466666666666667,
+          "hit": 72.33333333333334,
+          "accuracy": 82.178125,
+          "conditional": 97.46543778801843,
+          "runtime": 0.14592171161280323
+        },
+        "blockwise__native_expp__raw": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.1532974275154993
+        },
+        "blockwise__native_expp__profile": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.1541198389030372
+        },
+        "blockwise__native_expp__regularized": {
+          "n": 300,
+          "delay_mae": 1.5233333333333334,
+          "hit": 78.0,
+          "accuracy": 84.10416666666667,
+          "conditional": 96.47435897435898,
+          "runtime": 0.15299855910086382
+        },
+        "blockwise__native_expp__hard": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.15321029141079634
+        },
+        "blockwise__direct_argmax__raw": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.1298848721695443
+        },
+        "blockwise__direct_argmax__profile": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.13030751716035108
+        },
+        "blockwise__direct_argmax__regularized": {
+          "n": 300,
+          "delay_mae": 1.9166666666666667,
+          "hit": 78.33333333333333,
+          "accuracy": 84.22916666666667,
+          "conditional": 96.30319148936171,
+          "runtime": 0.13079622409461686
+        },
+        "blockwise__direct_argmax__hard": {
+          "n": 300,
+          "delay_mae": 0.3333333333333333,
+          "hit": 88.66666666666667,
+          "accuracy": 89.89583333333333,
+          "conditional": 94.57236842105263,
+          "runtime": 0.13067172740586103
+        }
+      },
+      "per_snr": {
+        "-4": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 81.0,
+            "conditional": 81.0,
+            "runtime": 0.004196292338892817
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 69.75,
+            "conditional": 69.75,
+            "runtime": 0.0033807125501334667
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.2082805292122066
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.21063148749060928
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 3.12,
+            "hit": 34.0,
+            "accuracy": 55.5125,
+            "conditional": 86.875,
+            "runtime": 0.18848789748735725
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.17661902873776852
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.15154433043673635
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.14961655284278094
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 3.12,
+            "hit": 34.0,
+            "accuracy": 55.5125,
+            "conditional": 86.875,
+            "runtime": 0.15087105101905762
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 4.28,
+            "hit": 10.0,
+            "accuracy": 42.79375,
+            "conditional": 80.375,
+            "runtime": 0.15259761744178832
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.16134547841735183
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.16144034183584155
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 6.66,
+            "hit": 14.000000000000002,
+            "accuracy": 43.0,
+            "conditional": 66.96428571428571,
+            "runtime": 0.16094486685469747
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.15974220945499837
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.13596362421289088
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.13641433170065284
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 8.36,
+            "hit": 16.0,
+            "accuracy": 43.75,
+            "conditional": 65.625,
+            "runtime": 0.13604812558740378
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 1.84,
+            "hit": 46.0,
+            "accuracy": 61.75,
+            "conditional": 73.09782608695652,
+            "runtime": 0.13629163875244557
+          }
+        },
+        "-2": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 91.34375,
+            "conditional": 91.34375,
+            "runtime": 0.004019771544262767
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 82.375,
+            "conditional": 82.375,
+            "runtime": 0.003316731881350279
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.17436708623543382
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.1695125813409686
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 1.22,
+            "hit": 74.0,
+            "accuracy": 78.625,
+            "conditional": 92.29729729729729,
+            "runtime": 0.17120240486226976
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.1698143414594233
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.14683957488276064
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.1470346752833575
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 1.22,
+            "hit": 74.0,
+            "accuracy": 78.625,
+            "conditional": 92.29729729729729,
+            "runtime": 0.14621045005507768
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 2.3,
+            "hit": 36.0,
+            "accuracy": 62.7875,
+            "conditional": 92.55208333333333,
+            "runtime": 0.14456161475740373
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.15065947372466326
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.15342741173692048
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 2.24,
+            "hit": 56.00000000000001,
+            "accuracy": 65.875,
+            "conditional": 84.15178571428571,
+            "runtime": 0.15218657334335148
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.15372024117968977
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.1316230631992221
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.13261613548733295
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 2.9,
+            "hit": 56.00000000000001,
+            "accuracy": 65.875,
+            "conditional": 84.15178571428571,
+            "runtime": 0.13328212343156337
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 86.0,
+            "accuracy": 80.625,
+            "conditional": 84.30232558139535,
+            "runtime": 0.13442503611557186
+          }
+        },
+        "0": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 96.3875,
+            "conditional": 96.3875,
+            "runtime": 0.00399855300784111
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.0032299333065748215
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.17173626305535436
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.16856700172647834
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.24,
+            "hit": 96.0,
+            "accuracy": 93.73125,
+            "conditional": 96.40625,
+            "runtime": 0.16840351230464876
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.16884863916784526
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.14575500337406994
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.14632897679693996
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.24,
+            "hit": 96.0,
+            "accuracy": 93.73125,
+            "conditional": 96.40625,
+            "runtime": 0.14474686372093856
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.16,
+            "hit": 92.0,
+            "accuracy": 93.4,
+            "conditional": 96.43342391304348,
+            "runtime": 0.14516802669502796
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.15283044517040253
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.15442957126535475
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.24,
+            "hit": 98.0,
+            "accuracy": 95.75,
+            "conditional": 96.93877551020408,
+            "runtime": 0.15217321896925567
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.15346762309782208
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.12867121319286526
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.12949646290391684
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.24,
+            "hit": 98.0,
+            "accuracy": 95.75,
+            "conditional": 96.93877551020408,
+            "runtime": 0.1287504878640175
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.0,
+            "conditional": 97.0,
+            "runtime": 0.13015495505183935
+          }
+        },
+        "2": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 98.09375,
+            "conditional": 98.09375,
+            "runtime": 0.0044837915990501645
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.0035543038323521616
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.16846814543940128
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.16683463118970393
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.18,
+            "hit": 98.0,
+            "accuracy": 96.83125,
+            "conditional": 98.09311224489795,
+            "runtime": 0.16894438706338405
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.16824270885437728
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.14579180140048265
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.1446307658776641
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.18,
+            "hit": 98.0,
+            "accuracy": 96.83125,
+            "conditional": 98.09311224489795,
+            "runtime": 0.14407168253324926
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.14,
+            "hit": 96.0,
+            "accuracy": 95.30625,
+            "conditional": 98.06640625,
+            "runtime": 0.14527186394669114
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15409939687699079
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15220284272916615
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1524185572657734
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15270174400880931
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1283169669471681
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13034163992851971
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.130745934471488
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12995514980517328
+          }
+        },
+        "4": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.0038458650559186937
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.0031747317407280207
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.16743492603302002
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.1659631536435336
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.16909825783222915
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.16787455605342985
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.1432027189992368
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.14493121340870857
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.14572352964431048
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.09375,
+            "conditional": 99.09375,
+            "runtime": 0.1455562849342823
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.14957591977901757
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15200677732937037
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15036216114647685
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.14947488688863814
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12674838677048683
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12568392330780626
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12840056248940526
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12678505427204073
+          }
+        },
+        "6": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.003969782972708344
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.003405001387000084
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.16841553350910543
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.16766059675253928
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.16541553606279194
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.16635780362412333
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.14398395990021526
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.14315979548729957
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.14152520242147149
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.6875,
+            "conditional": 99.6875,
+            "runtime": 0.142374861901626
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15127385112456979
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15121208852156998
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.14990597702562808
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1501550438348204
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12798597869463266
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12729260963387787
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1275501107238233
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12641853043809534
+          }
+        }
+      }
+    },
+    "uniform_phase": {
+      "pooled": {
+        "oracle_samplewise": {
+          "n": 300,
+          "delay_mae": 0.0,
+          "hit": 100.0,
+          "accuracy": 94.15416666666667,
+          "conditional": 94.15416666666667,
+          "runtime": 0.0047907312742124005
+        },
+        "oracle_blockwise": {
+          "n": 300,
+          "delay_mae": 0.0,
+          "hit": 100.0,
+          "accuracy": 91.79166666666667,
+          "conditional": 91.79166666666667,
+          "runtime": 0.003929599155671894
+        },
+        "samplewise__native_expp__raw": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.18064260254614056
+        },
+        "samplewise__native_expp__profile": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.17382458290085195
+        },
+        "samplewise__native_expp__regularized": {
+          "n": 300,
+          "delay_mae": 0.9066666666666666,
+          "hit": 79.33333333333333,
+          "accuracy": 85.29895833333333,
+          "conditional": 96.95509453781513,
+          "runtime": 0.1733006447646767
+        },
+        "samplewise__native_expp__hard": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.17225237301085145
+        },
+        "samplewise__direct_argmax__raw": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.1487338098138571
+        },
+        "samplewise__direct_argmax__profile": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.14895427403350672
+        },
+        "samplewise__direct_argmax__regularized": {
+          "n": 300,
+          "delay_mae": 0.9066666666666666,
+          "hit": 79.33333333333333,
+          "accuracy": 85.29895833333333,
+          "conditional": 96.95509453781513,
+          "runtime": 0.14846993898351987
+        },
+        "samplewise__direct_argmax__hard": {
+          "n": 300,
+          "delay_mae": 0.9966666666666667,
+          "hit": 74.0,
+          "accuracy": 83.07083333333334,
+          "conditional": 97.31841216216216,
+          "runtime": 0.14903096184289705
+        },
+        "blockwise__native_expp__raw": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.15746506379451602
+        },
+        "blockwise__native_expp__profile": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.15632752078430107
+        },
+        "blockwise__native_expp__regularized": {
+          "n": 300,
+          "delay_mae": 1.4766666666666666,
+          "hit": 73.33333333333333,
+          "accuracy": 83.10416666666667,
+          "conditional": 97.92613636363636,
+          "runtime": 0.15642177469252297
+        },
+        "blockwise__native_expp__hard": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.15679136350750922
+        },
+        "blockwise__direct_argmax__raw": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.13310367792999991
+        },
+        "blockwise__direct_argmax__profile": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.1329478785690541
+        },
+        "blockwise__direct_argmax__regularized": {
+          "n": 300,
+          "delay_mae": 1.6033333333333333,
+          "hit": 73.33333333333333,
+          "accuracy": 83.08333333333333,
+          "conditional": 97.92613636363636,
+          "runtime": 0.1329664385939638
+        },
+        "blockwise__direct_argmax__hard": {
+          "n": 300,
+          "delay_mae": 0.39,
+          "hit": 88.66666666666667,
+          "accuracy": 89.875,
+          "conditional": 94.78383458646617,
+          "runtime": 0.13352725585146497
+        }
+      },
+      "per_snr": {
+        "-4": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 81.1625,
+            "conditional": 81.1625,
+            "runtime": 0.004902562825009227
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 69.375,
+            "conditional": 69.375,
+            "runtime": 0.004045188128948211
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.19940576924942433
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.19113662156276404
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 3.04,
+            "hit": 34.0,
+            "accuracy": 57.14375,
+            "conditional": 86.76470588235294,
+            "runtime": 0.1868914788775146
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.18418690839782356
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.16101321012713016
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.16106663770973684
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 3.04,
+            "hit": 34.0,
+            "accuracy": 57.14375,
+            "conditional": 86.76470588235294,
+            "runtime": 0.159781378461048
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 3.34,
+            "hit": 16.0,
+            "accuracy": 50.24375,
+            "conditional": 83.3984375,
+            "runtime": 0.16261721874587237
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.17061045520938933
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.17014583809301256
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 5.52,
+            "hit": 6.0,
+            "accuracy": 42.125,
+            "conditional": 72.91666666666667,
+            "runtime": 0.16813347418792546
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.16813740904442967
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.14383299349807202
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.1459898739028722
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 6.08,
+            "hit": 6.0,
+            "accuracy": 42.0,
+            "conditional": 72.91666666666667,
+            "runtime": 0.14447744798846543
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 2.04,
+            "hit": 54.0,
+            "accuracy": 60.625,
+            "conditional": 73.14814814814815,
+            "runtime": 0.14647975734435023
+          }
+        },
+        "-2": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 90.33125,
+            "conditional": 90.33125,
+            "runtime": 0.004822796601802111
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 83.5,
+            "conditional": 83.5,
+            "runtime": 0.003978496361523867
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.17991797564551235
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.16947353029623627
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 1.66,
+            "hit": 57.99999999999999,
+            "accuracy": 71.625,
+            "conditional": 93.13577586206897,
+            "runtime": 0.1715607017930597
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.1691507047880441
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.14635636895895004
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.14718793595209717
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 1.66,
+            "hit": 57.99999999999999,
+            "accuracy": 71.625,
+            "conditional": 93.13577586206897,
+            "runtime": 0.1466619553975761
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 2.14,
+            "hit": 40.0,
+            "accuracy": 62.83125,
+            "conditional": 92.453125,
+            "runtime": 0.14682133497670294
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.15447509299032391
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.15514476822689174
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 3.28,
+            "hit": 36.0,
+            "accuracy": 60.0,
+            "conditional": 85.06944444444444,
+            "runtime": 0.15624532092362642
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.15794612432830035
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.1333580587338656
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.13208134055137635
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 3.48,
+            "hit": 36.0,
+            "accuracy": 60.0,
+            "conditional": 85.06944444444444,
+            "runtime": 0.13253560879267753
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.3,
+            "hit": 78.0,
+            "accuracy": 80.75,
+            "conditional": 85.73717948717949,
+            "runtime": 0.1324590869434178
+          }
+        },
+        "0": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 96.35,
+            "conditional": 96.35,
+            "runtime": 0.004858567873016
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.0039947779010981324
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.17989511989988385
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.17224769602529705
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.66,
+            "hit": 86.0,
+            "accuracy": 87.40625,
+            "conditional": 96.38808139534883,
+            "runtime": 0.1701650728099048
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.17129622461274266
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.14566373043693603
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.14684879473410548
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.66,
+            "hit": 86.0,
+            "accuracy": 87.40625,
+            "conditional": 96.38808139534883,
+            "runtime": 0.14459908222779633
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.42,
+            "hit": 90.0,
+            "accuracy": 89.73125,
+            "conditional": 96.30555555555556,
+            "runtime": 0.14501954342238604
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.15422426480799914
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.1513775399979204
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.06,
+            "hit": 98.0,
+            "accuracy": 96.5,
+            "conditional": 97.83163265306122,
+            "runtime": 0.1539736193139106
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.15278974199667572
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.13082009997218846
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.12959366830065847
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.06,
+            "hit": 98.0,
+            "accuracy": 96.5,
+            "conditional": 97.83163265306122,
+            "runtime": 0.13035157850943505
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 97.875,
+            "conditional": 97.875,
+            "runtime": 0.12944066806696355
+          }
+        },
+        "2": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 98.2125,
+            "conditional": 98.2125,
+            "runtime": 0.005014078794047237
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.004173388769850135
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.17983844707719981
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.17322916806675492
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.17327020485885442
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.17208186431787909
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.14936871888116002
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.1482442251127213
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.14897646639496087
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.08,
+            "hit": 98.0,
+            "accuracy": 96.75,
+            "conditional": 98.18877551020408,
+            "runtime": 0.14960702996701003
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15894563433714212
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1540522248763591
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15618998666293918
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15600424989126624
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1331321587320417
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13252164180390535
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1321590018644929
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13458158596418798
+          }
+        },
+        "4": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.004865226196125149
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.003987646689638496
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.17784550185315312
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.17047853692434728
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.17045409576036036
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.17090952597558498
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.14674129617400467
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.1477892629802227
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.14759555576369165
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.16875,
+            "conditional": 99.16875,
+            "runtime": 0.14619948743842542
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.154957259837538
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1549902101047337
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15452961703762413
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15506115978583693
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13032606772147118
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13049147453159093
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1321969111263752
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.13000568291172385
+          }
+        },
+        "6": {
+          "oracle_samplewise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.004281155355274677
+          },
+          "oracle_blockwise": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.0033980970829725265
+          },
+          "samplewise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.16695280155166983
+          },
+          "samplewise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.1663819445297122
+          },
+          "samplewise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.16746231448836624
+          },
+          "samplewise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.16588900997303427
+          },
+          "samplewise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.14325953430496155
+          },
+          "samplewise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.14258878771215677
+          },
+          "samplewise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.14320519565604628
+          },
+          "samplewise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 99.7,
+            "conditional": 99.7,
+            "runtime": 0.14392115650698542
+          },
+          "blockwise__native_expp__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1515776755847037
+          },
+          "blockwise__native_expp__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15225454340688885
+          },
+          "blockwise__native_expp__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1494586300291121
+          },
+          "blockwise__native_expp__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.15080949599854648
+          },
+          "blockwise__direct_argmax__raw": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.12715268892236053
+          },
+          "blockwise__direct_argmax__profile": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1270092723239213
+          },
+          "blockwise__direct_argmax__regularized": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1260780832823366
+          },
+          "blockwise__direct_argmax__hard": {
+            "n": 50,
+            "delay_mae": 0.0,
+            "hit": 100.0,
+            "accuracy": 100.0,
+            "conditional": 100.0,
+            "runtime": 0.1281967538781464
+          }
+        }
+      }
+    }
+  },
+  "protocol_sha256": "12bbcd8199135c753f47834f49a9047d2b546ef1fbccc0a57f090f66c8c4ff72",
+  "elapsed_seconds": 199.68266828823835
+}

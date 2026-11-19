@@ -1,0 +1,53 @@
+{
+  "filepath": "manuscript/IEEE_TAES_regular_template_latex/references.bib",
+  "total_entries": 35,
+  "valid_entries": 35,
+  "errors": [],
+  "warnings": [
+    {
+      "type": "missing_recommended_field",
+      "field": "pages",
+      "severity": "medium",
+      "message": "Entry haider2023risisac: Missing recommended field \"pages\"",
+      "entry": "haider2023risisac"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "isbn",
+      "severity": "medium",
+      "message": "Entry levanon2004radarsignals: Missing recommended field \"isbn\"",
+      "entry": "levanon2004radarsignals"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "isbn",
+      "severity": "medium",
+      "message": "Entry richards2014radar: Missing recommended field \"isbn\"",
+      "entry": "richards2014radar"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "isbn",
+      "severity": "medium",
+      "message": "Entry proakis2008digital: Missing recommended field \"isbn\"",
+      "entry": "proakis2008digital"
+    },
+    {
+      "type": "missing_recommended_field",
+      "field": "isbn",
+      "severity": "medium",
+      "message": "Entry boyd2004convex: Missing recommended field \"isbn\"",
+      "entry": "boyd2004convex"
+    }
+  ],
+  "duplicates": [],
+  "venue_standard_checked": null,
+  "min_count_checked": null,
+  "manuscript_results": {
+    "checked": false,
+    "manuscript_filepath": null,
+    "cited_keys": [],
+    "missing_keys": [],
+    "unused_keys": []
+  }
+}

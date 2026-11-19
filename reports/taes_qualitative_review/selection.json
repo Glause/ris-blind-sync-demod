@@ -1,0 +1,250 @@
+{
+  "scope": "Illustration only; outcome-conditioned, not a random population example or configuration selection",
+  "condition": "Frozen absolute delay error > 0 and (math improves frozen delay or CNN improves math delay)",
+  "rule": "Minimum L1 distance to eligible-cohort componentwise medians, divided by cohort IQR; ties by SNR then seed",
+  "metrics": [
+    "frozen_abs_error",
+    "math_abs_error",
+    "cnn_abs_error",
+    "frozen_accuracy",
+    "math_accuracy",
+    "cnn_accuracy"
+  ],
+  "scale_floor": [
+    1,
+    1,
+    1,
+    0.3125,
+    0.3125,
+    0.3125
+  ],
+  "low_snr_record_count": 600,
+  "eligible_count": 292,
+  "median": [
+    4.0,
+    1.0,
+    0.0,
+    34.375,
+    76.25,
+    86.875
+  ],
+  "q25": [
+    2.0,
+    0.0,
+    0.0,
+    30.625000000000004,
+    33.75,
+    64.609375
+  ],
+  "q75": [
+    7.0,
+    4.0,
+    0.0,
+    44.6875,
+    91.875,
+    92.1875
+  ],
+  "scale": [
+    5.0,
+    4.0,
+    1.0,
+    14.062499999999996,
+    58.125,
+    27.578125
+  ],
+  "selected_seed": 130117,
+  "selected_snr": -2,
+  "archive_index": 317,
+  "distance": 0.3119924457034937,
+  "cnn_training_initialization": 0,
+  "comparison_top10": [
+    {
+      "seed": 130117,
+      "snr": -2,
+      "values": [
+        4.0,
+        1.0,
+        0.0,
+        30.625000000000004,
+        76.25,
+        88.125
+      ],
+      "distance": 0.3119924457034937
+    },
+    {
+      "seed": 130114,
+      "snr": -2,
+      "values": [
+        3.0,
+        1.0,
+        0.0,
+        37.1875,
+        76.25,
+        85.0
+      ],
+      "distance": 0.4679886685552408
+    },
+    {
+      "seed": 130169,
+      "snr": -4,
+      "values": [
+        4.0,
+        1.0,
+        0.0,
+        30.0,
+        62.5,
+        88.75
+      ],
+      "distance": 0.6156589194512981
+    },
+    {
+      "seed": 130022,
+      "snr": -4,
+      "values": [
+        4.0,
+        0.0,
+        0.0,
+        32.1875,
+        82.1875,
+        82.1875
+      ],
+      "distance": 0.6776777645780662
+    },
+    {
+      "seed": 130019,
+      "snr": -4,
+      "values": [
+        3.0,
+        0.0,
+        0.0,
+        34.0625,
+        84.375,
+        84.375
+      ],
+      "distance": 0.7026587265324358
+    },
+    {
+      "seed": 130099,
+      "snr": -4,
+      "values": [
+        3.0,
+        0.0,
+        0.0,
+        33.4375,
+        86.5625,
+        86.5625
+      ],
+      "distance": 0.7054174662645831
+    },
+    {
+      "seed": 130042,
+      "snr": -4,
+      "values": [
+        4.0,
+        1.0,
+        0.0,
+        30.625000000000004,
+        52.5,
+        85.9375
+      ],
+      "distance": 0.7092631514819213
+    },
+    {
+      "seed": 130080,
+      "snr": -4,
+      "values": [
+        4.0,
+        0.0,
+        0.0,
+        30.625000000000004,
+        85.9375,
+        85.9375
+      ],
+      "distance": 0.7173276676109536
+    },
+    {
+      "seed": 130036,
+      "snr": -4,
+      "values": [
+        4.0,
+        0.0,
+        0.0,
+        30.9375,
+        88.125,
+        88.125
+      ],
+      "distance": 0.7440712987500889
+    },
+    {
+      "seed": 130134,
+      "snr": -4,
+      "values": [
+        5.0,
+        0.0,
+        0.0,
+        34.375,
+        89.0625,
+        89.0625
+      ],
+      "distance": 0.7497502208413293
+    }
+  ],
+  "sample_sha256": "dfb0009ea32eae04cfecb5d075d425c0c9d4178eeca27c3ba052a363620d00b9",
+  "methods": [
+    {
+      "method": "Frozen reference",
+      "true_delay": 1419,
+      "estimated_delay": 1423,
+      "signed_delay_error": 4,
+      "accuracy": 30.625000000000004,
+      "erroneous_samples": 222,
+      "global_phase_rotation": [
+        -1.0,
+        -0.0
+      ]
+    },
+    {
+      "method": "Confirmed math",
+      "true_delay": 1419,
+      "estimated_delay": 1420,
+      "signed_delay_error": 1,
+      "accuracy": 76.25,
+      "erroneous_samples": 76,
+      "global_phase_rotation": [
+        1.0,
+        -0.0
+      ]
+    },
+    {
+      "method": "CNN corrected",
+      "true_delay": 1419,
+      "estimated_delay": 1419,
+      "signed_delay_error": 0,
+      "accuracy": 88.125,
+      "erroneous_samples": 38,
+      "global_phase_rotation": [
+        1.0,
+        -0.0
+      ]
+    }
+  ],
+  "checkpoint_sha256": "46e099d4e76b4cc5ec140737eed9c948d8976261989d13e3ce39228c65020c90",
+  "signal_length": 3200,
+  "pulse_length": 320,
+  "index_convention": "zero-based; support [k,k+M)",
+  "alignment": "One QPSK global rotation per method, as in reported metric; no temporal shift",
+  "second_failure_figure": false,
+  "sources": {
+    "results/taes_final_review/test/positive_real.inputs.npz": "8415f380287c0b220e9fb392e7a0bc743beeee54ce9613e9932d00b93fed103c",
+    "results/taes_final_review/test/positive_real.records.jsonl": "47d63eecc39e7fcb357792babaf869d900e8396baf62cef3373113ec34397a26",
+    "results/taes_final_review/cnn_test/positive_real__positive_real_init0.jsonl": "d412b7a10fc5189f85f0587952c2e7f8645a59b864803505ba7ba0cdfb6df7f6",
+    "results/taes_final_review/test/positive_real__samplewise__native_expp__raw.npz": "c00c703902c65c34ad40b20d4fcd3688f64eafd4fd6df951684d609c7c361e8d",
+    "results/taes_final_review/test/positive_real__samplewise__direct_argmax__regularized.npz": "3da3585c4659ea6fb7cf43143be4afb4177d43d50ae4e35875e5f052dd393d4b",
+    "results/taes_final_review/cnn_test/positive_real__positive_real_init0.npz": "96af19bf5911c4b97ab3032e4cbe59348b633ceb9062c98f9572f6cb2adec068"
+  },
+  "figure_sha256": {
+    "pdf": "a251909f929e921eff59ab5886266fd7b61a4b73dfee0422db0fa4b4a9547015",
+    "eps": "8ede82aba038ba7fafcae2d2b8c82ebc392bedf8c95af7ebc904e68a1cba9057",
+    "png": "9a785ea6ea3af6f927d052d5d8fbd91a847bdd0c925c25eba18f972a1c15d5f2"
+  }
+}

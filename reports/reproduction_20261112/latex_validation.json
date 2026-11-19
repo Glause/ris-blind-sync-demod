@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "pages": 6,
+  "equation_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "test_snr_table_rows_checked_against_evaluation": 6,
+  "unresolved_references": 0,
+  "overfull_boxes": 0,
+  "underfull_boxes": 0,
+  "font_substitutions": 0,
+  "original_class_and_bibliography_style_unchanged": true,
+  "scientific_solver_simulation_features_and_network_unchanged": true,
+  "remaining_warnings": [
+    "Supplied IEEEtaes.cls declares itself as IEEEphot; retained unchanged."
+  ],
+  "pdf_sha256": "20aa1a12ebdeeaf2ab3c01bc6e30c9f1ad8049a087d0b783dc3a7df985441613",
+  "remaining_submission_metadata": [
+    "affiliation",
+    "city",
+    "corresponding email",
+    "funding",
+    "journal production metadata"
+  ]
+}

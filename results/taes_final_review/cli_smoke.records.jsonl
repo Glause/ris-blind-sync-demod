@@ -1,0 +1,6 @@
+{"snr": -4, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 88.125, "sample_sha256": "90b03ef092b669c717dceacf542a3837e91924a7559cd4c4170399268b4a0854", "k_cnn": 1338, "delta": 0, "acc_cnn": 88.125}
+{"snr": -2, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 93.125, "sample_sha256": "79cd73541ac5d4737795492085349ec48b5e182a147f0ffc609787362da8421a", "k_cnn": 1338, "delta": 0, "acc_cnn": 93.125}
+{"snr": 0, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 96.875, "sample_sha256": "2074e5dadade4d01ff571b9ea94f253af4df500ce111881c913263e2f25ca3d8", "k_cnn": 1338, "delta": 0, "acc_cnn": 96.875}
+{"snr": 2, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 97.8125, "sample_sha256": "76f133d6dbe1e3db9ccca0d518f4d3156634216b2c09b978fa9410be024bebd6", "k_cnn": 1338, "delta": 0, "acc_cnn": 97.8125}
+{"snr": 4, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 99.0625, "sample_sha256": "a8f0dbff4f3f14d10f18ab4cec1d53c83ffe628c9180bd5b75713cefcb88a7f1", "k_cnn": 1338, "delta": 0, "acc_cnn": 99.0625}
+{"snr": 6, "seed": 120049, "k_true": 1338, "k_math": 1338, "acc_math": 99.375, "sample_sha256": "e33d73dca42a5b108fce60ebcc356589a0ed151fa2ce407ed4a8f7651763a170", "k_cnn": 1338, "delta": 0, "acc_cnn": 99.375}

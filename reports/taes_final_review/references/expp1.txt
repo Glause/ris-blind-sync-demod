@@ -1,0 +1,1191 @@
+                                                                                                                                           1
+
+
+
+
+    Extreme Point Pursuit—Part I: A Framework for
+           Constant Modulus Optimization
+                       Junbin Liu, Ya Liu, Wing-Kin Ma, Mingjie Shao and Anthony Man-Cho So
+
+
+
+
+   Abstract— This study develops a framework for a class of con-          and the wide variety of methods related to CM optimization,
+stant modulus (CM) optimization problems, which covers binary             there are widely different perspectives on how CM problems
+constraints, discrete phase constraints, semi-orthogonal matrix           are treated; e.g., some are concerned with theoretical computa-
+constraints, non-negative semi-orthogonal matrix constraints,
+and several types of binary assignment constraints. Capitalizing          tional aspects such as NP-hardness and conditions under which
+on the basic principles of concave minimization and error bounds,         the problem is tractable, while some directly use intuitions
+we study a convex-constrained penalized formulation for general           to build heuristics and apply them to practical applications.
+CM problems. The advantage of such formulation is that it allows          Here we concern ourselves with the non-convex optimization
+us to leverage non-convex optimization techniques, such as the            perspective. In this context we may say that we are well-versed
+simple projected gradient method, to build algorithms. As the
+first part of this study, we explore the theory of this framework.        with minimizing a possibly non-convex objective function
+We study conditions under which the formulation provides exact            over a convex set. Minimization over a non-convex CM
+penalization results. We also examine computational aspects               set, in comparison, requires much sharper skills in a case-
+relating to the use of the projected gradient method for each             specific way; examples are manifold optimization for semi-
+type of CM constraint. Our study suggests that the proposed               orthogonal matrix constraints [21]–[23] and the generalized
+framework has a broad scope of applicability.
+                                                                          power method [9], [24]. There are also methods that avoid the
+  Index Terms— constant modulus optimization, non-convex                  difficulty of non-convex CM constraints by applying penal-
+optimization, error bound, densest subgraph problem, PCA,                 ization, placing a penalty function on the objective function
+graph matching, clustering, ONMF
+                                                                          as “soft” constraints [19], [20], [25]. It is also worthwhile to
+                                                                          mention the concave minimization approach [16], which will
+                        I. I NTRODUCTION                                  be considered in this paper.
+   Optimization with constant modulus (CM) constraints ap-                   Our study has a simple beginning. We want to extend our
+pears in a wide variety of applications in signal processing,             prior study [5]. In that study we considered the cases of binary,
+communications, data science and related fields. We deal                  discrete-phase and continuous-phase constraints. We derived a
+with binary and discrete phase constraints in MIMO detec-                 convex-constrained penalized formulation for the problem at
+tion [1]–[3], radar code waveform designs [4], one-bit and                hand, and subsequently we built a projected gradient-based
+constant envelope precoding [5], phase retrieval [6] and phase-           algorithm which was numerically found to work well. In the
+only beamforming [7]; semi-orthogonal matrix constraints in               current study, we, on the one end, want to look back to uncover
+various forms of principal component analysis (PCA), such                 the most basic, the most primal, principles that underlie our
+as sparse PCA [8], [9], robust PCA [10], fair PCA [11]                    prior study. On another end, we want to see how far we can
+and heteroscedastic PCA [12]; binary selection constraints                expand the principles to various applications.
+in graph bisection [13] and the densest k-subgraph problem                   With these as our goals, this study sets out to build a convex-
+[14]; permutation matrix constraints in quadratic assignment              constrained penalized framework for a class of CM problems.
+[15] and graph matching [16]; size-constrained assignment                 Named extreme point pursuit (EXPP), this framework covers a
+matrix constraints in paper-to-session assignment [17] and                collection of CM constraints, such as the constraints described
+size-constrained clustering [18]; non-negative semi-orthogonal            at the beginning of the Introduction. At the heart of our study
+matrix constraints for orthogonal non-negative matrix factor-             is the aspect of exact penalization, that is, conditions under
+ization (ONMF) [19], [20].                                                which EXPP is an equivalent formulation of its corresponding
+   Optimization with CM constraints is, in general, challeng-             CM problem. We will study this aspect under two different
+ing. There has been much enthusiasm with devising practical               principles, namely, the concave minimization and error bound
+schemes for tackling, or approximating, CM problems. The                  principles. We will see that EXPP serves as an exact pe-
+CM constraint structures, perhaps together with the objective             nalization formulation for a wide scope of problems. Also,
+function structures, are carefully utilized to build methods in           like its predecessor, EXPP leads to an equivalent formulation
+a case-specific fashion. That led to a vast array of techniques,          that has a benign structure from the viewpoint of building
+from combinatorial optimization, convex relaxation, to non-               algorithms; it can be handled by methods as simple as the
+convex optimization. Given the massive volume of literature               vanilla projected gradient (or subgradient) method. In this
+                                                                          regard we will examine computational aspects relating to the
+  The work of J. Liu, Y. Liu, W.-K. Ma and M. Shao was supported by the   use of the projected gradient (or subgradient) method for
+General Research Fund (GRF) of Hong Kong Research Grant Council (RGC)
+under Project ID CUHK 14208819. The work of A. M.-C. So was supported     different CM constraints.
+by the GRF of Hong Kong RGC under Project ID CUHK 14205421.                  We should describe prior related works. Concave minimiza-
+2
+
+
+
+tion (see, e.g., [26, Section 32]) is a classic notion that has        for all j ̸= i. The component-wise absolute value and
+been used in various ways in optimization. For example, it             power-of-p of a given vector x ∈ Rn are denoted by
+was described as a way to provide exact penalization in the            |x| = (|x1 |, . . . , |xn |) and xp = (xp1 , . . . , xpn ), respec-
+context of quadratic assignment [27] back in the 1980’s. The           tively. The notation max{x, y} denotes the component-wise
+idea is popularly used in the related context of graph matching        maximum of two vectors x, y ∈ Rn , i.e., max{x, y} =
+[16], and it was also considered in quadratic assignment [28],         (max{x1 , y1 }, . . . , max{xn , yn }). Given two vectors x, y ∈
+[29]. Our prior study also touched upon concave minimization           Rn , the notation x ≥ y means that xi ≥ yi for all i. Given
+in an indirect way; see [5, Theorem 2]. We however have                two vectors a, b ∈ Rn with a ≤ b, the notation [x]ba :=
+not seen a study that systematically expands the notion of             (min{max{a1 , x1 }, b1 }, . . . , min{max{an , xn }, bn }) denotes
+concave minimization to general CM problems. Moreover,                 the clipping of a given vector x ∈ Rn over an interval [a, b].
+error bounds are a notion that has deep roots in constrained           The ith largest component of a given vector x ∈ Rn is denoted
+optimization for providing exact penalization guarantees [30],         by x[i] . The function
+[31]. Nevertheless, we see very few studies on using error
+bounds to treat CM problems. Our prior study may be seen as                               sk (x) := x[1] + · · · +x[k]
+accidentally stumbling upon the essence of error bounds in a           denotes the max-k-sum of x ∈ Rn .
+narrow sense; see [5, Theorem 1]. Most recently, error bounds             Given a scalar p ≥ 1, P  the ℓp norm of a vector x ∈ Rn
+begin to receive attention in the context of ONMF and related                                        n
+                                                                       is denoted by ∥x∥p = ( i=1 |xi |p )1/p ; and the ℓ∞ norm
+problems [32], [33]. Once again, we have not seen a systematic         of x is denoted by ∥x∥∞ = max{|x|1 , . . . , |x|n }. Similarly,
+development of error bound techniques for a wide class of CM                                                               m×n
+                                                                       the component-wise ℓp norm of a matrix Pm XP∈n R         (with
+problems.                                                              p ≥ 1) is denoted by ∥X∥ℓp = ( i=1 j=1 |xij |p )1/p .
+   Part of this paper was presented in conferences. In [34]            The ith largest singular value of a given matrix X is de-
+we presented a premature version of EXPP under the con-                noted by σi (X). Given a matrix X ∈ Rm×n , we denote
+cave minimization principle. In [35] we applied EXPP to                σ(X) = (σ1 (X), . . . , σr (X)), where r = min{m, n}. The
+the densest k-subgraph problem. The development of error               spectral norm, Frobenius norm and nuclear norm of a matrix
+bound techniques, which occupies a significant portion of                       m×n
+                                                                       XPr∈ R         are denoted by ∥X∥2 = σ1 (X),    Pr ∥X∥F =
+contributions of our study, is presented for the first time in         ( i=1 σi (X)2 )1/2 = ∥X∥ℓ2 and ∥X∥∗ =              i=1 σi (X),
+this paper.                                                            respectively (where r = min{m, n}).
+   As Part I of this paper, the contents are organized as follows.        Given a non-empty set X ⊆ Rn , the convex hull of X is
+Section II provides the problem statement. Section III uses            denoted by conv(X ). We denote
+the concave minimization principle to establish EXPP for a
+class of CM problems. There, we also examine computational                            ∆n = {x ∈ Rn+ | 1⊤ x = 1},
+aspects relating to the use of the projected gradient method.                          B n = {x ∈ Rn | ∥x∥2 ≤ 1},
+Section IV studies EXPP using the error bound principle                              B n,r = {X ∈ Rn×r | ∥X∥2 ≤ 1},
+and establishes new conditions for exact penalization (which
+concave minimization cannot cover). Section V further covers           as the unit simplex on Rn , the unit ℓ2 norm ball on Rn , and
+the aspect of exact penalization with respect to locally optimal       the unit spectral norm ball on Rn×r , respectively. The gradient
+solutions. Section VI concludes our findings. Part II of this          of a given function f : D → R, with D ⊆ Rn , is denoted by
+paper will provide numerical results in different applications.        ∇f (x). The distance from a point x ∈ Rn to a non-empty
+It will also derive new case-specific EXPP results.                    set X ⊆ Rn is defined as dist(x, X ) = inf{∥x − z∥2 | z ∈
+                                                                       X }. The projection of a point x ∈ Rn onto a non-empty set
+                                                                       X ⊆ Rn is denoted by ΠX (x); specifically, ΠX (x) denotes
+A. Notations                                                           any point in X such that ∥x − ΠX (x)∥2 = dist(x, X ).
+   The symbols Z, R, R+ , R++ and C denote the sets of inte-              The above notations apply to matrices and complex-valued
+                                                                                                                            √
+gers, real numbers, non-negative numbers, positive numbers,            vectors, whenever applicable. Also, we denote j = −1. The
+and complex numbers, respectively. A vector and a matrix are           real component, imaginary component, and angle of a complex
+represented by a boldfaced lowercase letter and a boldfaced            scalar x are denoted by ℜ(x), ℑ(x), and ∠x, respectively.
+capital letter, such as x and X, respectively. A vector is
+always assumed to be a column vector in this paper. The                                  II. P ROBLEM S TATEMENT
+ith component of a given vector x is denoted by xi . The               A. The Problem
+(i, j)th component of a given matrix X is denoted by xij . The
+transpose of a given vector x is denoted by x⊤ . The notation            In this study, we consider a class of constant modulus (CM)
+x = (x1 , . . . , xn ) is synonymous with x = [ x1 , . . . , xn ]⊤ .   problems. To describe
+                                                                                      √       it, a set V ⊂ Rn is said to be a CM set
+The trace of a given matrix X ∈ Rn×n is denoted by tr(X).              with modulus C if ∥x∥22 = C for any x ∈ V. We focus on
+Given a matrix X ∈ Rm×n , the vectors xj ∈ Rm and                      problems that take the form
+x̄i ∈ Rn denote the jth column and ith row of X, respectively.                                    min f (x),                          (1)
+   The notations 0, 1 and I denote an all-zero vector, an all-                                     x∈V
+
+one vector and an identity matrix, respectively. The notation          where f : D → R is a function with domain D ⊆ √Rn ;
+ei denotes a unit vector with [ei ]i = 1 and [ei ]j = 0                V ⊆ D is a non-empty closed CM set with modulus C
+                                                                                                                                           3
+
+
+
+ and with conv(V) ⊆ D. We will place particular emphasis on                B. The Approach to Be Pursued
+ the following CM sets.                                                       There are many different approaches to deal with specific
+ 1. binary vector set: {−1, 1}n .                                          CM problems. For instance, when the constraint set V is a
+ 2. m-ary phase shift keying (MPSK) set:                                   smooth manifold in an Euclidean space (such as the unit
+     Θm := {x ∈ C | x = ej
+                                 2πl   π
+                                  m +j m   , l ∈ {0, 1, . . . , m − 1}},   sphere S n or the semi-orthogonal matrix set S n,r ), the CM
+                                                                           problem (1) can be tackled by manifold optimization tech-
+    where m ≥ 3 is an integer.                                             niques [22], [23]. On the other hand, if the constraint set V
+ 3. unit sphere:                                                           can be expressed as a subgroup of the orthogonal group (such
+                    S n := {x ∈ Rn | ∥x∥2 = 1}.                            as the MPSK set Θm , the unit sphere S n , the semi-orthogonal
+                                                                           matrix set S n,r , or the full permutation matrix set U n,n ),
+    An example is the complex unit-modulus set {x ∈ C |                    then it can also be tackled by the so-called generalized power
+    |x| = 1}.                                                              method; see, e.g., [24] and cf. [9]. However, the efficiency
+ 4. semi-orthogonal matrix set:                                            of these approaches depends crucially on that of computing
+                S n,r := {X ∈ Rn×r | X ⊤ X = I},                           the projection onto the often non-convex constraint set V.
+                                                                           Moreover, these approaches cannot tackle the entire class of
+    where n ≥ r.                                                           CM problems that we are interested in. This study aims to
+ 5. unit vector set:                                                       provide a unified treatment of a large class of CM problems
+                       U n := {e1 , . . . , en } ⊆ Rn .                    using penalization techniques. Specifically, we want to con-
+                                                                           vert the general CM problem (1) into a convex-constrained
+ 6. selection vector set:                                                  minimization problem
+                 Uκn := {x ∈ {0, 1}n | 1⊤ x = κ},                                                min f (x) + λ h(x),                    (2)
+                                                                                                x∈X
+    where κ ∈ {1, . . . , n}.
+ 7. partial permutation matrix set:                                        where X ⊆ D is a constraint set that is convex and closed,
+                                                                           h : Rn → R is a penalty function that promotes the decision
+    U n,r := {X ∈ Rn×r | xj ∈ U n ∀j, x⊤                 ′
+                                       j xj ′ = 0 ∀j ̸= j },               variable x to lie in the CM set V, and λ > 0 is a given
+    where n ≥ r. Note that U n,n is the full permutation matrix            scalar. To ensure that such a conversion is advantageous from
+    set. The set U n,r can be characterized as                             both theoretical and numerical viewpoints, our goal is to find
+                                                                           an X and an h such that (i) problem (2) is an equivalent
+          U n,r = {X ∈ {0, 1}n×r | X ⊤ 1 = 1, X1 ≤ 1},                     formulation of the CM problem (1), in the sense that there is
+    and, for n = r, it can be further written as                           a correspondence between the (locally) optimal solutions to
+                                                                           the two problems; (ii) problem (2) can be tackled by standard
+         U n,n = {X ∈ {0, 1}n×n | X ⊤ 1 = 1, X1 = 1}.                      numerical methods that enjoy convergence guarantees and are
+ 8. size-constrained assignment matrix set:                                practically efficient.
+
+    Uκn,r := {X ∈ Rn×r | xj ∈ Uκnj ∀j, x⊤                   ′
+                                          j xj ′ = 0 ∀j ̸= j },
+                                       Pr                                  C. Remarks
+    where n ≥ r, κ ∈ {1, . . . , n}r ,  j=1 κj ≤ n. The set                   We want to discuss a basic aspect relating to classic
+    Uκn,r can be characterized as                                          constrained optimization. Readers who want to immediately
+         Uκn,r = {X ∈ {0, 1}n×r | X ⊤ 1 = κ, X1 ≤ 1},                      see our methods can jump to the next section. Advanced
+             Pr                                                            readers from optimization will notice that the formulation
+    and, for j=1 κj = n, it can be further written as
+                                                                           (2) is the same as that by the classical penalty methods in
+         Uκn,r = {X ∈ {0, 1}n×n | X ⊤ 1 = κ, X1 = 1}.                      constrained optimization; see, e.g., [36, Chapter 17] or [31,
+                                                                           Chapter 9]. This is true, but there is also a difference. In the
+ 9. non-negative semi-orthogonal matrix set:                               context of constrained optimization, it is common to assume
+                           n,r
+                          S+   := S n,r ∩ Rn×r
+                                           + ,
+                                                                           X = D. Or, the chosen X has little relationship with the
+                                                                           structure of the original constraint set V. Moreover, the penalty
+    where n ≥ r.                                                           functions arising from classical constrained optimization could
+10. Cartesian product of CM sets: V = V1 × ·√· · × Vr , where              be unfriendly from the viewpoint of building algorithms. For
+    each Vi ⊆ Rni is a CM set with modulus C i . Examples                  example, for the binary case V = {−1, 1}n , the application of
+    are the MPSK vector set Θnm and the complex component-                 the quadratic penalty method in constrained optimization [36,
+    wise unit-modulus set {x ∈ Cn | |x| = 1}.                              Chapter 17] leads to the following penalty function
+ Note that the unit sphere S n is a special case of the semi-
+ orthogonal matrix set S n,r ; the unit vector set U n is a special                             h(x) = ∥1 − |x|2 ∥22 .
+ case of the selection vector set Uκn ; the selection vector set
+                                                                           As the reader will see, we take inspiration from basic optimiza-
+ Uκn and the partial permutation matrix set U n,r are special
+                                                                           tion principles to derive both X and h for exact penalization
+ cases of the size-constrained assignment matrix set Uκn,r . The
+                                                                           results. For example, for the binary case we will see that
+ reader is referred to the beginning of the Introduction and the
+ references therein for the applications.                                                 h(x) = −∥x∥22 ,     X = [−1, 1]n
+4
+
+
+
+gives exact penalization results. Our approach can be viewed            Proof of Lemma 1: Let x be any point      Pk in conv(A). By
+as a concrete instantiation of the theory of exact penalization in    definition, we can represent x by x = i=1 θi ai for some
+                                                                                                    Pk
+[31, Chapter 9] and yields, for the first time, exact penalization    a1 , . . . , ak ∈ A, θ ∈ Rk+ , i=1 θi = 1, and k. Let x⋆ denote
+results that are specifically tailored for CM problems.               any optimal solution to (5). We have
+                                                                                                     Pk
+      III. E XACT P ENALIZATION BY C ONCAVIFICATION                                          Φ(x) ≥ i=1 θi Φ(ai )                (7a)
+                                                                                                     Pk          ⋆
+   In this section, we study the notion of concave minimization                                    ≥ i=1 θi Φ(x )                (7b)
+for converting a CM problem to a convex-constrained mini-                                        = Φ(x⋆ ),                      (7c)
+mization problem. In the first subsection, we will first review
+the basic idea by using MIMO detection as an example. Then,           where (7a) is due to Jensen’s inequality and the concavity of
+in the second subsection, we will expand the idea as a principle      Φ, and (7b) is due to Φ(a) ≥ Φ(x⋆ ) for any a ∈ A. Eq. (7)
+for general CM problems. The third subsection will introduce          implies that the minimum of Φ over conv(A) can be attained,
+an optimization scheme under the principle to be established,         and it is attained at x⋆ . In other words, problem (6) has an
+and the fourth subsection will assess the applicability and           optimal solution, and any optimal solution to (5) is an optimal
+computational issues of the resulting scheme for various CM           solution to (6). Moreover, (7a) attains equality if and only if
+sets. The fifth subsection will summarize the development and         θ = ej for some j; this is because Φ is strictly concave. This
+discuss further aspects.                                              implies that the minimum of Φ over conv(A) is attained at x
+                                                                      only if x ∈ A, which implies that any optimal solution to (6)
+                                                                      is also an optimal solution to (5). The proof is complete. ■
+A. Example: MIMO Detection
+    As an example, consider the following problem                       It is known that conv({−1, 1}n ) = [−1, 1]n . By expanding
+
+                   min      f (x) = ∥y − Hx∥22                 (3)         Fλ (x) = x⊤ (H ⊤ H − λI)x − 2y ⊤ H ⊤ x + ∥y∥22 ,
+                x∈{−1,1}n
+
+for some given y ∈ Rm and H ∈ Rm×n . This problem                     we see that Fλ is strictly concave when H ⊤ H −λI is negative
+is known as the MIMO detection problem in the context of              definite. Suppose that λ > σ1 (H)2 such that H ⊤ H − λI is
+communications and signal processing. The reader is referred          negative definite. Then Lemma 1 asserts that problem (4) is
+to the literature (e.g., the references in [2]) for the background.   an equivalent formulation of
+Here we focus on a reformulation of problem (3) as a convex-                       min      Fλ (x) =     min       f (x) − λn
+constrained minimization problem. Given a scalar λ > 0,                         x∈{−1,1}n              x∈{−1,1}n
+consider the following penalized formulation                          which is the MIMO detection problem (3). Hence, given any
+                 min      Fλ (x) := f (x) −   λ∥x∥22 .         (4)    λ > σ1 (H)2 , problem (4) is an equivalent formulation of the
+              x∈[−1,1]n                                               MIMO detection problem (3). To provide the reader with the
+This formulation was proposed in [5]. The idea is to use a            intuition, we graphically illustrate the optimization landscape
+negative square penalty to force each variable xi to have its         in Fig. 1(a). We see that as Fλ becomes concave, it exhibits
+modulus |xi | as large as possible, which, under the constraint       a down-slope landscape. Such landscape causes the optimal x
+xi ∈ [−1, 1], should lead xi to be close to either −1 or 1.           to go to either −1 or 1.
+It can be shown that, for a sufficiently large λ, the penalized
+formulation (4) is an equivalent formulation of the MIMO              B. Extreme Point Pursuit for General CM Problems
+detection problem (3) [5, Theorem 2]. Consider the following
+lemma.                                                                   We want to expand the idea in the previous subsection to
+                                                                      general CM problems. Given a scalar λ > 0, consider the
+Lemma 1 Let D ⊆ Rn . Let A ⊆ D be a non-empty set. Let                following penalized formulation of the CM problem (1):
+Φ : D → R be a function that is strictly concave at least on                          min      Fλ (x) := f (x) − λ∥x∥22 .         (8)
+conv(A), with conv(A) ⊆ D. Suppose that                                            x∈conv(V)
+
+                             min Φ(x)                          (5)    From the exact penalization result in Lemma 1, we know that
+                             x∈A                                      problem (8) is an equivalent formulation of the CM problem
+has an optimal solution. Then the following problem                   (1) if Fλ is strictly concave. We have learned in the previous
+                                                                      example that if f is quadratic, we can always concavify the
+                             min      Φ(x)                     (6)
+                          x∈conv(A)                                   penalized objective function Fλ . Now the question is how far
+is an equivalent formulation of problem (5) in the sense that         we can go beyond quadratic functions.
+(a) problem (6) has an optimal solution, given by any one of             To answer this question, we consider the notion of weak
+the optimal solutions to (5); and (b) any optimal solution to         convexity. Let us provide the context. Let D ⊆ Rn . Given a
+(6) must be an optimal solution to (5).                               scalar ρ > 0 and a convex set X ⊆ D, a function ϕ : D → R
+                                                                      is said to be ρ-weakly convex on X if ϕ(x) + ρ∥x∥22 /2 is
+   Lemma 1 is an elementary result in optimization [26,               convex on X . A popular subclass of weakly convex functions
+Section 32]. Since its proof is easy to understand and provides       is the class of functions that are differentiable and have the
+insight, we concisely review the proof.                               Lipschitz continuous gradient property. Given a scalar L > 0
+                                                                                                                                      5
+
+
+
+and a set X ⊆ D, a function ϕ : D → R is said to have L-            C. Projected Gradient Methods and Homotopy Optimization
+Lipschitz continuous gradient on X if ϕ is differentiable and          Our next question is how we deal with the EXPP problem
+∥∇ϕ(x) − ∇ϕ(x′ )∥2 ≤ L∥x − x′ ∥2 for all x, x′ ∈ X . We             (8) in terms of building algorithms to find its solution. The
+have the following result.                                          EXPP problem (8) is an optimization problem with a convex
+                                                                    constraint and a non-convex differentiable objective function;
+Lemma 2 ( [37]) If ϕ : D → R has L-Lipschitz continuous             the objective function Fλ also possesses the Lipschitz continu-
+gradient on a convex set X ⊆ D, then ϕ is L-weakly convex           ous gradient property. Let us suppose that it is easy to compute
+on X . In particular, given any µ > L, the function ϕ(x) +          Πconv(V) (·), the projection onto conv(V); this is a key issue
+µ∥x∥22 /2 is strictly convex on X .                                 and we will come back to this in the next subsection. A
+                                                                    naturally suitable class of optimization methods for the EXPP
+                                                                    problem would be the projected gradient method. Specifically,
+In our study, we want f to be weakly concave; i.e., −f is
+                                                                    consider
+weakly convex. By definition, if ϕ has L-Lipschitz continuous
+gradient on X , then −ϕ also has L-Lipschitz continuous                xl+1 = Πconv(V) (xl − ηl ∇Fλ (xl )),     l = 0, 1, . . . ,   (9)
+gradient on X . This leads to the following important variant
+of Lemma 2.                                                         where ηl > 0 is the step size, the vector xl , l ≥ 1, denotes the
+                                                                    lth iterate of the algorithm, and x0 denotes a given starting
+                                                                    point for the algorithm. It is well-known in the context of
+Lemma 3 If ϕ : D → R has L-Lipschitz continuous gradient            first-order optimization that, if 1/ηl is chosen to be no less
+on a convex set X ⊆ D, then −ϕ is L-weakly convex on X .            than the Lipschitz constant of the gradient of Fλ , then the
+In particular, given any µ > L, the function ϕ(x) − µ∥x∥22 /2       projected gradient algorithm in (9) has several convergence
+is strictly concave on X .                                          properties with respect to a critical point or a near-critical
+                                                                    point of the EXPP problem (8); see, e.g., [38, Chapter 10],
+   We are now ready to provide a sufficient condition under         [39] (particularly Theorem 5.3) and the references therein.
+which the penalized formulation (8) gives exact penalization           We would like to consider another aspect, which is based
+results for general CM problems. Assume the following.              on our previous empirical experience in MIMO detection [2]
+                                                                    and was also indicated in a related study [16]. The exact
+                                                                    penalization result in Theorem 1 tells us to use a large scalar
+Assumption 1 The objective function f of the CM problem             λ for the EXPP problem. If we choose a large λ and then run
+(1) has L-Lipschitz continuous gradient on conv(V).                 an algorithm (such as the projected gradient algorithm) for
+                                                                    the EXPP problem (8), we found that the results are usually
+Assumption 1 is considered applicable in many applications.         poor. It seems that the algorithm can easily get trapped in poor
+This is because any twice continuously differentiable function      local minima when λ is large. In practice, we often employ a
+f has Lipschitz continuous gradient on a compact set, and           homotopy optimization strategy [2], [16], [40]–[42]. We start
+conv(V) is always compact. The following theorem describes          with a small λ such that the corresponding EXPP problem (8)
+the exact penalization result.                                      is “easy” to solve. Specifically, if the objective function f is
+                                                                    convex, we can start with λ = 0 and the corresponding EXPP
+Theorem 1 Consider the CM problem in (1). Suppose that              problem (8) is a convex optimization problem. If f is non-
+Assumption 1 holds. Given any scalar λ > L/2, problem (8)           convex, we can still make the problem easy. By Lemma 2,
+is an equivalent formulation of the CM problem (1) in the           we know that, under Assumption 1, the function Fλ is convex
+sense that the optimal solution sets of problems (8) and (1)        if λ < −L/2; that is, we can convexify Fλ . We illustrate
+are equal.                                                          the convexification effects in Fig. 1(b); see the curve for
+                                                                    λ = −5. By starting with λ < −L/2, we start with a
+As a remark, it is even possible to show that the locally optimal   convex problem. What we do next is to gradually increase λ.
+solution sets of problems (1) and (8) are equal for many CM         The intuition is that the optimization landscape should change
+sets of interest; this will be described later in Section V.        gradually as we change λ gradually. Hence, by starting with
+                                                                    an easy EXPP problem, and then tackling the EXPP problems
+   The proof of Theorem 1 is as follows. By Lemma 3, the
+                                                                    with gradually increasing λ’s, we might be able to trace the
+function Fλ in (8) is strictly concave when λ > L/2. Applying
+                                                                    optimal solution path of the EXPP problem with respect to λ,
+Lemma 1 gives the desired result.
+                                                                    thereby gradually approaching the optimal solution to the CM
+   Theorem 1 asserts that, given a sufficiently large scalar λ >    problem. So far there is no theoretical proof for homotopy
+0, the penalized formulation (8) is an equivalent formulation       optimization to guarantee to find the optimal solution, but
+of a general CM problem. In what follows, we will call the          empirical results look promising. We describe the homotopy
+penalized formulation (8) the extreme point pursuit (EXPP)          optimization method as a pseudo-code in Algorithm 1.
+problem of the CM problem (1). This is because every point
+in a CM set V can be shown to be an extreme point of V, and
+the penalty −∥x∥22 has a flavor of pulling the minimizer of (8)     D. Are Projections Onto Convex Hulls Easy?
+to approach an extreme point. Fig. 1(b) graphically illustrates       When we discuss the optimization aspects in the last sub-
+such effects.                                                       section, we make a simplifying assumption that it is easy
+6
+
+
+
+
+                  (a) f (x) = (x − 0.5)2 .                 (b) f (x) = (x + 0.9)(x + 0.1)(x − 0.6)(x − 1).                     (c) f (x) = |x|.
+
+Fig. 1: Illustration of the concavification effects with Fλ (x) = f (x) −                        λ∥x∥22 .    (a) A convex quadratic instance of f ; (b) a
+non-convex differentiable instance of f ; (c) a non-differentiable instance of f .
+
+
+Algorithm 1 A homotopy optimization method.                                            The computational cost with the projection is mainly with
+    1:    given: a sequence {λk } and a starting point x0                              the SVD, which requires O(nr2 ) operations.
+    2:    k←0                                                                       5. unit vector set: The convex hull of the unit vector set is
+    3:    repeat                                                                       the unit simplex:
+    4:      run an algorithm for problem (8) with λ = λk (e.g.,                                     conv(U n ) = {x ∈ Rn+ | 1⊤ x = 1} = ∆n .
+            the projected gradient algorithm in (9)), with xk as the
+            starting point. Set xk+1 as the solution obtained by the                   The projection onto ∆n does not have a closed form, but
+            algorithm.                                                                 it can be computed by an algorithm with a complexity of
+    5:      k ←k+1                                                                     O(n log(n)) [43].
+    6:    until a stopping rule is met                                              6. selection vector set: It can be shown that
+    7:    output: xk
+                                                                                                       conv(Uκn ) = {x ∈ [0, 1]n | 1⊤ x = κ}.       (10)
+                                                                                        The projection onto       conv(Uκn )
+                                                                                                                       can be computed by a bisec-
+to compute Πconv(V) (·). Now we return to this aspect by                                tion search algorithm [44, Algorithm 1] with a complexity
+examining our interested CM sets described in Section II.                               of O(n log(n/ε)), where ε > 0 describes the solution
+1. binary vector set: We have conv({−1, 1}n ) = [−1, 1]n and                            precision.
+   Π[−1,1]n (z) = [z]1−1 .                                        7.                    partial permutation matrix set: The Birkhoff-von Neumann
+2. MPSK set: Given an integer m ≥ 3, define                                             theorem asserts that the convex hull of the full permutation
+          n            2πl                                     o
+   Pm = x ∈ C ℜ ej m x ≤ cos m       π
+                                       
+                                         , l ∈ {0, . . . , m − 1} .                     matrix set is the set of doubly stochastic matrices:
+                                                                                           conv(U n,n ) = {X ∈ [0, 1]n×n | X ⊤ 1 = 1, X1 = 1}.
+         This set equals conv(Θm ). An illustration of Pm is shown
+         in Fig. 2. The projection onto Pm is                                           For the general case n ≥ r, it can be shown that
+                        2πk
+                                                               
+                                    cos(π/m)          sin(π/m)
+           ΠPm (z) = ej m [ℜ(y)]0            + j[ℑ(y)]− sin(π/m) ,                          conv(U n,r ) = {X ∈ [0, 1]n×r | X ⊤ 1 = 1, X1 ≤ 1}.
+
+   where k = ⌊(∠z + π/m)/(2π/m)⌋, y = ze−j m .
+                                                               2πk
+                                                                                       The projection onto conv(U n,r ) does not have a closed-
+3. unit sphere: The convex hull of the unit sphere is the unit                         form or easy-to-compute solution, to the best of our knowl-
+   ℓ2 norm ball:                                                                       edge. A numerical solver is required to solve the projection
+                                                                                       problem. One convenient option is to use a general-purpose
+                 conv(S n ) = {x ∈ Rn | ∥x∥2 ≤ 1} = B n .
+                                                                                       convex optimization software, such as CVX [45]. Another
+   The projection onto B n is ΠBn (z) = z if ∥z∥2 ≤ 1, and                             option is to find a specialized solver, one that exploits
+   ΠBn (z) = z/∥z∥2 if ∥z∥2 > 1.                                                       the problem structure for efficient computation. One such
+4. semi-orthogonal matrix set: To describe the convex hull,                            solver is the dual gradient method in [29]; it was developed
+   we first note that the semi-orthogonal matrix set can be                            for the case of n = r and can be extended to the case
+   characterized as                                                                    of n ≥ r. This method has a complexity per iteration of
+                   S n,r = {X ∈ Rn×r | σi (X) = 1 ∀i}.                                 O(nr), but it may take many iterations to reach an accurate
+                                                                                       result. In summary, while it is possible to numerically com-
+         The convex hull of S n,r is the unit spectral norm ball:                      pute the projection onto conv(U n,r ), it may be practically
+           conv(S n,r ) = {X ∈ Rn×r | σi (X) ≤ 1 ∀i} = B n,r .                         expensive to do so particularly when n and r are large.
+                                                                                    8. size-constrained assignment matrix set: It can be shown
+         To describe the projection onto B n,r , let Z ∈ Rn×r be a                     that
+         given matrix. Let Z = U ΣV ⊤ be its singular value de-
+         composition (SVD), where U ∈ Rn×r is semi-orthogonal,                              conv(Uκn,r ) = {X ∈ [0, 1]n×r | X ⊤ 1 = κ, X1 ≤ 1}.
+         Σ = Diag(σ(Z)), and V ∈ Rr×r is orthogonal. We have
+                                                                                        The projection onto conv(Uκn,r ) faces the same compu-
+                     ΠBn,r (Z) =         U Diag([σ(Z)]10 )V ⊤ .                         tational issues discussed in the last point. It is a more
+                                                                                                                                    7
+
+
+
+    general problem, and thus no easier, than its counterpart for    (b) the cases of partial/full permutation matrices and size-
+    conv(U n,r ). One can find a numerical solver to compute             constrained assignment matrices have computable projec-
+    the projection onto conv(Uκn,r ), but that may be expensive          tions, but the costs can be high for large n and r;
+    particularly for large n and r.                                  (c) the case of non-negative semi-orthogonal matrices is an
+ 9. non-negative semi-orthogonal matrix set: To the best of our          open problem, and we do not know how to apply EXPP.
+                                                          n,r
+    knowledge, the expression of the convex hull of S+         =     In conclusion, EXPP is considered “easy” to use for CM
+              n×r
+    S n,r ∩ R+ is not known. We are unable to derive it,             constraints under category (a). The other CM constraints will
+                                                         n,r
+    neither. It is very tempting to think that conv(S+       ) =     be further studied in our subsequent development.
+                     n×r               n×r
+    conv(S n,r ) ∩ R+ = B n,r ∩ R+ . Unfortunately this is
+    not true: the point 0 lies in B n,r ∩ Rn×r
+                                           + , but any point in            IV. E XACT P ENALIZATION BY E RROR B OUNDS
+            n,r
+    conv(S+     ) can be shown to be nonzero. Given our lack
+                              n,r                                       The core principle of the EXPP formulation in the last sec-
+    of knowledge of conv(S+       ), we do not know what is the
+                                                                     tion is to turn Fλ (x) = f (x) − λ∥x∥22 to a concave function.
+    associated projection.
+                                                                     This concave minimization principle can cover a broad class
+10. Cartesian product of CM sets: As a basic fact,
+                                                                     of differentiable objective functions f ’s, but it may not cover
+       conv(V1 × · · · × Vr ) = conv(V1 ) × · · · × conv(Vr );       non-smooth f . As an example, consider f (x) = ∥x∥1 . It can
+                                                                     be verified that Fλ (x) can never be concave, regardless of how
+    see [46, Problem 1.37]. Given a vector z = (z1 , . . . , zr ),   large λ is; see Fig. 1(c) for an illustration.
+    zi ∈ Rni , the projection of z onto conv(V1 ) × · · · ×             In this section, we study the EXPP formulation under the
+    conv(Vr ) is (Πconv(V1 ) (z1 ), . . . , Πconv(Vr ) (zr )).       error bound principle [30], seeing if the EXPP formulation
+                                                                     can actually provide exact penalization results for a class of
+                                                                     possibly non-smooth objective functions. The first subsection
+                                                                     will first review elementary error bound results. In the sec-
+                                                                     ond subsection, we will consider an example, namely, one-
+                                                                     bit MIMO precoding, to provide insights on how the error
+                                                                     bound principle interacts with EXPP. The third and fourth
+                                                                     subsections will link the error bound principle with EXPP for
+                                                                     the general case and specific cases, respectively. The fifth and
+                                                                     sixth subsections will provide technical proofs. The seventh
+                                                                     subsection will give further discussion.
+
+                                                                     A. Elementary Results
+                                                                       First we introduce the notion of Lipschitz continuity. Let
+                                                                     D ⊆ Rn . Given a scalar K > 0 and a set X ⊆ D, a function
+                                                                     ϕ : D → R is said to be K-Lipschitz continuous on X if
+       Fig. 2: The convex hull of the MPSK set. m = 8.
+                                                                              |ϕ(x) − ϕ(x′ )| ≤ K∥x − x′ ∥2 , ∀x, x′ ∈ X .
+    We provide the proof of some of the main convex hull and                                            √
+                                                                     For example, ϕ(x) = ∥x∥1 is n-Lipschitz continuous on
+ projection results in the supplemental material. While some         Rn . A quadratic function is not Lipschitz continuous on Rn ,
+ results are known, e.g., [9, Section 3.4] for S n,r and [47,        but it is Lipschitz continuous on a compact set.
+ Theorem 9.8.3] for U n,r (see also [24] for related results),         Second we describe basic constrained optimization results
+ there are also results that we could not find accurate proofs       that utilize Lipschitz continuity to achieve exact penalization.
+ from the literature.                                                The following result is considered most elementary.
+
+ E. Summary and Further Remarks                                      Lemma 4 (Proposition 2.4.3 in [48]) Let D ⊆ Rn . Let A ⊆
+                                                                     D be a non-empty closed set. Let ϕ : D → R be a function that
+    Let us pause and give a mini summary. We studied a               is K-Lipschitz continuous on some set C ⊆ D, with A ⊆ C.
+ convex-constrained penalized formulation (8), called EXPP,          Suppose that
+ for a general class of CM problems (1). The EXPP formu-                                      min ϕ(x)                        (11)
+ lation has a benign structure, and it can be handled by the                                    x∈A
+
+ projected gradient method as a universal algorithmic scheme.        has an optimal solution. Given any scalar λ > K, the
+ The computational efficiency of implementing the projected          following problem
+ gradient method is however case-specific. It crucially depends
+                                                                                        min ϕ(x) + λ dist(x, A)                 (12)
+ on whether the projection onto the convex hull of the CM set                           x∈C
+ is easy to compute. Our study showed that                           is an equivalent formulation of problem (11) in the sense that
+ (a) the cases of binary vectors, MPSK vectors, unit sphere          (a) problem (12) has an optimal solution, given by any one of
+     vectors, semi-orthogonal matrices, unit vectors and selec-      the optimal solutions to (11); and (b) any optimal solution to
+     tion vectors have efficient-to-compute projections;             (12) must be an optimal solution to (11).
+8
+
+
+
+  The proof of Lemma 4 is easy to understand. Given its              functions. In the next subsection we will give an example to
+importance, we review the proof to give readers insight.             illustrate why this is so. Sometimes we may have to make a
+                                                                     compromise by accepting inexact penalization. We derive the
+   Proof of Lemma 4: Let x be any point in C. As an
+                                                                     following result, which will be useful later.
+elementary property of dist(·, A) with non-empty closed A,
+there exists a point a ∈ A such that ∥x − a∥2 = dist(x, A)           Lemma 6 Consider the same setting in Lemmas 4–5. Let x⋆
+[48]. Let Φ(x) = ϕ(x) + λ dist(x, A). Let x⋆ ∈ A denote              denote any optimal solution to (11). Suppose that, given any
+any optimal solution to (11). We have                                scalar λ > 0, the following problem
+              Φ(x) ≥ ϕ(a) + (λ − K)∥x − a∥2                 (13a)                         min ϕ(x) + λ ψ(x)2                    (16)
+                            ⋆         ⋆                                                   x∈C
+                    ≥ ϕ(x ) = Φ(x ),                        (13b)
+                                                                     has an optimal solution. Let x̂ denote any optimal solution
+where (13a) is due to the K-Lipschitz continuity of ϕ relative       to (16), and let x′ = ΠA (x̂) be any projection of x̂ onto A.
+to C, and (13b) is due to λ > K and ϕ(a) ≥ ϕ(x⋆ ) for any a ∈        Problem (16) is an inexact formulation of problem (11) in the
+A. Eq. (13) implies that Φ attains a minimum over C at x⋆ .          sense of the following assertions:
+Hence, problem (12) has an optimal solution, and any optimal         (a) dist(x̂, A) ≤ K/λ,
+solution to (11) is an optimal solution to (12). Moreover, (13b)     (b) ϕ(x̂) ≤ ϕ(x⋆ ) ≤ ϕ(x̂) + K 2 /λ, and
+attains its equality only if x = a ∈ A; note that λ > K.             (c) ϕ(x⋆ ) ≤ ϕ(x′ ) ≤ ϕ(x⋆ ) + K 2 /λ.
+This implies that any optimal solution to (12) must also be an
+optimal solution to (11). The proof is complete.             ■       The proof of Lemma 6 is shown in Appendix A. Lemma 6
+                                                                     suggests that (16) approximates (11) better as λ increases. In
+   Lemma 4 shows that a penalized formulation with the
+                                                                     particular, by letting ε = O(1/λ), a solution x̂ to (16) is
+distance function dist(·, A) as the penalty function can lead to
+                                                                     ε-feasible to problem (11) and achieves an ε-close objective
+an equivalent formulation of the original constrained problem.
+                                                                     value relative to the optimal value of problem (11); a rounded
+Lemma 4 provides the foundation for the error bound principle
+                                                                     solution x′ from a solution to (16) is ε-optimal to (11).
+for exact penalization. To describe it, consider the following
+definition.
+                                                                     B. Example: One-Bit MIMO Precoding
+                                  n
+Definition 1 Given a set C ⊆ R and a set A ⊆ C, a function              To illustrate the potential of the exact penalization results
+ψ : Rn → R is said to be an error bound function of A relative       in the last subsection, consider the following example
+to C if                                                                             min      f (x) := max a⊤
+                                                                                                           i x + bi ,           (17)
+                                                                                 x∈{−1,1}n             i=1,...,m
+                dist(x, A) ≤ ψ(x), ∀x ∈ C,                  (14a)
+                                                                     where a1 , . . . , am ∈ Rn and b1 , . . . , bm ∈ R are given.
+                          ψ(x) = 0, ∀x ∈ A.                 (14b)    This problem arises in one-bit MIMO precoding [5]. The
+Alternatively, given an inequality in the form of (14a), we call     objective function f is non-smooth. It can be verified that
+(14a) an error bound relative to C if (14a) attains equality         f is Lipschitz continuous on Rn , with Lipschitz constant
+when x ∈ A.                                                          K = maxi=1,...,m ∥ai ∥2 .
+                                                                        We consider applying the exact penalization results in Lem-
+   An error bound function can be seen as a majorant of              mas 4–5 to problem (17). We begin with the more elementary
+dist(·, A) at 0 and on C. As the successor of Lemma 4, the           one, Lemma 4. It is easy to verify that dist(x, {−1, 1}n ) =
+following result is important and frequently-used.                   ∥1−|x|∥2 , and by Lemma 4 we have the following equivalent
+                                                                     formulation of problem (17):
+Lemma 5 (Theorem 2.1.2 and Remark 2.1.3 in [30], or
+                                                                                        min f (x) + λ∥1 − |x|∥2
+Proposition 9.1.1 in [31]) Consider the same setting in                                 x∈X
+Lemma 4. Let ψ be an error bound function of A relative              where X ⊆ Rn is any set that covers {−1, 1}n . However, the
+to C. Given any scalar λ > K, the following problem                  penalty function with the above formulation does not look too
+                      min ϕ(x) + λ ψ(x)                      (15)    friendly. We thus turn to error bounds. Recall that in EXPP
+                      x∈C                                            we choose X = [−1, 1]n . For any x ∈ [−1, 1]n , we have
+is an equivalent formulation of problem (11) in the same sense                       ∥1 − |x|∥2 ≤ ∥1 − |x|∥1                   (18a)
+as that in Lemma 4.                                                                               Pn
+                                                                                                = i=1 (1 − |xi |)              (18b)
+                                                                                                      Pn
+We remark that it is also possible to establish a relationship be-                              ≤ n − i=1 |xi |2 ,             (18c)
+tween the locally optimal solutions to problems (11) and (15);                                     2
+see, e.g., [31, Proposition 9.1.2] and also Section V.               where (18c) is due to z ≥ z for all z ∈ [0, 1]; also, Eq. (18)
+   Lemma 5 can be straightforwardly derived by following the         attains equality when x ∈ {−1, 1}n . This means that n−∥x∥22
+proof of Lemma 4, and we shall not provide the proof in this         is an error bound function of {−1, 1}n relative to [−1, 1]n .
+paper; see the aforementioned references for the proof. The          Applying this error bound to Lemma 5 gives the following
+advantage of Lemma 5 over its predecessor Lemma 4 is that            problem
+it provides us with an opportunity to derive friendly penalty                              min n f (x) − λ∥x∥22                (19)
+                                                                                        x∈[−1,1]
+                                                                                                                                     9
+
+
+
+as an equivalent formulation of problem (17). Interestingly, the    (b) Given any CM set V, we have an error bound
+above formulation is the same as the EXPP problem (8). This                               q
+reveals that EXPP can also deal with a non-smooth objective                   dist(x, V) ≤ C − ∥x∥22 , ∀x ∈ conv(V).
+function f . We remark that the error bound-based proof (18)
+                                                                      The proof of Theorem 2(a) is given in Appendix B. The
+is very simple, and it appears to be new.
+                                                                    proof of Theorem 2(b) is shown as follows.
+   We give two further remarks. First, the function n−∥x∥22 is
+not the only error bound. We can see from (18) that n−∥x∥1 is                              Pk Let x be any point in conv(V),
+                                                                      Proof of Theorem 2(b):
+also an error bound function of {−1, 1}n relative to [−1, 1]n .     and represent it by x = i=1 θi vi for some v1 , . . . , vk ∈ V,
+                                                                             Pk
+This means that the following formulation                           θ ∈ Rk+ , i=1 θi = 1, and k. We have
+                       min     f (x) − λ∥x∥1                (20)           dist(x, V)2 ≤ ∥vi − x∥22 = C − 2vi⊤ x + ∥x∥22 ,
+                   x∈[−1,1]n
+
+is also an equivalent formulation of problem (17). Second, (19)     for all i. It follows that
+                                                                                              Pk
+and (20) were already shown to be equivalent formulations of                  dist(x, V)2 ≤ i=1 θi ∥vi − x∥22
+the one-bit MIMO precoding problem (17) in [5, Theorem 1]                                          Pk
+                                                                                           = C − 2( i=1 θi vi )⊤ x + ∥x∥22
+and [49, Theorem 3], respectively, though they were not shown
+using error bounds.                                                                      = C − ∥x∥22 .
+                                                                    The proof is complete.                                       ■
+C. Error Bounds for General CM Problems and EXPP
+                                                                       Theorem 2(a) suggests that, under the error bound principle
+   The above example raises a question: Does the notion of          in Lemma 5, it is impossible to show that the EXPP prob-
+error bounds for exact penalization apply to EXPP in general?       lem is always an equivalent formulation of a CM problem.
+To pose the question more accurately, recall the EXPP problem       Theorem 2(b) gives rise to the following conclusions.
+(8) of the general CM problem (1):
+                                                                    Theorem 3 Consider the CM problem in (1). Suppose that
+                 min      Fλ (x) = f (x) − λ∥x∥22 .         (21)
+              x∈conv(V)                                             Assumption 2 holds.
+Also, consider the following assumption.                            (a) Given any scalar λ > 0, the EXPP problem in (8) or in
+                                                                        (21) is an inexact formulation of the CM problem (1) in
+                                                                        the sense of the assertions in Lemma 6.
+Assumption 2 The objective function f of the CM problem
+                                                                    (b) Given any scalar λ > K, the following problem
+(1) is K-Lipschitz continuous on conv(V).                                                                q
+Assumption 2 is considered reasonable. Suppose that the                                 min f (x) + λ C − ∥x∥22            (23)
+                                                                                     x∈conv(V)
+domain D of f is open. It is known that, if f can be written
+                                                                        is an equivalent formulation of the CM problem (1) in the
+as f = f1 + f2 , where f1 is continuously differentiable
+                                                                        sense that the optimal solution sets of problems (23) and
+(not necessarily convex) and f2 is convex (not necessarily
+                                                                        (1) are equal.
+differentiable) on D, then f is Lipschitz continuous on any
+compact set (conv(V) in our study). In particular, if f satisfies   Theorem 3 is the direct consequence of applying Theorem 2 to
+the Lipschitz gradient assumption in Assumption 1, then it          Lemmas 5–6. Theorem 3(a) indicates that, given a general CM
+satisfies Assumption 2 trivially; if f is weakly convex, then it    set, EXPP may still provide good approximation results when
+satisfies Assumption 2.                                             λ is large relative to the Lipschitz constant K of the objective
+   Our question is whether C −∥x∥22 , or its scaled counterpart,    function f . Theorem 3(b) suggests a fix for achieving exact
+serves as an error bound function of V relative to conv(V). If      penalization. However the penalty function with the fix in (23)
+the answer is yes, then, by the virtue of Lemma 5, the EXPP         appears to be unfriendly.
+problem is an equivalent formulation of any CM problem. The
+following theorem provides the answer.
+                                                                    D. Error Bounds for Specific CM Sets
+                                                            √         While it is impossible to show that the EXPP problem in
+Theorem 2 Let V be an arbitrary CM set with modulus C.
+                                                                    (21) provides exact penalization results for any CM set, we
+(a) There does not exist a bounded constant ν > 0 such that,
+                                                                    can consider specific CM sets. Encouragingly, we found that
+    given any CM set V, the following inequality
+                                                                    most of our interested cases do lead to the desired results.
+          dist(x, V) ≤ ν(C − ∥x∥22 ),      ∀x ∈ conv(V),            Here is the highlight of what we will show.
+                                                                    1. binary vector set: This was shown in Section IV-B: For any
+    can be satisfied. In particular, consider the following            x ∈ [−1, 1]n we have the error bounds
+    counter-example. Let V = {e−jφ , ejφ }, where φ ∈
+    (0, π/2]. It holds that                                                   dist(x, {−1, 1}n ) ≤ n − ∥x∥1 ≤ n − ∥x∥22 .
+                                    1                               2. MPSK set: For any x ∈ conv(Θm ) we have the error bound
+                 dist(x, V) ≥            (1 − |x|2 ).       (22)
+                                2 sin(φ)
+                                                                                       dist(x, Θm ) ≤ ν(1 − |x|2 ),            (24)
+ 10
+
+
+
+    where ν = 2 for m = 3, and ν = 1/ sin(π/m) for m ≥ 4.             (b) Suppose that V is the non-negative semi-orthogonal matrix
+                                                                               n,r
+ 3. unit sphere: For any x ∈ B n we have the error bounds                 set S+   . If we modify the EXPP problem by replacing
+                                                                                                       n,r                n,r
+                                                                          the constraint X ∈ conv(S+       ) with X ∈ B+      , then
+               dist(x, S n ) ≤ 1 − ∥x∥2 ≤ 1 − ∥x∥22 .          (25)
+                                                                          the EXPP problem is an inexact formulation of the CM
+ 4. semi-orthogonal matrix set: For any X ∈ B n,r we have                 problem in the sense of the assertions in Lemma 6.
+    the error bounds
+                                                                         We should remind the reader that the assertions in Lemma 6
+             dist(X, S n,r ) ≤ r − ∥X∥∗ ≤ r − ∥X∥2F .          (26)   imply that the EXPP problem for Case (b) becomes closer to
+                                                                      the CM problem as λ increases. In the next subsection we will
+ 5. unit vector set: For any x ∈ ∆n we have the error bounds
+                                                                      describe how the above error bounds for the various CM sets
+          dist(x, U n ) ≤ 2(1 − x[1] ) ≤ 2(1 − ∥x∥22 ).        (27)   are shown.
+    Recall that x[i] denotes the ith largest components of x.
+ 6. selection vector set: For any x ∈ [0, 1]n with 1⊤ x = κ,          E. How the CM Set Error Bounds are Shown
+    we have the error bounds                                            Here we show the error bounds of the various CM sets in
+                                                                      the previous subsection.
+         dist(x, Uκn )   ≤ 2(κ − sκ (x)) ≤ 2(κ −   ∥x∥22 ).    (28)
+                                                                      1. binary vector set: It was shown in Section IV-B.
+    Recall that sκ (x) = x[1] + · · · + x[κ] .                        2. MPSK set: The proof is relegated to Appendix C.
+ 7. partial permutation matrix set: For any X ∈ [0, 1]n×r with        3. unit sphere: For x = 0, Eq. (25) holds trivially. For x ̸= 0,
+    X ⊤ 1 = 1 and X1 ≤ 1, we have the error bounds                       it can be verified that ΠS n (x) = x/∥x∥2 . Hence, for any
+                                 
+                                      r
+                                                                        ∥x∥2 ≤ 1, x ̸= 0, we have
+                             √      X
+          dist(X, U n,r ) ≤ 3 r  (1 − s1 (xj ))        (29a)                   dist(x, S n )= ∥x − x/∥x∥2 ∥2 = |1 − ∥x∥2 |
+                                    j=1
+                               √                                                              = 1 − ∥x∥2 ≤ 1 − ∥x∥22 .
+                            ≤ 3 r(r − ∥X∥2F ).                (29b)
+                                                                      4. semi-orthogonal matrix set: Let X ∈ Rn×r with σ(X) ≤
+ 8. size-constrained assignment matrix set: For any X ∈                  1. Let X = U ΣV ⊤ be the SVD of X, where U ∈ S n,r ,
+    [0, 1]n×r with X ⊤ 1 = κ and X1 ≤ 1, we have the error               V ∈ S r,r , and Σ = Diag(σ(X)). Let Y = U V ⊤ . It can
+    bounds                                                               be shown that Y = ΠS n,r (X), e.g., by the von Neumann
+                                                  
+                           √      Xr                                     trace inequality. We have
+        dist(X, Uκn,r ) ≤ 3 1⊤ κ  (κj − sκj (xj )) (30a)
+                                                                             dist(X, S n,r ) = ∥X − U V ⊤ ∥F
+                                    j=1
+                            √                                                                 = ∥1 − σ(X)∥2 ≤ ∥1 − σ(X)∥1
+                         ≤ 3 1⊤ κ(1⊤ κ − ∥X∥2F ).             (30b)                             Pr
+                                                                                              = i=1 (1 − σi (X)) = r − ∥X∥∗
+ 9. non-negative semi-orthogonal matrix set: Recall that the                                    Pr
+                                                                                              ≤ i=1 (1 − σi (X)2 ) = r − ∥X∥2F .
+                                        n,r
+    expression of the convex hull of S+     is not known. Let
+                  n,r     n,r     n×r
+    us consider B+ := B ∩ R+ . For any X ∈ B+         n,r
+                                                          , we        5. unit vector set: Let x ∈ [0, 1]n with 1⊤ x = 1. Without loss
+    have the error bound                                                 of generality, assume x1 ≥ · · · ≥ xn . It can be verified that
+                         n,r        3
+                                      q                                  ∥x − e1 ∥2 = dist(x, U n ). We have
+                dist(X, S+   ) ≤ 5r 4 r − ∥X∥2F .         (31)
+                                                                                    dist(x, U n )= ∥x − e1 ∥2 ≤ ∥x − e1 ∥1
+10. Cartesian product of CM sets: Let x = (x1 , . . . , xr ),                                                 Pn
+                                                                                                 = (1 − x1 ) + i=2 xi
+    where xi ∈ Rni . It is easy to show that
+                               Pr                                                                 = 2(1 − x1 );                        (32)
+          dist(x, conv(V)) ≤ i=1 dist(xi , conv(Vi )).
+                                                                         note that the second and third equalities are due to 0 ≤
+    If every Vi has an error bound dist(xi , conv(Vi )) ≤ ν(Ci −         xi ≤ 1 and x⊤ 1 = 1, respectively. Eq. (32) leads to the
+    ∥xi ∥22 ) for some ν > 0 and for any xi ∈ conv(V  Pr i ), then       first error bound in (27). Consider the following inequality:
+    we have an error bound dist(x, conv(V)) ≤ ν( i=1 Ci −
+    ∥x∥22 ) for any x ∈ conv(V).                                            x1 = x1 (x1 + x2 + · · · + xn ) ≥ x21 + x22 + · · · + x2n .
+ Applying the above error bound results to Lemmas 5–6 gives                                                                          (33)
+ us the following important conclusion.                                  Applying (33) to (32) gives the second error bound in (27).
+                                                                      6. selection vector set: The proof method is the same as the
+ Theorem 4 Consider the CM problem in (1). Suppose that                  previous. Let x ∈ [0, 1]n with 1⊤ x = κ, and assume x1 ≥
+ Assumption 2 holds.                                                     · · · ≥ xn . Let y = (1, . . . , 1, 0, . . . , 0), where the number
+ (a) Suppose that V is any one of the above studied sets, except         of ones is κ. It can be verified that ∥x−y∥2 = dist(x, Uκn ).
+     for the non-negative semi-orthogonal matrix set. Given              By the same spirit as (32), it can be shown that
+     any scalar λ > Kν for some constant ν > 0, the EXPP                                                              Pκ
+                                                                                        dist(X, Uκn ) ≤ 2(κ − i=1 xi ).                 (34)
+     problem in (8) or in (21) is an equivalent formulation of
+     the CM problem (1) in the sense that the optimal solution           This results in the first error bound in (28). The following
+     sets of the CM problem and the EXPP problem are equal.              lemma is a generalization of (33).
+                                                                                                                                           11
+
+
+
+                                         ⊤
+   Lemma 7 For any x ∈ [0, 1]n with   P1κ x = κ ∈ {1,   . . . , n}    Let Y ∈ Rn×r be given by yj = ΠUκn (xj ) for all j. Using
+                                                                                                                j
+   and x1 ≥ · · · ≥ xn , it holds that i=1 xi ≥ ∥x∥22 .               the first error bound for Uκn in (28), we bound the error X −Y
+                                                                      as
+   The proof of Lemma 7 is given in Appendix D. Applying                                                      Pr
+   Lemma 7 to (34) gives the second error bound in (28).                      ∥X − Y ∥F ≤ ∥X − Y ∥ℓ1 = j=1 ∥xj − yj ∥1
+                                                                                               Pr
+7. partial permutation matrix set: The result is a special case                           ≤ 2 j=1 (κj − sκj (xj ))
+   of that of the size-constrained assignment matrix set.
+                                                                                           = h(X) < 1.
+8. size-constrained assignment matrix set: We relegate the
+   proof to the next subsection.                                      Since Y is component-wise binary, it holds that 1⊤ ȳi ∈
+9. non-negative semi-orthogonal matrix set: We need the               {0, 1, 2, . . . , r} for all i. If 1⊤ ȳi < 2 for all i, then Y lies in
+   following theorem.                                                 Uκn,r . The former can be shown to be true under h(X) < 1:
+                                                                              1⊤ ȳi = 1⊤ x̄i + 1⊤ (ȳi − x̄i ) ≤ 1 + ∥ȳi − x̄i ∥1
+   Theorem 5 (Theorem 5 in [33]) For any X ∈ Rn×r , we
+   have the error bound                                                             ≤ 1 + h(X) < 2,
+                 n,r         3          1                  1
+                                                                      where we have used X1 ≤ 1, or 1⊤ x̄i ≤ 1 for all i. Since
+        dist(X, S+   ) ≤ 5r 4 (∥X− ∥F2 + ∥X ⊤ X − I∥F2 ),
+                                                                      Y ∈ Uκn,r , we have
+   where X− = max{−X, 0}.
+                                                                                   dist(X, Uκn,r ) ≤ ∥X − Y ∥F ≤ h(X).                  (35)
+   We will discuss Theorem 5 in the second part of this paper.        This is the local error bound we mentioned previously.
+   It can be verified that                                              In the second case we suppose that
+                ∥X ⊤ X − I∥F = ∥σ(X)2 − 1∥2 .                                                      h(X) ≥ 1.
+   Hence, for any X ∈ Rn×r
+                       +   with σ(X) ≤ 1, we have                     We may not guarantee Y ∈ Uκn,r , so we seek another
+                                  3                 1                 direction. The distance between X and any Z ∈ Uκn,r is
+                    n,r
+           dist(X, S+   )≤ 5r 4 ∥σ(X)2 − 1∥12                         bounded, specifically,
+                              3 Pr                    1
+                         = 5r 4 [ i=1 (1 − σi (X)2 )] 2                  ∥X − Z∥2F = ∥X∥2F − 2tr(X ⊤ Z) + ∥Z∥2F ≤ 2(1⊤ κ).
+                                  3             1
+                          = 5r (r − ∥X∥2F ) .
+                                  4             2                                                                       (36)
+                                                                                         ⊤
+                                                                                       PnZ) ≥
+                                                                            we have tr(X
+                                                                      Here, P
+                                                                              n
+                                                                                               0 due to X, Z ≥ 0, and we have
+F. The Proof of Error Bounds for Size-Constrained Assign-             κj = i=1 xij ≥ i=1 x2ij = ∥xj ∥22 (note that
+                                                                                                               p 0 ≤ xij ≤ 1)
+ment Matrices                                                         and consequently ∥X∥2F ≤ 1⊤ κ. Let B = 2(1⊤ κ). From
+   The proof of the error bounds for the size-constrained             (36) we have
+assignment matrix set Uκn,r is important as it will provide                            dist(X, Uκn,r ) ≤ B ≤ B h(X).                    (37)
+insight into our development in the second part of this paper.
+In most of the above error bound proofs, we invariably do             Assembling the two cases, (35) and (37), together gives the
+the following: i) given an x ∈ conv(V), find the projection           first error bound in (30). The second error bound in (30) is
+y = ΠV (x); ii) analyze the error ∥x−y∥2 and derive an error          obtained by applying Lemma 7 to the first error bound in (30).
+bound. This is possible when y is analytically tractable. The
+case here is not. We do not have a closed form for ΠUκn,r (X).        G. Further Remarks
+Taking insight from the error bound analysis for non-negative            Now that we have obtained exact penalization formulations
+semi-orthogonal matrices in [32], [33], we take the following         in the form of (15) for a large class of CM problems, it
+approach. We construct a Y by yj = ΠUκn (xj ) for all j.              is natural to ask how we can tackle them numerically. If
+                                                  j
+We take advantage of the fact that ∥xj − yj ∥2 is analytically        the objective function in question has a Lipschitz continuous
+tractable—we did so already for the case of Uκn . Taking the          gradient over C, then we can apply the vanilla projected
+row constraint X1 ≤ 1 into account, we aim to show that,              gradient method as discussed in Section III-C to tackle the
+when the errors ∥xj − yj ∥2 ’s are sufficiently small, Y will         resulting formulation. On the other hand, if the objective
+have to lie in Uκn,r . This will lead us to a local error bound, as   function is weakly convex (but possibly non-smooth) on C,
+we will see. Once we have the local error bound, some simple          then it is still possible to tackle the resulting formulation using
+trick can be used to establish a valid error bound.                   the vanilla projected subgradient method; see [50].
+   The proof is as follows. Let X ∈ [0, 1]n×r , with X ⊤ 1 = κ
+and X1 ≤ 1, be given. Let                                               V. L OCALLY O PTIMAL S OLUTION C ORRESPONDENCES
+                            r
+                            X                                           Thus far, we have focused on exact penalization in the
+                 h(X) = 2         (κj − sκj (xj )).                   globally optimal sense; we identified conditions under which
+                            j=1                                       the globally optimal solution set of the EXPP problem equals
+We consider two cases. In the first case, we suppose that             that of the CM problem. Using results in concave minimization
+                                                                      and error bounds, we can also pin down correspondences
+                           h(X) < 1.                                  between the locally optimal solution sets of the two problems.
+12
+
+
+
+Theorem 6 Consider the CM problem (1) and the EXPP                                        VI. C ONCLUSION
+problem (8). Suppose that the CM set V satisfies the condition         We developed a framework for a class of CM problems.
+that, for some constant ν > 0, ν(C − ∥x∥22 ) is an error bound      Called EXPP, this framework converts a CM problem to
+function of V relative to conv(V).                                  a convex-constrained penalized formulation that has benign
+(a) Suppose that Assumption 1 holds. Given any scalar λ >           structures from the viewpoint of building algorithms. In par-
+    max{L/2, Kν}, the set of locally optimal solutions to the       ticular, we can handle the penalized formulation by using
+    EXPP problem equals that to the CM problem.                     methods as simple as the vanilla projected gradient or subgra-
+(b) Suppose that Assumption 2 holds. Given any scalar λ >           dient method. A central aspect is whether EXPP is an exact
+    Kν, a locally optimal solution to the CM problem is a           formulation of a CM problem. Also, the computation of the
+    locally optimal solution to the EXPP problem. Moreover,         projected gradient method for each type of CM constraint is
+    if a locally optimal solution to the EXPP problem lies in       of concern. The following is a summary of our exploration.
+    V, then it is a locally optimal solution to the CM problem.     1. Assume that the objective function f satisfies the Lipschitz
+                                                                        continuous gradient assumption in Assumption 1; any twice
+Here is a simplified interpretation of Theorem 6: If the                continuously differentiable f falls into this scope. EXPP is
+objective function is differentiable, then the locally optimal          an exact penalization formulation for any CM constraint
+solution set of the EXPP problem should equal that of the               set. This is the outcome under the concave minimization
+CM problem. If the objective function is nonsmooth, then any            principle. One can straightforwardly apply the projected
+locally optimal solution to the CM problem should be a locally          gradient method to implement EXPP.
+optimal solution to the EXPP problem; the converse, however,        2. Assume that f satisfies the Lipschitz continuous assump-
+requires some additional condition.                                     tion in Assumption 2; any continuously differentiable f or
+   The proof of Theorem 6 is described as follows. We use               any non-differentiable weakly-convex f on an open domain
+the notation arglocminx∈X ϕ(x) to denote the set of locally             (say, Rn ) falls into this scope. EXPP is not guaranteed to
+optimal solutions to the problem minx∈X ϕ(x). Theorem 6 is              be an exact penalization formulation for any CM set; it
+built on the following two results.                                     can at best be an inexact penalization formulation whose
+                                                                        exactness improves as the penalty parameter λ increases.
+Lemma 8 (modified version of Theorem 2 in [5]) Consider                 However, EXPP is an exact penalization formulation for
+the context of the concave minimization principle in Lemma 1.           many CM sets of interest. These are the outcomes under the
+Recall that D ⊆ Rn , A ⊆ D is non-empty with conv(A) ⊆ D,               error bound principle. We may apply the projected gradient
+and Φ : D → R is strictly concave on conv(A). It holds that             or subgradient method to implement EXPP.
+                                                                    3. When we work on a specific CM set V, we need to exploit
+     x̌ ∈ arglocmin Φ(x)      =⇒     x̌ ∈ arglocmin Φ(x)                the underlying structure. The computational efficiency of
+          x∈conv(A)                            x∈A                      the projected gradient or subgradient method depends on
+                                                                        whether the projection onto conv(V) can be efficiently
+Lemma 9 (Proposition 9.1.2 in [31]) Consider the context of             computed. We saw easy cases, and we also saw challenges.
+the error bound principle in Lemma 5. Recall that D ⊆ Rn ,             In Part II of this paper, we will provide numerical results
+A ⊆ D is non-empty closed, C ⊆ D is some set such that              on different applications. We will also continue our study for
+A ⊆ C, ϕ : D → R is K-Lipschitz continuous on C, and                some challenging CM cases. As a remark, while we focus
+ψ : D → R is an error bound function of A relative to C.            on the projected gradient method to demonstrate the utility of
+(a) Given any scalar λ > K, it holds that                           EXPP, it is free for one to consider other methods, such as the
+                                                                    Frank-Wolfe method and the ADMM method, to implement
+     x̌ ∈ arglocmin ϕ(x) =⇒ x̌ ∈ arglocmin ϕ(x)+λψ(x).              EXPP. The opportunity for such further development is open.
+            x∈A                          x∈C
+
+(b) If x̌ is a point in A, then the following implication is true                             A PPENDIX
+                                                                    A. Proof of Lemma 6
+     x̌ ∈ arglocmin ϕ(x)+λψ(x) =⇒ x̌ ∈ arglocmin ϕ(x).
+            x∈C                                   x∈A                 Let Φ(x) = ϕ(x) + λψ(x)2 . First we have
+We provide the proofs of Lemmas 8 and 9 in Appendices E and                       ϕ(x⋆ ) = Φ(x⋆ ) ≥ Φ(x̂) ≥ ϕ(x̂).             (38)
+F, respectively, for readers’ easy access and for clear exposi-
+                                                                    Second,
+tion of the underlying ideas. Let us first consider Theorem 6(a).
+Applying Lemma 8 (and also Lemma 3) to the EXPP problem                  Φ(x̂) ≥ ϕ(x′ ) − K∥x̂ − x′ ∥2 + λ∥x̂ − x′ ∥22        (39a)
+gives the result that a locally optimal solution to the EXPP                                         ′
+                                                                                ≥ Φ(x̂) − K∥x̂ − x ∥2 + λ∥x̂ −     x′ ∥22 ,   (39b)
+problem is that to the CM problem. Assumption 1 implies
+Assumption 2, and consequently we can apply Lemma 9(a)              where (39a) is due to the Lipschitz continuity of ϕ and to the
+to obtain the result that a locally optimal solution to the CM      inequality ψ(x̂)2 ≥ dist(x̂, A)2 = ∥x̂ − x′ ∥22 , and (39b) is
+problem is that to the EXPP problem. The proof of Theorem           due to ϕ(x′ ) = Φ(x′ ) ≥ Φ(x̂). Eq. (39) implies that
+6(a) is therefore complete. Moreover, Theorem 6(b) is the                           K
+direct corollary of Lemmas 9(a)–(b).                                                  ≥ ∥x̂ − x′ ∥2 = dist(x̂, A).             (40)
+                                                                                    λ
+                                                                                                                                                13
+
+
+
+Third we have                                                     some θ ∈ R3+ , θ1 + θ2 + θ3 = 1. If θ2 = θ3 = 0, we can
+                                                                  represent y by (45) with α = β = 0. If either θ2 > 0 or
+  ϕ(x⋆ ) ≤ ϕ(x′ ) ≤ ϕ(x̂) + K∥x̂ − x′ ∥2 ≤ ϕ(x̂) + K 2 /λ,
+                                                                  θ3 > 0, we can do the following. Let α = θ2 + θ3 , and let
+                                                        (41)
+                                                                  ϑ = θ2 /α. We can write
+where we have used (40) and the Lipschitz continuity of ϕ.
+                                                                                y= α(ϑe−jφ + (1 − ϑ)ejφ )
+Fourth,
+                                                                                 = α [cos (φ) + j(1 − 2ϑ) sin (φ)] .                        (46)
+                ϕ(x′ ) ≤ ϕ(x̂) + K∥x̂ − x′ ∥2            (42a)
+                                                                  By noting that 1 − 2ϑ ∈ [−1, 1], we see from (46) that y
+                          ≤ Φ(x̂) + K 2 /λ               (42b)    takes the form in (45). Conversely, let y be given by (45). By
+                          ≤ ϕ(x⋆ ) + K 2 /λ,             (42c)    letting ϑ = (1 − β)/2, we can see from (46) that y is a convex
+                                                                  combination of 0, e−jφ , ejφ . The proof is complete.       ■
+where (42a) is once again due to the Lipschitz continuity of
+ϕ, (42b) is due to (40), and (42c) is due to (38). Eqs. (38),
+(40), (41) and (42) lead to the assertions in Lemma 6.            Lemma 11 Let φ ∈ (0, π/2). Let y ∈ conv({0, e−jφ , ejφ }).
+                                                                  It holds that
+B. Proof of Theorem 2(a)                                                        dist(y, {e−jφ , ejφ }) ≤ ν(1 − |y|2 ),
+  As described in the theorem, we consider V = {e−jφ , ejφ },     where ν = 1/ min{sin(φ), cos(φ)}.
+φ ∈ (0, π/2], as a counter example. Any point x in conv(V)
+can be characterized as                                             Proof of Lemma 11: Let y ∈ conv({0, e−jφ , ejφ }). We can
+     x = θe−jφ + (1 − θ)ejφ = cos φ + j(1 − 2θ) sin φ,            represent y by (45) for some α ∈ [0, 1], β ∈ [−1, 1]. It can
+                                                                  be verified that dist(y, {e−jφ , ejφ }) = |y − ejφ | if β ≥ 0, and
+where θ ∈ [0, 1]. Since 1−2θ ∈ [−1, 1], we can re-characterize    that dist(y, {e−jφ , ejφ }) = |y − e−jφ | if β ≤ 0. This leads to
+x as
+                                                                    dist(y, {e−jφ , ejφ })
+             x = cos φ + jβ sin φ,      β ∈ [−1, 1].                                                                   1
+                                                                               = (1 − α)2 cos(φ)2 + (1 − α|β|)2 sin(φ)2 2
+                                                                                 
+It can be verified that                                                        ≤ (1 − α) cos(φ) + (1 − α|β|) sin(φ).    (47)
+      dist(x, V) = |x − ejsgn(β)φ | = (1 − |β|) sin φ,    (43)    Consider the case cos(φ) ≥ sin(φ). From (47) we have
+where sgn(β) = 1 if β ≥ 0 and sgn(β) = −1 if β < 0. From               dist(y, {e−jφ , ejφ })
+the absolute square |x|2 = cos2 (φ) + β 2 sin2 (φ) we have                      (1 − α) sin(φ) cos(φ) + (1 − α|β|) sin(φ)2
+                           p                                                 ≤
+                |β| sin φ = |x|2 − cos2 (φ).              (44)                                     sin(φ)
+                                                                                (1 − α) cos(φ) + (1 − α|β|) sin(φ)2
+                                                                                               2
+As a basic inequality, it can be verified that                               ≤
+                                                                                                sin(φ)
+      √     √        1
+        a ≤ b + √ (a − b), for any a ≥ 0, b > 0.                                1 − [α cos(φ) + (α|β|)2 sin(φ)2 ]
+                                                                                        2      2
+                   2 b                                                       ≤
+                                                                                              sin(φ)
+Applying the above inequality to the right-hand side of (44),                   1 − |y|2
+with a = |x|2 −cos2 (φ) and b = 1−cos2 (φ) = sin2 (φ), gives                 =            ,
+                                                                                 sin(φ)
+                                       |x|2 − 1                   where the third inequality is due to a2 ≤ a for a ∈ [0, 1].
+                 |β| sin φ ≤ sin φ +            .
+                                        2 sin φ                   Similarly, it can be shown that, for sin(φ) ≥ cos(φ), it holds
+Putting the above inequality into (43) gives the desired result   that dist(y, {e−jφ , ejφ }) ≤ (1 − |y|2 )/ cos(φ). Combining the
+                                                                  two cases leads to the desired result.                       ■
+                                    1 − |x|2
+                    dist(x, V) ≥             .                      Now we show the error bound (24) for the MPSK set Θm .
+                                     2 sin φ
+                                                                  Let x be any point in Pm . We can represent x by
+                                                                                                        2πk
+
+C. Proof of (24), the Error Bound for the MPSK Set                                          x = yej      m    ,                             (48)
+                                                                                                                                    π       π
+                                                                                                                                 −j m      jm
+  We need the following lemmas.                                   where k ∈ {0, . . . , m − 1} and y ∈ conv({0, e          , e }).
+                                                                  This representation is seen to be true from pictures; see Fig. 2.
+Lemma 10 Let φ ∈ [0, 2π). Let y ∈ C. It holds that y ∈            It can also be algebraically shown, and we refer the reader to
+conv({0, e−jφ , ejφ }) if and only if y takes the form            Proposition 2 in the supplemental material for details. It can
+                                                                                                             2πk   π     2πk   π
+                                                                  be verified from (48) that ΠΘm (x) ∈ {ej m −j m , ej m +j m }.
+                 y = α [cos (φ) + jβ sin (φ)] ,           (45)    We hence have
+for some α ∈ [0, 1], β ∈ [−1, 1].                                         dist(x, Θm )= dist(x, {ej
+                                                                                                        2πk   π
+                                                                                                         m −j m    , ej
+                                                                                                                            2πk   π
+                                                                                                                             m +j m   })
+                                                                                                         π         π
+                                                                                                      −j m        jm
+                                                                                       = dist(y, {e           ,e       })
+  Proof of Lemma 10:            Let y be any point in
+conv({0, e−jφ , ejφ }). We can write y = θ2 e−jφ + θ3 ejφ for                          ≤ ν(1 − |y| ) = ν(1 − |x|2 ),
+                                                                                                    2
+14
+
+
+
+where ν = 1/ min{sin(π/m), cos(π/m)}. Here, the                                               F. Proof of Lemma 9
+inequality is due to Lemma 11. By noting that                                                   Let Φ(x) = ϕ(x) + λψ(x). First, we show the assertion
+min{sin(π/m), cos(π/m)} = cos(π/3) = 0.5 for m = 3,                                           in Lemma 9(a). Let x̌ be a locally optimal solution to
+and min{sin(π/m), cos(π/m)} = sin(π/m) for m ≥ 4, we                                          minx∈A ϕ(x). There exists a constant ε > 0 such that
+get the desired result.
+                                                                                                                ϕ(x̌) ≤ ϕ(x),       ∀x ∈ A ∩ N ,                   (54)
+D. Proof of Lemma 7                                                                           where
+                                                              Pn
+  Recall that 1 ≥ x1 ≥ · · · ≥ xn ≥ 0 and                          i=1 xi = κ. Let
+                                                                                                              N = {x ∈ Rn | ∥x − x̌∥2 ≤ ε}.                        (55)
+us write
+                                                                                              Let
+   κ       κ−1
+  X        X                                                                                                N ′ = {x ∈ Rn | ∥x − x̌∥2 ≤ ε/2}.
+     xi =      xi + a − b,
+     i=1       i=1
+                                    !                                         !       (49)    Let x ∈ C ∩N ′ , and let a ∈ A be a point such that ∥x−a∥2 =
+                         κ−1
+                         X                                         κ−1
+                                                                   X                          dist(x, A) (such a point exists since A is non-empty closed).
+     a = xκ    κ−              xi       , b = xκ      (κ − 1) −          xi       .           By noting that
+                         i=1                                       i=1
+
+We have                                                                                                  ∥x − a∥2 = min ∥x − x̃∥2 ≤ ∥x − x̌∥2 ,
+                                                                                                                         x̃∈A
+              n
+                         !       n
+              X                  X                                                            we have
+a= xκ               xi       ≥          x2i ,
+              i=κ                i=κ                                                                         ∥x̌ − a∥2 ≤ ∥x̌ − x∥2 + ∥x − a∥2
+              κ−1
+                                 !        κ−1                     κ−1          κ−1
+              X                           X                       X            X                                         ≤ 2∥x̌ − x∥2 ≤ ε.
+ b= xκ              (1 − xi )         ≤          xi (1 − xi ) =         xi −          x2i .
+              i=1                          i=1                    i=1          i=1            This implies that a ∈ N . Suppose that λ > K. We have, for
+PuttingPthe above P
+                  inequalities into (49) results in the desired                               any x ∈ C ∩ N ′ ,
+         κ          n
+result i=1 xi ≥ i=1 x2i .                                                                                    Φ(x) ≥ ϕ(x) + λ dist(x, A)                           (56a)
+                                                                                                                    ≥ ϕ(a) + (λ − K)∥x − a∥2                      (56b)
+E. Proof of Lemma 8
+                                                                                                                    ≥ ϕ(a)                                        (56c)
+  Let x̌ be a locally optimal solution to the problem
+minx∈conv(A) Φ(x). First, we show that x̌ ∈ A. By the                                                               ≥ ϕ(x̌) = Φ(x̌),                              (56d)
+definition of locally optimal solutions, there exists a constant                              where (56b) is due to the Lipschitz continuity result |ϕ(x) −
+ε > 0 such that                                                                               ϕ(a)| ≤ K∥x − a∥2 ; (56d) is due to a ∈ A ∩ N and
+                Φ(x̌) ≤ Φ(x),                   ∀x ∈ conv(A) ∩ N ,                    (50)    (54). Eq. (56) implies that x̌ is a locally optimal solution to
+                                                                                              minx∈C Φ(x).
+where N = {x ∈ Rn | ∥x − x̌∥2 ≤ ε}. Suppose that x̌ ∈      / A.                                 Second, we show the assertion in Lemma 9(b). Let x̌ be a
+Then there exist two points x′ , x′′ ∈ conv(A), x′ ̸= x′′ , and                               locally optimal solution to minx∈C Φ(x). For some ε > 0, we
+a scalar θ ∈ (0, 1) such that                                                                 have
+                               x̌ = θx′ + (1 − θ)x′′ .                                                        Φ(x̌) ≤ Φ(x), ∀x ∈ C ∩ N ,                 (57)
+
+Let                                                                                           where N is given by (55). Since A ⊆ C and ψ(x) = 0 for any
+                                                                                              x ∈ A, (57) implies Φ(x̌) ≤ ϕ(x) for all x ∈ A∩N . If x̌ lies
+ x̃′ = x̌ − r(x′ − x′′ ) = (θ − r)x′ + (1 − (θ − r))x′′ ,
+                                                                                      (51)    in A, then we further have ϕ(x̌) ≤ ϕ(x) for all x ∈ A ∩ N ,
+ x̃′′ = x̌ + r(x′ − x′′ ) = (θ + r)x′ + (1 − (θ + r))x′′ ,                                    that is, x̌ is a locally optimal solution to minx∈A ϕ(x). The
+for some 0 < r ≤ min{θ, 1 − θ, ε/∥x′ − x′′ ∥2 }. Note that                                    proof is complete.
+
+                                    x̌ = 12 x̃′ + 12 x̃′′ .                           (52)                                R EFERENCES
+It is easy to verify that θ − r ∈ [0, 1], θ + r ∈ [0, 1], and                                 [1] W.-K. Ma, P.-C. Ching, and Z. Ding, “Semidefinite relaxation based
+r∥x′ −x′′ ∥2 ≤ ε. Consequently we see from (51) that x̃′ , x̃′′ ∈                                 multiuser detection for M-ary PSK multiuser systems,” IEEE Trans.
+                                                                                                  Signal Process., vol. 52, no. 10, pp. 2862–2872, 2004.
+conv(A) ∩ N . Also, applying Jensen’s inequality to (52) gives                                [2] M. Shao and W.-K. Ma, “Binary MIMO detection via homotopy
+                                                                                                  optimization and its deep adaptation,” IEEE Trans. Signal Process.,
+      Φ(x̌) > 12 Φ(x̃′ ) + 12 Φ(x̃′ ) ≥ min{Φ(x̃′ ), Φ(x̃′′ )},                       (53)        vol. 69, pp. 781–796, 2020.
+                                                                                              [3] M. Shao, W.-K. Ma, and J. Liu, “An explanation of deep MIMO
+where the strict inequality is due to the strict concavity of                                     detection from a perspective of homotopy optimization,” IEEE Open
+Φ. Eq. (53) and x̃′ , x̃′′ ∈ conv(A) ∩ N violate the locally                                      J. Signal Process., vol. 4, pp. 108–116, 2023.
+optimal condition in (50). Hence, by contradiction, we must                                   [4] A. De Maio, S. De Nicola, Y. Huang, Z.-Q. Luo, and S. Zhang, “Design
+                                                                                                  of phase codes for radar performance optimization with a similarity
+have x̌ ∈ A.                                                                                      constraint,” IEEE Trans. Signal Process., vol. 57, no. 2, pp. 610–621,
+  Second, we show that x̌ is a locally optimal solution to the                                    2008.
+problem minx∈A Φ(x). Eq. (50) implies Φ(x̌) ≤ Φ(x) for all                                    [5] M. Shao, Q. Li, W.-K. Ma, and A. M.-C. So, “A framework for
+                                                                                                  one-bit and constant-envelope precoding over multiuser massive MISO
+x ∈ A ∩ N . Since x̌ ∈ A, we have the desired result. The                                         channels,” IEEE Trans. Signal Process., vol. 67, no. 20, pp. 5309–5324,
+proof is complete.                                                                                2019.
+                                                                                                                                                              15
+
+
+
+ [6] I. Waldspurger, A. d’Aspremont, and S. Mallat, “Phase recovery, maxcut        [35] Y. Liu, J. Liu, and W.-K. Ma, “Cardinality-constrained binary quadratic
+     and complex semidefinite programming,” Math. Program., vol. 149,                   optimization via extreme point pursuit, with application to the densest
+     pp. 47–81, 2015.                                                                   k-subgraph problem,” in Proc. Int. Conf. Acoust. Speech Signal Process.,
+ [7] J. Tranter, N. D. Sidiropoulos, X. Fu, and A. Swami, “Fast unit-modulus            pp. 9631–9635, 2024.
+     least squares with applications in beamforming,” IEEE Trans. Signal           [36] J. Nocedal and S. J. Wright, Numerical Optimization. Springer-Verlag
+     Process., vol. 65, no. 11, pp. 2875–2887, 2017.                                    New York Inc., 2 ed., 2006.
+ [8] H. Zou, T. Hastie, and R. Tibshirani, “Sparse principal component             [37] D. Drusvyatskiy, “The proximal point method revisited,” J. Optim.
+     analysis,” J. Comput. Graph. Stat., vol. 15, no. 2, pp. 265–286, 2006.             Theory Appl., vol. 26, 2018.
+ [9] M. Journée, Y. Nesterov, P. Richtárik, and R. Sepulchre, “Generalized       [38] A. Beck, First-order Methods in Optimization. SIAM, 2017.
+     power method for sparse principal component analysis.,” J. Mach. Learn.       [39] H. Attouch, J. Bolte, and B. F. Svaiter, “Convergence of descent
+     Res., vol. 11, no. 2, pp. 517–553, 2010.                                           methods for semi-algebraic and tame problems: Proximal algorithms,
+[10] N. Kwak, “Principal component analysis based on L1-norm maximiza-                  forward-backward splitting, and regularized Gauss–Seidel methods,”
+     tion,” IEEE Trans. Pattern Anal. Mach. Intell., vol. 30, no. 9, pp. 1672–          Math. Program., vol. 137, no. 1–2, pp. 91–129, 2013.
+     1680, 2008.                                                                   [40] D. M. Dunlavy and D. P. O’Leary, “Homotopy optimization methods for
+[11] U. Tantipongpipat, S. Samadi, M. Singh, J. H. Morgenstern, and                     global optimization,” Sandia Nat. Lab., Albuquerque, NM, USA, Tech.
+     S. Vempala, “Multi-criteria dimensionality reduction with applications             Rep. SAND2005-7495, 2005.
+     to fairness,” in Proc. Adv. Neural Inf. Process. Syst., vol. 32, 2019.        [41] Z. Wu, “The effective energy transformation scheme as a special con-
+[12] D. Hong, K. Gilman, L. Balzano, and J. A. Fessler, “HePPCAT:                       tinuation approach to global optimization with application to molecular
+     probabilistic PCA for data with heteroscedastic noise,” IEEE Trans.                conformation,” J. Optim., vol. 6, no. 3, pp. 748–768, 1996.
+     Signal Process., vol. 69, pp. 4819–4834, 2021.                                [42] E. Hazan, K. Y. Levy, and S. Shalev-Shwartz, “On graduated optimiza-
+                                                                                        tion for stochastic non-convex problems,” in Proc. Int. Conf. Mach.
+[13] S. E. Karisch, F. Rendl, and J. Clausen, “Solving graph bisection
+                                                                                        Learn., vol. 48, pp. 1833–1841, 2016.
+     problems with semidefinite programming,” Informs J. Comput., vol. 12,
+                                                                                   [43] L. Condat, “Fast projection onto the simplex and the ℓ1 ball,” Math.
+     no. 3, pp. 177–191, 2000.
+                                                                                        Program., vol. 158, no. 1-2, pp. 575–585, 2016.
+[14] U. Feige, D. Peleg, and G. Kortsarz, “The dense k-subgraph problem,”          [44] A. Konar and N. D. Sidiropoulos, “Exploring the subgraph density-size
+     Algorithm., vol. 29, pp. 410–421, 2001.                                            trade-off via the Lovaśz extension,” in Proc. Int. Conf. Web Search Data
+[15] R. Burkard, M. Dell’Amico, and S. Martello, Assignment Problems:                   Min., pp. 743–751, 2021.
+     Revised Reprint. SIAM, 2012.                                                  [45] M. Grant, S. Boyd, and Y. Ye, “CVX: Matlab software for disciplined
+[16] M. Zaslavskiy, F. Bach, and J.-P. Vert, “A path following algorithm for            convex programming.” http://cvxr.com/cvx/, 2014.
+     the graph matching problem,” IEEE Trans. Pattern Anal. Mach. Intell.,         [46] D. Bertsekas, A. Nedic, and A. Ozdaglar, Convex Analysis and Opti-
+     vol. 31, no. 12, pp. 2227–2242, 2008.                                              mization. Athena Scientific, 2003.
+[17] N. D. Sidiropoulos and E. Tsakonas, “Signal processing and optimiza-          [47] R. A. Brualdi, Combinatorial Matrix Classes, vol. 13. Cambridge Univ.
+     tion tools for conference review and session assignment,” IEEE Signal              Press, 2006.
+     Process. Mag., vol. 32, no. 3, pp. 141–155, 2015.                             [48] F. H. Clarke, Optimization and Nonsmooth Analysis. SIAM, 1990.
+[18] S. Zhu, D. Wang, and T. Li, “Data clustering with size constraints,”          [49] Z. Wu, B. Jiang, Y.-F. Liu, M. Shao, and Y.-H. Dai, “Efficient CI-based
+     Knowl. Based Syst., vol. 23, no. 8, pp. 883–889, 2010.                             one-bit precoding for multiuser downlink massive MIMO systems with
+[19] C. Ding, T. Li, W. Peng, and H. Park, “Orthogonal nonnegative matrix               PSK modulation,” IEEE Trans. Wireless Commun., pp. 4861 – 4875,
+     t-factorizations for clustering,” in Proc. Int. conf. Knowl. Discovery Data        2023.
+     Min., pp. 126–135, 2006.                                                      [50] X. Li, L. Zhao, D. Zhu, and A. M.-C. So, “Revisiting subgradient
+[20] F. Pompili, N. Gillis, P.-A. Absil, and F. Glineur, “Two algorithms                method: Complexity and convergence beyond Lipschitz continuity,”
+     for orthogonal nonnegative matrix factorization with application to                arXiv preprint arXiv:2305.14161, 2023.
+     clustering,” Neurocomput., vol. 141, pp. 15–25, 2014.                         [51] A. Schrijver, Theory of Linear and Integer Programming. John Wiley
+[21] S. Chen, S. Ma, A. M.-C. So, and T. Zhang, “Proximal gradient method               & Sons, 1998.
+     for nonsmooth optimization over the Stiefel manifold,” J. Optim., vol. 30,
+     no. 1, pp. 210–239, 2020.
+[22] P.-A. Absil, R. Mahony, and R. Sepulchre, Optimization Algorithms on
+     Matrix Manifolds. Princeton, NJ: Princeton Univ. Press, 2008.
+[23] N. Boumal, An Introduction to Optimization on Smooth Manifolds.
+     Cambridge Univ. Press, 2023.
+[24] H. Liu, M.-C. Yue, and A. M.-C. So, “A unified approach to synchroniza-
+     tion problems over subgroups of the orthogonal group,” Appl. Comput.
+     Harmon. Anal., vol. 66, pp. 320–372, 2023.
+[25] N. Xiao, X. Liu, and Y.-X. Yuan, “A class of smooth exact penalty func-
+     tion methods for optimization problems with orthogonality constraints,”
+     Optim. Methods Softw., vol. 37, no. 4, pp. 1205–1241, 2022.
+[26] R. T. Rockafellar, Convex Analysis. Princeton Univ. Press, 1970.
+[27] M. S. Bazaraa and H. D. Sherali, “On the use of exact and heuristic
+     cutting plane methods for the quadratic assignment problem,” J. Oper.
+     Res. Soc., vol. 33, no. 11, pp. 991–1003, 1982.
+[28] Y. Xia, “An efficient continuation method for quadratic assignment
+     problems,” Comput. Oper. Res., vol. 37, no. 6, pp. 1027–1032, 2010.
+[29] B. Jiang, Y.-F. Liu, and Z. Wen, “ℓp -norm regularization algorithms for
+     optimization over permutation matrices,” SIAM J. Optim., vol. 26, no. 4,
+     pp. 2284–2313, 2016.
+[30] Z.-Q. Luo, J.-S. Pang, and D. Ralph, Mathematical Programs with
+     Equilibrium Constraints. Cambridge Univ. Press, 1996.
+[31] Y. Cui and J.-S. Pang, Modern Nonconvex Nondifferentiable Optimiza-
+     tion. Philadelphia, PA, USA: SIAM, 2022.
+[32] B. Jiang, X. Meng, Z. Wen, and X. Chen, “An exact penalty approach
+     for optimization with nonnegative orthogonality constraints,” Math.
+     Program., vol. 198, no. 1, pp. 855–897, 2023.
+[33] X. Chen, Y. He, and Z. Zhang, “Tight error bounds for the sign-
+     constrained Stiefel manifold,” arXiv preprint arXiv:2210.05164, 2022.
+[34] M. Shao, Q. Dai, and W.-K. Ma, “Extreme-point pursuit for unit-
+     modulus optimization,” in Proc. Int. Conf. Acoust. Speech Signal Pro-
+     cess., pp. 5548–5552, 2022.
+16
+
+
+
+                         Junbin Liu received the B.S. degree from the South                                   Anthony Man-Cho So (Fellow, IEEE) received the
+                         China University of Technology, Guangzhou, China,                                    B.S.E. degree in computer science from Princeton
+                         in 2017 and M.S. degree from the University of Chi-                                  University, Princeton, NJ, USA, with minors in
+                         nese Academy of Sciences in 2020. He is currently                                    applied and computational mathematics, engineering
+                         pursuing the Ph.D. degree with the Department of                                     and management systems, and German language and
+                         Electronic Engineering, the Chinese University of                                    culture; the M.Sc. degree in computer science and
+                         Hong Kong, under the supervision of Professor                                        the Ph.D. degree in computer science with a Ph.D.
+                         Wing-Kin Ma.                                                                         minor in mathematics from Stanford University,
+                            His research interests encompass statistical signal                               Stanford, CA, USA. He is currently Dean of the
+                         processing methods, optimization theories, and their                                 Graduate School, Deputy Master of Morningside
+                         wide-ranging applications.                                                           College, and a Professor with the Department of
+                                                                                   Systems Engineering and Engineering Management at The Chinese University
+                                                                                   of Hong Kong (CUHK), Hong Kong SAR, China. His research interests
+                                                                                   include optimization theory and its applications in various areas of science
+                                                                                   and engineering, including computational geometry, machine learning, signal
+                         Ya Liu received the B.S. degree from the University       processing, and statistics.
+                         of Electronic Science and Technology of China                Dr. So is a Fellow of the Hong Kong Institution of Engineers. He is
+                         (UESTC), Chengdu, China, in 2018. She is currently        the recipient of a number of research and teaching awards, including the
+                         pursuing a Ph.D. degree with the Department of            2024 INFORMS Computing Society Prize, the SIAM Review SIGEST Award
+                         Electronic Engineering at the Chinese University          in 2024, the 2022 University Grants Committee Teaching Award, the 2018
+                         of Hong Kong (CUHK), under the supervision of             IEEE Signal Processing Society Best Paper Award, the 2015 IEEE Signal
+                         Professor Wing-Kin Ma.                                    Processing Society Signal Processing Magazine Best Paper Award, the 2014
+                            Her research focuses include matrix factorization,     IEEE Communications Society Asia-Pacific Outstanding Paper Award, the
+                         signal processing, and optimization, along with their     2013 CUHK Vice-Chancellor’s Exemplary Teaching Award, and the 2010
+                         diverse applications.                                     INFORMS Optimization Society Optimization Prize for Young Researchers.
+                                                                                   He currently serves on the Editorial Boards of Journal of Global Optimization,
+                                                                                   Mathematics of Operations Research, Mathematical Programming, Open
+                                                                                   Journal of Mathematical Optimization, Optimization Methods and Software,
+                                                                                   and SIAM Journal on Optimization. He was also the Lead Guest Editor of the
+                                                                                   Special Issue on Non-Convex Optimization for Signal Processing and Machine
+                                                                                   Learning of the IEEE S IGNAL P ROCESSING M AGAZINE and a Guest Editor
+                         Wing-Kin Ma (Fellow, IEEE) is currently a Profes-
+                                                                                   of the Special Issue on Advanced Optimization Theory and Algorithms for
+                         sor with the Department of Electronic Engineering,
+                                                                                   Next Generation Wireless Communication Networks of the IEEE J OURNAL
+                         The Chinese University of Hong Kong (CUHK),
+                                                                                   ON S ELECTED A REAS IN C OMMUNICATIONS .
+                         Hong Kong. His research interests include signal
+                         processing, optimization and communications, with
+                         recent focus on i) optimization and statistical aspects
+                         with structured matrix factorization, with application
+                         to remote sensing and data science; and ii) coarsely
+                         quantized MIMO transceiver designs.
+
+                          Dr. Ma has rich experience in editorial service,
+such as an Associate Editor, and then later, a Senior Area Editor, and
+then from 2021 to 2023, the Editor-in-Chief of the IEEE T RANSACTIONS
+ON S IGNAL P ROCESSING , and many others. He was a Tutorial Speaker in
+EUSIPCO 2011 and ICASSP 2014, and was an IEEE Signal Processing
+Society (SPS) Distinguished Lecturer in 2018–2019. He was the recipient of
+the Research Excellence Award 2013–2014 by CUHK, the 2015 IEEE Signal
+Processing Magazine Best Paper Award, the 2016 IEEE Signal Processing
+Letters Best Paper Award, and the 2018 IEEE SPS Best Paper Award.
+He served as a Member of the Signal Processing for Communications and
+Networking Technical Committee (SPCOM-TC) in 2015–2020, a Member of
+Signal Processing Theory and Methods Technical Committee (SPTM-TC) in
+2012–2017, the SPS Regional Director-at-Large for Region 10 in 2020–2021,
+and a Technical Program Co-Chair of ICASSP 2023. He co-founded and co-
+organized One World Signal Processing in 2020, a virtual seminar series for
+signal processing.
+
+
+
+
+                           Mingjie Shao (S’16-M’20) received the B.S. degree
+                           from the Xidian University, Xi’an, China, in 2015
+                           and Ph.D. degree from the Chinese University of
+                           Hong Kong (CUHK) in 2020. He was a Postdoctoral
+                           Fellow with the Department of Electronic Engineer-
+                           ing, CUHK from 2020 to 2023. He is currently
+                           a Research Professor (Qilu Young Scholar) in the
+                           School of Information Science and Engineering,
+                           Shandong University, Qingdao, China. He was the
+                           recipient of the Hong Kong PhD Fellowship Scheme
+                           (HKPFS) from August 2015. He was listed in the
+Student Best Paper Finalists in ICASSP 2017.
+   His research interests focus on convex and non-convex optimization, sta-
+tistical signal processing and machine learning for wireless communication.
+

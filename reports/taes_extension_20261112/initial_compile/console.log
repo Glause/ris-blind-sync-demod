@@ -1,0 +1,131 @@
+note: Running TeX ...
+note: downloading amsthm.sty
+note: downloading algorithm.sty
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+note: downloading float.sty
+note: downloading ifthen.sty
+note: downloading algpseudocode.sty
+note: downloading algorithmicx.sty
+note: downloading tikz.sty
+note: downloading pgf.sty
+note: downloading pgfrcs.sty
+note: downloading pgfutil-common.tex
+note: downloading pgfutil-common-lists.tex
+note: downloading pgfutil-latex.def
+note: downloading pgfrcs.code.tex
+note: downloading pgf.revision.tex
+note: downloading pgfcore.sty
+note: downloading pgfsys.sty
+note: downloading pgfsys.code.tex
+note: downloading pgfkeys.code.tex
+note: downloading pgfkeysfiltered.code.tex
+note: downloading pgf.cfg
+note: downloading pgfsys-xetex.def
+note: downloading pgfsys-dvipdfmx.def
+note: downloading pgfsys-common-pdf.def
+note: downloading pgfsyssoftpath.code.tex
+note: downloading pgfsysprotocol.code.tex
+note: downloading xcolor.sty
+note: downloading pgfcore.code.tex
+note: downloading pgfmath.code.tex
+note: downloading pgfmathcalc.code.tex
+note: downloading pgfmathutil.code.tex
+note: downloading pgfmathparser.code.tex
+note: downloading pgfmathfunctions.code.tex
+note: downloading pgfmathfunctions.basic.code.tex
+note: downloading pgfmathfunctions.trigonometric.code.tex
+note: downloading pgfmathfunctions.random.code.tex
+note: downloading pgfmathfunctions.comparison.code.tex
+note: downloading pgfmathfunctions.base.code.tex
+note: downloading pgfmathfunctions.round.code.tex
+note: downloading pgfmathfunctions.misc.code.tex
+note: downloading pgfmathfunctions.integerarithmetics.code.tex
+note: downloading pgfmathfloat.code.tex
+note: downloading pgfint.code.tex
+note: downloading pgfcorepoints.code.tex
+note: downloading pgfcorepathconstruct.code.tex
+note: downloading pgfcorepathusage.code.tex
+note: downloading pgfcorescopes.code.tex
+note: downloading pgfcoregraphicstate.code.tex
+note: downloading pgfcoretransformations.code.tex
+note: downloading pgfcorequick.code.tex
+note: downloading pgfcoreobjects.code.tex
+note: downloading pgfcorepathprocessing.code.tex
+note: downloading pgfcorearrows.code.tex
+note: downloading pgfcoreshade.code.tex
+note: downloading pgfcoreimage.code.tex
+note: downloading pgfcoreexternal.code.tex
+note: downloading pgfcorelayers.code.tex
+note: downloading pgfcoretransparency.code.tex
+note: downloading pgfcorepatterns.code.tex
+note: downloading pgfcorerdf.code.tex
+note: downloading pgfmoduleshapes.code.tex
+note: downloading pgfmoduleplot.code.tex
+note: downloading pgfcomp-version-0-65.sty
+note: downloading pgfcomp-version-1-18.sty
+note: downloading pgffor.sty
+note: downloading pgfkeys.sty
+note: downloading pgfmath.sty
+note: downloading pgffor.code.tex
+note: downloading tikz.code.tex
+note: downloading pgflibraryplothandlers.code.tex
+note: downloading pgfmodulematrix.code.tex
+note: downloading tikzlibrarytopaths.code.tex
+note: downloading pgflibraryarrows.meta.code.tex
+note: downloading tikzlibrarypositioning.code.tex
+note: downloading tikzlibrarycalc.code.tex
+warning: sections/01_introduction:20: Underfull \hbox (badness 2042) in paragraph at lines 19--20
+warning: sections/01_introduction:22: Underfull \hbox (badness 1448) in paragraph at lines 21--22
+warning: sections/01_introduction:23: Underfull \hbox (badness 7064) in paragraph at lines 22--23
+warning: sections/02_physical_model:4: Underfull \hbox (badness 10000) in paragraph at lines 3--4
+warning: sections/02_physical_model:4: Underfull \hbox (badness 1661) in paragraph at lines 3--4
+note: downloading ptmrc8t.tfm
+warning: sections/04_mathematical_solver:31: Overfull \hbox (33.91368pt too wide) detected at line 31
+warning: sections/04_mathematical_solver:75: Overfull \hbox (33.80663pt too wide) detected at line 75
+warning: sections/04_mathematical_solver:119: Underfull \hbox (badness 1603) in paragraph at lines 115--119
+warning: sections/07_experiments:74: Underfull \hbox (badness 5288) in paragraph at lines 73--74
+warning: sections/07_experiments:77: Underfull \hbox (badness 1424) in paragraph at lines 76--77
+warning: sections/07_experiments:77: Underfull \hbox (badness 2529) in paragraph at lines 76--77
+warning: pc_drlu_draft.tex:49: Overfull \vbox (110.66183pt too high) has occurred while \output is active
+warning: pc_drlu_draft.tex:49: Overfull \vbox (110.66183pt too high) has occurred while \output is active
+note: Running BibTeX on pc_drlu_draft.aux ...
+note: Rerunning TeX because bibtex was run ...
+warning: algorithm.sty:11: 
+Invalid UTF-8 byte or sequence at line 11 replaced by U+FFFD.
+warning: sections/01_introduction:20: Underfull \hbox (badness 2042) in paragraph at lines 19--20
+warning: sections/01_introduction:22: Underfull \hbox (badness 1448) in paragraph at lines 21--22
+warning: sections/01_introduction:23: Underfull \hbox (badness 7064) in paragraph at lines 22--23
+warning: sections/02_physical_model:4: Underfull \hbox (badness 10000) in paragraph at lines 3--4
+warning: sections/02_physical_model:4: Underfull \hbox (badness 1661) in paragraph at lines 3--4
+warning: sections/04_mathematical_solver:31: Overfull \hbox (33.91368pt too wide) detected at line 31
+warning: sections/04_mathematical_solver:75: Overfull \hbox (33.80663pt too wide) detected at line 75
+warning: sections/04_mathematical_solver:119: Underfull \hbox (badness 1603) in paragraph at lines 115--119
+warning: sections/07_experiments:74: Underfull \hbox (badness 5288) in paragraph at lines 73--74
+warning: sections/07_experiments:77: Underfull \hbox (badness 1424) in paragraph at lines 76--77
+warning: sections/07_experiments:77: Underfull \hbox (badness 2529) in paragraph at lines 76--77
+warning: pc_drlu_draft.tex:49: Overfull \vbox (110.66183pt too high) has occurred while \output is active
+warning: pc_drlu_draft.tex:49: Overfull \vbox (110.66183pt too high) has occurred while \output is active
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+note: Running xdvipdfmx ...
+note: downloading msam10.pfb
+note: downloading ptmrc8t.vf
+note: downloading cmex7.pfb
+warning: Object @table.1 already defined.
+warning: Object @table.2 already defined.
+note: downloading cmmib8.pfb
+note: downloading cmsy8.pfb
+note: downloading cmmi6.pfb
+note: downloading cmr8.pfb
+note: downloading cmr6.pfb
+note: downloading cmmi8.pfb
+note: downloading cmsy6.pfb
+note: downloading cmex8.pfb
+warning: Object @figure.1 already defined.
+warning: Object @figure.5 already defined.
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.blg` (388 B)
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.bbl` (1.6572265625 KiB)
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.out` (10.052734375 KiB)
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.pdf` (161.259765625 KiB)
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.aux` (14.1162109375 KiB)
+note: Writing `/home/gzh/project/ris-blind-sync-demod/reports/taes_extension_20261112/initial_compile/pc_drlu_draft.log` (28.2197265625 KiB)

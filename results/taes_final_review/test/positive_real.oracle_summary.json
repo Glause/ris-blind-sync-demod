@@ -1,0 +1,18 @@
+{
+  "oracle_samplewise": {
+    "n": 1200,
+    "delay_mae": 0.0,
+    "hit": 100.0,
+    "accuracy": 94.15364583333333,
+    "conditional": 94.15364583333333,
+    "runtime": 0.003936840270956358
+  },
+  "oracle_blockwise": {
+    "n": 1200,
+    "delay_mae": 0.0,
+    "hit": 100.0,
+    "accuracy": 91.86458333333333,
+    "conditional": 91.86458333333333,
+    "runtime": 0.003265802220363791
+  }
+}

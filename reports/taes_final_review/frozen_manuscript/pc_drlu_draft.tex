@@ -1,0 +1,49 @@
+\RequirePackage[T1]{fontenc}
+\documentclass{IEEEtaes}
+\usepackage{amsmath,amssymb,amsthm,bm,booktabs,multirow,graphicx,cite,url}
+\usepackage{balance}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{figures/}}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\clip}{\operatorname{clip}}
+\newtheorem{proposition}{Proposition}
+\hypersetup{hypertexnames=false}
+\jvol{XX}
+\jnum{XX}
+\jmonth{XXXXX}
+\paper{1234567}
+\pubyear{2026}
+\doiinfo{TAES.2026.Doi Number}
+\begin{document}
+\raggedbottom
+\title{Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search}
+\author{Zi-Heng Guo}
+\affil{[Department], [Institution], [City], China}
+\receiveddate{Manuscript received XXXXX 00, 0000; revised XXXXX 00, 0000; accepted XXXXX 00, 0000.}
+\corresp{Corresponding author: Zi-Heng Guo (e-mail: [email]).}
+\authoraddress{Author addresses and funding information will be completed before submission.}
+\markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
+\maketitle
+\begin{abstract}
+Recovering a two-bit phase sequence imposed by a reconfigurable intelligent surface (RIS) requires jointly estimating the unknown pulse delay and modulation sequence. These variables are coupled: a delay error misaligns the linear-frequency-modulated (LFM) reference and corrupts demodulation, while an inaccurate modulation estimate can mislead synchronization. This paper formulates the task as a mixed discrete--continuous inverse problem and develops a physics-guided candidate-search solver. The discrete phase alphabet is relaxed to its convex hull to enable tractable projection, and a homotopy-controlled negative quadratic penalty promotes extreme-point solutions. A short-time coherent integration statistic provides coarse localization; a one-dimensional extreme-point-promoting simplex search and local candidate screening refine the delay hypotheses; and alternating complex-gain and modulation updates recover the phase sequence for each retained window. A lightweight convolutional neural network (CNN) is then used only to predict a bounded residual delay correction, after which the same model-based demodulator is applied. Under the considered single-pulse synthetic model, the mathematical solver achieves 47.32\%, 62.46\%, and 88.40\% modulation accuracy at -4, -2, and 0 dB, respectively, while the CNN-assisted pipeline achieves 68.05\%, 81.35\%, and 94.03\%. Matched evaluation over 1200 records shows a low-SNR synchronization benefit from the CNN, while controlled ablations reveal that the proposed modulation penalty is not uniformly beneficial.
+\end{abstract}
+\begin{IEEEkeywords}
+Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
+\end{IEEEkeywords}
+\input{sections/01_introduction}
+\input{sections/09_framework_figure}
+\input{sections/02_physical_model}
+\input{sections/03_joint_formulation_relaxation}
+\input{sections/04_mathematical_solver}
+\input{sections/05_cnn_residual}
+\input{sections/06_convergence_complexity}
+\input{sections/07_experiments}
+\input{sections/08_conclusion}
+\bibliographystyle{IEEEtaes}
+\bibliography{references}
+\end{document}

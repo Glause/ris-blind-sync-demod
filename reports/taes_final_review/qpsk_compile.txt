@@ -1,0 +1,16 @@
+note: using only cached resource files
+note: Running TeX ...
+warning: accessing absolute path `/dev/null`; build may not be reproducible in other environments
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+note: Rerunning TeX because "qpsk_convex_hull_standalone.aux" changed ...
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+warning: open of input /dev/null.tex failed
+caused by: access to the path `/dev/null.tex` is forbidden
+note: Running xdvipdfmx ...
+note: Writing `qpsk_convex_hull_standalone.pdf` (9.173828125 KiB)
+note: Writing `qpsk_convex_hull_standalone.log` (13.4931640625 KiB)
+note: Writing `qpsk_convex_hull_standalone.aux` (32 B)

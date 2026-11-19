@@ -1,0 +1,14 @@
+{
+  "research/taes_baseline_redesign/samplewise_exact_ml/solver.py": "f8cfc6b232374e8cc67d33e56f3ce630ed9d8ae3992de8b211d8055b25dd1ff4",
+  "research/taes_baseline_redesign/samplewise_exact_ml/__init__.py": "2e67821c6d4e5383d50c77619908ad725106e04b4631ee6afaf566b18b11843d",
+  "research/taes_baseline_redesign/samplewise_exact_ml/check_stage_a.py": "fda9fcb46dce66ba84b843c04b9e9747a8bd3b6bb892d5e857747331ee5a0012",
+  "research/taes_baseline_redesign/samplewise_exact_ml/profile.py": "1e5e32b185d7021f5364babc89707f39d360be4a233dbb84fd5f81d3cbe647aa",
+  "research/taes_baseline_redesign/samplewise_exact_ml/correctness.py": "60919bfbb1f2a95ed2892f109d7c25d5d53f40e2132f74d9fff1d2657e0e1fc6",
+  "research/taes_baseline_redesign/samplewise_exact_ml/tests/test_exact_ml.py": "bcb8dbea68c57e1f4865b6a219c4848d28cf686a3e798c3bdb23126da5513524",
+  "research/taes_baseline_redesign/samplewise_exact_ml/profiling_protocol.json": "58c06945c6e2bb73d6e3cd3d2b8bba3bb6778c20ef0bfec210580821e4e63519",
+  "src/ris_blind_sync/solver/core.py": "58a6776c345de4cc0522ec55b70d5d77e8905524e454de7a0161809047356b1b",
+  "src/ris_blind_sync/solver/candidate_search.py": "757e8b1e161b952b7062053aad30718f3be4ffbf1c8311d9eb7749eda085ce09",
+  "src/ris_blind_sync/simulation.py": "6ef61f6240726df5dabcc8b871cf40edcc8c21baeaa677545dbe643bcc0755ac",
+  "src/ris_blind_sync/config.py": "d65ae66b573f71159310481e4f85704585ed009ae8189784eb7c388cbb871391",
+  "research/taes_baseline_redesign/campaign_fast.py": "34c11d9cadf922216d466d2aa462ae8290b65f59c6629af75eac510aa5c6ff6a"
+}

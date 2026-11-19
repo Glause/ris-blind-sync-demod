@@ -1,0 +1,60 @@
+Pre-run source and mathematical audit (2026-11-12)
+
+Starting source: 93d4aeecf1538d8667a93a111b659c27f1039148.
+README.md, ARCHITECTURE.md, docs/EXPERIMENT_PROTOCOL.md and PR #1 reviewed.
+
+Confirmed runtime blockers:
+- Training passed obsolete expp_1d keyword n_iter; active signature uses iterations.
+- CNN evaluation passed obsolete ls_expp_i keywords outer_iter/inner_iter; active
+  signature uses outer_iterations/inner_iterations.
+Both are API repairs only; no algorithm or parameter values changed.
+
+Formula/code review:
+- The LS modulation gradient agrees with the stated quadratic variation and
+  negative quadratic penalty, in the real-coordinate complex-gradient convention.
+- Gain update, diamond projection, hard QPSK quantization, EXPP gradient,
+  continuation rates and candidate ranking agree with the displayed expressions.
+- L_max in the manuscript was undefined: the implementation uses
+  |g|^2 max_i |x_i|^2 + 4 alpha + epsilon, a curvature bound.
+  Clarifying this symbol does not change the method.
+- Candidate selection maximizes a matched-modulation score. It does NOT minimize
+  the exact joint objective in the problem statement; these should be distinguished.
+- The candidate-window observation equation only represents the fully aligned
+  pulse at the true delay. A wrong window contains truncation/offset and waveform
+  mismatch; interpreting its residual as pure receiver noise is unjustified.
+- EXPP zeroes correlations outside the local gate, but projects onto the full
+  simplex rather than explicitly projecting onto a support-restricted simplex.
+  The manuscript already describes a masked correlation, not a strict support
+  constraint. Do not silently strengthen that claim or change the optimizer.
+- The modulation initialization can be outside the diamond. Every subsequent
+  projected update enforces it; the initial gain is computed before projection.
+- The homotopy starts with negative lambda; extreme-point promotion applies to
+  the later positive part, not every step of the continuation.
+- STCI has a dormant short-reference edge case: for integration_length=1 its
+  current branch uses a cumulative sum. M=320 uses integration_length=6 and is
+  unaffected. This reproduction keeps the scientific solver unchanged.
+- Chinese Markdown had doubled LaTeX backslashes; correcting escaping is a
+  rendering repair, not an alteration to the mathematical expressions.
+
+Statistical review:
+The same 200 test seeds are reused over SNR. Pooled uncertainty must retain those
+seed clusters. Conditional means use each method's own hits and can describe
+populations with different difficulty; no causal interpretation is claimed.
+All planned metrics and SNRs must be reported, including decreases in accuracy.
+Historical 40-trial baselines/ablation claims cannot be promoted as reproduced
+results without running their original pipelines; V1/V2 code will not be restored.
+
+Runtime adaptation after fixed dataset generation:
+The GPU attempt generated all 2400 records, then failed on its first backward
+pass because adaptive_max_pool2d_backward_cuda has no deterministic kernel in
+PyTorch 2.10.0. No checkpoint or test result was produced by that attempt.
+The same saved dataset and exact record partition will be reused on CPU with
+strict deterministic algorithms, seed 0 and all original hyperparameters.
+Only execution device and a checked dataset-resume interface change.
+
+Final interface hardening:
+After the completed experiment, training's implicit device default was set to
+CPU so the documented default command also respects strict determinism on hosts
+with GPUs. The measured CPU run already passed --device cpu explicitly, so this
+changes neither its computation nor its selected checkpoint. The runtime source
+manifest intentionally retains the exact source hashes of the measured run.

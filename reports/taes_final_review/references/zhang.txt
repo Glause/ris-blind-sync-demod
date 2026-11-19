@@ -1,0 +1,1385 @@
+Edinburgh Research Explorer
+
+Blind Parameter Estimation for Passive Reception of Data
+Modulated LFM Waveforms
+
+
+Citation for published version:
+Zhang, K, Coutts, F & Thompson, J 2024, 'Blind Parameter Estimation for Passive Reception of Data
+Modulated LFM Waveforms', IEEE Transactions on Aerospace and Electronic Systems.
+https://doi.org/10.1109/TAES.2024.3445321
+
+
+
+Digital Object Identifier (DOI):
+10.1109/TAES.2024.3445321
+
+
+Link:
+Link to publication record in Edinburgh Research Explorer
+
+
+Document Version:
+Peer reviewed version
+
+
+
+Published In:
+IEEE Transactions on Aerospace and Electronic Systems
+
+
+
+
+General rights
+Copyright for the publications made accessible via the Edinburgh Research Explorer is retained by the author(s)
+and / or other copyright owners and it is a condition of accessing these publications that users recognise and
+abide by the legal requirements associated with these rights.
+
+
+Take down policy
+The University of Edinburgh has made every reasonable effort to ensure that Edinburgh Research Explorer
+content complies with UK legislation. If you believe that the public display of this file breaches copyright please
+contact openaccess@ed.ac.uk providing details, and we will remove access to the work immediately and
+investigate your claim.
+
+
+
+
+Download date: 13. Nov. 2026
+                                                                                                                                          1
+
+
+
+
+   Blind Parameter Estimation for Passive Reception
+         of Data Modulated LFM Waveforms
+   Kaiyu Zhang, Student Member, IEEE, Fraser K. Coutts, Member, IEEE, and John Thompson, Fellow, IEEE
+Institute for Digital Communications, School of Engineering, University of Edinburgh, Edinburgh, EH9 3FG, UK
+                                         Email: Kaiyu.Zhang@ed.ac.uk
+
+
+
+   Abstract—The data modulated linear frequency modulated                    the communications data. This paper also evaluates the perfor-
+(LFM) waveform is one typical communications and radar sig-                  mance of the joint communications/radar system. Furthermore,
+nal that supports dual-functional radar-communication (DFRC)                 [9] describes the implementation of phase-modulated pulse
+system operation. This paper considers a receiver detecting the
+main signal parameters of the data modulated LFM waveform.                   compression waveforms by biphase codes, polyphase codes,
+Earlier efforts have demonstrated that the discrete chirp-Fourier            and mismatched phase code filters. Research in [10] discusses
+transform (DCFT) is capable of blind parameter estimation for                binary sequence designs for radar waveform modulation.
+standard LFM waveforms without data modulation. However,                        For radar system applications, [6] and [7] discuss the
+any phase modulation induced by the application of communi-                  importance of LFM waveform parameter knowledge when
+cations data to an LFM waveform may deteriorate the LFM
+phase information and the recovery of the LFM parameters can                 determining the distance and the velocity of radar targets.
+become inaccurate. Furthermore, in realistic applications, the               To estimate the parameters of a received LFM waveform,
+transmitter will implement pulse shaping and the receiver may                researchers have developed many methods. In [11], a joint
+have no prior knowledge of the transmitted phase modulation.                 estimation method is proposed based on the phase, frequency,
+To achieve accurate parameter estimation for data modulated                  and frequency rate to obtain the unwrapped phase information
+LFM waveforms, this paper proposes a non-coherent discrete
+chirp-Fourier transform (NC-DCFT). Furthermore, based on                     of the signal. An iterative method in [12] defines quadratic
+the NC-DCFT method, we propose the integrated step and                       transforms that facilitate the sequential estimation of phase
+segment methods to estimate directly the symbol rate of the data             parameters for the LFM signal. In [13], a maximum likelihood
+modulated LFM waveform. The simulation section of this paper                 estimator is derived for the LFM waveform in the time domain
+demonstrates the performance of the NC-DCFT methods relative                 and an integrated cubic phase function is introduced for its
+to the existing Hough transform method and confirms that the
+former performs better when their numerical computational                    estimation in [14]. Furthermore, fast Fourier transform (FFT)
+complexities are roughly equal.                                              techniques are applied in [15] and [16] to demodulate the
+                                                                             LFM waveform. As an image processing method, the Hough
+                                                                             transform is implemented in [17] for multi-component chirp
+                         I. I NTRODUCTION                                    signals and subsequently [18] develops the Hough transform
+                                                                             method by using the fractional Fourier transform. Our early
+   Recently, radar system research has focussed on applications
+                                                                             research in [19] discusses the Hough transform method for
+such as waveform design for pulse-Doppler radar [2], active-
+                                                                             CRSS scenarios, where the received signal comprises both
+passive radar frequency modulation (FM) [3], signal pro-
+                                                                             the LFM radar waveform and a co-channel orthogonal fre-
+cessing for multiple-input multiple-output (MIMO) radar [4],
+                                                                             quency division multiplexing (OFDM) communications signal.
+and joint communication and radar systems [5]. For the
+                                                                             Reference [20] proposed the discrete chirp-Fourier transform
+latter, [5] details communication and radar spectrum sharing
+                                                                             (DCFT) concept and its properties for estimating LFM param-
+(CRSS) approaches and applications and then presents radar-
+                                                                             eters. Subsequently, the DCFT method is investigated in other
+communication coexistence (RCC) and dual-functional radar-
+                                                                             areas, such as compressive sensing [21], cubic chirp parameter
+communication (DFRC) systems as main research directions.
+                                                                             estimation [22], and the detection of high speed targets [23].
+This paper continues work in this area by focussing on
+                                                                             Furthermore, [24] proposed a matrix calculation form of the
+blind parameter estimation for joint communications and radar
+                                                                             DCFT to reduce the computational complexity.
+waveforms in an example of a DFRC system. As mentioned
+                                                                                To detect the parameters of the data modulated LFM
+in [5], the function of a radar is fundamentally different
+                                                                             waveform, a cross-mode parameter estimation algorithm is
+to a basic communication system. The waveform design for
+                                                                             proposed on the basis of the short-time Fourier transform-
+DFRC is a crucial issue and can be based on traditional radar
+                                                                             based synchrosqueezing transform in [25]. In this paper, we
+signals. The linear frequency modulation (LFM) waveform
+                                                                             will explore and extend an alternative solution based on the
+is significant within the radar signal processing literature; its
+                                                                             non-coherent DCFT that was originally introduced in the
+applications are introduced in [6] and [7]. To achieve DFRC
+                                                                             companion conference paper [1]. Reference [1] assumed the
+tasks, [8] proposed joint communications and radar signals
+                                                                             symbol rate was known, but here we consider a more realistic
+that are based on the LFM waveform but modulate this with
+                                                                             scenario where the symbol rate must also be estimated from
+  This paper is an extended version of our previous paper published at the   the received signal. Our approach in this paper is to combine
+SSPD 2022 conference [1].                                                    a technique that blindly estimates the symbol rate with the
+2
+
+
+
+NC-DCFT in order to perform LFM parameter estimation                                                   QPSK Modulator
+                                                                          LFM Signal
+in DFRC scenarios. Research in [26] describes the envelope                 Generator              QPSK Symbols                              Signal Processing
+method for symbol rate estimation, which uses the square of                                                                        y(t)
+                                                                                                                                           (Hough transform/
+the modulus of the time domain signal samples for multiple            Chirp Frequency fl         Pulse Shape Filter                              DCFT)
+frequency shift keying (M-FSK) or multiple phase shift keying                                             u(t)
+                                                                                                r(t)              p(t)
+(M-PSK) signals. When the noise follows a heavy tailed                Carrier Frequency fk
+
+alpha stable distribution, [27] discusses a method based on                                                                                     Receiver
+                                                                                        Transmitter                      Channel             (Comms/Radar)
+the generalised square envelope of the signal. Reference [28]
+researches the Hilbert transform as an alternative transform        Fig. 1. System Model.
+to the envelope spectrum. Unlike the envelope method, [29]
+introduces the estimation of the symbol rate based on the Haar
+wavelet for M-PSK signals. Furthermore, [30] applies the Haar
+wavelet method to different modulation schemes, including
+                                                                                                                         Chirp Freq.      1 GHz/s
+multiple amplitude shift keying, M-FSK, and M-PSK. For FSK
+modulated signals, [31] compares the estimation performance
+for different wavelet methods, such as the Haar wavelet,
+Daubechies wavelet, Mexican hat wavelet, Morlet wavelet, and
+Meyer wavelet.                                                                 Offset Freq.            KHz
+   The novel contributions of this paper are as follows. Firstly,
+this paper expands upon [1] by providing additional insight
+into the proposed NC-DCFT method for blind data modulated
+                                                                    Fig. 2. Spectrogram of 1 ms of the classic LFM waveform with fl = 1 GHz/s
+LFM waveform parameter estimation. Secondly, it is shown            and fk = 300 kHz.
+that the NC-DCFT method can be extended from a two
+dimensional search to include a third dimension to estimate
+the symbol rate. It is also possible to estimate the symbol         waveform mentioned in [7], the instantaneous frequency f (t)
+rate from the received signal explicitly and we evaluate these      in Hz at time t in the transmission period [0, T ] is
+approaches. Specifically, the three dimensional search variant
+of the NC-DCFT method demonstrates superior accuracy in                                                f (t) = fl t + fk ,                                (1)
+symbol rate estimation compared to other methods. Thirdly,          where fl is the chirp frequency and fk is the carrier or offset
+the Hough transform method, which has not yet been tested           frequency. Thus, the complex LFM waveform r(t) is
+for data modulated LFM waveform parameter estimation in
+such scenarios, is compared with the proposed NC-DCFT                                         r(t) = exp(j(β0 t2 + α0 t)),                                (2)
+method in terms of performance and computational complex-                              √
+ity. Importantly, unlike the earlier works of [17]–[19], we         where j = −1 and the relationships between the chirp
+provide a thorough investigation into key Hough transform           frequency factor β0 , the offset frequency factor α0 , and fl
+method parameters and demonstrate their impact on LFM               and fk are
+parameter estimation. The results show the NC-DCFT method                            β0 = πfl ,      α0 = 2πfk .              (3)
+outperforms the Hough transform for an approximately equal
+                                                                    Fig. 2 highlights the meaning of the above parameters by
+level of computational complexity.
+                                                                    showing the spectrogram for a traditional LFM waveform with
+   The layout of this paper is as follows: Section II illus-        fl = 1 GHz/s and fk = 300 kHz for a chirp duration of 1 ms.
+trates the system model of this paper; Section III describes           Using the classic LFM waveform as a basis, [7] and [10]
+the Hough transform method and presents its computational           introduce the concepts of phase coding and binary sequence
+complexity; in Section IV, three variants of the DCFT are           modulation, respectively, for use in DFRC applications. This
+introduced and three blind test methods for the symbol rate         paper takes quadrature phase shift keying (QPSK) as the data
+are discussed for the waveform; Section V shows simulation          modulation format as shown in Fig. 1. At time t, the QPSK
+results to compare the performance of these methods, and            block output as shown in Fig. 3(a) is given by
+Section VI provides conclusions to the paper.
+                                                                                              Sι (t) = exp(j(2ι − 1)π/4) ,                                (4)
+
+                                                                    where ι ∈ {1, 2, 3, 4} is the symbol being transmitted. When
+                     II. S YSTEM M ODEL                             the transmission period is T , the sample frequency is fs , and
+                                                                    the symbol rate is Rs symbols per second. Therefore, the
+  In this section, the chosen system model and the concepts         number of symbols to be transmitted is Ns = T × Rs , the
+of the traditional LFM waveform, the data modulated LFM             length of the LFM samples r[n] is Nc = T × fs and the
+waveform, and the received signal are introduced. As shown in       symbol period is No = fs /Rs samples. The length of the
+Fig. 1, the generation of the data modulated LFM waveform is        QPSK symbols s̄[n] is Ns after sampling Sι (t) and Fig. 3(b)
+divided into two steps: forming the traditional LFM waveform        shows a typical example of the QPSK symbols s̄[n] when Ns
+and then modulating the data symbols. For the traditional LFM       is 10.
+                                                                                                                                                                                                                      3
+
+
+
+
+                         𝑄 Channel                                    I Channel                                                                      Reshape
+                                                                                                                                                                       FFT &            Hough          Parameter
+                                                              1                                                                                                     Thresholding      Transform        Estimation
+                                                              0
+ 01                                     00
+                                                             -1
+                                                                                                                                               Fig. 4. Processing flow of the Hough transform estimation method.
+                                                                      Q Channel
+                                                              1
+                                         𝐼 Channel            0
+                                                             -1                                                                                where the size of p[n] is (Nc + Nr × No ). Fig. 3(c) shows the
+ 10                                     11                           00 01 10 11 00 01 10 11 00 01                                             spectrogram of the input signal p[n] using a rectangular filter
+                                                                                                                                               for pulse shaping, while Fig. 3(d) exhibits the spectrogram of
+(a) QPSK constellation points.                                               (b) QPSK symbols.
+                                                                                                                                               the QPSK-LFM waveform when using an RRC filter. After the
+                         2
+                                                                                                                                               transmission signal passes through the additive white Gaussian
+                                                                                                              -50
+                                                                                                                                               noise (AWGN) channel, the received waveform is
+
+
+
+
+                                                                                                                     Power/frequency (dB/Hz)
+                                                        Symbol Transition
+      Frequency (MHz)
+
+
+
+
+                        1.5
+                                                                                                                                                                        y[n] = p[n] + w[n] ,                        (7)
+                         1                                                                                    -100
+                                                                                                         01                                    where the size of y[n] and w[n] are (Nc + Nr × No ) and w[n]
+                                                                                                  00
+                                                                                 10
+                                                                                         11                                                    is AWGN distributed as CN (0, σ 2 ) and σ 2 is the power of the
+                        0.5                                             01
+                                                                00                                                                             AWGN. In this paper, we assume the receiver can synchronise
+                                                        11
+                                   01        10
+                              00                                                                              -150                             roughly to the start of the chirp waveform. Thus, prior to
+                         0
+                               100      200       300     400     500      600     700      800     900                                        processing, the receiver truncates the first and last (Nr ×No )/2
+                                                                                                                                               samples in y[n] denoted as ȳ[n] in order to detect the chirp
+(c) Spectrogram of 1 ms of the QPSK-LFM waveform with the rectangular                                                                          waveform parameters. The signal-to-noise ratio (SNR) in this
+filter where fl = 1 GHz/s, and fk = 300 kHz .
+                                                                                                                                               paper is defined as (E[p[n]† p[n]]/σ 2 ), where E[·] is the expec-
+                                                                                                                                               tation operation and {·}† is the conjugate transpose operation.
+                         2
+                                                                                                                     Power/frequency (dB/Hz)
+
+
+
+
+                                                                                                              -80
+      Frequency (MHz)
+
+
+
+
+                        1.5                                                                                                                                    III. H OUGH T RANSFORM M ETHOD
+                                                                                                              -100
+                         1                                                                                                                        Our early research in [19] discusses the estimation of the
+                                                                                                              -120
+                                                                                                                                               chirp parameter fl and offset frequency fk using the Hough
+                        0.5                                                                                                                    transform for traditional LFM waveforms. This section firstly
+                                                                                                              -140
+                                                                                                                                               introduces the process for estimating the parameters of the data
+                         0
+                               100      200       300     400        500     600      700     800      900                                     modulated LFM waveform and then discusses the complexity
+                                                                                                                                               of this method.
+(d) Spectrogram of the QPSK-LFM waveform Fig. 3(c) with the root raised
+cosine filter applied.
+                                                                                                                                               A. Process of the Hough transform method
+Fig. 3. QPSK-LFM Waveform Example.
+                                                                                                                                                  The Hough transform method is based on splitting the total
+                                                                                                                                               data record into short blocks, each of which are converted into
+   Given the QPSK symbols and the LFM waveform, this                                                                                           the frequency domain. Compared to the design of the input
+paper considers the root raised-cosine (RRC) filter h(t) from                                                                                  data matrix in [19], this paper introduces a new parameter O,
+[32] as the pulse shaping filter to minimise the instantaneous                                                                                 which is the overlap fraction between successive time domain
+bandwidth of the chirp signal. By upsampling s̄[n] by a factor                                                                                 blocks of samples to design the overall input data matrix.
+of No , the QPSK samples s[n] now include Nc samples to                                                                                        Then, we compute FFTs of the overlapped data blocks to form
+be transmitted before the RRC filter is applied. With a roll-                                                                                  a spectrogram image as the preliminary step for the Hough
+off factor β and for a filter spanning Nr symbols, the pulse                                                                                   transform method. Thus, with the length of the time domain
+shape h[n] contains (Nr × No + 1) samples. The transmitted                                                                                     segments H and the overlap fraction O, the Hough transform
+symbol group u[n] can therefore be expressed as the following                                                                                  method to parameterise the data modulated LFM waveform
+convolution operation:                                                                                                                         is divided into four main steps as shown in Fig. 4. The key
+                                                                                                                                               stages of this process are explained in more detail below.
+                                                   u[n] = h[n] ∗ s[n] ,                                                (5)                        1) Form the overlapped input data matrix I[i, j]: The input
+                                                                                                                                               source data ȳ[n] with the size of 1 × Nc is reshaped and
+where u[n] consists of (Nc + Nr × No ) samples. After the                                                                                      overlapped to form the input data matrix I[i, j] whose total
+QPSK samples are passed through the RRC filter, the length                                                                                     size is H × (Nc /((1 − O)H)). The current column of I
+of the LFM waveform r[n] is expanded to (Nc + Nr × No )                                                                                        comprises H consecutive samples from ȳ[n]. The overlap
+samples in (2) to be compatible with u[n] by applying zero-                                                                                    fraction O is used to calculate the number of reused samples
+padding of (Nr ×No )/2 samples on each end. The multiplica-                                                                                    from ȳ[n] for the next column of I. For example, the first
+tion operation shown in Fig. 1 then yields the QPSK modulated                                                                                  H samples from ȳ[n], namely [ȳ[0], · · · , ȳ[H − 1], becomes
+LFM waveform (QPSK-LFM)                                                                                                                        the first column of I. Then, with OH overlapping samples,
+                                                                                                                                               ȳ[H − OH], · · · , ȳ[H − OH + H − 1] constitutes the second
+                                                        p[n] = u[n]r[n] ,                                              (6)                     column of I and so on.
+4
+
+
+
+                                                                            the output matrix is denoted as Φ(ρ, θ) and has the size
+                                                                            (2Eρmax /Rρ ) × ((Eθmax − Eθmin )/Rθ ). As shown in [34], the
+                                                                            complexity of the Hough transform is impacted by the size of
+                                                                            both input matrix Π and the output matrix Φ. Therefore the
+                                                                            computational complexity in multiplication operations for this
+                                                                            is
+                                                                                                        r                  
+                                                                                                                     Nc   2
+                                                                                                      2     K12 + (1−O)H
+                                                                                               Nc                             180
+                                                                                CH2 = K1                                          .  (11)
+                                                                                           (1 − O)H             Rρ            Rθ
+Fig. 5. Example of the black and white pre-input graphic on Fig. 3(b) for
+the Hough transform when H = 30 and O = 60%.                                   4) Estimate the f˜l and f˜k results: A search of the function
+                                                                            Φ(ρ, θ) allows the maximum value to be identified. The cor-
+                                                                            responding coordinates are denoted as ρ̃ and θ̃. The estimated
+   2) Design of the Hough transform input matrix Π[i, j]:                   chirp frequency and carrier frequency parameters f˜l and f˜k
+As shown in Fig. 4, a size K1 FFT is applied to each                        are obtained by transforming the values of ρ̃ and θ̃, according
+column of I denoted as F(I), where F is the FFT operation.                  to the derivations in Appendix A.
+Converting into the frequency domain makes it easier to
+observe the instantaneous frequency of the chirp signal. As                                            1 1     1     1 2
+                                                                                           f˜l = −                     f ,             (12)
+discussed in [33], the computational complexity of the K1 size                                       1 − O H tan(θ̃) K1 s
+FFT is K1 log2 K1 multiplication operations. Subsequently, a
+thresholding process is used to locate the chirp waveform peak                                            ρ̃ fs     H f˜l
+in the spectrogram, in which only the highest value in each                                    f˜k =              −       .            (13)
+                                                                                                       sin(θ̃) K1   2fs
+column is converted to the value one (white pixel in an image),
+while all other samples are set to a zero value (black pixel in
+an image) to form                                                           B. Computational complexity
+              (
+                1,      F(I)[i, j] = max{F(I)[:, j]}                          This subsection summarises the total computational
+    Π[i, j] =                                            . (8)
+                0,      otherwise                                           complexity of the Hough transform estimation method, whose
+                                                                            value is denoted as CH . The total complexity in terms of
+   This yields a two dimensional black and white image for                  multiplication operations for the waveform in (7) is
+the Hough transform input matrix Π, whose size is K1 ×
+(Nc /((1 − O)H)). Fig. 5 shows the resulting image Π[i, j]                                             Nc
+for the signal spectrogram shown in Fig. 3(d). Since (Nc /((1−                  CH = CH1 + CH2 =               · K1 log2 (K1 )
+                                                                                                     H(1 − O)
+O)H) FFTs are required, the overall computational complexity                                         r
+                                                                                                                 Nc   2
+                                                                                                                                      (14)
+for this step is                                                                                   2    K12 + (1−O)H
+                                                                                            Nc                            180
+                              Nc                                                     + K1                                     ,
+                  CH1 =             K1 log2 K1 .                     (9)                  H(1 − O)          Rρ            Rθ
+                           (1 − O)H
+                                                                            where Nc is the number of time domain samples, K1 is the
+   3) Apply the Hough transform: The Hough transform is
+                                                                            FFT length, H and O are the spectrogram parameters, and Rρ
+the image processing method applied to Π. Fig. 5 shows
+                                                                            and Rθ are the desired Hough transform resolution parameters.
+the ground truth of the distance estimation ρ and the angle
+                                                                            Furthermore, as K12 > (Nc /(1 − O)H)2 will usually hold,
+estimation θ (measured in degrees) in the black and white
+                                                                            equation (14) can be rewritten as
+image from step 2) above. The output of the Hough transform
+is therefore associated with coordinates ρ and θ. Further-                                       
+                                                                                                              1      360
+                                                                                                                          
+more, the parameters Rρ and Rθ are key Hough transform                                 CH ≈ O Nc K12                         .      (15)
+                                                                                                         H(1 − O) Rρ Rθ
+settings and establish customised resolutions for ρ and θ,
+which are components of the Hough transform. The default
+estimation interval Eθ for θ is [Eθmin , Eθmax ] = [−90 ◦ , 90 ◦ ]              IV. C OHERENT DCFT AND NON - COHERENT DCFT
+and the resolution parameter Rθ subdivides Eθ for θ such that
+(Eθmax −Eθmin )/Rθ values for θ are considered. In addition, the               This section proposes the NC-DCFT, which has been specif-
+default estimation interval Eρ for ρ is [−Eρmax , Eρmax ] where             ically engineered to enable the estimation of chirp frequency
+Eρmax is determined by the diagonal size of Π as                            fl and offset frequency fk for modulated LFM waveforms,
+                       s                                                   and builds on our initial research in [1]. In addition, this
+                                      Nc     2                             section discusses an efficient implementation of the DCFT
+                 max
+               Eρ =        K12 +                 .          (10)            and the computational complexity of the NC-DCFT method.
+                                  (1 − O)H
+                                                                            Furthermore, this section introduces the symbol rate estimation
+Accordingly, 2Eρmax /Rρ values for ρ are therefore consid-                  methods that accommodate realistic signal formats such as
+ered in the Hough transform. Thus in the Hough transform,                   those shaped via an RRC filter.
+                                                                                                                                                                                       5
+
+
+
+   2𝑁(𝑁 − 1) Hz
+                                                       𝑓!"&'
+
+
+
+                                                                                          𝑓!"&' − 𝑓!"#$
+∆𝑓! = 2𝑁 Hz                                                                       ∆𝑓! =
+                                                                                              𝐾−1
+
+                                                       𝑓!"#$"#$
+                                                         𝑓%                             𝑓%"&'
+                                                                   𝑓%"&'−      𝑓%"#$
+                                                           ∆𝑓% =
+                                                                       𝐾−1
+       0 Hz
+                 0 Hz             ∆𝑓% = 1 Hz     (𝑁 − 1) Hz         : the expected (l,k) coordinate
+
+
+Fig. 6. Comparison of the C-DCFT and the T-DCFT.
+                                                                                                          Fig. 8. C-DCFT result for the noise only with different estimation ranges.
+
+         0                               0                             0
+                                                                                                   1
+       100                             100                          100                                   N samples and the n2 term in the C-DCFT, the resolution
+                                                                                                   0.9
+       200                             200                          200                                   of the DCFT is limited, resulting in a lack of orthogonality
+                                                                                                   0.8
+         0
+             0      100     200
+                                         0
+                                             0   100      200
+                                                                       0
+                                                                           0      100     200
+                                                                                                          and consequently a colouring of the noise. To investigate the
+       100                             100                          100
+                                                                                                   0.7
+                                                                                                          orthogonality of the C-DCFT, a matrix Ω of size [K 2 , N ] is
+       200                             200                          200                            0.6    designed, where each element is defined as
+             0      100     200              0   100      200              0      100     200      0.5
+                                                                                                                                                  (aξ l +c)n2 +(bξ k +d)n
+         0                               0                             0
+                                                                                                                      Ω[ξ l × K + ξ k , n] = WK                             .   (20)
+                                                                                                   0.4
+       100                             100                          100
+                                                                                                                  l        k
+       200                             200                          200                            0.3    Here, ξ and ξ are integers within the interval [0, K − 1]. The
+             0      100     200              0   100      200              0      100     200
+                                                                                                          Gram matrix Ξ(ζ1 , ζ2 ) of Ω is then defined as
+
+Fig. 7. The Gram matrix Ξ(ζ1 , ζ2 ) under different detection ranges.
+                                                                                                                                        Ξ = ΩΩ† .                               (21)
+                                                                                                             Fig. 7 compares the absolute value of the Gram matrix
+                                                                                                          Ξ(ζ1 , ζ2 ) under various estimation ranges that determine
+A. Traditional DCFT and Coherent DCFT                                                                     a, b, c, and d in (18) and (19). Here, K and N are set to
+   When the input signal is denoted as x[n] with N samples in                                             16. Maximum estimation frequencies flu and fku are 1014 Hz/s
+total, the N -point traditional DCFT (T-DCFT) was proposed                                                and 107 Hz, respectively, while other parameters are shown in
+in [20] as                                                                                                Table I. In Fig. 7, the vertical subfigures share the same fl
+                     N −1                                                                                 estimation range while the same estimation range of fk is
+                1 X                 2
+ X[l0 , k0 ] = √          x[n]WNl0 n +k0 n , l0 , k0 = 0, . . . , N − 1,                                  set for the horizontal subfigures. The horizontal subfigures
+                 N n=0                                                                                    in Fig. 7 show higher correlations between different l1 as
+                                                                    (16)                                  the estimation range for fl decreases. Similarly, the vertical
+where the twiddle factor WN = exp(−2πj/N ).                                                               subfigures show when the fk estimation range decreases
+   Following [1], we utilise a generalised form of the coherent                                           the correlation of the k1 values increases. Within the small
+DCFT (C-DCFT), which modifies (16) through the decoupling                                                 estimation ranges for fl and fk , the bottom right subfigure
+of the data length N and the DCFT size K and the intro-                                                   shows significant correlation for both l1 and k1 in the Gram
+duction of user-specified minimum and maximum frequency                                                   matrix.
+limits. These modifications are visualised in Fig. 6, where the                                              Subsequently, Fig. 8 shows the average C-DCFT result
+customised detection ranges for fl and fk are [flmin , flmax ]                                            when the input x[n] is noise only. The noise power σ 2 of
+and [fkmin , fkmax ], respectively. The length K C-DCFT is                                                noise is equal to 1 and K and N are both configured as 32 in
+                       N −1                                                                               Fig. 8. Other parameters are consistent with those in Fig. 7.
+                    1 X          (al +c)n2 +(bk1 +d)n                                                     Fig. 8 shows that with the smaller estimation ranges for fl and
+     X[l1 , k1 ] = √        x[n]WK 1                  ,                                           (17)
+                     N n=0                                                                                fk , the C-DCFT output exhibits high correlation and the noise
+                                                                                                          is coloured. Therefore, the results in Fig. 7 and Fig. 8 show
+where l1 and k1 are integers in the interval [0, K − 1], WK =
+                                                                                                          the estimation ranges, [flmin , flmax ] and [fkmin , fkmax ], should
+exp(−2πj/K), and the coefficients a, b, c, and d are defined
+                                                                                                          be selected carefully according to the desired resolution but
+as
+              K(flmax − flmin )             Kflmin                                                        without excessive signal and noise correlation. Therefore, with
+          a=        2
+                                  ,    c=           ,     (18)                                            the suitable parameter settings, the C-DCFT frequency bins
+                 2fs (K − 1)                  2fs2
+                                                                                                          can be approximated as orthogonal, such that the C-DCFT
+                          K(fkmax − fkmin )                               Kfkmin                          output W [l1 , k1 ] given noise w[n] is therefore uncorrelated
+                 b=                         ,                     d=             .                (19)
+                            fs (K − 1)                                     fs                             and each entry is distributed as CN (0, σ 2 ).
+                                                                                                             Based on the C-DCFT shown in (17), the K × K DCFT
+  In our C-DCFT transformation, the modified twiddle factor                                               matrix X can be computed based on X[l1 , k1 ] being the l1 th
+aims to evaluate the DCFT on a finer grid of frequency values                                             row and k1 th column entry of X. To improve the computa-
+as shown in Fig. 6. However, due to the data size being                                                   tional efficiency, this paper uses the cluster implementation
+6
+
+
+
+                                                                                                                    duration. The p-norm operation is used to avoid the QPSK
+                 1
+                          00 01 10 11 00 01 10 11 00 01                                    Estimate 𝑓𝑙 and
+                                                                                                                    modulated symbols affecting the quality of the LFM parameter
+     Real Part
+
+                                                                                                 𝑓𝑘
+                 0                                                                                                  estimation process. It should be noted that, while the p-norm
+                 -1
+                      0       0.2      0.4            0.6        0.8        1
+                                                                                              Find the              operation aids us by eliminating the impact of disparate phase
+                                                                                           Highest Peak of
+                                             t / ms
+                                                                                               𝑋 𝑙, 𝑘
+                                                                                                                    information from different symbols, the distribution of the
+                                                                                                                    noise is altered. Since our primary concern is a desire to
+                                                            …          Coherent                    X 𝑙, 𝑘           estimate QPSK-LFM chirp parameters, the potential noise
+                                                                                    …               10
+                                                      …                DCFT 𝑋10                1                    distributions are beyond the scope of this paper. Four steps
+                                                                                           =       ෍ 𝑋𝑖         p
+                                                                                               𝑁 𝑖=1                are proposed to complete the non-coherent estimation method
+                                    Coherent DCFT 𝑋2
+                                                                                            Non-coherent
+                                                                                                                    for f˜l and f˜k following equation (25):
+                             Coherent DCFT 𝑋1                                                Summing                   1) Factors determination: Given the detection ranges
+                                                                                                                    [flmin , flmax ] and [fkmin , fkmax ], the scaling factors a, b, c, and
+                                                                                                                    d can be determined as in (18) and (19).
+Fig. 9. Processing flow of the NC-DCFT.
+                                                                                                                       2) Coherent DCFT calculation : For the ith symbol of the
+                                                                                                                    data modulated LFM waveform, the C-DCFT is applied to
+method in [24] and proposes the fast C-DCFT by building                                                             the received signal with the result Xi as shown in Fig. 9.
+on previous research in [1]. To compute the DCFT matrix                                                             The computational complexity CN1 for the ith symbol with
+X, the regular element wise operation process in (17) is                                                            ni samples is
+modified into a matrix calculation by decomposing X = ΨΘ.                                                                                   CN1 = ni K2 + ni K22 .                     (26)
+Each entry of Ψ, which is of the size K × N , is given by                                                              3) Matrix summation: To calculate the NC-DCFT result
+                                          (ai+c)j 2
+Ψ[i, j] = x[j]Υ[i, j], where Υ[i, j] = WK           = υij . The                                                     X[l2 , k2 ], Xi for each symbol has its magnitude raised to the
+matrix Υ is computed offline and the multiplication operations                                                      power p and the results for all M symbols are summed as
+for each entry of Ψ cause the computational complexity CΨ                                                           shown in (25). The p-norm in (25) is to remove the effect
+for calculating Ψ to be equal to N K.                                                                               of the data modulation from the estimation process. The
+   Furthermore, for the size N × K matrix Θ, Θ[j, κ] =                                                              computational complexity for this step CN2 is (M − 1)K22
+   (bκ+d)j
+WK         = Θjκ is computed offline as well. The compu-                                                            multiplies.
+tational complexity CX for the matrix product X = ΨΘ is                                                                4) Result estimation: Through locating the maximum value
+N K 2 and therefore the overall computational complexity CD                                                         of X[l2 , k2 ], the corresponding coordinate of the estimation
+for the C-DCFT method is                                                                                            result is (l˜2 , k˜2 ). The process to recover f˜l and f˜k is shown
+                                                                                                                    in equation (24).
+                                             CD = N K + N K 2 .                                             (22)
+Each entry of X as shown in (17) is rewritten as                                                                    C. Computational Complexity
+                                                                N −1
+                                              1                 X                                                    The total computational complexity in multiplies of the NC-
+                               X[l1 , k1 ] = √                          x[n]υl1 n Θnk1 .                    (23)    DCFT method combined with the parameters of the system
+                                               N                n=0
+                                                                                                                    model in Sec. II is
+  We estimate the chirp parameters by identifying the largest
+magnitude element in the C-DCFT matrix X. The correspond-                                                             CN = CN1 + CN2 = No (Ns K2 + Ns K22 ) + No K22 , (27)
+ing coordinate is (l˜1 , k˜1 ) and the values of f˜l and f˜k are                                                    where No is the symbol period, Ns is the number of symbols
+                           1                                         1                                              to be transmitted, and K2 is the length of the NC-DCFT.
+                      f˜l = 2fs2 (al˜1 + c) ,                   f˜k = fs (bk˜1 + d) .                       (24)
+                           K                                         K                                              Furthermore, in the pursuit of brevity, (27) can be rewritten as
+                                                                                                                                   CN ≈ O(No Ns K22 ) = O(Nc K22 ) ,                  (28)
+B. Non-Coherent DCFT
+                                                                                                                    where Nc is the number of input samples.
+   Based on the C-DCFT, the previous research in [1] proposes
+the NC-DCFT method for data modulated LFM waveforms.
+From [1], the size K2 NC-DCFT is                                                                                    D. Symbol Rate Estimation for the NC-DCFT
+                       M                             +ni −1
+                                                  mi X                                                      p          The number of symbols per chirp, M , and the length of
+                   1 X                                                  (al +c)n2 +(bk2 +d)n                        each segment ni play significant roles in the processing steps
+    X[l2 , k2 ] = √                                                x[n]WK2 2                                    ,
+                    N i=1                             n=mi                                                          of the NC-DCFT as shown in Fig. 9. Thus, this subsection
+                                                            (25)                                                    introduces several methods, namely (i) explicit symbol rate
+ where M is the number of QPSK symbols in the time domain                                                           estimation (ii) the integrated step C-DCFT method and (iii)
+signal x[n], mi is the initial sample number for the ith symbol                                                     the integrated segment NC-DCFT method to estimate the
+block in x[n], ni is the number of samples in the ith symbol                                                        chirp parameters along with the number of symbols M . The
+block, | · |p where p could be 1 or 2 designates the `1 or `2                                                       envelope method [26] and the Haar wavelet method [29] have
+norm, and l2 and k2 are integers in the range [0, K2 − 1].                                                          been previously used to estimate the number of symbols M
+Fig. 9 shows the estimation process of the NC-DCFT when                                                             of QPSK modulation, but without considering a chirp-based
+there are M = 10 symbols in the whole LFM waveform                                                                  carrier signal as in this paper.
+                                                                                                                                           7
+
+
+
+                Case 1          Case 3               Case 2                cause destructive interference in the output. Such results are
+                                                                           denoted as
+                                                                                              (
+                                                                                           ∗    = max {X|n1 } , if Nτ∗ ≤ n1
+                                                                               max {X|Nτ }                                     .     (31)
+                                                                                                < max {X|n1 } , if Nτ∗ > n1
+
+                                                                           Thus, for each element Nτ∗ of the partial C-DCFT, this method
+                                                                           determines the step length n1 for first symbol from all partial
+                                                                           C-DCFT results based on Nτ . Then, the most suitable ñ1 is
+                                                                           denoted as
+Fig. 10. Example of the peak value of {X|Nτ∗ } with different block size        ñ1 = max Nτ̃∗ ,     s.t.   τ̃ = arg max {X|Nτ } .     (32)
+Nτ∗ under varying SNRs when the ground truth of n1 is 200.                              τ̃                                τ
+
+                                                                           After the estimated step length ñ1 is determined as the sample
+   1) Explicit symbol rate estimation: Here we directly use                length of first symbol, the number of symbols is estimated by
+two symbol rate estimation algorithms to determine the value               dividing the total number of samples by the step length.
+of M for the QPSK-LFM waveform y[n] in (7). The envelope                      In the context of practical applications, the prior knowledge
+method of [26] firstly squares the modulus of the complex                  set Nτ may exclude the ground truth n1 . Therefore, we
+envelope, which has the side-effect of removing the LFM                    propose to search for the value of the best value of n1 in order
+phase modulation shown in equation (2). Similarly in [29],                 to improve the robustness of our method for blind detection.
+the Haar wavelet method calculates the difference in norm of               We consider three cases as shown in Fig. 10 to search the
+each sample of the QPSK modulated waveform. Then the FFT                   ground truth and propose the corresponding solutions. In case
+is directly applied to the resulting waveform obtained for these           1, when all peak values of {X|Nτ∗ } are around 1, it indicates
+two methods. The FFT bin with the largest magnitude in the                 the prior knowledge set Nτ has underestimated the block
+output of this process corresponds to the symbol rate of the               size. Consequently, a recursive increment in the block size
+received signal.                                                           becomes necessary until a sufficient number of peak values
+   2) Integrated step C-DCFT method : The integrated step C-               within {X|Nτ∗ } fall below 1. In case 2, when all peak values
+DCFT method is proposed based on the C-DCFT to determine                   of {X|Nτ∗ } are significantly below 1, it means the prior
+the sample length n1 for the first symbol which is then used               knowledge set Nτ has overestimated the block size and a
+calculate the symbol rate for the overall data modulated chirp             reduction of the block size is applied to find the peak value
+signal.
+√        The C-DCFT presented in (17) has a peak value of                  of {X|Nτ∗ } around 1. Furthermore, the bisection search is
+   N and√the corresponding inverse DCFT shows the same                     deployed in case 3 when the peak values within {X|Nτ∗ }
+peak of N as discussed in [20]. Therefore, to ensure that                  gradually decrease from 1. This bisection search facilitates
+the peak values of C-DCFTs with different length N are                     a more precise determination of the value n1 .
+comparable, we normalise the C-DCFT again for the peak                        Additionally, when the symbols have been processed by an
+value and propose the partial C-DCFT with currently selected               RRC filter to minimise the intersymbol interference, the peak
+block size n1 for the first symbol as                                      value of {X|Nτ∗ } is not constant but fluctuating when Nτ∗
+                           n1 −1                                           is smaller than n1 . Consequently, the peak value of {X|Nτ∗ }
+                        1 X           (al +c)n2 +(bk1 +d)n                 reduces in value when Nτ∗ is larger than n1 ; thus, we employ
+    X[l1 , k1 |n1 ] =            x[n]WK 1                  .       (29)
+                        n1 n=0                                             difference analysis to locate the position τ̃ of Nτ̃∗ where the
+                                                                           peak value decreases rapidly when moving from symbol τ̃ to
+Then the partial C-DCFT matrix {X|n1 } with the step length
+                                                                           τ̃ + 1 as
+n1 is formed based on each element in (29). Subsequently, the
+step length ñ1 for the first symbol is estimated based on the                  τ̃ = arg max max{X|Nτ∗ } − max{X|Nτ∗+1 } .
+                                                                                              
+                                                                                                                                        (33)
+prior knowledge set Nτ , which comprises χ potential values                                  τ
+Nτ∗ for n1 as follows                                                      Furthermore, the step size between adjacent values of Nτ∗
+                  Nτ =     [N1∗ , N2∗ , N3∗ , . . . , Nχ∗ ] .      (30)    in Nτ should be the same for (33) to work properly. This
+                                                                           integrated step C-DCFT method is designed based on the local
+The simulation example for the integrated step C-DCFT                      optimum and can estimate the symbol rate when only the
+method with different block sizes Nτ∗ and other key simula-                initial samples of a sequence have been received. Therefore,
+tions are shown in Fig. 10 and Table I, respectively. In Fig. 10,          based on (22), the complexity CI of the integrated step C-
+the peak value of {X|Nτ∗ } at high SNR remains consistently                DCFT method for the set Nτ is
+around 1 and then decreases when the block size Nτ∗ is larger
+                                                                                                                   χ
+than the ground truth value of n1 . The peak value of the partial                                                  X
+C-DCFT output matrix remains the same during one symbol                                          CI = (K + K 2 )          Nτ∗ .        (34)
+                                                                                                                   τ =1
+period since there is no phase change. However, the peak value
+of {X|Nτ∗ } decreases when Nτ∗ is larger than the ground                   The complexity if this method versus the original C-DCFT
+truth value of n1 since the random phase information from                  in
+                                                                           Pχ(22) depends     on the relation between N and the sum
+                                                                                    ∗
+different symbols are classified as one block and therefore                       N
+                                                                              τ =1 τ  , which depends on the size of Nτ .
+8
+
+
+
+                                                                              M follows a similar methodology. First, if all max{X|Mτ∗ }
+                                           False Peak
+                                                                              values are significantly below 1, we assume Mτ∗ in Mτ is
+                                                                              underestimated and increase Mτ∗ to search {X|Mτ } whose
+                                                                              peak value is around 1. Second, the bisection search is applied
+                                                                              to find the best choice of Mτ to provide the suitable detection
+                                                                              range to find where the peak is located. Furthermore, since an
+                                                                              overestimation of the number of symbols M might give rise to
+                                                                              a false peak — as in Fig. 11 — preliminary estimation result
+                                                                              of Mτ∗ is divided by positive integer values to determine if the
+                                                                              true peak {X|Mτ∗ } lies at a lower value of M .
+Fig. 11. Example of the peak value of {X|Mτ∗ } with different number of          When using an RRC filter, the peak value of {X|Mτ }
+symbols Mτ∗ under varying SNRs when the ground truth of M is 50.              slightly changes and for a more accurate result, we modify
+                                                                              (33) to use the difference of {X|Mτ } when the gap of adjacent
+                                                                              Mτ∗ is the same to locate τ̃ in Mτ̃∗ as
+   3) Integrated Segment NC-DCFT Method : As another al-
+                                                                                   τ̃ = arg max max{X|Mτ∗ } − max{X|Mτ∗+1 } .
+                                                                                                 
+ternative to explicit symbol rate estimation, the implementation                                                                          (39)
+                                                                                              τ
+of the NC-DCFT can be adapted from a two dimensional
+                                                                              Since the integrated segment NC-DCFT method calculates all
+search in equation (25) to a three dimensional one to find
+                                                                              the received samples with different potential values of M , the
+the chirp parameters [l2 , k2 ] and the number of symbols M .
+                                                                              complexity CS based on (28) can be approximated as
+Thus, the integrated segment NC-DCFT is proposed based on
+the number of symbols M , the initial sample number mi in                                             CS = O(χNc K22 ) .                         (40)
+the ith symbol block, the number of samples ni in the ith
+                                                                              The value of CS is thus multiplied by χ compared to CN
+symbol block from (25), (29), and [20] as
+                                                                              in (28), which will lead to a significant increase in overall
+    X[l2 , k2 |M ] =                                                          complexity.
+         M              +ni −1
+                     mi X                                      P
+      1 X 1                             (al +c)n2 +(bk2 +d)n           (35)                       V. S IMULATION R ESULTS
+                                 x[n]WK2 2                         .
+      M i=1 ni         n=mi                                                       This section firstly introduces key parameters for the fol-
+                                                                              lowing simulations and proposes the probability of accurate
+Then the output matrix of the integrated segment NC-DCFT
+                                                                              recovery (PAR) and the normalised mean square error (NMSE)
+denoted as {X|M } comprises each element in (35). The prior
+                                                                              as the metrics used to evaluate performance.
+knowledge set {Mτ } consists of χ potential values of the
+                                                                                  Certain key parameter settings are presented in Table I.
+number of symbols Mτ∗ as
+                                                                              The simulations are always repeated for 104 Monte Carlo
+                   Mτ = [M1∗ , M2∗ , M3∗ , . . . , Mχ∗ ] .             (36)   runs with different choices of the chirp frequency fl and the
+                                                                              offset frequency fk . The ground truth frequency vectors ~gl
+The simulation result for the integrated segment NC-DCFT
+                                                                              and ~gk also contain 104 values and are designed as follows.
+method with the varying number of symbols Mτ∗ and other
+                                                                              Considering an application scenario with sufficient resolution
+simulations are shown in Fig. 11 and Table I. In Fig. 11, the
+                                                                              for each fl value, the ground truth for fl is divided into two
+peak value of {X|Mτ∗ } at high SNR closely converges to 1
+                                                                              steps. First, the entry αi , i = 1, . . . , 104 , is an exponent that is
+when Mτ∗ is a multiple of the ground truth value 50 symbols
+                                                                              uniformly distributed in the interval of [0, 1]. Then, the element
+which is the criterion for symbol rate estimation. Furthermore,
+                                                                              [~gl ]i in the ground truth vector ~gl is
+with an increasing number of symbols, the peak value of
+{X|Mτ∗ } increases correspondingly. This is attributed to the                               [~gl ]i = 10αi × 109 , i = 1, . . . , 104 ,          (41)
+overestimated number of symbols, leading to a smaller symbol
+                                                                              while each element [~gk ]i of the ground truth vector ~gk for fk
+period. Therefore, the probability of phase cancellation effects
+                                                                              is uniformly distributed in the interval of [0, 5 × 105 ]. Fig. 12
+from combining multiple QPSK symbols is decreased and the
+                                                                              shows the combined spectrum of the un-modulated LFM
+peak value increases. As a result, if the number of symbols Mτ∗
+                                                                              waveform when averaging over the 104 randomly selected
+is an integer multiple of the ground truth number of symbols
+                                                                              values of fk and fl . This choice is made to ensure that the
+M then (35) can also yield the highest value as
+                 (                                                            results give a fair evaluation for a reasonable range of LFM
+              ∗    = max {X|M } , if Mτ∗ = M, 2M, . . .                       parameter choices.
+  max {X|Mτ }                                                 .                   This paper evaluates the performance of the recovered
+                   < max {X|M } , otherwise
+                                                            (37)              results f˜l and f˜k based on two indicators, the PAR and the
+Therefore, to avoid overestimation of the number of symbols                   NMSE. The PAR is the probability to choose an accurate value
+as the false peak shown in Fig. 11, the most suitable M̃ is                   of f˜l or f˜k over the Monte Carlo runs. An accurate value for
+represented as                                                                f˜l or f˜k is one whose difference to the ith ground truth value
+                                                                              [~gl ]i or [~gk ]i is less than the given error tolerance fl or fk
+      M̃ = min Mτ̃∗ ,        s.t.   τ̃ = arg max{X|Mτ } .              (38)   such that
+              τ̃                                τ
+  Referring to the prior knowledge of Nτ discussed in                                  f˜l − [~ gl ]i                 f˜k − [g~k ]i
+                                                                                                      ≤ fl ,                       ≤ fk .   (42)
+Section IV-D2, the process to search the ground truth of                                   [~
+                                                                                            gl ]i                         [g~k ]i
+                                                                                                                                                                                     9
+
+
+
+                                                    TABLE I
+                                            K EY PARAMETER SETTINGS                                                        1010
+
+
+  Name and Notation                                           Value or Definition
+                                                                                                                                5
+  Symbol modulation scheme                                    QPSK                                                         10
+
+
+
+
+                                                                                                                    NMSE
+  Roll-off factor β for RRC filter                            0.5
+  RRC Filter span Nh                                          6 symbols
+  Potential length of                             Hough                                                                    100
+                                                              [30, 60, 90, 120, 150, 180, 210, 240]
+  transform window H
+                                                              [0%, 10%, 20%, 30%, 40%,
+  Overlap percentage O
+                                                              50%, 60%, 70%, 80%, 90%]                                     10-5
+  Number of samples Nc                                        104                                                             -30   -25   -20     -15      -10     -5       0
+
+  Default symbol rate Rs                                      50 k symbols per second
+                                                                                                                                                SNR (dB)
+  Resolution for ρ, Rρ                                        0.5                                               Fig. 13. NMSE results for the T-DCFT and C-DCFT with different SNR for
+  Resolution for θ, Rθ                                        0.5                                               the traditional LFM waveform.
+  Time period T                                               10−3 s
+  Sample frequency fs                                         107 Hz
+                                                                                                                performing poorly. Additionally, this paper uses the probability
+                                                              [10 k, 20 k, 30 k, . . . , 150 k]
+  Potential values for group Mτ
+                                                              symbols per second
+                                                                                                                of accuracy (PoA) Pα to compare the performance of the
+  Potential values for group Nτ                               [50, 100, 150, . . . , 500] samples
+                                                                                                                symbol rate methods. The PoA is the probability that the
+                                                                                                                number of estimated symbols M̃ is identical to the ground
+  Number of Monte Carlo runs                                  104
+                                                                                                                truth value for the number of symbols M .
+  Estimation range                      [flmin , flmax ]      [109 , 1010 ] Hz/s
+                                                                                                                   To present the simulation results for the methods from
+  Estimation range                      [fkmin , fkmax ]      [0, 5 × 105 ] Hz
+                                                                                                                Sections II to VI, the remainder of this section consists of
+  Ground truth range ~gl for fl                               [109 , 1010 ] Hz/s
+                                                                                                                3 subsections that cover a comparison of the DCFT methods,
+  Ground truth range ~gk for fk                               [0, 5 × 105 ] Hz
+                                                                                                                a comparison of Hough transform method results when using
+                                                                                                                varying parameters, and finally an overall algorithm compari-
+                              106                                                                               son.
+                                                                                                   700
+                      9
+                                                                                                   600
+                      8                                                                                         A. DCFT Simulation Results
+                      7                                                                            500
+                                                                                                                    To estimate the parameters of the LFM waveform, this
+     Frequency (Hz)
+
+
+
+
+                      6
+
+                      5
+                                                                                                   400
+                                                                                                                subsection firstly compares the T-DCFT method in (16) and
+                      4                                                                            300          the C-DCFT in (17) with varying SNR conditions. It then
+                      3                                                                            200
+                                                                                                                discusses the performance of the NC-DCFT for the data
+                      2                                                                                         modulated LFM waveform when the symbol rates change. Key
+                                                                                                   100
+                      1                                                                                         simulation parameters are shown in Table I.
+                      0
+                          0         1   2     3      4        5       6     7      8    9
+                                                                                                                    1) Coherent DCFT and traditional DCFT: In Fig. 13, the
+                                                           Time (s)                         10-4                length of the DCFT is K2 = 256 for the T-DCFT while K2 =
+                                                                                                                128 or 256 for the two C-DCFT implementations. Fig. 13
+Fig. 12. Combined spectrum of LFM ground truth results for 10 k Monte
+Carlo runs.
+                                                                                                                shows the NMSE result for the T-DCFT is very large and
+                                                                                                                unchanging with SNR while the NMSE result for the C-DCFT
+                                                                                                                performs better when the SNR increases. This result is mainly
+The NMSE denoted as JNMSE is the mean square value of the                                                       caused by the resolution of each method. When K2 = 256,
+error after it is normalised by the mean square ground truth                                                    the resolution of the T-DCFT is ∆fl = 7.81 × 1011 Hz/s
+value. For example, the MSE performance JMSE for f˜l or f˜k                                                     since ∆fl = 2fs2 /K2 and ∆fk = 3.91 × 104 Hz while the
+is the mean square value of the error in [32] as                                                                resolution of the C-DCFT is ∆fl = 3.52 × 107 Hz/s and
+                                                                                                                ∆fk = 1.95×103 Hz. According to the ground truth as shown
+                                                   JMSE = ddT ,                                          (43)
+                                                                                                                in Table I, the resolution provided by the T-DCFT method is
+where {·}T is the transpose operation and each entry of d                                                       not sufficiently small, leading to the very large NMSE results.
+is the difference vector created by (f˜l − [~gl ]i ) or (f˜k − [~gk ]i )                                        Since this result is caused by the poorer resolution of the T-
+from the ith Monte Carlo simulation run. The NMSE criterion                                                     DCFT when compared to the C-DCFT, the recovery result is
+JNMSE is based on the MSE and then normalised such that                                                         not influenced by the SNR.
+                                                                                                                    Moreover, when K2 in Fig. 13 decreases from 256 into 128
+                                                                    ddT
+                                                  JNMSE =               ,                                (44)   for the C-DCFT, the NMSE for these two C-DCFT methods
+                                                                    ggT                                         increases correspondingly due to the reduced resolution. The
+ where elements in g are the ground truth vector of ~gl or                                                      NMSE for the dashed line f˜k is higher than the solid line f˜l ,
+~gk . Moreover, it should be noted that the average value of                                                    which means the C-DCFT has better performance for f˜l than
+ the NMSE can be larger than 1 if the errors are too large                                                      f˜k . This can be explained by revisiting the C-DCFT definition
+ in some simulation runs due to the estimation algorithm                                                        in (17), within which the factor l is multiplied by n2 while the
+10
+
+
+
+
+            10
+                 0
+                                                                                         105
+
+
+
+            10
+                 -2
+                                                                                         100
+
+
+
+
+                                                                        NMSE
+     NMSE
+
+
+
+
+                                                                                                        -10dB
+                                                                                                        -5dB
+            10
+                 -4
+                                                                                    10-5                0dB
+                                                                                                        5dB
+                                                                                                        10dB
+                                                                               10-10
+                 -6
+            10
+                      3          4                5         6
+                 10         10               10        10                          104                                                                      105
+                          Symbols per second (baud)                                                                 Symbols per second (baud)
+                                                                                                     (a) Symbol rate estimation by the envelope method.
+Fig. 14. NMSE results of C-DCFT and NC-DCFT under different symbol
+rates for the QPSK modulated LFM waveform when SNR is 10 dB.
+                                                                                         104
+                                                                                                                                                 -10dB   5dB
+                                                                                                                                                 -5dB    10dB
+factor k is only multiplied by n. Thus, this comparison shows                                                                                    0dB
+
+the factor of fl has more influence on the final result of the                           102
+
+
+
+
+                                                                          NMSE
+C-DCFT than the factor for fk and therefore the accuracy of
+f˜l is inherently prioritised. Another way of understanding this
+is shown in Fig. 2 — the offset frequency fk is the intercept                            100
+of the chirp with the frequency axis (i.e. a single point). By
+contrast, the value fl is estimated from the gradient of the                                    104                                                         105
+chirp which involves all the time domain samples shown in                                                           Symbols per second (baud)
+Fig. 2.                                                                                          (b) Symbol rate estimation by the Haar wavelet method.
+    2) Non-coherent DCFT Result: In Fig. 14, the input signal
+                                                                     Fig. 15. Symbol rate estimation for the data modulated LFM waveform.
+is switched to the QPSK modulated chirp p(t) in (6) and the
+symbol rate is varied while the SNR is −10 dB. Fig. 14 shows
+the NMSE of f˜l and f˜k when using the C-DCFT (labelled                                         1
+coherent) and the NC-DCFT paired with the `1 norm (labelled                                             Enve     Seg-L1
+                                                                           Prob. of accuracy
+
+
+
+
+                                                                                               0.8      Haar     Seg-L2
+nc-`1) or the `2 norm (labelled nc-`2) when the symbol rate                                             Step
+is known. The NMSE results for 1000 symbols per second for                                     0.6
+the three different methods is the same. Since there is only 1
+                                                                                               0.4
+symbol in the received LFM waveform of 1 ms, there is no
+impact of the choice of the DCFT method for this symbol                                        0.2
+rate. Furthermore, `1 norm and `2 norm have almost the
+                                                                                                0
+same performance. Considering the implementation discussed                                      -30        -25            -20     -15      -10     -5           0
+in [33], for the remainder of this paper, the NC-DCFT uses the                                                                  SNR (dB)
+`2 norm. As the symbol rate increases, the blue lines for the        Fig. 16. The PoA of the estimated number symbol via different symbol
+C-DCFT are increasing dramatically, but the NMSE results for         estimation methods described in Section IV-D for the integrated segment
+the NC-DCFT remain stable around 10−5 and 10−3 for fl and            method, results are shown for using the `1 and `2 norms in (35).
+fk , respectively. Therefore, the NC-DCFT is a viable recovery
+method for fl and fk when receiving a data modulated LFM
+waveform with a known symbol rate.                                   method performs more poorly for this data modulated LFM
+    3) Explicit symbol rate estimation: From the results of          waveform model. Furthermore, as the symbol rate increases,
+Fig. 14, the symbol rate plays a key role in the implementation      the estimation result for the envelope method as shown in
+of the NC-DCFT. To identify the symbol rate or the number            Fig. 15(a) becomes more accurate. This is because the sym-
+of symbols in the received signal, this subsection compares          bols are changing more frequently, which makes it easier to
+the two explicit symbol estimation methods described in              estimate the symbol rate accurately.
+Section IV-D1. In this simulation, the key parameters are again         According to the results in this paper, the envelope method
+given in Table I. This simulation uses the NMSE in (44)              is the more suitable method for the data modulated LFM
+to evaluate the performance of different symbol estimation           waveform when estimating the symbol rate blindly.
+methods, where g is the ground truth vector created for the             4) Integrated symbol rate estimation: This subsection dis-
+correct symbol rate and d contains the differences between the       cuses the integrated step or segment symbol rate estimation
+estimated symbol rate and the true symbol rate. In Fig. 15(a),       in Section IV-D2 and Section IV-D3 and compares the PoA
+the NMSE of the envelope method is below 0.1 when the                performance of M for all estimation methods. The simulation
+SNR is above 0 dB. However, the NMSE of the Haar wavelet             runs 104 Monte Carlo runs for the explicit symbol rate
+method is around 1 even at 10 dB SNR. Thus, Fig. 15(a) shows         estimation method, but only runs 103 runs are used Monte
+that the envelope method is able to estimate the symbol rate         Carlo for the integrated segment symbol rate estimation due to
+when the SNR is over 0 dB, while in Fig. 15(b), the Haar             the higher complexity. Other parameters in this subsection are
+                                                                                                                                                                         11
+
+
+
+
+             1                                               1                                                                102
+
+
+            0.8                                             0.8                                                               100
+
+
+
+
+                                                                                                                       NMSE
+            0.6                                             0.6
+      PAR
+
+
+
+
+                                                      PAR
+                                                                                                                              10-2
+            0.4                                             0.4
+
+                                                                                                                              10-4
+            0.2                                             0.2
+
+                                                                                                                                   -6
+             0                                               0                                                                10
+                  0   20     40      60   80                      0   20     40      60                80                          -20   -10      0       10    20
+                           Overlap (%)                                     Overlap(%)                                                          SNR (dB)
+    (a) PAR for f˜l and f˜k with different H and O.   (b) PAR for f˜l with varying K, H, and O.                        (c) NMSE for f˜l with changing H and SNR.
+
+Fig. 17. PAR and NMSE results via the Hough transform for the QPSK modulated LFM waveform.
+
+
+
+the same as the previous subsection when the prior knowledge                                                     TABLE II
+on the symbol set Mτ . Fig. 16 shows the PoA for the more                                   T HE SELECTED PARAMETERS FOR THE H OUGH TRANSFORM
+realistic case of the RRC filter. In Fig. 16, the integrated                                                             The length of            The overlap
+segment symbol rate estimation shows the best performance                                                      Label
+                                                                                                                       input window H            percentage O
+when p is 1 (labelled Seg-L1) or p is 2 (labelled Seg-L2).                                                     HT1             60                    30%
+The red line reaches over 90% PoA when the SNR is −10 dB                                                       HT2            120                    70%
+and achieves almost 100% PoA at higher SNRs. As one of                                                         HT3            240                    80%
+the explicit symbol rate estimation methods, the envelope
+method (labelled Enve) only performs well at the higher SNRs.                                    10
+                                                                                                      2
+
+The envelope method reaches 83.75% and 98.53% PoA at
+−5 dB and 0 dB, respectively. However, the other explicit                                        10
+                                                                                                      0
+
+symbol rate estimation method, the Haar method (labelled
+                                                                                          NMSE
+
+
+
+
+Haar) in Fig. 16, shows the worst performance across all                                         10
+                                                                                                      -2
+
+SNRs, which indicates the Haar method is not suitable for the
+data modulated LFM waveform. Furthermore, the integrated                                         10
+                                                                                                      -4
+
+step symbol rate estimation method (labelled Step) in Fig. 16
+performs better than the envelope method at the low SNR but                                      10
+                                                                                                      -6
+                                                                                                           3                        4                 5              6
+                                                                                                      10                       10                10             10
+performs worse than it at high SNRs. Finally, the integrated                                                           Symbols per second (baud)
+step method reaches around 40% PoA when the SNR is 0 dB.
+Therefore, Fig. 16 shows the integrated segment method has                        Fig. 18. NMSE of HT1, HT2, HT3 under different symbol rates when SNR
+the best performance for the data modulated LFM waveform                          is 10 dB.
+at the cost of the high complexity.
+                                                                                     Fig. 17(a) shows the best PAR of f˜l is above 60% at −10 dB
+B. Hough Transform Method                                                         with the respective H, while the best PAR of f˜k is below 10%.
+   Here, the Hough transform is the signal processing method                      The better PAR for f˜l shows the Hough transform method is
+chosen to estimate the chirp frequency fl and the offset                          more suitable for f˜l recovery than f˜k recovery. The reason for
+frequency fk . This subsection firstly discusses the impact of                    this different estimation performance of fl and fk is due to
+the length of the Hough transform window size H and the                           the geometrical methods used in (12) and (13) to estimate fl
+overlap fraction O on the the PAR and the NMSE performance                        and fk . For f˜l , the Hough transform estimates the gradient of
+when the FFT size is fixed at K1 = 256. Subsequently,                             the whole chirp, which has the same physical meaning as the
+for three selected Hough transform scenarios, the NMSE                            chirp frequency of the LFM waveform. However, the offset
+performance is discussed versus the symbol rate.                                  frequency fk is estimated by the intercept of the single point
+   In order to discuss the relationship between H and O,                          instead of the whole line and the intercept value is prone to
+Fig. 17(a) selects H = 60, 120, 240 and potential choices of                      errors and thus this method causes reduced accuracy. Thus,
+O when the SNR is −10 dB. In Fig. 17(a), the error tolerance                      this subsection mainly focusses on f˜l recovery results via the
+ = 0.5% and the FFT size is K1 = 256, which is slightly                          Hough transform in Fig. 17(b) and Fig. 17(c).
+over the maximum length of H. Fig. 17(b) increases K1 into                           Smaller values of H and larger values of O lead to a larger
+256, 512, and 1024 with H = 120 or 240 to compare the PAR                         size of the input data matrix I[i, j] as shown in Section III-A1
+results when the other parameters are the same as in Fig. 17(a).                  and therefore provide more information for further processing
+Fig. 17(c) discusses the NMSE of the Hough transform method                       in the Hough transform method. Fig. 17(a) shows that with
+for different SNRs with different choices of H when there is                      smaller H and larger O, the PAR increases, which means the
+no overlapping, namely O = 0.                                                     performance of the Hough transform improves for the recovery
+12
+
+
+
+                 2                                                  1                                                         1
+            10
+                                 Enve-NC       Ground                                      Enve-NC       Ground
+                                 Haar-NC       HT1                                         Haar-NC       HT1
+                 0               Step-NC       HT2                 0.8                     Step-NC       HT2                 0.8
+            10                   Seg-NC        HT3                                         Seg-NC        HT3
+                                                                   0.6                                                       0.6
+     NMSE
+
+
+
+
+                                                             PAR
+
+
+
+
+                                                                                                                       PAR
+                 -2
+            10
+                                                                   0.4                                                       0.4
+                 -4                                                                                                                                    Enve-NC       Ground
+            10                                                                                                                                         Haar-NC       HT1
+                                                                   0.2                                                       0.2
+                                                                                                                                                       Step-NC       HT2
+                                                                                                                                                       Seg-NC        HT3
+                 -6                                                 0                                                         0
+            10
+                 -30   -20     -10         0            10          -30        -20       -10         0            10          -30        -20     -10             0        10
+                             SNR (dB)                                                 SNR (dB)                                                 SNR (dB)
+                       (a) NMSE for f˜l                                   (b) PAR for f˜l with  = 0.2%                             (c) PAR for f˜l with  = 1%
+
+                 4                                                  1                                                         1
+            10
+                                                                            Enve-NC    Ground
+                                 Enve-NC       Ground
+                                                                            Haar-NC    HT1
+                                 Haar-NC       HT1                 0.8                                                       0.8
+                 2                                                          Step-NC    HT2
+            10                   Step-NC       HT2
+                                                                            Seg-NC     HT3
+                                 Seg-NC        HT3
+                                                                   0.6                                                       0.6
+     NMSE
+
+
+
+
+                                                             PAR
+
+
+
+
+                                                                                                                       PAR
+                 0
+            10
+                                                                   0.4                                                       0.4
+                 -2                                                                                                                                    Enve-NC       Ground
+            10
+                                                                   0.2                                                       0.2                       Haar-NC       HT1
+                                                                                                                                                       Step-NC       HT2
+                 -4
+                                                                                                                                                       Seg-NC        HT3
+            10                                                      0                                                         0
+                 -30   -20     -10         0            10          -30        -20       -10         0            10          -30        -20     -10             0        10
+                             SNR (dB)                                                 SNR (dB)                                                 SNR (dB)
+                       (d) NMSE for f˜k                                   (e) PAR for f˜k with  = 2%                               (f) PAR for f˜k with  = 10%
+
+Fig. 19. Results comparison of Hough transform and NC-DCFT when K1 = K2 = 256.
+
+
+
+of fl . However, the solid line decreases when O increases                                 transform and improves the accuracy. However, at low SNR
+gradually. The reason for this phenomenon is due to the very                               the number of noisy entries in Π[i, j] increases which will
+large input matrix I[i, j] which causes the number of columns                              affect the thresholding operation that selects the maximum
+of the Hough transform input matrix Π[i, j] to become much                                 frequency bin as described in equation (8). Therefore, the
+larger than the number of rows. The row elements cause Π[i, j]                             Hough transform performs better at the higher SNR for smaller
+to become nearly horizontal and impair the column infor-                                   values of H. Furthermore, most of the lines shown in Fig.
+mation. Thus, the Hough transform cannot recover accurate                                  17(c) become constant when the SNR is over −10 dB. Thus,
+line parameters (ρ̃, θ̃) leading to poorer recovery results for                            the Hough transform method is counted as as a feasible
+(fl , fk ).                                                                                method when the SNR is above −10 dB. This means that
+   Fig. 17(b) shows the effect of the FFT size K1 for f˜l . It                             the performance is now limited by the algorithm resolution,
+shows that using higher K1 values sometimes deteriorates the                               rather than by noise effects. The values of O and H should
+PAR with higher values of H while the PAR improves when                                    be selected carefully depending on the required PAR or the
+H is lower. This is caused by very large numbers of row                                    NMSE performance.
+elements from Π[i, j]. Increasing K1 with a larger value of H                                 Based on three specific Hough transform scenarios above,
+makes Π[i, j] almost vertical and again reduces the recovery                               Fig. 18 shows the NMSE for fl and fk together when the
+accuracy. Therefore, Fig. 17(a) and Fig. 17(b) show that the                               symbol rate is changed from the default 50 k symbols per
+combination of H, O, and K1 should be carefully selected                                   second to the maximum 10 M symbols per second. As shown
+to achieve the best performance. Thus, this subsection selects                             in Fig. 18, when the symbol rate is increased, the NMSE
+the three best performing values of H in Fig. 17(a) with the                               increases correspondingly and the NMSE of all three HT
+same value of K1 to keep consistency. The recommended                                      scenarios becomes similar. Furthermore, as the symbol rate
+settings for H, O, and K1 are provided in Table II for further                             increases, accurate recovery of fk falls while recovery of fl is
+performance evaluation below.                                                              still possible when the symbol rate is below 2 M symbols per
+                                                                                           second. This result illustrates the Hough transform method is
+   For the NMSE performance, Fig. 17(c) shows that reducing                                ultimately restricted by the symbol rate but works well when
+H performs better at high SNR values. However, higher values                               the symbol rate is below 100 k symbols per second.
+of H, such as H = 120, 180, 240, reach asymptotic NMSE
+results from −10 dB SNR while lower values of H, such as
+H = 30, 60, 120, continue to decrease the NMSE when the                                    C. Algorithm Comparison
+SNR increases above −10 dB. This is mainly due to the Hough                                  Based on the previous subsections, this section discusses
+transform method. When O is 0, the smaller values of H                                     the direct comparison of results for the Hough transform and
+means more elements for the Hough transform input matrix                                   the NC-DCFT. The chosen settings for the Hough transform
+Π[i, j] and thus provides more information for the Hough                                   method are denoted as HT1, HT2, and HT3 as shown in
+                                                                                                                                                                13
+
+
+
+                           TABLE III                                                           TABLE IV
+   I MPACT OF SCALING FACTORS ON C OMPUTATIONAL C OMPLEXITY               C OMPUTATIONAL C OMPLEXITY C OMPARISON FOR CH OR CN
+
+                            Hough transform    NC-DCFT              Name and Value                     Computational Complexity CH or CN
+      Name and Notation
+                              method CH        method CN
+                                                                    K1             Rρ      Rθ             HT1                    HT2                     HT3
+    Length of samples Nc          Nc               Nc
+                                                                    256            0.5     0.5         3.07 × 1010         3.87 × 1010            2.53 × 1010
+        FFT size K1              K1 2             N/A
+     NC-DCFT size K2             N/A              K2 2              128               2     2          7.42 × 108          9.79 × 108             5.87 × 108
+     Segment length H            1/H              N/A                64               1     1          1.35 × 109          1.82 × 109             1.05 × 109
+     Overlap fraction O       1/(1 − O)           N/A               NC-DCFT K2 = 256                   6.71 × 108
+       ρ resolution Rρ          1/Rρ              N/A
+       θ resolution Rθ          1/Rθ              N/A
+
+                                                                                 102
+                                                                                                                                Enve-NCDCFT       K256
+                                                                                                                                Haar-NCDCFT       K128
+Table II, while for the NC-DCFT method, this simulation                          10   0                                         NCDCFT            K64
+
+considers five scenarios. Two of them are the explicit symbol
+
+
+
+
+                                                                          NMSE
+rate estimation methods using the envelope method (labelled                      10-2
+
+Enve-NC) and the Haar method (labelled Haar-NC) to estimate
+the symbol rate. The other two integrated detection methods                      10-4
+
+are the integrated step C-DCFT method (labelled Step-NC)
+                                                                                 10-6
+and the integrated segment NC-DCFT method (labelled Seg-                            -30   -25    -20      -15     -10      -5        0        5          10
+                                                                                                                SNR (dB)
+NC), and Ground is the ideal case where the receiver knows
+the exact symbol rate.                                            Fig. 20. NMSE comparison for f˜l with parameter settings shown in Table IV.
+   In this simulation, key parameters are shown in Table I.
+The comparison of the computational complexity shown in
+Table III is based on the effect of each parameter for the        (Enve-NCDCFT) applied subsequently is the best method of
+computational complexity formulas CH and CN shown in (15)         all at high SNR values. At the cost of higher computational
+and (28). Table IV demonstrates the computational complexity      complexity, the integrated segment NC-DCFT method shows
+for the values of the FFT size K1 , the resolution for ρ and θ,   performance closely matching that of the ground truth method
+Rρ and Rθ in the Hough transform method, and the length           across the whole SNR range. The integrated step C-DCFT
+of the NC-DCFT K2 . To make a reasonable comparison               method requires less computational complexity and shows
+between the Hough transform method and the NC-DCFT                inferior performance compared to the integrated segment NC-
+method, this section considers two simulation scenarios. In       DCFT method but outperforms the other methods. The tradeoff
+the first simulation, the Hough transform method provides         between the accuracy and the complexity is the core decision
+high resolution with Rθ = Rρ = 0.5 and sets the length            for selecting between the step method and the segment method
+of FFT K1 = 256 in equal to the length of the NC-DCFT             in low SNR conditions. Furthermore, Fig. 19 shows the blue
+K2 = 256 for the comparison of the NMSE and the PAR.              squared line and the yellow dashed line converge with the
+Furthermore, the detection of the integrated segment NC-          black line at high SNR to achieve the best performance. This
+DCFT method is only repeated for 103 Monte Carlo runs while       shows that the symbol rate is estimated accurately under these
+other methods are run 104 times due to the lower complexity       conditions. For the Hough transform methods, Fig. 19 shows
+involved. The performance for the integrated segment NC-          good performance at low SNRs around −15 dB, which outper-
+DCFT method for the `1 norm and `2 norm is similar, thus          forms the NC-DCFT with the explicit symbol rate estimation
+this subsection only shows the integrated segment NC-DCFT         method. Furthermore, the computational complexity of the
+method with the `2 norm. In the second simulation in an           Hough transform method is lower compared to the integrated
+attempt to achieve comparable computational complexity, the       symbol rate estimation. Therefore, in scenarios when the
+comparison of NMSE for f˜l between K1 = 128 or 64 in the          SNRs are below −10 dB, the Hough transform method is the
+Hough transform method and K2 = 256 in three of the NC-           preferred method when the symbol rate is unknown and lower
+DCFT methods is implemented. The integrated symbol rate           computational complexity is desired.
+estimation is ignored due to the high complexity.                    Fig. 20 shows the NMSE comparison for f˜l under the
+   Fig. 19 shows the NMSE and the PAR results for the             NC-DCFT and Hough transform methods, both having the
+recovery of f˜l and f˜k with different error tolerances  and     same numerical level of complexity, with parameters listed in
+K1 = K2 = 256. From Fig. 19(a) and Fig. 19(d), for                Table IV. Since the Hough transform method achieves similar
+the estimation of both f˜l and f˜k , the best performance is      NMSE results when the computational complexity is nearly
+presented by the black line, namely the NC-DCFT with the          equal for the three Hough transform scenarios HT1-HT3 in
+known symbol rate. Furthermore, in Fig. 19, the symbol rate       Table II, Fig. 20 specifically shows HT2 as an example. The
+estimated by the Haar method shows the poorest ability to         simulation results indicate the NC-DCFT method outperforms
+estimate both chirp frequency fl and offset frequency fk in       the Hough transform method throughout the entire SNR range
+high SNRs. When the symbol rate is unknown, the symbol rate       when the two methods have the same approximate computa-
+estimated by the envelope method and the NC-DCFT method           tional complexity.
+14
+
+
+
+                     VI. C ONCLUSIONS                                                           R EFERENCES
+
+   This paper proposes the NC-DCFT method and applies the          [1] K. Zhang, F. K. Coutts, and J. Thompson, “Non-coherent discrete chirp
+                                                                       Fourier transform for modulated LFM parameter estimation,” in IEEE
+Hough transform method to estimate the parameters of data              SSPD, London (UK), 2022, pp. 1–5.
+modulated LFM waveforms at the receiver. Subsequently, the         [2] Y. Sun, H. Fan, L. Ren, E. Mao, and T. Long, “Folded clutter suppression
+simulations of this paper compare the performance of the two           for pulse-Doppler radar based on pulse-agile waveforms,” IEEE Trans.
+methods and results show both methods can estimate chirp               Signal Process., vol. 70, pp. 3774–3788, 2022.
+                                                                   [3] W. Zhang, C. Shi, S. Salous, J. Zhou, and J. Yan, “Convex optimization-
+frequency fl and the offset frequency fk within the given error        based power allocation strategies for target localization in distributed
+tolerance. Furthermore, the NC-DCFT method outperforms the             hybrid non-coherent active-passive radar networks,” IEEE Trans. Signal
+Hough transform method when both methods use the same                  Process., vol. 70, pp. 2476–2488, 2022.
+                                                                   [4] F. Xu, M. W. Morency, and S. A. Vorobyov, “DOA estimation for
+FFT size (K1 and K2 ) and for the the same numerical level             transmit beamspace MIMO radar via tensor decomposition with Vander-
+of complexity when K1 < K2 .                                           monde factor matrix,” IEEE Trans. Signal Process., vol. 70, pp. 2901–
+   This paper shows the feasibility of the Hough transform             2917, 2022.
+                                                                   [5] F. Liu, C. Masouros, A. P. Petropulu, H. Griffiths, and L. Hanzo, “Joint
+method, but concludes that H, O, and K1 should be carefully            radar and communication design: Applications, state-of-the-art, and the
+selected based on the implementation scenario. Furthermore,            road ahead,” IEEE Trans. Commun., vol. 68, no. 6, pp. 3834–3862, 2020.
+the estimation of the symbol rate is not required for this         [6] N. Levanon, Radar signals, ser. Wiley InterScience electronic collection.
+                                                                       John Wiley & Sons, 2004.
+method to recover the parameters of data modulated LFM             [7] F. Gini et al., Waveform Design and Diversity for Advanced Radar
+waveforms. When the symbol rate is known, this paper                   Systems, ser. Radar, Sonar and Navigation. IET, 2012, vol. 22.
+shows the NC-DCFT performs well for detecting data mod-            [8] G. N. Saddik, R. S. Singh, and E. R. Brown, “Ultra-wideband multi-
+                                                                       functional communications/radar system,” IEEE Trans. Microw. Theory
+ulated LFM waveforms while the C-DCFT is suitable for                  Tech., vol. 55, no. 7, pp. 1431–1437, 2007.
+un-modulated LFM signals. However, both methods require            [9] M. A. Richards, Fundamentals of radar signal processing, 2nd ed.
+prior knowledge on the expected ranges of fl and fk . To               Chicago, Ill: McGraw-Hill Education LLC., 2014.
+estimate the symbol rate for the NC-DCFT method, this             [10] G. Cui et al., Radar Waveform Design based on Optimization Theory,
+                                                                       ser. Radar, Sonar and Navigation. IET, 2020.
+paper compares two explicit methods, the envelope method          [11] P. Djuric and S. Kay, “Parameter estimation of chirp signals,” IEEE
+and the Haar method, and proposes the integrated step C-               Trans. Acoust., Speech, Signal Process., vol. 38, no. 12, pp. 2118–2126,
+DCFT method as well as the integrated segment NC-DCFT                  1990.
+                                                                  [12] M. Ikram, K. Abed-Meraim, and Y. Hua, “Estimating the parameters
+method. Simulations conclude the envelope method is the more           of chirp signals: an iterative approach,” IEEE Trans. Signal Process.,
+suitable explicit estimation method for the data modulated             vol. 46, no. 12, pp. 3436–3441, 1998.
+LFM waveform. At high SNRs it offers both high accuracy and       [13] Y. Li, H. Fu, and P. Y. Kam, “Improved, approximate, time-domain ML
+                                                                       estimators of chirp signal parameters and their performance analysis,”
+low computational complexity. The integrated segment NC-               IEEE Trans. Signal Process., vol. 57, no. 4, pp. 1260–1272, 2009.
+DCFT method performs the best at the cost of high complexity,     [14] P. Wang, H. Li, I. Djurovi, and B. Himed, “Integrated cubic phase
+while the integrated step C-DCFT method shows moderate                 function for linear FM signal analysis,” IEEE Trans. Aerosp. Electron.
+performance with lower complexity.                                     Syst., vol. 46, no. 3, pp. 963–977, 2010.
+                                                                  [15] C. Cheng, L. L. Liou, J. B. Tsui, and D. M. Lin, “Chirp signal detection
+   When the length of FFT K1 in the Hough transform is                 using FFT peak frequency difference [correspondence],” IEEE Trans.
+equal to the length of the NC-DCFT K2 , the NC-DCFT                    Aerosp. Electron. Syst., vol. 52, no. 3, pp. 1449–1453, 2016.
+performs around 10% better than the Hough transform method        [16] J. Speer, K. George, and D. Mutz, “FFT based algorithm to demodulate
+                                                                       high frequency chirp signals,” in IEEE Aerospace Conference, 2016, pp.
+in terms of both NMSE and PAR for estimating the frequency             1–6.
+parameters. Furthermore, at an equivalent level of computa-       [17] J. Guo, H. Zou, X. Yang, and G. Liu, “Parameter estimation of
+tional complexity, the NC-DCFT consistently outperforms the            multicomponent chirp signals via sparse representation,” IEEE Trans.
+                                                                       Aerosp. Electron. Syst., vol. 47, no. 3, pp. 2261–2268, 2011.
+Hough transform method throughout the entire SNR range.           [18] F. Xu, Q. Bao, Z. Chen, S. Pan, and C. Lin, “Parameter estimation of
+However, the accuracy of the NC-DCFT method is affected by             multi-component LFM signals based on STFT+Hough transform and
+the symbol rate estimation method. The envelope method can             fractional Fourier transform,” in 2nd IMCEC, 2018, pp. 839–842.
+                                                                  [19] K. Zhang, F. K. Coutts, and J. Thompson, “Detecting LFM parameters
+estimate the symbol rate accurately for high SNR conditions,           in joint communications and radar frequency bands,” in IEEE SSPD,
+while the Hough transform method does not require prior                Edinburgh (UK), 2021, pp. 1–5.
+knowledge of the symbol rate and is superior for low SNR          [20] X. Xia, “Discrete chirp-Fourier transform and its application to chirp
+                                                                       rate estimation,” IEEE Trans. Signal Process., vol. 48, no. 11, pp. 3122–
+conditions. For future work, one improvement for the NC-               3133, 2000.
+DCFT method is to study more efficient symbol rate estimation     [21] L. A. A. Irkhis and A. K. Shaw, “Compressive chirp transform for
+methods with lower computational complexity.                           estimation of chirp parameters,” in 27th EUSIPCO, 2019, pp. 1–5.
+                                                                  [22] L. Wu, X. Wei, D. Yang, H. Wang, and X. Li, “ISAR imaging of targets
+                                                                       with complex motion based on discrete chirp Fourier transform for cubic
+                                                                       chirps,” IEEE Trans. Geosci. Remote Sens., vol. 50, no. 10, pp. 4201–
+                    ACKNOWLEDGMENT                                     4212, 2012.
+                                                                  [23] X. Huang, S. Tang, L. Zhang, and S. Li, “Ground-based radar detec-
+                                                                       tion for high-speed maneuvering target via fast discrete chirp-Fourier
+   This work was supported by the Engineering and Phys-                transform,” IEEE Access, vol. 7, pp. 12 097–12 113, 2019.
+ical Sciences Research Council of the UK (EPSRC) Grant            [24] C. Aceros-Moreno and D. Rodriguez, “Fast discrete chirp Fourier
+number EP/S000631/1 and the UK MOD University Defence                  transforms for radar signal detection systems using cluster computer
+Research Collaboration (UDRC) in Signal Processing. The                implementations,” in 48th MWSCAS, 2005, pp. 1047–1050 Vol. 2.
+                                                                  [25] H. Yuan et al., “A low-complexity parameter estimation algorithm for
+authors gratefully acknowledge insightful discussions with             an integrated radar-communication waveform with cross-mode interfer-
+Prof. Bernie Mulgrew and Dr Navneet Garg.                              ence,” IEEE Commun. Lett., vol. 25, no. 11, pp. 3679–3683, 2021.
+                                                                                                                                                           15
+
+
+
+[26] A. A. Kuchumov, V. I. Lipatkin, and E. M. Lobov, “Advanced algorithms     but a bandwidth of certain length, which is influenced by the
+     for automatic symbol rate estimation of M-FSK and M-PSK signals,”         chirp frequency. Thus, the offset frequency estimation f˜k as
+     in 2017 SINKHROINFO, 2017, pp. 1–4.
+[27] W. Yang and X. Yang, “Research on symbol rate estimation based on         the left red line shown in Fig. 2 is actually in the middle of the
+     the generalized square envelope spectrum,” in 2015 ICCP, 2015, pp.        start point $. An offset term I should therefore be subtracted
+     391–394.                                                                  from (50) for a higher accuracy. This value I derives from the
+[28] H. Sun, S. Zhong, J. Tang, and J. Yuan, “A blind estimation method of
+     QPSK/OQPSK symbol rate,” in 2022 CISCE, 2022, pp. 138–141.                length of the first column of the input data matrix Φ, namely
+[29] Y. Chan, J. Plews, and K. Ho, “Symbol rate estimation by the wavelet
+     transform,” in 1997 ISCAS, vol. 1, 1997, pp. 177–180 vol.1.                                                      H f˜l
+                                                                                                               I=           .                           (51)
+[30] J. Xu, Y. Zhang, and H. Jiang, “Symbol rate estimation based on wavelet                                          2fs
+     transform,” in 2012 WiCom, 2012, pp. 1–4.
+[31] Z. Yang, H. Ge, G. Xu, and P. Guo, “Research on communication signal      Then, the resulting estimate f˜k is obtained by subtracting (51)
+     symbol rate estimation based on wavelet transform,” in 2019 ITAIC,
+     2019, pp. 1660–1663.
+                                                                               from (50) as
+[32] J. G. Proakis, Digital communications / John G. Proakis, Masoud Salehi,                               ρ̃ fs       H f˜l
+     5th ed. New York: McGraw-Hill, 2008.
+                                                                                                  f˜k =             −        .             (52)
+                                                                                                        sin(θ̃) K1     2fs
+[33] B. Mulgrew, P. Grant, and J. Thompson, Digital signal processing: con-
+     cepts and applications, second edition. ed. Houndmills, Basingstoke,
+     Hampshire: Palgrave Macmillan, 2003.
+[34] C. Hollitt, “Reduction of computational complexity of Hough transforms
+     using a convolution approach,” in 2009 IVCNZ, 2009, pp. 373–378.
+
+
+                      A PPENDIX A                                                                       Kaiyu Zhang received his B.Sc. degree from Jilin
+       T HE H OUGH TRANSFORM ESTIMATION PROCESS                                                         University, China, in 2016, and his M.Sc. degree
+                                                                                                        from Harbin Institute of Technology, China, in 2018.
+   This appendix briefly explains how the Hough transform                                               He is currently pursuing his Ph.D. at the Univer-
+estimates the chirp frequency f˜l and the offset frequency f˜k                                          sity of Edinburgh, U.K., under the supervision of
+                                                                                                        John S. Thompson, Bernard Mulgrew, and Fraser K.
+with the values (ρ̃, θ̃) obtained as explained in Section III-A3.                                       Coutts. His research interests include the design and
+This procedure is identical whether the signal is a classic LFM                                         detection of integrated communications and sensing
+waveform or a QPSK-LFM waveform. Equation (1) shows                                                     waveforms.
+
+                            ft = fl t + fk .                          (45)
+Due to the principle of the Hough transform, the estimation
+result (ρ̃, θ̃) is shown in Fig. 5, where ρ̃ means the distance
+from the line to be estimated to the zero point and θ̃ is the                                            Fraser K. Coutts received the M.Eng. degree (with
+angle between the red line and the positive direction from the                                           distinction) in Electronic and Electrical Engineering
+x-axis. Thus, the black and white figure shows the relationship                                          and the Ph.D. degree from the University of Strath-
+                                                                                                         clyde in 2015 and 2019, respectively. He is currently
+between the coordinate (x, y) to be estimated and the recovery                                           a Research Associate with the Institute for Imaging,
+result (ρ, θ) as                                                                                         Data, and Communications (IDCOM) at the Univer-
+                       ρ = xcosθ + ysinθ .                 (46)                                          sity of Edinburgh. His interests span information-
+                                                                                                         theoretic compressive sensing, radar, array process-
+Furthermore, due to the process of designing the input data                                              ing, imaging, and linear algebraic methods for signal
+                                                                                                         processing. He has authored or co-authored more
+matrix I[i, j] from the received signal ȳ[n] as shown in                                                than 30 peer-reviewed conference and journal papers
+Sec. III-A1, one mapping factor Z is designed to scale the                     in his research field and was a recipient of the Best Student Paper Award at
+coordinate from ȳ[n] to I[i, j]                                               IEEE SAM 2018.
+
+                               1 1
+                            Z=       .                 (47)
+                             1−OH
+Thus, the matching relationship between the black and white
+graphic as shown in Fig. 5 with the LFM waveform as shown                                                John S. Thompson currently holds a personal chair
+in Fig. 3(d) can be written as                                                                           in Signal Processing and Communications at the
+                                                                                                         School of Engineering, University of Edinburgh,
+                      y    ft             x                                                              where he heads the Institute for Imaging Data
+                         =    ,             = tfs .                   (48)                               and Communications (IDCOM). He specializes in
+                      K1   fs             Z
+                                                                                                         antenna array processing, energy-efficient wireless
+Then putting the (48) into (45) and (46) leads to f˜l and f˜k                                            communications and more recently in the topic of
+                                                                                                         integrated sensing and communications. To date, he
+being estimated as                                                                                       has published in excess of 500 journal and confer-
+                                                                                                         ence papers on these topics. He is currently area
+                              1 1     1     1 2
+                  f˜l = −                     f ,                     (49)                               editor for the wireless communications topic in IEEE
+                            1 − O H tan(θ̃) K1 s                               Transactions on Green Communications and Networking. In January 2016, he
+                                                                               was elevated to Fellow of the IEEE for research contributions to antenna arrays
+                                      ρ̃ fs                                    and multi-hop communications. He was also one of four scientists elevated
+                           f˜k =              .                       (50)     to Fellow of the European Association for Signal Processing (EURASIP) in
+                                   sin(θ̃) K1                                  2023 for signal processing advances in multiple antenna and relayed wireless
+Furthermore, due to the limitation of the FFT length, the start                communication systems.
+point $ as shown in Fig. 5 occupies not a single frequency
+

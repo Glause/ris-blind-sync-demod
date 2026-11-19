@@ -1,0 +1,15 @@
+Creator:        LaTeX with hyperref
+Producer:       xdvipdfmx (0.1)
+CreationDate:   Tue Nov 17 17:25:25 2026 CST
+Tagged:         no
+UserProperties: no
+Suspects:       no
+Form:           none
+JavaScript:     no
+Pages:          24
+Encrypted:      no
+Page size:      594 x 774 pts
+Page rot:       0
+File size:      578205 bytes
+Optimized:      no
+PDF version:    1.5

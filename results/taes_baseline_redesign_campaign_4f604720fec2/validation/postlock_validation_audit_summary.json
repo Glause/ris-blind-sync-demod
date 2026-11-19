@@ -1,0 +1,146 @@
+{
+  "scope": "exploratory post-lock validation only; no test outcome used and no parameter reselection",
+  "plan": {
+    "scope": "exploratory validation robustness audit after locked campaign; not re-selection or formal test inference",
+    "additional_validation_seeds": [
+      120001,
+      120002,
+      120003,
+      120004,
+      120005,
+      120006,
+      120007,
+      120008,
+      120009
+    ],
+    "SNRs": [
+      -4,
+      -2,
+      0,
+      2,
+      4,
+      6
+    ],
+    "phases": [
+      "positive_real",
+      "uniform_phase"
+    ],
+    "optimizer_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "configurations": "same six GA and two AM-DP candidates as original validation",
+    "decision_rule": "no changes to frozen test configurations, budgets, endpoints, seeds, or checkpoint choices, regardless of audit outcome",
+    "timing": "run after formal inference jobs to avoid resource contention",
+    "motivation": "original tuning used one independent record-seed cluster; audit and report this limitation transparently"
+  },
+  "results": {
+    "GA": {
+      "frozen_config": {
+        "population": 64,
+        "generations": 500,
+        "stall_generations": 100,
+        "initialization": "stci"
+      },
+      "descriptive_scores": [
+        {
+          "config": {
+            "population": 32,
+            "generations": 200,
+            "stall_generations": 50,
+            "initialization": "energy"
+          },
+          "accuracy": 64.44212962962963,
+          "hit": 0.42592592592592593,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "population": 32,
+            "generations": 200,
+            "stall_generations": 50,
+            "initialization": "stci"
+          },
+          "accuracy": 59.69328703703704,
+          "hit": 0.3888888888888889,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "population": 64,
+            "generations": 500,
+            "stall_generations": 100,
+            "initialization": "energy"
+          },
+          "accuracy": 64.95775462962963,
+          "hit": 0.42592592592592593,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "population": 64,
+            "generations": 500,
+            "stall_generations": 100,
+            "initialization": "stci"
+          },
+          "accuracy": 59.95081018518518,
+          "hit": 0.387037037037037,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "population": 128,
+            "generations": 1000,
+            "stall_generations": 100,
+            "initialization": "energy"
+          },
+          "accuracy": 64.24652777777777,
+          "hit": 0.42592592592592593,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "population": 128,
+            "generations": 1000,
+            "stall_generations": 100,
+            "initialization": "stci"
+          },
+          "accuracy": 59.09027777777778,
+          "hit": 0.3888888888888889,
+          "n_runs": 540
+        }
+      ],
+      "configuration_changed": false
+    },
+    "AM": {
+      "frozen_config": {
+        "starts": 1,
+        "iterations": 6
+      },
+      "descriptive_scores": [
+        {
+          "config": {
+            "starts": 1,
+            "iterations": 6
+          },
+          "accuracy": 71.93287037037037,
+          "hit": 0.5833333333333334,
+          "n_runs": 540
+        },
+        {
+          "config": {
+            "starts": 2,
+            "iterations": 12
+          },
+          "accuracy": 71.92013888888889,
+          "hit": 0.5833333333333334,
+          "n_runs": 540
+        }
+      ],
+      "configuration_changed": false
+    }
+  }
+}

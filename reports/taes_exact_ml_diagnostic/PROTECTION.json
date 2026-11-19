@@ -1,0 +1,29 @@
+{
+  "baseline_commit": "74b9694cfdcbddb1675dcc8b4c6729691405fb53",
+  "tracked_files_verified": 10720,
+  "changed_preexisting_tracked_files": [],
+  "all_existing_tracked_SHA_unchanged": true,
+  "protected_local_refs": {
+    "refs/heads/main": "507ef8cc4d6d120b2a55dcd11d68b470d5237c4a",
+    "refs/heads/research/expp-i-ii-window-search": "0612f65cf9d427eb2423a5380885fd014702b46e",
+    "refs/heads/research/joint-w-m-optimization": null,
+    "refs/remotes/origin/research/joint-w-m-optimization": "e2a3eaf1ad9813c191dc4990a0d4a3d90fb9b028"
+  },
+  "preexisting_untracked_log_SHA_unchanged": true,
+  "untracked_logs_left_unstaged": [
+    "manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.log",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/overall_framework_standalone.log",
+    "manuscript/IEEE_TAES_regular_template_latex/figures/qpsk_convex_hull_standalone.log"
+  ],
+  "profiling_source_lock_verified": true,
+  "new_solver_imports": [
+    "from dataclasses import dataclass",
+    "import math",
+    "import time",
+    "import numpy as np"
+  ],
+  "full_window_single_ascending_loop_no_break_or_continue": true,
+  "no_production_import_of_new_solver": true,
+  "scope": "No B1/B2/B3/B4, branch-and-bound, blockwise prior/control, W optimization, default solver change, paper edit, checkpoint update or formal test.",
+  "deletions": []
+}

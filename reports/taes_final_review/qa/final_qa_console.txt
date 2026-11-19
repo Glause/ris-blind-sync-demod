@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/gzh/project/ris-blind-sync-demod/reports/taes_final_review/final_qa.py", line 79, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/gzh/project/ris-blind-sync-demod/reports/taes_final_review/final_qa.py", line 25, in main
+    assert not re.search(r'W.EXPP|multipath.*validated',pdftext,re.I)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,16 @@
+{
+  "python": "3.11.15",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "numba": "0.68.1",
+    "llvmlite": "0.50.0"
+  },
+  "CPU": "Intel(R) Xeon(R) Gold 5317 CPU @ 3.00GHz",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "startup_policy": "Fresh interpreter per run; module import before worker and setup/algebra warmup excluded from inference timer. Setup/warmup recorded; native library and allocator differences disclosed."
+}
