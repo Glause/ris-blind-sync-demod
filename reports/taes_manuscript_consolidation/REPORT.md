@@ -4,7 +4,7 @@
 
 在 `refactor/taes-paper-and-cleanup` 上完成。修改前基线为 `4e25a8a`。英文主文的数学接收机结果采用两种传播增益条件等权汇总。完整队列的 Proposed 调制准确率为 **87.85%**，精确时延命中率为 **83.21%**。200 个原始种子提供 2400 条配对观测。CNN 结果按训练家族和测试增益条件分别报告。
 
-- [修改后的英文主 PDF](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)
+- [修改后的英文主 PDF](../../manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf)
 - [修改前 24 页缩略图](pages-before.png) · [修改后全稿缩略图](pages-after.png) · [重点页面并排对比](layout-comparison.png)
 - [冻结结果与新数字核验](NUMERICAL_VERIFICATION.md)
 - [独立审稿的问题原文](../taes_independent_review/REPORT.md)

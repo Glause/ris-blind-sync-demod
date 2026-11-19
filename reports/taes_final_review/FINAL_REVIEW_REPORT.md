@@ -114,10 +114,10 @@ Xeon Gold5317 3.00GHz，模型加载/合成/写盘不计时。正实条件均值
 *Blind Parameter Estimation...*（2024在线）；EXPP-II的正确DOI为3458015。
 没有把COA的平方差分误写为L1TV，也没有把他人的实测验证当作本文证据。
 
-英文 [pc_drlu_draft.tex](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.tex)
+英文 [pc_drlu_draft.tex](https://github.com/Glause/ris-blind-sync-demod/blob/7af7096/manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.tex)
 与[中文稿](../../manuscript/中文论文.md)已同步。旧稿完整字节另存在
 `frozen_manuscript/`，历史实验数据/checkpoint未覆盖。最终
-[PDF](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)为 **13页**，
+[PDF](https://github.com/Glause/ris-blind-sync-demod/blob/7af7096/manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)为 **13页**，
 未调整官方页边距、字号或行距来凑页。Algorithm1/2、Proposition/Proof、
 TikZ框架和QPSK凸包已检查；6项引用全部解析，无未定义引用、overfull、
 underfull或缺字形。3组新实验图为PDF/EPS矢量图及300dpi PNG，另更新两幅

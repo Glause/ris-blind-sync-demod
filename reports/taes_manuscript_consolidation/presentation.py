@@ -11,7 +11,7 @@ import numpy as np
 
 from aggregate import OUT, ROOT, SNRS, read
 
-TEX = Path("manuscript/IEEE_TAES_regular_template_latex")
+TEX = Path("manuscript/Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search")
 FIGURES = TEX / "figures/consolidated"
 MANUSCRIPT = TEX / "pc_drlu_draft.tex"
 LABELS = {

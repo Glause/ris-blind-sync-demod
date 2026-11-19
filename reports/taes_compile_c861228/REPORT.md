@@ -4,7 +4,7 @@
 
 **编译成功，完整性验收未通过。** 新 PDF 为 **17 页**。Table IV 越界并覆盖右栏正文，多幅图片的轴标/图例缩放过小，单记录 CNN 家族归属有误。按作者指示仅记录问题，未修改任何 TeX、数学模型、算法、数据、图像或结论。
 
-最新 PDF：[pc_drlu_draft.pdf](../../manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)。大小573537字节；SHA见[机器核验结果](verification.json)。
+最新 PDF：[pc_drlu_draft.pdf](https://github.com/Glause/ris-blind-sync-demod/blob/e143618/manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)。大小573537字节；SHA见[机器核验结果](verification.json)。
 
 ## 1. 编译流程和日志
 

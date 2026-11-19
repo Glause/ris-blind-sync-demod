@@ -24,7 +24,7 @@ from ris_blind_sync import solve_joint, TAES_FINAL_PRESET
 result = solve_joint(y, x, **TAES_FINAL_PRESET)
 ```
 
-The [English manuscript](manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. Follow the [locked campaign instructions](results/taes_baseline_redesign_campaign_4f604720fec2/REPRODUCE.md) to restore the original outputs and the [complete scan instructions](results/taes_complete_delay_scans_4f604720fec2/README.md) to reproduce the 200-seed tables and figures. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
+The [English manuscript](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. Follow the [locked campaign instructions](results/taes_baseline_redesign_campaign_4f604720fec2/REPRODUCE.md) to restore the original outputs and the [complete scan instructions](results/taes_complete_delay_scans_4f604720fec2/README.md) to reproduce the 200-seed tables and figures. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
 
 To reproduce the supplementary holding-time table from its saved records, run the following command from the repository root. Omitting the final flag regenerates the 800 observations with the frozen receiver.
 
@@ -51,7 +51,8 @@ src/ris_blind_sync/
   evaluation/               Statistical utilities
   experiments/              Reproducible evaluation entry point
 manuscript/
-  IEEE_TAES_regular_template_latex/   TAES manuscript and figure source
+  Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search/
+                                     TAES source, PDF, and figures
   中文论文.md                          Chinese manuscript draft
 tests/                      Lightweight primitive tests
 ref/                         Related papers used for derivation
@@ -113,7 +114,7 @@ python -m pytest -q
 
 ## Manuscript
 
-The current [TeX source](manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.tex) contains the complete manuscript. The [presentation script](reports/taes_manuscript_consolidation/presentation.py) builds the main campaign figures and refreshes the marked result blocks.
+The current [TeX source](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.tex) contains the complete manuscript. The [presentation script](reports/taes_manuscript_consolidation/presentation.py) builds the main campaign figures and refreshes the marked result blocks.
 
 ## Historical reproduction and extension
 
@@ -124,4 +125,4 @@ conditional denominators, marginal intervals, and paired 95% Bootstrap intervals
 The pooled interval resamples independent seed clusters jointly over SNRs.
 The signal archive preserves the actual test inputs and both symbol estimates.
 
-The [November 12 extension](reports/taes_extension_20261112/EXTENSION_REPORT.txt) documents the earlier baseline and ablation studies. The manuscript-directory scripts for that snapshot use its historical inputs. Current publication figures and tables use the locked campaign linked above.
+The [November 12 extension](reports/taes_extension_20261112/EXTENSION_REPORT.txt) documents the earlier baseline and ablation studies. The earlier template, scripts, and figures can be recovered from the [pre-cleanup manuscript directory](https://github.com/Glause/ris-blind-sync-demod/tree/e7303795f2a07e80f37a390adef2edb4b38bfce7/manuscript/IEEE_TAES_regular_template_latex). Current publication figures and tables use the locked campaign linked above.
