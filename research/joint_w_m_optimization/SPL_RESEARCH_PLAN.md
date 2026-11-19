@@ -1,303 +1,518 @@
-# 2026-11-17 执行修订：SPL Stage 3B 与 TAES 分工
+# SPL 研究计划（2026-11-19 修订）：非合作 RIS 调制 LFM 回波检测与精确盲同步解调
 
-> 本修订优先于本文后续章节中与之冲突的旧执行顺序。目标分支：`research/joint-w-m-optimization`。修订前分支 HEAD：`3ee11fd375921540ba2d39aeb7517d52aa83f963`。已完成的 Stage 3A 报告记录的实验代码 HEAD：`9757e5dca09ec930d11b693cf836f864c8199400`。
+状态：当前唯一有效的 SPL 执行计划；研究阶段，尚未达到投稿成熟度  
+目标分支：research/joint-w-m-optimization  
+本次修订基于 R1.3 审查和作者确认的非合作物理场景。
 
-## A. 两条研究线的最终边界
-
-**SPL 保留 Exact Profile-ML + Exact QPSK Phase Sweep + B1 Safe Branch-and-Bound 作为核心研究主线。TAES 不实施 B1。**
-
-- SPL：研究已知一般分段展开矩阵 (S) 下的完整记录、未正则化离散 Profile-ML，以及不改变全局 ML 解的安全剪枝。
-- TAES：保持 samplewise (m\in\mathcal Q^M)、`alpha=6` EXPP-I 正则化和局部候选搜索。TAES 可以借鉴 Profile-ML/Phase Sweep 的数学推导，但不实现 B1，也不把 SPL 的 B1 实验移植到 TAES。
-- 两条线独立开发、独立数据、独立结果目录和独立论文叙述。允许共享经过验证的代数推导，但不得复制实验表、图、逐记录结果或性能结论。
-
-## B. 已完成结果的冻结原则
-
-1. Stage 1–2 和 Stage 3A 的代码、配置、报告及结果均作为历史证据保留。
-2. Stage 3A 已覆盖一般分段配置，并已报告 B1 与 Full-window Exact-ML 的逐记录一致性和加速表现。其结论只适用于报告中的模型、配置、SNR、增益和实现，不自动推广到 samplewise (S=I_M)。
-3. 不重复运行完整 Stage 3A 108-cell campaign，不覆盖 `stage3a_records.jsonl.gz`、`stage3a_results.json`、历史图表或报告。
-4. 本轮进入 Stage 3B：重点补齐 B1 浮点安全性审计和 samplewise 泛化实验，而不是继续扩展 W 连续松弛/Joint W–m MM。
-
-## C. Stage 3B 的优先任务
-
-### C1. 代码与代数审计
-
-先审查当前实现：
-
-- `profile_likelihood.py`；
-- `phase_sweep.py`；
-- `exact_ml.py`；
-- `multihypothesis.py`；
-- `model.py`；
-- Stage 1–3A 的正确性测试和实验协议。
-
-核对完整记录相关向量：
-
-```
-c_k = S^H X^H P_k^H y,
-E_x = ||x||^2.
-```
-
-核对 (S) 的列支撑互不重叠、每个样本恰好被一个分段覆盖，以及：
-
-```
-b^H S^H X^H X S b = E_x.
-```
-
-复增益、正实增益公式必须分开。不得将正实增益的闭式子问题错误地当作复增益 Phase Sweep。
-
-### C2. B1 的实数域证明与浮点剪枝安全性
-
-实数精确算术下，对任意 (b\in\mathcal Q^B)：
-
-```
-|b^H c_k| <= sum_r |c_{k,r}|,
-U_1(k) = (sum_r |c_{k,r}|)^2 / E_x >= J_k*.
-```
-
-因此，按 (U_1(k)) 降序处理窗口，维护一个由可行 QPSK 序列得到的 incumbent，可以在剩余窗口均不可能超过 incumbent 时安全终止。
-
-**必须把实数域数学保证与浮点实现保证分开。** 不能只写“增加一个经验 epsilon”就声称严格数值安全。
-
-实现应满足：
-
-1. 为每个窗口计算可审计的上界上包络 (U_k^{\mathrm{upper}})，覆盖相关计算、复数模、求和、平方和除法中的浮点误差。
-2. 为 incumbent 构造可行序列对应的目标值下包络 (J_{\mathrm{inc}}^{\mathrm{lower}})。Phase Sweep 返回的最大值不能未经核验就直接当作严格下界；应对返回的可行 QPSK 序列重新计算其实际离散目标，并给出保守误差控制。
-3. 只有满足
-   ```
-   max_remaining U_k_upper < J_inc_lower
-   ```
-   时才允许剪枝。使用严格小于号，以保留并列最优值及既定 tie-break 的正确性。若上界与 incumbent 可能相等，不得剪枝。
-4. 优先采用有向舍入区间计算或有明确推导的浮点误差界。若只能使用经验安全 margin，必须将其称为“经测试的保守数值策略”，不得称为形式化浮点认证。
-5. 不能认为对最终结果简单调用一次 `nextafter` 就自动覆盖整条计算链的误差。必须分析 dtype、累加顺序、复数模实现、(B)、(M)、(L) 和 (E_x) 的影响。
-6. 对小尺寸问题用高精度/穷举 oracle 验证所有剪枝决定；对代表性大尺寸记录比较普通 float64、保守上/下包络和高精度审计结果。
-7. tie-breaking 固定且可复现：时延优先最小 (k)，符号序列按约定字母顺序，复增益下按公共 QPSK 旋转等价处理。
-
-如果无法给出可验证的浮点安全依据，必须停止“严格安全剪枝”结论，报告阻塞原因；不能通过放宽容差掩盖潜在误剪。
-
-### C3. Samplewise 泛化：最高优先级新实验
-
-设置：
-
-```
-S = I_M,  B = M,  m in Q^M.
-```
-
-这是一项 SPL 的模型泛化验证，不是把 TAES 论文实验复制过来。不得引入固定分段数、固定段长或已知边界。
-
-最低配置：
-
-- (M=160)；
-- (M=320)；
-- 对应多个 (N/M) 和合法窗口数 (L=N-M+1)；
-- 预注册低、中、高 SNR；
-- 复增益与正实增益分开；
-- 每个配置使用独立、预先冻结的 record seeds。
-
-必须比较：
-
-1. Full-window Exact-ML + Exact Phase Sweep；
-2. B1 Safe Branch-and-Bound；
-3. 必要时的小尺寸完整 (4^M) 穷举 oracle。
-
-逐记录核对：
-
-- 最优时延；
-- profile score；
-- QPSK 序列（复增益下按公共旋转等价）；
-- B1 精确求解窗口数；
-- 剪枝窗口数；
-- 相关计算时间、Phase Sweep 时间、排序时间、总运行时间和峰值内存。
-
-B1 与 Full-window Exact-ML 必须逐记录返回同一全局最优结果。若 samplewise (B=M) 下剪枝率明显下降或 B1 不再有实际加速，必须如实报告。这不会自动否定分段模型下的结果，但会限制论文的适用范围和贡献表述。
-
-正实增益下，内层 QPSK 优化有 (O(B)) 闭式解；B1 的额外上界和排序开销可能抵消其收益。可以保留小规模对照，但不能预设 B1 在正实增益下也有显著加速，更不能把复增益加速比移植过去。
-
-### C4. 一般分段模型补充
-
-Stage 3A 已覆盖 (B=8,12,14,16,32)、非等长段和短尾段。先审查其代码、配置与结果是否足以支撑一般性结论。
-
-只补充确实存在的覆盖缺口，例如更大的 (M)、不同 (N/M) 或极端段长分布。不得为增加表格数量而重复已有配置。所有新配置和 seeds 必须在查看结果前冻结。
-
-### C5. 复杂度与真实实现审计
-
-分别报告：
-
-- 相关向量构造和全部上界计算；
-- 上界排序；
-- 实际执行的精确 Phase Sweep 次数；
-- 每次 Phase Sweep 的理论复杂度；
-- 当前批量/向量化实现的实际复杂度；
-- 总运行时间和峰值内存。
-
-B1 不消除所有合法窗口的相关计算。理论上的标量 Phase Sweep (O(B\log B)) 不能直接代替当前批量实现的真实复杂度；必须检查并报告实现中是否存在 (O(B^2)) 的广播/事件处理开销。
-
-### C6. Stage 3A 代码与报告一致性核查
-
-Stage 3B 必须先核对现有 B1 实现与报告是否一致，不能只沿用 Stage 3A 的文字结论：
-
-- 当前 `multihypothesis.py::bound_driven_full_prune` 先通过 `fast_block_correlations` 构造全部合法窗口的块相关，再计算 B1 上界并按 `U1` **降序**排序，最后逐个执行精确窗口求解。因此 B1 减少的是 Exact Phase Sweep 调用次数，不会免除全部窗口的相关计算；性能报告必须把相关构造、上界计算、排序和 Phase Sweep 分开计时。
-- Stage 3A 报告 §4.4 中“按 `U1_k` 升序处理窗口”的文字与当前代码的降序实现不一致。Stage 3B 应核实后在审计报告中记录并给出正确表述；不要覆盖或改写冻结的 Stage 3A 原始报告。
-- 当前实现的停止判断使用普通 float64 的 `upper[k] <= best_value`。这只能说明实数域上界的算法意图，不能单独构成浮点剪枝安全证明，也可能影响并列最优和 tie-break。Stage 3B 必须按 C2 的向外上界/向下 incumbent 包络重新审计；无法认证时明确降级，不得继续使用形式化“floating-point safe”表述。
-
-## D. 实验协议与保护
-
-- 先完成代码正确性和 validation profiling，再冻结新配置、seed 列表、代码 SHA 和输入哈希。
-- 不把已观察的 Stage 3A 数据或历史测试 seeds 称为新的未见确认集。
-- 不根据正式测试结果调整配置、浮点 margin、候选顺序或剪枝规则。
-- 每条记录保存 Exact-ML 和 B1 的最优 (k)、QPSK 序列、gain、score、精确求解次数、剪枝次数、耗时和状态。
-- 保存所有失败、超时、剪枝率为零、B1 与 Full-window 不一致的记录。
-- 新结果放入独立的 Stage 3B 目录，不覆盖 Stage 1–3A 证据。
-
-## E. SPL 的 Go/No-Go 条件
-
-继续形成 SPL 投稿稿件前，至少需要：
-
-1. 完整记录 Profile-ML 推导通过独立核对；
-2. Exact QPSK Phase Sweep 证明与穷举核验通过；
-3. B1 的实数域上界、incumbent 和停止条件证明通过；
-4. 浮点剪枝的安全级别被准确界定，不能夸大；
-5. Samplewise (S=I_M) 的 (M=160/320) 泛化结果完成；
-6. 一般分段模型结果可复现；
-7. 复杂度对应真实代码，而非只引用理想化复杂度；
-8. 文献检索和创新边界审查完成。
-
-若 B1 在 samplewise 下不再有效，可以将 SPL 的适用范围明确限定为已知分段常值结构；不能隐瞒退化结果。若 B1 在分段模型下也无法稳定保持与 Full-window Exact-ML 一致，或无法提供可信的数值安全机制，则暂停投稿主张并重新评估。
-
-## F. 交付与停止条件
-
-Stage 3B 至少交付：
-
-- `STAGE3B_IMPLEMENTATION_AUDIT.md`；
-- `STAGE3B_NUMERICAL_SAFETY_REPORT.md`；
-- `STAGE3B_SAMPLEWISE_REPORT.md`；
-- 新的冻结实验协议和 seed manifest；
-- 单元测试、逐记录结果、复杂度/运行时间表和可视化；
-- 更新后的 SPL 投稿成熟度评估。
-
-本轮只在 `research/joint-w-m-optimization` 分支工作。不得修改 TAES、main 或 EXPP 分支。不得将 Joint W–m MM 重新设为主线。完成 Stage 3B 后提交完整报告并停止，等待作者 Review。
+> **本文件取代此前“已知分段矩阵 S 的 Exact Profile-ML / Joint W–m”作为当前 SPL 主线的设定。** 旧版计划、PROPOSAL.md、Stage 1–3A 及 W–m 连续松弛材料保留为历史研究记录，不删除、不覆盖；除非作者另行批准，不再把“接收端已知分段边界”作为当前 SPL 的物理假设，也不继续把 Joint W–m MM 作为主线。
 
 ---
 
-# 独立短文研究计划：Exact Profile-ML and Safe Branch-and-Bound
+## 0. 已冻结的研究目标
 
-基于 W–m 分支已冻结的 Stage 1–3A 审查。目标是评估并推进一篇独立于 TAES 的短文（优先按 IEEE Signal Processing Letters 的篇幅和贡献密度组织）。本计划不代表当前已经达到投稿成熟度。
+### 0.1 真实物理场景
 
-## 1. 论文定位
+研究的是**非合作雷达对带有可编程超表面的目标进行探测**：
 
-建议暂定题目：
+- 雷达知道自己发射的 LFM 参考波形。
+- 雷达知道超表面采用四个 QPSK 离散相位状态：
+  \[
+  \mathcal Q=\{1,j,-1,-j\}.
+  \]
+- 雷达与超表面之间没有状态信息或控制协议共享。
+- 雷达不知道目标是否存在、回波时延、传播复增益、实际 QPSK 状态序列、状态切换时刻、切换次数、分段数量或保持时间。
+- 超表面可能以分段保持方式调制，但接收机不得使用真实分段边界或真实分段数量作为先验。
 
-Exact Profile-Likelihood-Based Blind Synchronization and QPSK Demodulation for RIS-Modulated LFM Pulses
+核心问题：
 
-核心问题：在已知 LFM 参考、未知整数脉冲时延、未知复增益和已知分段常值 QPSK 反射结构下，如何对完整接收记录进行精确联合 ML 估计，并避免对所有合法时延都执行昂贵的离散 QPSK 优化？
+> 当目标上的超表面通过未知 QPSK 相位调制破坏传统 LFM 脉冲压缩的相干积累时，雷达能否仅利用已知发射波形，在低信噪比下检测目标，并联合恢复目标时延和超表面相位状态？
 
-建议主线：
-1. 完整记录 Profile-ML：解析消去未知复增益。
-2. Exact QPSK phase sweep：将固定窗口离散 QPSK 最大化转为有限事件的一维相位搜索。
-3. B1 safe branch-and-bound：用可证明上界筛除不可能优于 incumbent 的时延窗口，保持全局最优性。
+### 0.2 初始研究范围
 
-不要把一般的未知相位 QPSK 检测或三角不等式本身宣称为首次提出。创新边界应放在这些结构如何组合成 RIS-modulated LFM 的完整记录联合时延/离散调制接收机，以及 B1 在该问题中的可证明剪枝效果。
+第一阶段使用单个孤立目标回波、单个未知复传播增益和复高斯白噪声：
 
-## 2. 数学主线与需要补严的证明
+- 单脉冲；
+- 单目标；
+- 完整接收记录；
+- 未知整数时延；
+- 未知复增益；
+- 已知 QPSK 四态集合；
+- 未知 samplewise QPSK 状态；
+- AWGN；
+- 零脉内 Doppler。
 
-### 2.1 统一模型
+当前模型不声称覆盖多径、杂波、载频偏差、相位噪声、非理想 RIS 状态、多目标、脉冲重叠或实测硬件。上述内容只能作为后续扩展，不能混入当前精确 ML 证明。
 
-    y = g P_k X S b + w,  b in Q^B,  Q={1,j,-1,-j}
+### 0.3 未知分段结构的正确表达
 
-S 的列具有互不相交的分段支撑，允许不同段长和非等长尾段。当前算法假设 S 已知；不声称估计未知分段边界。采样长度 M、符号数 B、每段采样数及 N 均作为配置参数，不固定为 16 段。
+主模型直接使用：
 
-### 2.2 复增益 Profile Likelihood
+\[
+\mathbf m\in\mathcal Q^M.
+\]
 
-定义 c_k = S^H X^H P_k^H y，E_x=||x||^2。利用单位模 QPSK 和 S 的不相交支撑，证明 b^H S^H X^H X S b=E_x，从而
+它允许每个采样点独立取四态，因此包含任意分段常值 QPSK 序列，也包含更快的状态变化。接收机不需要知道 B 或边界。
 
-    g_hat(k,b) = b^H c_k / E_x
-    J_k(b) = |b^H c_k|^2 / E_x
+不要在主模型中写成已知的：
 
-完整离散联合问题为 max_k max_{b in Q^B} J_k(b)。必须从完整记录似然推导，明确被消去的 ||y||^2 是跨候选常数；不能只从窗口内 LS 残差推导。
+\[
+\mathbf m=\mathbf S\mathbf b,\quad \mathbf b\in\mathcal Q^B
+\]
 
-正实增益单独推导，不与复增益公式混用：
+因为这会重新引入接收端知道 S 的假设。
 
-    J_k^+(b) = [Re(b^H c_k)]_+^2 / E_x
+如果实际生成器采用分段保持状态，则在仿真中随机生成分段边界和状态，再将其展开为 samplewise m 输入接收机。真实边界只用于评价，不提供给接收机。
 
-### 2.3 Exact QPSK Phase Sweep
+**未知分段数量和边界已经由 samplewise m 隐式包含。** 若要利用最小保持时间、切换率或段数先验提高性能，必须另行提出有物理依据的未知变点 / 模型选择方法；不得固定为 16 段、每段 20 点或其他预设周期。
 
-证明
+从估计序列恢复的是可观测的相位状态变化。若控制器在一个边界前后恰好选择相同 QPSK 状态，该内部控制事件从回波中不可辨识，不应计为可恢复的真实相位切换。
 
-    max_{b in Q^B}|b^H c| = max_{phi in [0,pi/2)} sum_r max(|Re(e^{-j phi}c_r)|, |Im(e^{-j phi}c_r)|).
+---
 
-列出全部分支切换事件，证明在每个相邻事件区间内目标具有单一正弦形式，并完整枚举端点和驻点即可获得精确最大值。说明退化情形：c_r=0、重复事件、区间为空、并列最大值和公共 QPSK 旋转等价。
+## 1. 与 TAES 主线的边界
 
-### 2.4 B1 Safe Upper Bound 与全局最优性
+TAES 最新稿件为：
 
-    U_1(k) = (sum_r |c_{k,r}|)^2 / E_x >= J_k^*.
+Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search
 
-按上界降序访问候选窗口，维护精确 incumbent。若剩余最大上界 <= incumbent（数值实现需使用保守容差和向外舍入/安全 margin），则终止。证明被剪枝窗口均不可能超过 incumbent，因此算法返回完整离散联合问题的全局最优解。
+TAES 与 SPL 的基础物理观测模型都涉及 samplewise QPSK 乘性调制。**不能再声称“未知分段边界”本身是 SPL 相对 TAES 的区别**，因为 TAES 接收机同样不使用已知分段边界。
 
-必须特别处理浮点安全性：不能用普通浮点误差下的近似上界冒充严格上界。实现中应采用保守比较，例如仅当 U_k <= incumbent - tau_safe 时剪枝，并验证 tau_safe 对 dtype、累加顺序和规模的影响。报告 exact tie 的确定性规则。
+真正的区别是研究任务、统计准则、求解保证和实验结论：
 
-### 2.5 真实窗口上界紧致性
+| 项目 | TAES | 当前 SPL |
+|---|---|---|
+| 目标存在性 | 以目标回波已存在为条件 | 显式检验 H0 / H1 |
+| 核心任务 | 盲同步和序列恢复 | 非合作目标检测 + 精确联合估计 |
+| 状态集合 | QPSK | QPSK |
+| 状态序列 | samplewise，未知 | samplewise，未知 |
+| 时延和增益 | 未知 | 未知 |
+| 优化目标 | 带二次变差正则化的近似估计 | 无序列正则的离散 GLRT / ML |
+| 主要方法 | STCI、Top-K、EXPP-I、homotopy、可选 CNN | GLRT、Profile-ML、Exact QPSK Phase Sweep、B1 Safe Search |
+| 最优性 | 有限候选和有限迭代，不保证联合全局最优 | 目标是对原始离散模型给出全局 ML 认证 |
+| 核心指标 | 时延和调制恢复 | Pd-Pfa、检测门限、检测后的时延和状态恢复 |
 
-在无噪声真实窗口、非零复增益及模型假设成立时，说明 c_{k0,r} 的相位由公共增益相位和真实 QPSK 状态决定，因此所有分量可被同一 phi 对齐，B1 取等。将零分量、段能量非零和插入窗口条件写清楚。噪声下不声称取等，只做 upper-bound gap 和剪枝效率的统计。
+严格禁止将 TAES 的 EXPP-I、alpha=6 二次变差正则、STCI、局部 Top-K、CNN、2400 条测试观测、图表或逐记录结果复制到 SPL 作为新实验。
 
-## 3. 必须完成的实验
+两篇论文可以共享必要的物理背景和经核对的代数事实，但必须：
+1. 明确引用关联稿件；
+2. 使用独立的实验协议、随机种子、输入记录和结果文件；
+3. 不复用相同图表、逐记录数据或性能结论；
+4. 不把同一推导改换符号后重复包装为两篇论文各自的独立创新；
+5. 将 TAES 定位为条件于回波存在的正则化近似接收机，将 SPL 定位为显式 H0/H1 检验及精确离散 GLRT 接收机。
 
-### Phase A：Samplewise 验证
+---
 
-- 设置 S=I_M、B=M，验证算法不依赖特定分段数量或段长。
-- M=1..8 的小尺寸完整联合穷举，对照 Exact Phase Sweep、Full-window Exact-ML 和 B1。
-- 对复增益、正实增益分别验证；按公共 QPSK 旋转比较符号序列。
-- 在 M=160、320 下测试 B1 的剪枝数量、准确性和时间。注意 B=M 时 phase sweep 的代价会增加，不能沿用 B=16 的加速结论。
-- samplewise 模型若出现剪枝退化，应如实报告；它可能成为论文适用范围的重要发现。
+## 2. 非合作检测与联合估计模型
 
-### Phase B：分段结构一般性
+令完整接收记录为 y∈C^N，已知 LFM 参考为 x∈C^M，M≤N，合法整数时延集合为：
 
-- 保留已有 B=8、12、14、16、32 配置和非等长段长实验。
-- 新增更多 B、段长和尾段组合，预先冻结配置。
-- 测试 M=160、320、640 及不同 N/M 比例。
-- 明确区分等长、非等长和短尾段，分析 B、M、L 对运行时间和剪枝数的影响。
-- 不把已知 S 的结果写成未知边界估计。
+\[
+\mathcal K=\{0,\ldots,N-M\},\quad L=N-M+1.
+\]
 
-### Phase C：信噪比与传播条件
+定义 X=diag(x)，P_k 为将长度 M 脉冲插入完整记录第 k 个位置的矩阵。未知 QPSK 调制向量为 m∈Q^M，未知复传播增益为 g∈C。
 
-- 六个或更多预注册 SNR，增加低 SNR 密度；每个 cell 使用独立 record seeds。
-- 正实增益、随机常相位复增益分别报告。
-- 对 complex gain 与 positive-real gain 分开分析 B1 收益。
-- 可增加小幅 Doppler 失配作为鲁棒性补充，但不能混入主模型的精确最优性声明。
-- 不急于引入多径和非理想 RIS；先确保当前理想模型论文主线足够完整。
+初始假设：
 
-### Phase D：基线与复杂度
+\[
+H_0:\quad \mathbf y=\mathbf w,
+\]
 
-- Full-window Exact-ML：小尺寸穷举或完整 phase sweep，作为精确参考。
-- B1 Safe BnB：核心方法。
-- 无剪枝 Full-window Phase Sweep：隔离 B1 的作用。
-- 简单上界排序、matched-filter 排序、block-energy 排序、B3/B4 等已有策略：仅保留最有解释力的少数消融。
-- 比较精确窗口求解次数、总相关计算、排序时间、phase-sweep 时间、总墙钟时间和内存。
-- 理论复杂度与当前向量化实现复杂度分开报告；当前批量向量化代码若为 O(B^2)，不得把标量事件算法 O(B log B) 直接写成实现复杂度。
+\[
+H_1:\quad \mathbf y=g\mathbf P_k\mathbf X\mathbf m+\mathbf w,
+\quad
+\mathbf m\in\mathcal Q^M,
+\]
 
-## 4. 统计与可复现
+其中：
 
-- 所有配置、seed、代码 SHA、输入数组 hash 在测试前冻结。
-- 至少 3 个独立 record-seed 批次；样本量依据验证集方差和置信区间精度确定。
-- 报告每条记录的最优时延、离散序列、profile score、精确窗口数、剪枝窗口数和运行时间。
-- 对每条记录验证 B1 输出与无剪枝 Full-window Exact-ML 完全一致（小规模全部；大规模按独立记录逐条比较）。
-- 保存所有失败、超时、退化和剪枝率为零的记录，不删失败样本。
-- 不复用已观察过的测试集作为新的未见确认集。
+\[
+\mathbf w\sim\mathcal{CN}(0,\sigma^2\mathbf I_N).
+\]
 
-## 5. 与 TAES 的边界
+主模型采用未知复增益。正实增益只作为数值单元测试或受限模型对照，不作为实际雷达主模型。
 
-- SPL 论文采用分段常值 QPSK 模型，S 为已知配置矩阵；不宣称未知分段边界估计。
-- TAES 采用 samplewise QPSK + EXPP-I 正则化候选搜索。两篇论文的目标函数、算法和主要贡献必须明确区分。
-- SPL 的 samplewise S=I_M 试验可以用于理解一般性，但若 TAES 也加入同类实验，必须披露关联稿件并避免重复发表同一组结果/图表。
-- 不把 TAES 的实验表格或 W–m 分支结果直接复制到另一篇论文；共享物理模型需用独立叙述，并明确引用相关工作。
+SNR 沿用每采样点定义：
 
-## 6. 投稿成熟度门槛
+\[
+\mathrm{SNR}=10\log_{10}(|g|^2/\sigma^2),
+\]
 
-只有以下条件全部满足后，才开始写投稿版：
-1. Profile likelihood 推导与完整记录模型逐项一致。
-2. Exact Phase Sweep 有完整证明和穷举核验。
-3. B1 上界和停止条件有严格证明，数值剪枝安全性有实现保障。
-4. Samplewise 与分段模型均有结果，清楚说明适用边界。
-5. 复杂度分析对应真实实现，运行时间统计可复现。
-6. 相关工作检索完成，创新性边界经逐篇对比。
-7. 结果支持明确、有限且可验证的贡献主张。
+因为当前 LFM 和 QPSK 状态均为单位模。
 
-在上述门槛通过前，不要把当前 Stage 3A 的结果包装成已完成的 SPL 投稿稿件。
+### 2.1 复增益 Profile-ML
+
+定义：
+
+\[
+E_x=\|\mathbf x\|_2^2,\qquad
+\mathbf c_k=\mathbf X^H\mathbf P_k^H\mathbf y.
+\]
+
+由于 |m_i|=|x_i|=1：
+
+\[
+\|\mathbf P_k\mathbf X\mathbf m\|_2^2=E_x.
+\]
+
+固定 k、m 时，复增益的 ML 估计为：
+
+\[
+\hat g(k,\mathbf m)=\frac{\mathbf m^H\mathbf c_k}{E_x}.
+\]
+
+消去 g 后，完整记录的 profile improvement 为：
+
+\[
+J_k(\mathbf m)=\frac{|\mathbf m^H\mathbf c_k|^2}{E_x}.
+\]
+
+联合离散最大似然统计量：
+
+\[
+\boxed{
+T(\mathbf y)=
+\max_{k\in\mathcal K}
+\max_{\mathbf m\in\mathcal Q^M}
+\frac{|\mathbf m^H\mathbf c_k|^2}{E_x}
+}
+\]
+
+注意：该目标必须从完整记录似然推导。||y||² 是 H0/H1 似然中的共同项，但在不同噪声方差处理下，不能随意丢弃其统计作用。
+
+### 2.2 已知噪声方差的 GLRT
+
+当 σ² 已知：
+
+\[
+\log\Lambda(\mathbf y)=\frac{T(\mathbf y)}{\sigma^2}.
+\]
+
+检测规则：
+
+\[
+T(\mathbf y)>\eta
+\quad\Longrightarrow\quad H_1.
+\]
+
+阈值 η 根据目标虚警率 P_FA 确定。
+
+### 2.3 未知噪声方差的 GLRT
+
+若 H0/H1 共用一个未知 σ²，分别最大化噪声方差后：
+
+\[
+\hat\sigma_0^2=\frac{\|\mathbf y\|_2^2}{N},
+\qquad
+\hat\sigma_1^2=
+\frac{\|\mathbf y\|_2^2-T(\mathbf y)}{N}.
+\]
+
+当残差严格为正时：
+
+\[
+\Lambda(\mathbf y)=
+\left(
+\frac{\|\mathbf y\|_2^2}
+{\|\mathbf y\|_2^2-T(\mathbf y)}
+\right)^N.
+\]
+
+等价的单调统计量为：
+
+\[
+\rho(\mathbf y)=\frac{T(\mathbf y)}{\|\mathbf y\|_2^2}.
+\]
+
+需单独处理 y=0、零残差、数值区间跨越阈值等退化情况。已知方差 GLRT 为主推导；未知方差版本作为重要的鲁棒检测扩展，是否进入主文由后续实验决定。
+
+### 2.4 阈值与虚警率
+
+T(y) 是对全部合法时延和 QPSK 序列取最大值的统计量。不同窗口之间相关，且 QPSK 序列本身是离散复合 nuisance 参数。
+
+**不能直接套用单个匹配滤波器的卡方门限，也不能假设全部窗口独立。**
+
+初始采用独立 H0 噪声记录进行阈值标定：
+- calibration H0 与 test H0 完全分离；
+- 每个检测器独立标定达到相同目标 P_FA 的阈值；
+- 在独立测试 H0 上报告实际 P_FA 和置信区间；
+- 在独立 H1 上报告 P_D；
+- 若采用重要抽样或尾部分布外推，必须单独验证，不能代替直接 Monte Carlo 结果而不披露。
+
+---
+
+## 3. 精确 GLRT 求解器
+
+### 3.1 Exact QPSK Phase Sweep
+
+对每个窗口：
+
+\[
+J_k^\star=
+\max_{\mathbf m\in\mathcal Q^M}
+\frac{|\mathbf m^H\mathbf c_k|^2}{E_x}.
+\]
+
+复增益下利用有限事件相位扫描：
+
+\[
+\max_{\mathbf m\in\mathcal Q^M}
+|\mathbf m^H\mathbf c|
+=
+\max_{\phi\in[0,\pi/2)}
+\sum_{r=1}^{M}
+\max\left(
+|\Re(e^{-j\phi}c_r)|,
+|\Im(e^{-j\phi}c_r)|
+\right).
+\]
+
+使用 t=tan(phi) 将事件位置和候选目标转化为有理数，通过 Fraction 精确比较得到固定窗口的全局 QPSK 最优值。
+
+该算法的基本有限事件思想已有非相干 PSK 文献先例，不应单独声称首次提出。它在本文中作为精确 GLRT 内层求解器。
+
+### 3.2 B1 Safe Search
+
+对每个窗口：
+
+\[
+U_1(k)=
+\frac{(\sum_{r=1}^{M}|c_{k,r}|)^2}{E_x}
+\ge J_k^\star.
+\]
+
+B1 使用该上界对时延窗口排序，维护可行 QPSK 序列产生的精确 incumbent，并仅在所有剩余窗口均有有效上界且：
+
+\[
+\max_{k\in\mathcal R}U_k^{\mathrm{upper}}
+<
+J_{\mathrm{inc}}^{\mathrm{lower}}
+\]
+
+时终止。
+
+B1 不改变全窗口离散 ML 的最优解。它减少的是精确内层 QPSK 求解次数；它并不会自动消除全部窗口的相关量计算。
+
+三角不等式本身不是原创。论文贡献应围绕它如何构成完整的非合作 GLRT 搜索、如何获得可验证的全局最优结果，以及实际计算收益。
+
+### 3.3 数值认证
+
+R1.3 是当前认证实现的基础，但其运行时舍入模式检查仍需补充。认证状态必须区分：
+- CERTIFIED_UNIQUE；
+- CERTIFIED_TIED_MIN_K；
+- UNRESOLVED；
+- 输入或运行环境不满足认证假设时拒绝认证。
+
+不得将 UNRESOLVED 伪装成已认证，也不得用普通 float 相等判断数学并列。
+
+复增益下，m 和 g 存在四重公共 QPSK 旋转歧义：
+
+\[
+\mathbf m\mapsto q\mathbf m,\quad
+g\mapsto g/q,\quad q\in\mathcal Q.
+\]
+
+状态序列恢复指标必须采用 gauge-aligned SER / accuracy；绝对相位状态不能在没有额外相位参考时宣称唯一可辨识。
+
+---
+
+## 4. R1.3 审查状态与后续技术约束
+
+### 4.1 已确认成果
+
+R1.3 HEAD：
+
+5fde1a601b32e2baa2fbf3ba65b6c0de68651437
+
+- 修复无效窗口可能被提前终止遗漏的问题；
+- T_i 构造、复数乘加、subnormal 和 underflow 误差界改为显式向外计算；
+- 上界使用显式树形归约；
+- exact E_x 和每个已求解窗口的相关量来自原始 binary64 输入的 Fraction；
+- 复增益 Exact QPSK Phase Sweep、正实增益闭式解和全局 exact tie-break 已接入；
+- residual / profile likelihood 有区间；
+- 精确增益字段保留 Fraction；
+- Qoder 报告相关测试 6526 passed，R1.3 新增 74 项。
+
+### 4.2 R1.3 当前限制
+
+- benchmark 仅 66 条记录、每 cell 3 条，是 smoke 验证，不是统计性能结论；
+- 生产 B=16 复增益约 1.4× 加速；正实增益约慢 24.4×；
+- 10 个 benchmark cell 中 9 个慢于 Full-window Exact ML；
+- bound_s 占生产复增益运行时间约 61%；
+- samplewise_b32 benchmark 是 M=B=32，不是 M=B=320；
+- 已有 M=B=320 的 q=1 单元测试，但没有 M=320、N=3200 的完整 samplewise 性能 benchmark；
+- tightness_certificate 在 66 条记录中没有实际触发；
+- 真实记录尚未触发 UNRESOLVED，只有显式关闭 exact sweep 的测试覆盖。
+
+因此，R1.3 当前是可信的精确参考实现和正确性基础，不应宣传为通用高性能生产求解器。
+
+### 4.3 R1.4 必须完成的最小环境闭合
+
+不修改 R1.3 历史文件，新建 R1.4：
+1. 增加 round-to-nearest / ties-to-even 运行时探测；
+2. 检查 NumPy 基本 ufunc 的舍入和渐进下溢行为，而不只检查 Python scalar arithmetic；
+3. 检查 NumPy nextafter 与 sqrt 实际路径；
+4. 将 float(Fraction) 正确舍入验证纳入明确的环境契约，或严格限定支持的解释器；
+5. explained_abs_err 作为误差上界时向上舍入；
+6. 修正 float_down_sat 对“略高于最大有限 float”的文档描述；
+7. 修复 R1.3 benchmark 中 R1.1 inner_certified 读取 candidates[0] 而非返回 winner 对应候选的问题，避免错误报告历史对照；
+8. 保留所有 R1.3 原始文件和结果，不覆盖历史。
+
+若不能证明或检查某项环境假设，必须拒绝认证或明确限制支持平台。
+
+---
+
+## 5. 检测实验设计
+
+### 5.1 H0 / H1 数据
+
+H0：
+\[
+\mathbf y=\mathbf w.
+\]
+
+H1：
+\[
+\mathbf y=g\mathbf P_k\mathbf X\mathbf m+\mathbf w.
+\]
+
+H1 生成时使用真实的分段保持 QPSK 状态，但分段边界、状态数量和保持时间由生成器随机产生。接收机始终只得到 y、x 和 QPSK 字母表，不得到真实分段信息。
+
+至少覆盖：
+- 多种均匀保持时间；
+- 非等长和随机保持时间；
+- 不同实际状态变化次数；
+- 相邻控制段状态偶然相同；
+- samplewise 独立 QPSK 作为最一般压力测试。
+
+不固定 16 段或 20 点，不向接收机传入真实 S 或 segmentation。
+
+时延应在全部合法窗口中均匀抽取作为 fully blind 主实验，不能仅用窄 range prior。
+
+主增益模型使用随机公共相位的复增益。噪声和目标记录使用独立、预注册的 seeds。
+
+### 5.2 检测基线
+
+至少比较：
+
+1. **Conventional LFM matched filter**：假设未调制 LFM，未知复增益和时延；
+2. **Sliding-window energy detector**：不利用已知相位调制结构的非相干能量基线；
+3. **Oracle phase-aware matched filter**：知道真实 QPSK 状态序列，但仍不知道目标时延，作为性能上界；
+4. **Proposed GLRT**：未知目标存在性、时延、复增益和 QPSK 序列；
+5. **Full-window Exact GLRT**：作为 B1 计算加速的精确参考；
+6. **B1-pruned Exact GLRT**：验证计算收益，不改变 GLRT 统计量。
+
+每个检测器都独立标定阈值，确保相同目标 P_FA 后再比较 P_D。
+
+### 5.3 核心指标
+
+检测：
+- P_D；
+- P_FA；
+- P_Miss；
+- 固定 P_FA 下的检测 SNR 门限；
+- P_FA / P_D 置信区间。
+
+检测后的估计：
+- 时延命中率和 delay MAE；
+- gauge-aligned symbol SER / accuracy；
+- 整帧 QPSK 序列完全恢复率；
+- 可观测相位状态转移位置的 precision / recall / F1；
+- 联合成功概率：目标被正确检测且时延、状态序列均满足预定义正确条件。
+
+必须同时报告条件恢复率和无条件联合成功率，避免只在容易检测的记录上报告高恢复率。
+
+### 5.4 样本量与阈值
+
+P_FA 的置信区间精度决定 H0 样本量。若目标 P_FA 为 10^-3，需要足够多的独立 H0 记录；不能用几十条记录宣称低虚警率。
+
+先用 validation/calibration H0 确定阈值，再用独立 H0 test 验证实际 P_FA。H1 的 SNR 网格和状态生成配置也必须在正式测试前冻结。
+
+---
+
+## 6. 当前执行阶段
+
+### Stage R1.4：数值环境契约闭合
+
+由 Qoder 执行。只修复 R1.3 的运行时环境假设、误差报告和历史 benchmark 记账问题，不重新设计 R1.3。
+
+### Stage R2：全文文献审查
+
+由 ChatGPT 独立执行，不交给 Qoder 做文献结论。重点检索：
+- composite hypothesis / GLRT detection with unknown discrete modulation；
+- noncoherent radar detection；
+- phase-coded / phase-modulated LFM radar echo detection；
+- unknown code sequence / nuisance discrete sequence detection；
+- maximum over correlated matched-filter banks 的虚警门限；
+- RIS / metasurface modulated radar and backscatter detection；
+- unknown change-point / piecewise-constant sequence estimation。
+
+必须逐篇比较假设、似然、检测统计量、算法、复杂度和实验条件，明确已有方法能否直接解决当前问题。
+
+### Stage 4A：GLRT 数学推导与参考实现
+
+由 Qoder 执行：
+- 推导并测试已知 σ² GLRT；
+- 推导并测试未知 σ² GLRT；
+- 实现基于 R1.4 精确 profile-ML 的检测统计量接口；
+- 建立 H0 noise-only 与 H1 piecewise-QPSK record 生成器；
+- 在小尺寸记录上用 Fraction / 穷举建立独立 oracle；
+- 比较 matched filter、energy detector、oracle detector 和 proposed GLRT 的统计量；
+- 暂不启动大规模 Pd-Pfa campaign。
+
+### Stage 4B：独立检测实验
+
+Stage 4A 和 R2 完成审查后，冻结协议、SNR、P_FA、seed 和输入哈希，再开展正式检测实验。
+
+### Stage 5：复杂度、鲁棒性和公平对照
+
+- 完成 M=320、N=3200、samplewise B=320 的完整 R1.4 benchmark；
+- 测量 H0 和 H1 下的 GLRT 计算成本；
+- 评估 B1 对噪声记录的剪枝效率；
+- 比较完整扫描和 B1；
+- 若需要，评估未知分段保持时间的模型失配；
+- 复杂环境扩展（Doppler、杂波、多径）暂不作为当前主模型的认证结论。
+
+### Stage 6：SPL Go / No-Go
+
+只有检测性能、虚警率、全局最优认证、计算成本和文献边界都通过独立审查，才进入正式论文写作。
+
+---
+
+## 7. 论文贡献与表述边界
+
+当前建议的贡献组织：
+
+1. **非合作检测模型**：建立未知目标存在性、未知时延、未知复增益和未知 QPSK 状态序列下的 RIS-modulated LFM 回波检测模型。
+2. **精确 GLRT 接收机**：推导完整记录 GLRT，解析消去未知复增益，并对未知离散 QPSK 序列执行精确 Profile-ML。
+3. **可认证搜索**：结合 Exact QPSK Phase Sweep 和安全窗口上界，在保持全局 ML 解的前提下减少精确内层求解。
+4. **低 SNR 验证**：与传统 LFM 脉冲压缩、非相干能量检测和 Oracle 对照，评价目标发现、时延恢复及状态序列恢复。
+
+不要声称首次提出一般 QPSK phase sweep、三角不等式或通用 branch-and-bound。贡献必须落在当前非合作检测问题的统计建模、精确接收机组合、可验证实现和低 SNR 证据上。
+
+---
+
+## 8. 代码与结果保护
+
+- 所有工作只在 research/joint-w-m-optimization 分支；
+- 不修改 main、TAES 分支、PR #1 或 research/expp-i-ii-window-search；
+- 不修改 TAES 稿件、TAES 数据、TAES checkpoint 或 TAES 图表；
+- 不覆盖 Stage 1–3A、R1、R1.1、R1.2、R1.3 的历史代码、报告和 benchmark；
+- R1.4 和 Stage 4 新代码放独立目录；
+- 每个实验冻结 seed manifest、代码 SHA、输入哈希；
+- 保存所有失败、超时、UNRESOLVED、虚警和检测失败记录；
+- 不根据 test 结果调整阈值或算法参数；
+- 不复用 TAES 的 2400 条测试记录；
+- Qoder 不负责外部文献结论，文献审查由 ChatGPT 独立完成。
+
+## 9. 当前停止条件
+
+当前只允许：
+1. R1.4 数值环境契约闭合；
+2. Stage 4A GLRT 数学推导、参考实现和小规模独立测试。
+
+在作者与 ChatGPT Review 前，不启动正式大规模 Pd-Pfa campaign，不修改 TAES，不撰写投稿版论文。
+
+最终目标不是展示一个优化器的速度，而是证明：
+
+**在非合作超表面目标破坏传统 LFM 脉冲压缩的情况下，雷达能够从完整低 SNR 接收记录中可靠判断目标是否存在，并在检测成功后恢复目标时延和 QPSK 相位状态。**
