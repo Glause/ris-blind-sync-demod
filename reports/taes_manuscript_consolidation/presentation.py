@@ -5,6 +5,8 @@ import json
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
+from matplotlib.patches import Patch
 import numpy as np
 
 from aggregate import OUT, ROOT, SNRS, read
@@ -82,6 +84,8 @@ def write_tables(paired):
         return rf"\textbf{{{formatted}}}" if point == best else formatted
 
     for method, row in rows.items():
+        if method == "MF":
+            main_rows.append(r"\midrule")
         metrics = []
         for key, precision in zip(METRICS, (2, 2, 3)):
             point, interval = format_interval(row, key, precision).split(" ", 1)
@@ -95,7 +99,9 @@ def write_tables(paired):
         r"Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. "
         r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.",
         "tab:paired_main", "lcccrr",
-        r"Method & Mod. accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)", main_rows)
+        r" & \multicolumn{3}{c}{Recovery on paired records} & \multicolumn{2}{c}{Objective and cost}\\"
+        "\n" r"\cmidrule(lr){2-4}\cmidrule(lr){5-6}"
+        "\n" r"Method & Accuracy (\%) & Delay hit (\%) & Delay MAE (samples) & Mean $J$ & Time (s)", main_rows)
     update_manuscript_block("main-table", main)
     point = paired["all|Proposed|natural|pooled"]
     update_manuscript_block("numbers",
@@ -118,8 +124,7 @@ def write_scan_findings(scans):
         f"The paired modulation-accuracy difference (Proposed minus full-delay EXPP-I) has a "
         f"pointwise 95\\% interval of [{delta[0]:.2f}, {delta[1]:.2f}] percentage points. "
         f"{winner} attains the lowest mean $J$ among the four optimizers. "
-        "Objective value and recovery accuracy should be read separately. "
-        "The full-delay EXPP-I comparison reflects both its larger set of fitted windows and its different ranking criterion."
+        "Its lower objective coincides with lower phase recovery accuracy."
     )
     update_manuscript_block("scan-findings", text)
 
@@ -174,7 +179,7 @@ def plot_main(paired, budgets):
     markers = ("o", "s", "^", "D", "v", "P", "o")
     dashes = ("-", "--", "-.", ":", (0, (6, 2)), (0, (4, 4)), (4, (4, 4)))
     for j, metric in enumerate(METRICS):
-        fig, ax = plt.subplots(figsize=(3.42, 2.55 if j < 2 else 2.14), layout="constrained")
+        fig, ax = plt.subplots(figsize=(3.45, 2.92 if j < 2 else 2.48), layout="constrained")
 
         handles = []
         for i, method in enumerate(TEST_METHODS):
@@ -203,7 +208,7 @@ def plot_main(paired, budgets):
         save(fig, f"performance_{j+1}")
 
     for factor, _, settings in FACTORS:
-        fig, ax = plt.subplots(figsize=(2.45, 2.08), layout="constrained")
+        fig, ax = plt.subplots(figsize=(2.45, 2.26), layout="constrained")
         methods = [f"{factor}:{value}" for value in settings]
         handles = plot_curves([ax], methods, ["Modulation_Accuracy"], get)
         ax.legend(handles, [curve_label(m) for m in methods], loc="lower right", fontsize=6.5)
@@ -212,7 +217,7 @@ def plot_main(paired, budgets):
     x = [budgets[key] for key in ("low", "medium", "high")]
     for metric, name, ylabel in [("Modulation_Accuracy", "accuracy", "Accuracy (%)"),
                                  ("mean_scan_coverage", "coverage", "Windows tested (%)")]:
-        fig, ax = plt.subplots(figsize=(3.5, 1.98), layout="constrained")
+        fig, ax = plt.subplots(figsize=(3.5, 2.23), layout="constrained")
         for i, method in enumerate(MATCHED[1:], start=1):
             if name == "coverage" and method == "GA":
                 continue
@@ -220,10 +225,20 @@ def plot_main(paired, budgets):
             values = [r[metric]["estimate"] if name == "accuracy" else 100*r[metric] for r in rows]
             ax.plot(x, values, "o-", color=COLORS[i], label=method)
         if name == "accuracy":
-            ax.axhline(get("Proposed")["Modulation_Accuracy"]["estimate"],
-                       color=COLORS[0], linestyle="--", label="Proposed")
-        ax.set(xlabel="Time budget (s)", ylabel=ylabel, xticks=x, xticklabels=["0.16", "0.48", "1.61"])
-        ax.legend(loc="center right" if name == "accuracy" else "upper left", fontsize=7)
+            for variant, marker, label in [
+                ("rounds:2", "v", "2 rounds, K=8"),
+                ("Proposed", "s", "3 rounds, K=8"),
+                ("topK:17", "D", "3 rounds, K=17"),
+            ]:
+                row = get(variant)
+                ax.plot(row["Runtime_mean_ms"] / 1000, row[metric]["estimate"],
+                        marker=marker, color=COLORS[0], linestyle="none",
+                        markeredgecolor="white", markeredgewidth=.45, markersize=5.2, label=label)
+        ax.set(xlabel="Cutoff or mean time (s)" if name == "accuracy" else "Time budget (s)", ylabel=ylabel, xticks=x, xticklabels=["0.16", "0.48", "1.61"])
+        if name == "accuracy":
+            ax.legend(loc="lower right", bbox_to_anchor=(1, .21), fontsize=6.4, ncol=2)
+        else:
+            ax.legend(loc="upper left", fontsize=7)
         save(fig, f"efficiency_{name}")
 
 
@@ -239,31 +254,51 @@ def plot_qualitative(lock):
         return np.rint(np.angle(array)/(np.pi/2)).astype(int) % 4
 
     rows = []
+    phases = [state(truth)]
+    row_labels = ["True"]
     for key, label in [
         ("proposed", "Proposed"), ("GA", "GA, seed 0"),
         ("AMDP", "AM-DP, first repeat"), ("CNN", "Proposed + positive-only CNN, seed 0"),
     ]:
         seq, k = sources[key], int(sources[key + "_k"])
         aligned = max((q*seq for q in [1, 1j, -1, -1j]), key=lambda a: np.mean(abs(a-truth)<1e-3))
-        mismatch = np.flatnonzero(abs(aligned-truth)>=1e-3)
-        accuracy = 100*(len(truth)-len(mismatch))/len(truth)
-        fig, (left, right) = plt.subplots(1, 2, figsize=(7.16, 1.55), layout="constrained")
-        for ax in (left, right):
-            ax.grid(False)
-        left.step(np.arange(len(truth)), state(truth), where="post", color="k", label="True")
-        left.step(np.arange(len(truth)), state(aligned), where="post", color="#1f77b4", ls="--", label="Recovered")
-        left.scatter(mismatch, state(aligned)[mismatch], marker="x", s=7, c="#c7252c", linewidths=.7, zorder=4)
-        left.set(xlabel="Pulse sample", ylabel="Phase state", yticks=[0, 1, 2, 3])
-        right.plot(abs(y), color=".6", lw=.4)
-        for start, color, ls, name in [(k0, "k", "-", "True"), (k, "#d95f02", "--", "Estimated")]:
-            right.axvline(start, color=color, ls=ls, label=name)
-            right.axvline(start+len(truth), color=color, ls=ls)
-        right.set(xlabel="Received record sample", ylabel="Magnitude")
-        if key == "proposed":
-            left.legend(loc="lower left", fontsize=7, ncol=2)
-            right.legend(loc="upper right", fontsize=7, ncol=2)
-        save(fig, f"validation_{key.lower()}")
+        accuracy = 100 * np.count_nonzero(abs(aligned-truth) < 1e-3) / len(truth)
+        if key != "CNN":
+            phases.append(state(aligned))
+            row_labels.append(label.split(",")[0])
+        else:
+            assert k == rows[0]["delay"] and np.array_equal(state(aligned), phases[1])
         rows.append(dict(method=label, delay=k, signed_error=k-k0, accuracy_percent=accuracy))
+
+    colors = ["#eff3fa", "#68b5bc", "#bd7139", "#39365e"]
+    fig = plt.figure(figsize=(7.16, 3.18), layout="constrained")
+    grid = fig.add_gridspec(2, 2, width_ratios=[1.55, 1])
+    left = fig.add_subplot(grid[:, 0])
+    right = fig.add_subplot(grid[0, 1])
+    onset = fig.add_subplot(grid[1, 1])
+    left.grid(False)
+    left.imshow(phases, cmap=ListedColormap(colors), vmin=-.5, vmax=3.5,
+                interpolation="nearest", aspect="auto", origin="upper")
+    left.hlines([.5, 1.5, 2.5], -.5, len(truth)-.5, color="white", linewidth=1.1)
+    left.set(xlabel="Within-pulse sample", yticks=range(len(row_labels)), yticklabels=row_labels,
+             xticks=[0, 80, 160, 240, 319], title="Phase-state recovery")
+    left.legend(handles=[Patch(facecolor=c, edgecolor=".75", linewidth=.35, label=label)
+                         for c, label in zip(colors, ["1", "$j$", "$-1$", "$-j$"])],
+                loc="upper center", bbox_to_anchor=(.5, -.15), ncol=4, frameon=False,
+                handlelength=1, columnspacing=1, borderaxespad=0)
+    right.axvspan(k0, k0 + len(truth), color=COLORS[0], alpha=.16, linewidth=0)
+    right.plot(np.arange(len(y)), abs(y), color="#495561", lw=.42)
+    right.set(xlabel="Received-record sample", ylabel="Magnitude", title="Received pulse",
+              xlim=(0, len(y)-1), ylim=(0, None), xticks=[0, 1600, 3199])
+    for i, row in enumerate(rows[:3]):
+        onset.plot(row["signed_error"], i, ["s", "o", "^"][i], color=COLORS[i], markersize=5.2)
+    onset.axvline(0, color="#647180", linewidth=.75, linestyle="--", zorder=0)
+    onset.set(xlim=(-1.55, 1.55), ylim=(2.5, -.5), xticks=[-1, 0, 1], yticks=[0, 1, 2],
+              yticklabels=["Proposed", "GA", "AM-DP"], xlabel="Delay error (samples)")
+    left.set_title("Phase-state recovery")
+    left.set_yticklabels(["True", "Proposed", "GA", "AM-DP"])
+    left.tick_params(axis="y", length=0)
+    save(fig, "validation_comparison")
     checkpoint = next(c for c in lock["checkpoints"] if c["family"]=="positive_real" and c["training_seed"]==0)
     (OUT/"qualitative_identity.json").write_text(json.dumps(dict(
         seed=120000, snr_db=-2, gain="positive_real", true_delay=k0, outputs=rows,
@@ -273,7 +308,12 @@ def plot_qualitative(lock):
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 8.8, "pdf.fonttype": 42, "legend.framealpha": .93,
-                         "axes.grid": True, "grid.alpha": .18, "lines.linewidth": 1.35,
+                         "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True,
+                         "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.edgecolor": "#78828a", "axes.linewidth": .65,
+                         "axes.titlesize": 9, "axes.titleweight": "medium",
+                         "grid.color": "#8596a3", "grid.alpha": .23,
+                         "grid.linewidth": .6, "lines.linewidth": 1.35,
                          "lines.markersize": 3.25})
     paired = read(OUT/"paired_summary.json")
     scans = read(OUT/"complete_scan_summary.json")

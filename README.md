@@ -15,7 +15,7 @@ This repository studies blind delay synchronization and two-bit phase-sequence r
 
 An optional 1-D CNN predicts a bounded residual delay offset in `[-8, 8]`. Its corrected window is passed back to the same model-based demodulator; the CNN does not predict the phase sequence.
 
-## Final TAES confirmation
+## Current TAES manuscript and reproduction
 
 The confirmed preset is `TAES_FINAL_PRESET`: exact gated delay argmax and the full-record profiled residual plus quadratic variation score, selected on independent validation before fresh tests. `A2_FINAL_PRESET` and the Python `solve_joint` defaults retain historical behavior for reproducibility; pass the confirmed preset explicitly. The CLI defaults to `--preset confirmed`; use `--preset historical` for prior A2 runs.
 
@@ -24,9 +24,15 @@ from ris_blind_sync import solve_joint, TAES_FINAL_PRESET
 result = solve_joint(y, x, **TAES_FINAL_PRESET)
 ```
 
-[Final review audit](reports/taes_final_review/IMPLEMENTATION_AUDIT.md), [protocol](reports/taes_final_review/EXPERIMENT_PROTOCOL.json), and [validation decision](reports/taes_final_review/VALIDATION_DECISION.md) document the staged review. New records and all fixed contrasts are in `results/taes_final_review/`. The three initialization checkpoints per training family use one fixed original-record split; their training procedure is `reports/taes_final_review/cnn_study.py`. The older general training entry point is retained as a historical interface.
+The [English manuscript](manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. Follow the [locked campaign instructions](results/taes_baseline_redesign_campaign_4f604720fec2/REPRODUCE.md) to restore the original outputs and the [complete scan instructions](results/taes_complete_delay_scans_4f604720fec2/README.md) to reproduce the 200-seed tables and figures. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
 
-The English draft and Chinese counterpart now distinguish previously observed test seeds 9999–10198 from new confirmation seeds 130000–130199. Arbitrary constant gain phase is a separate paired synthetic condition; it is not a multipath, clutter or measured-data validation. A phase-augmented CNN is required for the tested random-phase setting.
+To reproduce the supplementary holding-time table from its saved records, run the following command from the repository root. Omitting the final flag regenerates the 800 observations with the frozen receiver.
+
+```sh
+PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python reports/taes_revision_20261119/holding_sensitivity.py --summarize-only
+```
+
+The [earlier confirmation](reports/taes_final_review/FINAL_REVIEW_REPORT.md) and the [historical Chinese manuscript](manuscript/中文论文.md) use seeds 130000–130199. The [expanded Chinese manuscript](manuscript/中文学位论文扩展稿.md) follows the current English manuscript and includes the separate holding-time study. The quick-start evaluation below defaults to the historical positive-real cohort beginning at seed 9999.
 
 ## Repository layout
 
@@ -107,9 +113,9 @@ python -m pytest -q
 
 ## Manuscript
 
-The English manuscript uses the IEEE TAES class and is split into section files under `manuscript/IEEE_TAES_regular_template_latex/sections/`. The Chinese counterpart is `manuscript/中文论文.md`. Figure source is `manuscript/IEEE_TAES_regular_template_latex/make_figures.py`.
+The current [TeX source](manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.tex) contains the complete manuscript. The [presentation script](reports/taes_manuscript_consolidation/presentation.py) builds the main campaign figures and refreshes the marked result blocks.
 
-## Reproduced results
+## Historical reproduction and extension
 
 The 2026-11-12 run is retained under `results/reproduction_20261112/` and
 `reports/reproduction_20261112/`. It uses all six prescribed SNRs and 200 matched
@@ -118,33 +124,4 @@ conditional denominators, marginal intervals, and paired 95% Bootstrap intervals
 The pooled interval resamples independent seed clusters jointly over SNRs.
 The signal archive preserves the actual test inputs and both symbol estimates.
 
-Run `make_figures.py` and `update_results.py` in the manuscript directory from
-the repository root to regenerate vector figures and synchronize manuscript
-numbers. `update_results.py --check` detects stale generated results. The final
-PDF is `manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf`.
-Exact commands, dependency versions, validation records, and remaining limitations
-are recorded in the reproduction report. Author affiliations and submission
-metadata still require completion before submission.
-
-## Expanded TAES experiments
-
-The expanded manuscript starts from `6783c58`. Its six baselines, mathematical
-ablations, centre-supervision controls, three fixed-record traces and serial
-latency measurements are retained in `results/taes_extension_20261112/`.
-The parameter grids and selection rules were frozen before the extension in
-`docs/TAES_EXTENSION_PROTOCOL.json`. None of the test outcomes replaces the
-original receiver preset or checkpoint.
-
-`reports/taes_extension_20261112/EXTENSION_REPORT.txt` summarizes the findings
-and limitations; `commands.txt` gives all reproduction commands. The current
-`validation_report.json` checks 27600 symbol estimates, common training partitions,
-paired seed-cluster intervals, unchanged default predictions and paper integrity.
-Reports under `reproduction_20261112/` describe the earlier six-page snapshot;
-the current expanded PDF and validation report supersede that layout snapshot.
-
-Run the new experiment modules with `PYTHONPATH=src`, then generate the comparison
-plots with `make_extension_figures.py` in the manuscript directory. The existing
-`update_results.py` entry point now synchronizes both expanded manuscripts and
-supports `--check`. Complete equations and the fixed reference remain explicit;
-the newly measured penalty ablations include results that outperform the frozen
-reference and are reported without choosing a new test-set-tuned default.
+The [November 12 extension](reports/taes_extension_20261112/EXTENSION_REPORT.txt) documents the earlier baseline and ablation studies. The manuscript-directory scripts for that snapshot use its historical inputs. Current publication figures and tables use the locked campaign linked above.

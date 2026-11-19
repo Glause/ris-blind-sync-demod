@@ -3420,13 +3420,12 @@ between column types.}%
 \global\let\oldfootnoterule\footnoterule%
 \def\footnoterule{}%
 \footnotetext{\parindent0pt%
-\noindent \@receiveddate\ \@corresp\endgraf\vskip5pt
-%% \noindent Manuscript received\ \@receiveddate;\ revised\ \@accepteddate;\ released for publication\ \@publisheddate.\endgraf\vskip5pt
-%% DOI No. 10.1019/\@doiinfo\endgraf\vskip5pt
-%% \@corresp\endgraf\vskip5pt
-\@authoraddress\endgraf\vskip5pt
-\@editor\endgraf\vskip5pt
-\@supplementary\endgraf\vskip5pt
+% Empty publication metadata should not reserve rows above the copyright line.
+\ifx\@receiveddate\@empty\else\noindent\@receiveddate\par\vskip5pt\fi
+\ifx\@corresp\@empty\else\noindent\@corresp\par\vskip5pt\fi
+\ifx\@authoraddress\@empty\else\noindent\@authoraddress\par\vskip5pt\fi
+\ifx\@editor\@empty\else\noindent\@editor\par\vskip5pt\fi
+\ifx\@supplementary\@empty\else\noindent\@supplementary\par\vskip5pt\fi
 \oldfootnoterule
 0018-9251\ \copyright\ \@pubyear\ IEEE%
 }%
@@ -3465,7 +3464,7 @@ between column types.}%
   \ifCLASSOPTIONletter%
     \ifx\@sptitle\empty\else\vskip2.7pc\noindent{\titlefont\@sptitle\par}\fi%
   \else%
-      \vskip32pt{\noindent\titlefont{{\@title}}\par\vskip49pt}%
+      \vskip32pt{\noindent\titlefont{{\@title}}\par\vskip18pt}%
       {\@author\par}\par\vskip3.5pt%
       \par\addvspace{10pt}\egroup%
   \fi%

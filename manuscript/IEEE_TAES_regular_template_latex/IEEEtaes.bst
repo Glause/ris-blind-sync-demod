@@ -301,6 +301,8 @@ ENTRY
     chapter
     day
     dayfiled
+    doi
+    eid
     edition
     editor
     howpublished
@@ -1102,8 +1104,6 @@ FUNCTION {begin.bib}
   write$ newline$
   "\csname url@samestyle\endcsname"
   write$ newline$
-  "\renewcommand{\newblock}{\par}"
-  write$ newline$
   "\providecommand{\bibinfo}[2]{#2}"
   write$ newline$
   "\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}"
@@ -1132,6 +1132,8 @@ FUNCTION {begin.bib}
   "\fi"
   write$ newline$
   "#2}}"
+  write$ newline$
+  "\providecommand{\BIBdoi}[1]{\url{#1}}"
   write$ newline$
   "\providecommand{\BIBdecl}{\relax}"
   write$ newline$
@@ -1971,6 +1973,27 @@ FUNCTION {format.url}
 
 
 
+% Prefer the registered identifier to a duplicate DOI resolver URL.
+FUNCTION {format.doi.or.url}
+{ doi empty$
+    { format.url }
+    { this.to.prev.status
+      this.status.std
+      "doi:~\BIBdoi{" doi * "}" *
+    }
+  if$
+}
+
+FUNCTION {format.article.number}
+{ eid empty$
+    { "" }
+    { this.to.prev.status
+      this.status.std
+      "Art. no.~" eid *
+    }
+  if$
+}
+
 %%%%%%%%%%%%%%%%%%%%
 %% ENTRY HANDLERS %%
 %%%%%%%%%%%%%%%%%%%%
@@ -1991,8 +2014,9 @@ FUNCTION {article}
   format.number.if.use.for.article output
   format.pages output
   format.date "year" output.warn
+  format.article.number output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2016,7 +2040,7 @@ FUNCTION {book}
   format.volume output
   format.number output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2033,7 +2057,7 @@ FUNCTION {booklet}
   format.address "address" bibinfo.check output
   format.date output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2050,7 +2074,7 @@ FUNCTION {electronic}
   format.organization "organization" bibinfo.check output
   format.address "address" bibinfo.check output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2073,7 +2097,7 @@ FUNCTION {inbook}
   format.chapter output
   format.pages output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2094,7 +2118,7 @@ FUNCTION {incollection}
   format.chapter output
   format.pages output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2120,7 +2144,7 @@ FUNCTION {inproceedings}
   format.paper output
   format.pages output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2137,7 +2161,7 @@ FUNCTION {manual}
   format.address "address" bibinfo.check output
   format.date output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2154,7 +2178,7 @@ FUNCTION {mastersthesis}
   format.address "address" bibinfo.check output
   format.date "year" output.warn
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2172,7 +2196,7 @@ FUNCTION {misc}
   format.pages output
   format.date output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2188,7 +2212,7 @@ FUNCTION {patent}
   format.patent.nationality.type.number output
   format.patent.date output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   empty.entry.warn
   if.url.std.interword.spacing
@@ -2207,7 +2231,7 @@ FUNCTION {periodical}
   format.organization "organization" bibinfo.check output
   format.date "year" output.warn
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2224,7 +2248,7 @@ FUNCTION {phdthesis}
   format.address "address" bibinfo.check output
   format.date "year" output.warn
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2246,7 +2270,7 @@ FUNCTION {proceedings}
     }
   if$
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2263,7 +2287,7 @@ FUNCTION {standard}
   format.revision output
   format.date output
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2281,7 +2305,7 @@ FUNCTION {techreport}
   format.tech.report.number output.nonnull
   format.date "year" output.warn
   format.note output
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
@@ -2295,7 +2319,7 @@ FUNCTION {unpublished}
   format.article.title "title" output.warn
   format.date output
   format.note "note" output.warn
-  format.url output
+  format.doi.or.url output
   fin.entry
   if.url.std.interword.spacing
 }
