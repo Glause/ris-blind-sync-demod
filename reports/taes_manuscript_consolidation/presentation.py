@@ -96,6 +96,8 @@ def write_tables(paired):
                                     mark(time, best_time, f"{time/1000:.3f}")]))
     main = table(
         r"All 200 seeds (2400 observations) and both gain conditions. "
+        r"The upper four receivers score multiple delay--sequence hypotheses. "
+        r"The lower three demodulate one selected window. "
         r"Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. "
         r"Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.",
         "tab:paired_main", "lcccrr",

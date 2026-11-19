@@ -798,12 +798,16 @@ File: figures//consolidated/performance_1.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_1.pdf>
 File: figures//consolidated/performance_2.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_2.pdf>
-[9]
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
 File: figures//consolidated/performance_3.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_3.pdf>
 File: figures//consolidated/validation_comparison.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_comparison.pdf>
 
+[10]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 File: figures//consolidated/optimization_penalty.pdf Graphic file (type pdf)
@@ -816,20 +820,17 @@ File: figures//consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
 <use figures//consolidated/efficiency_accuracy.pdf>
 File: figures//consolidated/efficiency_coverage.pdf Graphic file (type pdf)
 <use figures//consolidated/efficiency_coverage.pdf>
- [10]
-Underfull \vbox (badness 10000) has occurred while \output is active []
 
-
-Underfull \hbox (badness 1715) in paragraph at lines 846--847
+Underfull \hbox (badness 1715) in paragraph at lines 854--855
 []\T1/ptm/m/n/10.28844 Within a fixed win-dow, the gain and dynamic-
  []
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 1917) has occurred while \output is active []
 
  [11]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 84
-8.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 85
+6.
 
 (t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
@@ -840,8 +841,23 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12]
-(pc_drlu_draft.bbl [13]) [14] (pc_drlu_draft.aux)
+Underfull \vbox (badness 3354) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [13]
+(pc_drlu_draft.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 1142) has occurred while \output is active []
+
+ [14])
+[15
+
+] (pc_drlu_draft.aux)
 Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
 (rerunfilecheck)             Checksum: C346183AFF63A208162D6AD479ADCA2E;9389.
  )
-Output written on pc_drlu_draft.xdv (14 pages, 166644 bytes).
+Output written on pc_drlu_draft.xdv (15 pages, 170424 bytes).

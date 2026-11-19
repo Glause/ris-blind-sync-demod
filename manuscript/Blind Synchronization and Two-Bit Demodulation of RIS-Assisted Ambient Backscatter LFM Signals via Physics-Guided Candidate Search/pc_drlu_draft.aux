@@ -131,27 +131,27 @@
 \newlabel{sec:experiments}{{VII}{9}{Experimental Results}{section.95}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {A}Signal Generation and Paired Design}{9}{subsection.96}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {B}Methods Compared}{9}{subsection.97}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Metrics and Statistical Analysis}{9}{subsection.102}\protected@file@percent }
-\newlabel{eq:modulation_accuracy}{{55}{9}{Metrics and Statistical Analysis}{equation.104}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D}Synchronization and Demodulation Performance}{9}{subsection.105}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Performance of the seven methods in Table\nobreakspace  {}\ref  {tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b).}}{10}{figure.101}\protected@file@percent }
 \@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Modulation recovery.}}}{10}{subfigure.3.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Exact delay recovery.}}}{10}{subfigure.3.2}\protected@file@percent }
 \newlabel{fig:paired_performance}{{3}{10}{Performance of the seven methods in Table~\ref {tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b)}{figure.101}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Metrics and Statistical Analysis}{10}{subsection.102}\protected@file@percent }
+\newlabel{eq:modulation_accuracy}{{55}{10}{Metrics and Statistical Analysis}{equation.104}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Synchronization and Demodulation Performance}{10}{subsection.105}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Delay MAE across SNR over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals.}}{10}{figure.107}\protected@file@percent }
 \newlabel{fig:delay_mae}{{4}{10}{Delay MAE across SNR over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals}{figure.107}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {E}Validation Record}{10}{subsection.110}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {F}Search and Optimization Ablations}{10}{subsection.113}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {G}Iteration Progress}{10}{subsection.123}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces All 200 seeds (2400 observations) and both gain conditions. Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.}}{11}{table.109}\protected@file@percent }
-\newlabel{tab:paired_main}{{I}{11}{All 200 seeds (2400 observations) and both gain conditions. Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column}{table.109}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces All 200 seeds (2400 observations) and both gain conditions. The upper four receivers score multiple delay--sequence hypotheses. The lower three demodulate one selected window. Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column.}}{11}{table.109}\protected@file@percent }
+\newlabel{tab:paired_main}{{I}{11}{All 200 seeds (2400 observations) and both gain conditions. The upper four receivers score multiple delay--sequence hypotheses. The lower three demodulate one selected window. Brackets give pointwise 95\% intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit. Time is the mean per run without a cutoff, per GA seed or AM-DP repeat. Bold marks the best point estimate in each column}{table.109}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Phase recovery and pulse localization on validation seed 120000. The phase estimates share the truth's QPSK orientation after alignment. The shaded interval locates the pulse in the common received record. Signed errors are relative to its onset at sample 1432.}}{11}{figure.112}\protected@file@percent }
 \newlabel{fig:campaign_single_record}{{5}{11}{Phase recovery and pulse localization on validation seed 120000. The phase estimates share the truth's QPSK orientation after alignment. The shaded interval locates the pulse in the common received record. Signed errors are relative to its onset at sample 1432}{figure.112}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Effects of the penalty and search settings on modulation accuracy. Each panel varies one setting.}}{11}{figure.118}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Extreme-point penalty.}}}{11}{subfigure.6.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Candidates retained ($K$).}}}{11}{subfigure.6.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Search radius ($H$).}}}{11}{subfigure.6.3}\protected@file@percent }
-\newlabel{fig:paired_ablation}{{6}{11}{Effects of the penalty and search settings on modulation accuracy. Each panel varies one setting}{figure.118}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G}Iteration Progress}{11}{subsection.123}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Effects of the penalty and search settings on modulation accuracy. Each panel varies one setting.}}{12}{figure.118}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Extreme-point penalty.}}}{12}{subfigure.6.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Candidates retained ($K$).}}}{12}{subfigure.6.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Search radius ($H$).}}}{12}{subfigure.6.3}\protected@file@percent }
+\newlabel{fig:paired_ablation}{{6}{12}{Effects of the penalty and search settings on modulation accuracy. Each panel varies one setting}{figure.118}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Search budgets and fixed-schedule operating points. Lines use the allocated cutoff. The three separate markers in (a) use measured mean times. Each result averages both gain conditions.}}{12}{figure.122}\protected@file@percent }
 \@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Modulation recovery.}}}{12}{subfigure.7.1}\protected@file@percent }
 \@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Delay windows visited.}}}{12}{subfigure.7.2}\protected@file@percent }
@@ -159,16 +159,12 @@
 \@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Effect of the stopping round on the proposed search over 2400 observations. Local set and Top 8 give true-window retention rates. Delay hit gives the selected-window hit rate. $J$ is evaluated after hard decisions and gain refitting.}}{12}{table.125}\protected@file@percent }
 \newlabel{tab:search_progress}{{II}{12}{Effect of the stopping round on the proposed search over 2400 observations. Local set and Top 8 give true-window retention rates. Delay hit gives the selected-window hit rate. $J$ is evaluated after hard decisions and gain refitting}{table.125}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {H}Run Time and Optimization Quality}{12}{subsection.128}\protected@file@percent }
-\bibstyle{IEEEtaes}
-\bibdata{references}
 \@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Mathematical receiver and mean of three CNN initializations. Hit and accuracy are percentages. $\Delta $ is the accuracy difference from the mathematical receiver on the same records, in percentage points, with a pointwise 95\% interval. SD is across training initializations.}}{13}{table.127}\protected@file@percent }
 \newlabel{tab:campaign_cnn}{{III}{13}{Mathematical receiver and mean of three CNN initializations. Hit and accuracy are percentages. $\Delta $ is the accuracy difference from the mathematical receiver on the same records, in percentage points, with a pointwise 95\% interval. SD is across training initializations}{table.127}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {I}CNN Enhancement and Phase Generalization}{13}{subsection.129}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {J}Sensitivity to Reflection-State Holding Time}{13}{subsection.130}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Sensitivity to holding time. Entries are percentages over 100 records per cell. Aligned accuracy uses the supplied true window.}}{13}{table.132}\protected@file@percent }
-\newlabel{tab:holding}{{IV}{13}{Sensitivity to holding time. Entries are percentages over 100 records per cell. Aligned accuracy uses the supplied true window}{table.132}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion}{13}{section.133}\protected@file@percent }
-\newlabel{sec:conclusion}{{VIII}{13}{Conclusion}{section.133}{}}
+\bibstyle{IEEEtaes}
+\bibdata{references}
 \bibcite{basar2019wireless}{1}
 \bibcite{diRenzo2020smart}{2}
 \bibcite{bidabadi2025survey}{3}
@@ -192,6 +188,11 @@
 \bibcite{sturm2011waveform}{21}
 \bibcite{zhang2025ncdcft}{22}
 \bibcite{proakis2008digital}{23}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Sensitivity to holding time. Entries are percentages over 100 records per cell. Aligned accuracy uses the supplied true window.}}{14}{table.132}\protected@file@percent }
+\newlabel{tab:holding}{{IV}{14}{Sensitivity to holding time. Entries are percentages over 100 records per cell. Aligned accuracy uses the supplied true window}{table.132}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion}{14}{section.133}\protected@file@percent }
+\newlabel{sec:conclusion}{{VIII}{14}{Conclusion}{section.133}{}}
+\@writefile{toc}{\contentsline {section}{REFERENCES}{14}{section.133}\protected@file@percent }
 \bibcite{nasir2016timing}{24}
 \bibcite{gardner1986timing}{25}
 \bibcite{mueller1976timing}{26}
@@ -203,5 +204,4 @@
 \bibcite{oshea2017deepwireless}{32}
 \bibcite{boyd2011admm}{33}
 \bibcite{absil2008optimization}{34}
-\@writefile{toc}{\contentsline {section}{REFERENCES}{14}{section.133}\protected@file@percent }
-\gdef \@abspage@last{14}
+\gdef \@abspage@last{15}
