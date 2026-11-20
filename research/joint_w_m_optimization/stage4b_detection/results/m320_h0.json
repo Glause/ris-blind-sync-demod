@@ -1,0 +1,58 @@
+{
+  "stage": "4B-m320-benchmark",
+  "M": 320,
+  "N": 3200,
+  "purpose": "timing/certification/B1-pruning only; no detection statistics and no full-window equivalence (infeasible at this size)",
+  "n_records": 1,
+  "certifiable_environment": true,
+  "records": [
+    {
+      "hypothesis": "h0",
+      "snr_db": null,
+      "seed": 2385066986173988793,
+      "M": 320,
+      "N": 3200,
+      "L": 2881,
+      "y_sha256": "84db8a700660d23e66e01e88c206b5994184a300e6505b7e38800ed87a67bd48",
+      "x_sha256": "49533b20eb503d6521134ebd8ff217d0de46cf3fc7bd49c0ac9bbf674cf0c45a",
+      "k_true": null,
+      "k_hat": 607,
+      "T": 234.48720142466226,
+      "rho": 0.07271856701638507,
+      "certification_status": "CERTIFIED_UNIQUE",
+      "safety_level": "certified_exact_original_input",
+      "degenerate_flags": [],
+      "n_windows_scored": 2881,
+      "n_windows_exact_solved": 2584,
+      "n_windows_valid_pruned": 297,
+      "pruning_fraction": 0.10308920513710518,
+      "window_accounting_ok": true,
+      "glrt_total_s": 4558.92579810007,
+      "glrt_phase_timings_s": {
+        "environment_s": 6.400048732757568e-06,
+        "norm2_s": 0.0009709000587463379,
+        "exact_e_x_s": 0.003930799895897508,
+        "correlation_s": 0.01683830004185438,
+        "bound_s": 0.209087900002487,
+        "sort_s": 0.0004819999448955059,
+        "exact_solve_s": 29.14741239475552,
+        "exact_lift_s": 4529.185246404726,
+        "certify_s": 0.003860199940390885,
+        "other_s": 0.3484060005284846,
+        "total_s": 4558.916241299943
+      },
+      "matched_filter": 9.301736968071975,
+      "energy_detector": 352.3678633474119,
+      "genie_phase_aware": 7.275474708557958
+    }
+  ],
+  "summary": {
+    "mean_glrt_total_s": 4558.92579810007,
+    "max_glrt_total_s": 4558.92579810007,
+    "mean_windows_solved": 2584.0,
+    "n_certified": 1,
+    "n_unresolved": 0,
+    "n_accounting_ok": 1
+  },
+  "scope_note": "feasibility-adjusted: 1 H0 + 3 H1 (snr 0/4/8) instead of the pre-registered 6 H0 + 6 H1; H0 noise at B=320 is ~1 h+/record"
+}

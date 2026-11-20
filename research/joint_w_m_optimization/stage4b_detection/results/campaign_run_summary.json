@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4",
+  "n_blocks_total": 360,
+  "n_blocks_complete": 360,
+  "n_blocks_run_this_call": 357,
+  "elapsed_s_this_call": 15044.373476699926,
+  "complete": true
+}

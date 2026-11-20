@@ -1,0 +1,170 @@
+{
+  "stage": "4B",
+  "research_question": "At the same false-alarm rate, is the noncooperative GLRT better at detecting an RIS-modulated target than conventional LFM matched filtering and noncoherent energy detection?",
+  "geometries": [
+    [
+      8,
+      24
+    ],
+    [
+      8,
+      40
+    ],
+    [
+      16,
+      48
+    ],
+    [
+      16,
+      80
+    ],
+    [
+      32,
+      96
+    ],
+    [
+      32,
+      160
+    ]
+  ],
+  "snrs_db": [
+    -4.0,
+    -2.0,
+    0.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "snr_grid_note": "-6 dB omitted (most expensive at M=32, P_D~0; H0 covers the noise floor); transition region {-4,-2,0,+2,+4} dense; +8 kept for recovery.",
+  "modes": [
+    "uniform_short",
+    "uniform_medium",
+    "uniform_long",
+    "nonuniform",
+    "random_blocks",
+    "samplewise"
+  ],
+  "h1_replicates_per_mode": {
+    "M32": 250,
+    "M8_M16": 60
+  },
+  "n_h0_calibration_per_geometry": 3000,
+  "n_h0_test_per_geometry": 3000,
+  "target_pfas": [
+    0.05,
+    0.001
+  ],
+  "confidence": 0.95,
+  "sigma2": 1.0,
+  "gain_model": "complex, random common phase",
+  "receiver_model": "samplewise_S_is_I_M_B_equals_M",
+  "seed_derivation": "int(sha256('|'.join(parts))[:16],16) % 2**63 (63-bit, fits int64); prefix 'stage4b'; widened from R1's 31-bit to avoid birthday collisions at ~62640 seeds",
+  "seed_identity_patterns": {
+    "h0_calibration": [
+      "stage4b",
+      "h0calib",
+      "<M>",
+      "<N>",
+      "<i>"
+    ],
+    "h0_test": [
+      "stage4b",
+      "h0test",
+      "<M>",
+      "<N>",
+      "<i>"
+    ],
+    "h1": [
+      "stage4b",
+      "h1",
+      "<M>",
+      "<N>",
+      "<mode>",
+      "<snr_db>",
+      "<rep>"
+    ],
+    "m320": [
+      "stage4b",
+      "m320",
+      "<hyp>",
+      "<M>",
+      "<N>",
+      "<i>"
+    ]
+  },
+  "random_stream_scheme": "SeedSequence(root).spawn(5) -> segmentation/state/delay/gain/noise (R1)",
+  "calibration_method": "one-sided order-statistic tolerance bound (distribution-free), R1",
+  "m320_benchmark": {
+    "M": 320,
+    "N": 3200,
+    "n_records": 12,
+    "purpose": "timing/certification/B1-pruning only; no full-window equivalence (infeasible) and no detection statistics"
+  },
+  "counts": {
+    "n_geometries": 6,
+    "n_snrs": 6,
+    "n_modes": 6,
+    "h1_per_geometry": {
+      "M8_N24": 2160,
+      "M8_N40": 2160,
+      "M16_N48": 2160,
+      "M16_N80": 2160,
+      "M32_N96": 9000,
+      "M32_N160": 9000
+    },
+    "h1_per_geom_snr": {
+      "M8_N24": 360,
+      "M8_N40": 360,
+      "M16_N48": 360,
+      "M16_N80": 360,
+      "M32_N96": 1500,
+      "M32_N160": 1500
+    },
+    "n_h1_total": 26640,
+    "n_h0_calibration_total": 18000,
+    "n_h0_test_total": 18000,
+    "n_records_total": 62640,
+    "n_m320": 12
+  },
+  "sample_size_facts": {
+    "n_cells_per_target": 30,
+    "bonferroni_alpha_family_wise_95": 0.001666666666666668,
+    "targets": {
+      "0.05": {
+        "per_cell_min_n": 59,
+        "family_wise_min_n": 125,
+        "per_cell_rank_at_n_calib": 2870,
+        "per_cell_status_at_n_calib": "VALID",
+        "family_wise_rank_at_n_calib": 2885,
+        "family_wise_status_at_n_calib": "VALID",
+        "expected_false_alarms_at_n_test": 150.0
+      },
+      "0.001": {
+        "per_cell_min_n": 2995,
+        "family_wise_min_n": 6394,
+        "per_cell_rank_at_n_calib": 3000,
+        "per_cell_status_at_n_calib": "VALID",
+        "family_wise_rank_at_n_calib": null,
+        "family_wise_status_at_n_calib": "INSUFFICIENT_CALIBRATION",
+        "expected_false_alarms_at_n_test": 3.0
+      }
+    }
+  },
+  "analysis_plan": [
+    "per (detector,geometry,target) tolerance-bound calibration: rank/eta/achieved confidence/status",
+    "family-wise (Bonferroni alpha/30) calibration status reported separately",
+    "P_FA per (detector,geometry,target) on independent n_test, exact one-sided + two-sided CI",
+    "P_D / P_Miss per (detector,geometry,SNR,target) on the SAME H1 records, with CI",
+    "paired comparisons on identical H1 at matched target P_FA: GLRT-T vs MF/energy/glrt_rho/genie; McNemar discordant counts + CI on P_D difference",
+    "recovery (proposed GLRT): delay acc/MAE, gauge-aligned SER, whole-frame, joint success; unconditional AND conditional on detection, per (geometry,SNR)",
+    "certification counts (UNIQUE/TIED/UNRESOLVED), degenerate flags, bound/accounting/dominance violations",
+    "runtime per detector per geometry",
+    "statistic magnitude vs detection-at-matched-P_FA vs post-detection recovery reported separately"
+  ],
+  "not_tuned_on_test": true,
+  "reuse": "stage4_detection_r1 (simulation/glrt/baselines/threshold_calibration) by import; no algorithm change",
+  "n_seeds_total": 62652,
+  "seeds_unique": true,
+  "seed_families_disjoint": true,
+  "protocol_sha256": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4"
+}
