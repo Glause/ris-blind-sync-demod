@@ -24,7 +24,7 @@ from ris_blind_sync import solve_joint, TAES_FINAL_PRESET
 result = solve_joint(y, x, **TAES_FINAL_PRESET)
 ```
 
-The [English manuscript](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. Follow the [locked campaign instructions](results/taes_baseline_redesign_campaign_4f604720fec2/REPRODUCE.md) to restore the original outputs and the [complete scan instructions](results/taes_complete_delay_scans_4f604720fec2/README.md) to reproduce the 200-seed tables and figures. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
+The [English manuscript](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. See the [current results index](results/README.md) for published tables, paper figures, and local archive paths. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
 
 To reproduce the supplementary holding-time table from its saved records, run the following command from the repository root. Omitting the final flag regenerates the 800 observations with the frozen receiver.
 
@@ -118,7 +118,7 @@ The current [TeX source](manuscript/Blind%20Synchronization%20and%20Two-Bit%20De
 
 ## Historical reproduction and extension
 
-The 2026-11-12 run is retained under `results/reproduction_20261112/` and
+The 2026-11-12 run is retained locally under `archive/results/reproduction_20261112/`, with reports under
 `reports/reproduction_20261112/`. It uses all six prescribed SNRs and 200 matched
 records per SNR, with test seeds 9999--10198. The JSON reports all four metrics,
 conditional denominators, marginal intervals, and paired 95% Bootstrap intervals.

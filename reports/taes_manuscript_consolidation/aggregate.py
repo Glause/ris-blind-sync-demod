@@ -6,9 +6,11 @@ from pathlib import Path
 
 import numpy as np
 
+from research.taes_baseline_redesign.archive_outputs import open_independent_result
 from research.taes_baseline_redesign.campaign_analysis import bootstrap_summary
 
-ROOT = Path("results/taes_baseline_redesign_campaign_4f604720fec2")
+RESULTS_ROOT = Path("archive/results") if Path("archive/results/taes_baseline_redesign_campaign_4f604720fec2/base").is_dir() else Path("results")
+ROOT = RESULTS_ROOT / "taes_baseline_redesign_campaign_4f604720fec2"
 OUT = Path(__file__).resolve().parent
 SNRS = [-4, -2, 0, 2, 4, 6]
 
@@ -36,9 +38,11 @@ def main():
                 name = f"{phase}_{snr}_{seed}.json"
                 base_path = ROOT / "base" / name
                 independent_path = ROOT / "independent" / name
-                for path in (base_path, independent_path):
-                    sources[str(path.relative_to(ROOT))] = digest(path)
-                base, independent = read(base_path), read(independent_path)
+                sources[str(base_path.relative_to(ROOT))] = digest(base_path)
+                with open_independent_result(ROOT, independent_path.name) as stream:
+                    data = stream.read()
+                sources[str(independent_path.relative_to(ROOT))] = hashlib.sha256(data).hexdigest()
+                base, independent = read(base_path), json.loads(data)
                 for record in (base, independent):
                     assert (record["phase"], record["seed"], record["snr"]) == key
                     assert record["lock_id"] == lock["lock_id"]

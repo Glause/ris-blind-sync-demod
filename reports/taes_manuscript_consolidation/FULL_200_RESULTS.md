@@ -29,7 +29,7 @@
 - 正文图例移入绘图区，子图标题和序号由 LaTeX 置于图下。参考文献先清空浮动体，再按模板自然跨栏。
 - 独立检查全部新增运行的 2881 个窗口值，返回目标和该次搜索中最小窗口目标的最大绝对差为 \(6.82\times10^{-13}\)。每次新增输入均通过原始文件哈希校验，求解器仍使用锁定配置。原有增益分项、时限实验、早期完整搜索子集及检验均留档。
 - 95% 区间使用 10000 次按原始种子成簇的配对 Bootstrap。增益及 SNR 在簇内共同保留。新完成的全量比较给出描述性区间，旧子集的预设显著性检验保持原范围。
-- [新增逐记录指标归档](../../results/taes_complete_delay_scans_4f604720fec2/natural_runs.jsonl.gz) · [完整性核验](../../results/taes_complete_delay_scans_4f604720fec2/coverage_audit.json) · [复现方法](../../results/taes_complete_delay_scans_4f604720fec2/README.md)
+- [新增逐记录指标归档](../../results/tables/natural_runs.jsonl.gz) · [完整性核验](../../results/tables/coverage_audit.json) · [复现方法](../../results/README.md)
 
 [当前英文 PDF](../../manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) · [当前逐页缩略图](pages-full-200.png)
 

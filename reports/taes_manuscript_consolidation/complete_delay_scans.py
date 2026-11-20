@@ -14,8 +14,10 @@ from research.taes_baseline_redesign.campaign_fast import full_scan
 from research.taes_baseline_redesign.campaign_memory import measured
 from research.taes_baseline_redesign.campaign_worker import initialize, metric
 
-SOURCE = Path("results/taes_baseline_redesign_campaign_4f604720fec2")
-OUTPUT = Path("results/taes_complete_delay_scans_4f604720fec2")
+from aggregate import RESULTS_ROOT
+
+SOURCE = RESULTS_ROOT / "taes_baseline_redesign_campaign_4f604720fec2"
+OUTPUT = RESULTS_ROOT / "taes_complete_delay_scans_4f604720fec2"
 LOCK = json.loads((SOURCE / "locked_config.json").read_text())
 OLD_SEEDS = set(LOCK["natural_am_seeds"])
 assert OLD_SEEDS == set(LOCK["natural_expp_seeds"])

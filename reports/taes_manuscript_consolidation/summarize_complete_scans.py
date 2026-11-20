@@ -8,6 +8,7 @@ import numpy as np
 
 from aggregate import ROOT, OUT, SNRS, read
 from complete_delay_scans import OUTPUT, OLD_SEEDS, LOCK
+from research.taes_baseline_redesign.archive_outputs import open_independent_result
 from research.taes_baseline_redesign.campaign_analysis import bootstrap_summary
 
 COMPARED = ("Proposed", "GA", "AM-DP", "Full-delay EXPP-I")
@@ -19,20 +20,19 @@ def describe(draws):
     return np.quantile(draws, [.025, .975]).tolist()
 
 
-def frozen_rows(path, next_key):
+def frozen_rows(stream, next_key):
     """Read the original metadata and rows before the large per-run traces."""
     marker = f', "{next_key}":'.encode()
-    with path.open("rb") as stream:
-        prefix = bytearray()
-        for chunk in iter(lambda: stream.read(65536), b""):
-            prefix.extend(chunk)
-            end = prefix.find(marker)
-            if end != -1:
-                stream.seek(-512, 2)
-                tail = stream.read()
-                assert json.dumps(LOCK["lock_id"]).encode() in tail, path
-                return json.loads(prefix[:end] + b"}")
-    raise ValueError(f"Missing {next_key} field in {path}")
+    prefix = bytearray()
+    for chunk in iter(lambda: stream.read(65536), b""):
+        prefix.extend(chunk)
+        end = prefix.find(marker)
+        if end != -1:
+            stream.seek(-512, 2)
+            tail = stream.read()
+            assert json.dumps(LOCK["lock_id"]).encode() in tail
+            return json.loads(prefix[:end] + b"}")
+    raise ValueError(f"Missing {next_key} field")
 
 
 def main():
@@ -49,12 +49,14 @@ def main():
         phase, seed, snr = (entry[k] for k in ("phase", "seed", "snr"))
         key = (phase, seed, snr)
         name = f"{phase}_{snr}_{seed}.json"
-        base = frozen_rows(ROOT / "base" / name, "recall")
+        with (ROOT / "base" / name).open("rb") as stream:
+            base = frozen_rows(stream, "recall")
         assert (base["phase"], base["seed"], base["snr"]) == key
         base_methods = {r["method"]: r for r in base["rows"]}
         rows["Proposed"][key] = [base_methods["Proposed"]]
         round_objectives.append([base_methods[f"rounds:{i}"]["objective"] for i in (1, 2, 3)])
-        frozen = frozen_rows(ROOT / "independent" / name, "traces")
+        with open_independent_result(ROOT, name) as stream:
+            frozen = frozen_rows(stream, "traces")
         assert (frozen["phase"], frozen["seed"], frozen["snr"]) == key
         rows["GA"][key] = [r for r in frozen["rows"] if r["method"]=="GA" and r["budget"]=="natural"]
         if seed in OLD_SEEDS:

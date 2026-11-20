@@ -30,3 +30,6 @@ Thumbs.db
 *.lot
 *.bcf
 *.run.xml
+
+# Local research artifacts and superseded results
+/archive/

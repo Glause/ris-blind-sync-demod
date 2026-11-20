@@ -5,6 +5,7 @@ every member is checksum-verified before the archive manifest is written.
 """
 import argparse,hashlib,json,tarfile,sys
 from pathlib import Path
+from contextlib import contextmanager
 from concurrent.futures import ProcessPoolExecutor
 
 
@@ -13,6 +14,23 @@ def digest(path):
     with Path(path).open('rb') as f:
         for b in iter(lambda:f.read(1048576),b''):h.update(b)
     return h.hexdigest()
+
+
+@contextmanager
+def open_independent_result(folder, filename):
+    """Read an independent run from its unpacked file or its per-record archive."""
+    folder = Path(folder)
+    raw = folder / "independent" / filename
+    if raw.is_file():
+        with raw.open("rb") as stream:
+            yield stream
+        return
+
+    packed = folder / "independent_archive" / f"{raw.stem}.tar.xz"
+    member = f"independent/{raw.name}"
+    with tarfile.open(packed, "r:xz") as archive:
+        with archive.extractfile(member) as stream:
+            yield stream
 
 
 def pack(job):

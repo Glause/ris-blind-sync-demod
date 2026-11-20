@@ -803,7 +803,18 @@ Figure~\ref{fig:campaign_single_record} shows a validation record selected befor
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=.96\textwidth]{consolidated/validation_comparison.pdf}
+\begin{minipage}[c]{.57\textwidth}
+\centering
+\subfloat[Phase-state recovery.\label{fig:validation_phase_states}]{%
+  \includegraphics[width=\linewidth]{consolidated/validation_phase_states.pdf}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.38\textwidth}
+\centering
+\subfloat[Received pulse.\label{fig:validation_received_pulse}]{%
+  \includegraphics[width=\linewidth]{consolidated/validation_received_pulse.pdf}}\\[2pt]
+\subfloat[Signed delay error.\label{fig:validation_delay_error}]{%
+  \includegraphics[width=\linewidth]{consolidated/validation_delay_error.pdf}}
+\end{minipage}
 \caption{Phase recovery and pulse localization on validation seed 120000. The phase estimates share the truth's QPSK orientation after alignment. The shaded interval locates the pulse in the common received record. Signed errors are relative to its onset at sample 1432.}
 
 \label{fig:campaign_single_record}

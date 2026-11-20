@@ -1,1 +1,0 @@
-all paired confidence intervals, candidate recall and seed variability saved

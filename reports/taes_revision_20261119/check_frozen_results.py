@@ -1,12 +1,16 @@
 """Recompute secondary comparisons from the frozen per-record and per-window outputs."""
 from collections import defaultdict
+from io import BytesIO
 import json
 from pathlib import Path
 
 import numpy as np
 
-CAMPAIGN = Path("results/taes_baseline_redesign_campaign_4f604720fec2")
-SCANS = Path("results/taes_complete_delay_scans_4f604720fec2")
+from research.taes_baseline_redesign.archive_outputs import open_independent_result
+
+RESULTS_ROOT = Path("archive/results") if Path("archive/results/taes_baseline_redesign_campaign_4f604720fec2/base").is_dir() else Path("results")
+CAMPAIGN = RESULTS_ROOT / "taes_baseline_redesign_campaign_4f604720fec2"
+SCANS = RESULTS_ROOT / "taes_complete_delay_scans_4f604720fec2"
 
 
 def main():
@@ -21,12 +25,14 @@ def main():
         rows = {row["method"]: row for row in base["rows"]}
         proposed = rows["Proposed"]
         scan = (SCANS / "records" / path.name).with_suffix(".npz")
-        field = "expp_0_window_objectives"
-        if not scan.exists():
-            scan = (CAMPAIGN / "independent" / path.name).with_suffix(".npz")
-            field = "FullEXPP_natural_window_objectives"
-        with np.load(scan) as arrays:
-            objectives = arrays[field]
+        if scan.is_file():
+            with np.load(scan) as arrays:
+                objectives = arrays["expp_0_window_objectives"]
+        else:
+            with open_independent_result(CAMPAIGN, scan.name) as stream:
+                packed_arrays = BytesIO(stream.read())
+            with np.load(packed_arrays) as arrays:
+                objectives = arrays["FullEXPP_natural_window_objectives"]
         assert len(objectives) == 2881 and np.isfinite(objectives).all()
         for stage in base["variant_traces"]["Proposed"]:
             delays = np.array(stage["selected"])

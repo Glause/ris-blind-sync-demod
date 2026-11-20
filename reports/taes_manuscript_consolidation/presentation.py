@@ -9,7 +9,9 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 import numpy as np
 
-from aggregate import OUT, ROOT, SNRS, read
+from aggregate import OUT, SNRS, read
+
+FIGURE_INPUTS = Path("results/figure_inputs")
 
 TEX = Path("manuscript/Blind Synchronization and Two-Bit Demodulation of RIS-Assisted Ambient Backscatter LFM Signals via Physics-Guided Candidate Search")
 FIGURES = TEX / "figures/consolidated"
@@ -247,7 +249,7 @@ def plot_main(paired, budgets):
 def plot_qualitative(lock):
     sources = {}
     for filename in ("qualitative_outputs.npz", "qualitative_CNN.npz"):
-        with np.load(ROOT / "validation" / filename) as arrays:
+        with np.load(FIGURE_INPUTS / filename) as arrays:
             sources.update({key: arrays[key] for key in arrays.files})
     truth, y, k0 = sources["truth"], sources["y"], int(sources["k_true"])
     assert k0 == 1432 and len(truth) == 320
@@ -273,34 +275,32 @@ def plot_qualitative(lock):
         rows.append(dict(method=label, delay=k, signed_error=k-k0, accuracy_percent=accuracy))
 
     colors = ["#eff3fa", "#68b5bc", "#bd7139", "#39365e"]
-    fig = plt.figure(figsize=(7.16, 3.18), layout="constrained")
-    grid = fig.add_gridspec(2, 2, width_ratios=[1.55, 1])
-    left = fig.add_subplot(grid[:, 0])
-    right = fig.add_subplot(grid[0, 1])
-    onset = fig.add_subplot(grid[1, 1])
+    phase_fig, left = plt.subplots(figsize=(4.27, 2.83), layout="constrained")
+    pulse_fig, right = plt.subplots(figsize=(2.75, 1.29), layout="constrained")
+    delay_fig, onset = plt.subplots(figsize=(2.75, 1.29), layout="constrained")
     left.grid(False)
     left.imshow(phases, cmap=ListedColormap(colors), vmin=-.5, vmax=3.5,
                 interpolation="nearest", aspect="auto", origin="upper")
     left.hlines([.5, 1.5, 2.5], -.5, len(truth)-.5, color="white", linewidth=1.1)
     left.set(xlabel="Within-pulse sample", yticks=range(len(row_labels)), yticklabels=row_labels,
-             xticks=[0, 80, 160, 240, 319], title="Phase-state recovery")
+             xticks=[0, 80, 160, 240, 319])
     left.legend(handles=[Patch(facecolor=c, edgecolor=".75", linewidth=.35, label=label)
                          for c, label in zip(colors, ["1", "$j$", "$-1$", "$-j$"])],
                 loc="upper center", bbox_to_anchor=(.5, -.15), ncol=4, frameon=False,
                 handlelength=1, columnspacing=1, borderaxespad=0)
     right.axvspan(k0, k0 + len(truth), color=COLORS[0], alpha=.16, linewidth=0)
     right.plot(np.arange(len(y)), abs(y), color="#495561", lw=.42)
-    right.set(xlabel="Received-record sample", ylabel="Magnitude", title="Received pulse",
+    right.set(xlabel="Received-record sample", ylabel="Magnitude",
               xlim=(0, len(y)-1), ylim=(0, None), xticks=[0, 1600, 3199])
     for i, row in enumerate(rows[:3]):
         onset.plot(row["signed_error"], i, ["s", "o", "^"][i], color=COLORS[i], markersize=5.2)
     onset.axvline(0, color="#647180", linewidth=.75, linestyle="--", zorder=0)
     onset.set(xlim=(-1.55, 1.55), ylim=(2.5, -.5), xticks=[-1, 0, 1], yticks=[0, 1, 2],
               yticklabels=["Proposed", "GA", "AM-DP"], xlabel="Delay error (samples)")
-    left.set_title("Phase-state recovery")
-    left.set_yticklabels(["True", "Proposed", "GA", "AM-DP"])
     left.tick_params(axis="y", length=0)
-    save(fig, "validation_comparison")
+    save(phase_fig, "validation_phase_states")
+    save(pulse_fig, "validation_received_pulse")
+    save(delay_fig, "validation_delay_error")
     checkpoint = next(c for c in lock["checkpoints"] if c["family"]=="positive_real" and c["training_seed"]==0)
     (OUT/"qualitative_identity.json").write_text(json.dumps(dict(
         seed=120000, snr_db=-2, gain="positive_real", true_delay=k0, outputs=rows,
@@ -323,7 +323,7 @@ def main():
     groups = paired["groups"] | {f"all|{method}|natural|{snr}": row
                                 for key, row in scans["groups"].items()
                                 for method, snr in [key.split("|")]}
-    lock = read(ROOT/"locked_config.json")
+    lock = read(FIGURE_INPUTS / "locked_config.json")
     write_tables(groups)
     write_scan_findings(scans)
     write_round_table(groups, paired["recall"])

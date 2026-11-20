@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "input_length": 80,
-  "bins": 16,
-  "forward_and_backward_exact_CPU": true,
-  "ties_checked": true,
-  "reason": "CUDA deterministic adaptive-max-pool backward unsupported; fixed disjoint windows are identical for this input length; default CNN architecture unchanged."
-}
