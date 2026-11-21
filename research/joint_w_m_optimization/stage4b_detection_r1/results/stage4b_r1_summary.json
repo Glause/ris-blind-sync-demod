@@ -1,0 +1,24 @@
+{
+  "stage": "4B-R1",
+  "protocol_sha256": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4",
+  "audit_overall": "PASS",
+  "audit_n_fail": 0,
+  "sample_conservation_all_ok": true,
+  "comparisons": {
+    "glrt_T_vs_matched_filter": {
+      "n_significant_raw": 25,
+      "n_significant_holm": 23
+    },
+    "glrt_T_vs_energy_detector": {
+      "n_significant_raw": 0,
+      "n_significant_holm": 0
+    }
+  },
+  "figures": {
+    "fig1_pd_snr": "D:\\0gzh\\RL_cbm_extract\\research\\joint_w_m_optimization\\stage4b_detection_r1\\results\\figures\\fig1_pd_snr.pdf",
+    "fig2_mode_detection": "D:\\0gzh\\RL_cbm_extract\\research\\joint_w_m_optimization\\stage4b_detection_r1\\results\\figures\\fig2_mode_detection.pdf",
+    "fig3_mode_recovery": "D:\\0gzh\\RL_cbm_extract\\research\\joint_w_m_optimization\\stage4b_detection_r1\\results\\figures\\fig3_mode_recovery.pdf",
+    "fig4_detection_vs_recovery": "D:\\0gzh\\RL_cbm_extract\\research\\joint_w_m_optimization\\stage4b_detection_r1\\results\\figures\\fig4_detection_vs_recovery.pdf",
+    "fig5_paired_energy": "D:\\0gzh\\RL_cbm_extract\\research\\joint_w_m_optimization\\stage4b_detection_r1\\results\\figures\\fig5_paired_energy.pdf"
+  }
+}

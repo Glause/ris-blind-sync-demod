@@ -1,0 +1,94 @@
+{
+  "stage": "4B-R1-m320-bottleneck",
+  "protocol_sha256": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4",
+  "source": "stage4b_detection/results/m320_benchmark.json (1 H0 + 3 H1, already run)",
+  "no_new_experiment": true,
+  "no_optimiser_implemented": true,
+  "h0": [
+    {
+      "glrt_total_s": 4558.92579810007,
+      "glrt_total_min": 75.98209663500117,
+      "windows_solved": 2584,
+      "L": 2881,
+      "pruning_fraction": 0.10308920513710518,
+      "solved_fraction": 0.8969107948628948,
+      "exact_lift_share": 0.9934764124242298,
+      "certification_status": "CERTIFIED_UNIQUE"
+    }
+  ],
+  "h1": [
+    {
+      "snr_db": 0.0,
+      "glrt_total_s": 310.17052409995813,
+      "windows_solved": 165,
+      "L": 2881,
+      "pruning_fraction": 0.9427282193682749,
+      "exact_lift_share": 0.9926833734219617,
+      "delay_correct": true,
+      "certification_status": "CERTIFIED_UNIQUE"
+    },
+    {
+      "snr_db": 4.0,
+      "glrt_total_s": 148.10136349999812,
+      "windows_solved": 83,
+      "L": 2881,
+      "pruning_fraction": 0.9711905588337383,
+      "exact_lift_share": 0.9915237694626224,
+      "delay_correct": true,
+      "certification_status": "CERTIFIED_UNIQUE"
+    },
+    {
+      "snr_db": 8.0,
+      "glrt_total_s": 75.12933989998419,
+      "windows_solved": 39,
+      "L": 2881,
+      "pruning_fraction": 0.986463033668865,
+      "exact_lift_share": 0.9902388454220308,
+      "delay_correct": true,
+      "certification_status": "CERTIFIED_UNIQUE"
+    }
+  ],
+  "hypothetical_h0_calibration_n2995_days": 158.03220793182535,
+  "stage5_issues": [
+    {
+      "id": "S5-01",
+      "priority": "P0",
+      "title": "M=320 H0 certified detection cost is prohibitive",
+      "evidence": "H0 noise record: 4559 s (~76 min), B1 prunes only 10.3% (solves 2584/2881 windows). A p=0.001 H0 calibration needs n>=2995 such records.",
+      "implication": "Brute-force M=320 H0 calibration ~158 days; a full M=320 Pd-Pfa campaign is infeasible with the current exact solver.",
+      "direction": "Tighter admissible window upper bounds; cheap approximate pre-screening followed by exact certified re-check of survivors; reduce effective B via unknown piecewise-hold priors (change-point / model selection, NOT a fixed B)."
+    },
+    {
+      "id": "S5-02",
+      "priority": "P1",
+      "title": "Exact rational phase sweep dominates runtime (~99%)",
+      "evidence": "exact_lift_s / total ~ 99.3%, 99.3%, 99.2%, 99.0%; ~1.75-1.87 s per solved window at B=320.",
+      "implication": "Even with perfect pruning, each solved window costs ~1.8 s at B=320.",
+      "direction": "Faster exact inner sweep (vectorised rational arithmetic, candidate reduction) while preserving exactness; or certified bounds that avoid solving most windows."
+    },
+    {
+      "id": "S5-03",
+      "priority": "P1",
+      "title": "B1 pruning is strong with signal but weak on noise",
+      "evidence": "H1 pruning snr0.0:94.3%, snr4.0:97.1%, snr8.0:98.6% vs H0 10.3%.",
+      "implication": "Detection (H1) is affordable at M=320 (1-5 min/record); false-alarm calibration (H0) is the bottleneck.",
+      "direction": "Noise-specific upper bounds / early termination; importance sampling for H0 tails (must be separately validated, not substituted for Monte Carlo)."
+    },
+    {
+      "id": "S5-04",
+      "priority": "P2",
+      "title": "Full-window equivalence not checked at M=320",
+      "evidence": "Full-window scan ~2881 x 1.8 s ~ 86 min/record; not run.",
+      "implication": "B1 statistic-equivalence at M=320 rests on the small-M proof (36/36).",
+      "direction": "If needed, a single full-window reference record at M=320 (costly) or a structural argument that B1 pruning is statistic-preserving for any B."
+    },
+    {
+      "id": "S5-05",
+      "priority": "P2",
+      "title": "Robustness extensions deferred",
+      "evidence": "Current model: single pulse, single target, integer delay, zero Doppler, AWGN.",
+      "implication": "Doppler / clutter / multipath / fractional delay are out of the certified model.",
+      "direction": "Stage 5 robustness study; any extension must re-establish the certification chain, not reuse the current exact-optimum claim."
+    }
+  ]
+}

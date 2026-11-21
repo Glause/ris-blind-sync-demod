@@ -1,0 +1,222 @@
+{
+  "stage": "4B-R1-audit",
+  "protocol_sha256": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4",
+  "n_checks": 22,
+  "n_pass": 22,
+  "n_fail": 0,
+  "n_warn": 0,
+  "overall": "PASS",
+  "checks": [
+    {
+      "id": "A01",
+      "description": "frozen protocol sha256 matches the required value",
+      "status": "PASS",
+      "severity": null,
+      "detail": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4"
+    },
+    {
+      "id": "A02",
+      "description": "stored analysis protocol hash matches frozen protocol",
+      "status": "PASS",
+      "severity": null,
+      "detail": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4"
+    },
+    {
+      "id": "A03",
+      "description": "H1 count == 26640",
+      "status": "PASS",
+      "severity": null,
+      "detail": 26640
+    },
+    {
+      "id": "A04",
+      "description": "H0 calibration count == 18000",
+      "status": "PASS",
+      "severity": null,
+      "detail": 18000
+    },
+    {
+      "id": "A05",
+      "description": "H0 test count == 18000",
+      "status": "PASS",
+      "severity": null,
+      "detail": 18000
+    },
+    {
+      "id": "A06",
+      "description": "total records == 62640",
+      "status": "PASS",
+      "severity": null,
+      "detail": 62640
+    },
+    {
+      "id": "A07",
+      "description": "counts match stored analysis totals",
+      "status": "PASS",
+      "severity": null,
+      "detail": "recomputed vs stored"
+    },
+    {
+      "id": "A08",
+      "description": "all H1 CERTIFIED_UNIQUE",
+      "status": "PASS",
+      "severity": null,
+      "detail": {
+        "CERTIFIED_UNIQUE": 26640
+      }
+    },
+    {
+      "id": "A09",
+      "description": "0 unresolved / degenerate / bound / accounting / dominance violations",
+      "status": "PASS",
+      "severity": null,
+      "detail": {
+        "unresolved": 0,
+        "degenerate": 0,
+        "bound_bad": 0,
+        "acct_bad": 0,
+        "dom_bad": 0
+      }
+    },
+    {
+      "id": "A10",
+      "description": "H0 calib / H0 test / H1 seeds pairwise disjoint (actual checkpoint seeds)",
+      "status": "PASS",
+      "severity": null,
+      "detail": "per-geometry set intersections empty"
+    },
+    {
+      "id": "A11",
+      "description": "checkpoint seeds match seed manifest exactly",
+      "status": "PASS",
+      "severity": null,
+      "detail": "calib/test/h1 seed sets equal manifest"
+    },
+    {
+      "id": "A12",
+      "description": "manifest protocol hash matches frozen protocol",
+      "status": "PASS",
+      "severity": null,
+      "detail": "89996c18a1d7323aa25e0f5244eb497beb0be14dcd806f657dd39f103df967d4"
+    },
+    {
+      "id": "A13",
+      "description": "glrt_T column equals float(T_exact) (rounding only)",
+      "status": "PASS",
+      "severity": null,
+      "detail": {
+        "max_abs_err": 0.0
+      }
+    },
+    {
+      "id": "A14",
+      "description": "glrt_rho within [rho_lo, rho_hi] within [0,1]",
+      "status": "PASS",
+      "severity": null,
+      "detail": "per-record interval containment"
+    },
+    {
+      "id": "A15",
+      "description": "all five statistics finite",
+      "status": "PASS",
+      "severity": null,
+      "detail": "np.isfinite all"
+    },
+    {
+      "id": "A16",
+      "description": "every detector threshold re-derived from its OWN H0 calib matches stored",
+      "status": "PASS",
+      "severity": null,
+      "detail": "all etas identical"
+    },
+    {
+      "id": "A17",
+      "description": "P_FA re-derived on H0 TEST matches stored",
+      "status": "PASS",
+      "severity": null,
+      "detail": "false-alarm counts identical"
+    },
+    {
+      "id": "A18",
+      "description": "P_D re-derived on H1 matches stored",
+      "status": "PASS",
+      "severity": null,
+      "detail": "detection counts identical per geom/snr/detector"
+    },
+    {
+      "id": "A19",
+      "description": "paired discordant counts re-derived on identical H1 match stored",
+      "status": "PASS",
+      "severity": null,
+      "detail": "b/c identical for all 4 comparisons x 6 snr x 6 geom"
+    },
+    {
+      "id": "A20",
+      "description": "analysis.run_analysis(write=False) reproduces stored JSON exactly",
+      "status": "PASS",
+      "severity": null,
+      "detail": "byte-identical canonical JSON"
+    },
+    {
+      "id": "A21",
+      "description": "report 'almost all SNR>=0 GLRT>MF significant' is precise",
+      "status": "PASS",
+      "severity": null,
+      "detail": {
+        "n_snr_ge0_cells": 24,
+        "n_significant": 18,
+        "n_not_significant": 6,
+        "not_significant_cells": [
+          {
+            "cell": "M8_N24/snr=0.0",
+            "p": 0.08708912722374706,
+            "diff": 0.05277777777777778
+          },
+          {
+            "cell": "M8_N24/snr=8.0",
+            "p": 0.2500000000000002,
+            "diff": 0.008333333333333333
+          },
+          {
+            "cell": "M16_N48/snr=8.0",
+            "p": 1.0,
+            "diff": 0.0
+          },
+          {
+            "cell": "M16_N80/snr=8.0",
+            "p": 1.0,
+            "diff": 0.002777777777777778
+          },
+          {
+            "cell": "M32_N96/snr=8.0",
+            "p": 1.0,
+            "diff": 0.0
+          },
+          {
+            "cell": "M32_N160/snr=8.0",
+            "p": 1.0,
+            "diff": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "A22",
+      "description": "report 'GLRT vs Energy not significant' holds at raw alpha=0.05",
+      "status": "PASS",
+      "severity": null,
+      "detail": {
+        "significant_cells": []
+      }
+    }
+  ],
+  "recomputed_totals": {
+    "n_h1": 26640,
+    "n_h0_calibration": 18000,
+    "n_h0_test": 18000,
+    "cert_statuses": {
+      "CERTIFIED_UNIQUE": 26640
+    }
+  },
+  "three_levels_note": "statistic magnitude (pointwise T ordering, a theorem) is distinct from detection probability at matched P_FA (paired McNemar) and from post-detection recovery (delay/SER/whole-frame); none substitutes for another"
+}
