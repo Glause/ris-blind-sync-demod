@@ -69,40 +69,84 @@ def wilson_score_interval(k: int, n: int, z: float = Z95) -> tuple:
 
 
 def newcombe_paired_score_ci(n11: int, n10: int, n01: int, n00: int,
-                             z: float = Z95) -> dict:
-    """Newcombe method-10 hybrid Wilson-score CI for the paired difference ``p1 - p2``.
+                             z: float = Z95, continuity_correction: bool = True) -> dict:
+    """Newcombe (1998) **Method 10** hybrid Wilson-score CI for the paired difference.
 
-    Cells: ``n11`` both detect, ``n10`` A-only (b), ``n01`` B-only (c), ``n00`` both miss.
-    ``p1=(n11+n10)/n``, ``p2=(n11+n01)/n``, ``diff=(n10-n01)/n``.  The within-pair
-    correlation ``phi = (p11 - p1 p2)/sqrt(p1(1-p1)p2(1-p2))`` couples the two marginal
-    Wilson intervals so the result is a *paired* interval.
+    Reference: R. G. Newcombe, "Improved confidence intervals for the difference between
+    binomial proportions based on paired data", Statist. Med. 17:2635-2650 (1998),
+    sections 4-5, method 10 (DOI 10.1002/(SICI)1097-0258(19981130)17:22<2635::AID-SIM954>3.0.CO;2-C).
 
-    Degenerate handling: when a marginal proportion is 0 or 1 the correlation denominator
-    vanishes; ``phi`` is then set to 0 (the Wilson marginals still give a finite, sensible
-    interval).  When ``n=0`` the interval is the trivial [-1, 1].
+    Four-fold table (count scale): ``e=n11`` both detect, ``f=n10`` A-only, ``g=n01``
+    B-only, ``h=n00`` both miss; ``n=e+f+g+h``.  ``p1=(e+f)/n``, ``p2=(e+g)/n``,
+    ``diff=(f-g)/n``.
+
+    Method 8 (uncorrected) correlation:
+        phi_raw = (e h - f g) / sqrt((e+f)(g+h)(e+g)(f+h)),   phi_raw = 0 if denom == 0.
+    **Method 10 continuity correction** (the fix): when ``e h > f g`` the *count-scale*
+    numerator is replaced by ``max(e h - f g - n/2, 0)``; when ``e h <= f g`` it is left
+    unchanged.  The corrected numerator is divided by the SAME denominator.  ``n/2`` is a
+    count-scale correction -- it is NOT subtracted from a probability-scale numerator.
+    This correction (applied only for positive association) removes the zero-width
+    interval that Method 8 produces when ``f=g=0`` and ``e=h=n/2`` (paper section 6(c)).
+
+    The marginal Wilson score intervals and the Method 8/10 combination are unchanged:
+        dl2 = p1 - l1,  du2 = u1 - p1   (Wilson limits l1,u1 for p1)
+        dl3 = p2 - l2,  du3 = u2 - p2   (Wilson limits l2,u2 for p2)
+        lower = diff - sqrt(dl2^2 + du3^2 - 2 phi dl2 du3)
+        upper = diff + sqrt(du2^2 + dl3^2 - 2 phi du2 dl3)
+
+    Degenerate handling (paper section 4): if any marginal frequency e+f, g+h, e+g, f+h is
+    zero the denominator vanishes and phi is set to 0; the Wilson marginals still give a
+    finite interval.  No NaN/Inf; the interval is clipped to [-1, 1] and always contains
+    the point estimate ``diff``.
+
+    ``continuity_correction=False`` reproduces the uncorrected Method 8 (for comparison).
     """
-    n = n11 + n10 + n01 + n00
+    e, f, g, h = int(n11), int(n10), int(n01), int(n00)
+    n = e + f + g + h
     if n == 0:
-        return {"diff": 0.0, "lo": -1.0, "hi": 1.0, "phi": 0.0,
-                "method": "newcombe_hybrid_wilson_score_method10", "degenerate": True}
-    p1 = (n11 + n10) / n
-    p2 = (n11 + n01) / n
-    p11 = n11 / n
-    diff = p1 - p2
-    l1, u1 = wilson_score_interval(n11 + n10, n, z)
-    l2, u2 = wilson_score_interval(n11 + n01, n, z)
-    denom = math.sqrt(max(p1 * (1 - p1) * p2 * (1 - p2), 0.0))
-    phi = (p11 - p1 * p2) / denom if denom > 0 else 0.0
+        return {"diff": 0.0, "lo": -1.0, "hi": 1.0, "phi": 0.0, "phi_raw": 0.0,
+                "phi_correction_applied": False, "continuity_correction": continuity_correction,
+                "method": "newcombe_method10", "degenerate": True}
+    p1 = (e + f) / n
+    p2 = (e + g) / n
+    diff = (f - g) / n
+    l1, u1 = wilson_score_interval(e + f, n, z)
+    l2, u2 = wilson_score_interval(e + g, n, z)
+    # correlation on the COUNT scale so the n/2 continuity correction is dimensionally correct
+    denom = math.sqrt(float((e + f) * (g + h) * (e + g) * (f + h)))
+    raw_num = e * h - f * g
+    if denom == 0.0:
+        phi_raw = 0.0
+        phi = 0.0
+        correction_applied = False
+        degenerate = True
+    else:
+        phi_raw = raw_num / denom
+        if continuity_correction and raw_num > 0:
+            num = max(raw_num - n / 2.0, 0.0)
+            correction_applied = True
+        else:
+            num = float(raw_num)
+            correction_applied = False
+        phi = num / denom
+        degenerate = False
+    phi_raw = max(-1.0, min(1.0, phi_raw))
     phi = max(-1.0, min(1.0, phi))
-    # Newcombe method 10 combination (accounts for the pairing through phi)
-    term_lo = (p1 - l1) ** 2 + (u2 - p2) ** 2 - 2 * phi * (p1 - l1) * (u2 - p2)
-    term_hi = (u1 - p1) ** 2 + (p2 - l2) ** 2 - 2 * phi * (u1 - p1) * (p2 - l2)
-    lo = diff - math.sqrt(max(term_lo, 0.0))
-    hi = diff + math.sqrt(max(term_hi, 0.0))
-    return {"diff": diff, "lo": max(-1.0, lo), "hi": min(1.0, hi), "phi": phi,
+    dl2 = p1 - l1
+    du2 = u1 - p1
+    dl3 = p2 - l2
+    du3 = u2 - p2
+    d = math.sqrt(max(dl2 * dl2 + du3 * du3 - 2.0 * phi * dl2 * du3, 0.0))
+    ee = math.sqrt(max(du2 * du2 + dl3 * dl3 - 2.0 * phi * du2 * dl3, 0.0))
+    lo = max(-1.0, diff - d)
+    hi = min(1.0, diff + ee)
+    return {"diff": diff, "lo": lo, "hi": hi, "phi": phi, "phi_raw": phi_raw,
+            "phi_correction_applied": correction_applied,
+            "continuity_correction": continuity_correction,
             "wilson_p1": [l1, u1], "wilson_p2": [l2, u2],
-            "method": "newcombe_hybrid_wilson_score_method10",
-            "degenerate": denom == 0}
+            "method": "newcombe_method10" if continuity_correction else "newcombe_method8",
+            "degenerate": degenerate}
 
 
 def wald_paired_ci(n10: int, n01: int, n: int, z: float = Z95) -> dict:

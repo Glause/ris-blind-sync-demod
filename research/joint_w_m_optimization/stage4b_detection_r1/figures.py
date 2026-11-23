@@ -149,10 +149,17 @@ def fig_paired_energy(comparisons):
     ax.axvline(0, color="k", lw=0.8)
     ax.set_yticks([y for y, _ in ylabels])
     ax.set_yticklabels([t for _, t in ylabels], fontsize=6)
-    ax.set_xlabel("paired $P_D$ difference (GLRT-T $-$ energy), Newcombe 95% score CI")
+    ax.set_xlabel("paired $P_D$ difference (GLRT-T $-$ energy), Newcombe Method-10 95% score CI")
     ax.set_title(f"GLRT-T vs energy detector — {fam['n_significant_holm']}/{fam['n_comparisons']} "
-                 f"significant after Holm (red); blue = not rejected")
+                 f"significant after Holm")
     ax.set_xlim(-0.12, 0.12)
+    from matplotlib.lines import Line2D
+    handles = [Line2D([0], [0], marker="o", color="#d62728", lw=0.9, markersize=4,
+                      label="significant after Holm (36-cell family)"),
+               Line2D([0], [0], marker="o", color="#1f77b4", lw=0.9, markersize=4,
+                      label="not rejected"),
+               Line2D([0], [0], color="k", lw=0.8, label="zero difference")]
+    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=6.5)
     fig.tight_layout()
     return _save(fig, "fig5_paired_energy")
 

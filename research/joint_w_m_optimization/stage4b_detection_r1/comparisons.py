@@ -59,12 +59,39 @@ def build_comparisons(proto: dict, stored: dict, target: str = "0.05") -> dict:
             "holm_alpha": 0.05,
             "rows": rows,
         }
+    # ---- P2-01: joint 72-item Holm sensitivity analysis -------------------
+    # Pool ALL 72 exact McNemar p-values (36 MF + 36 Energy) into one family and
+    # apply Holm.  This is a SENSITIVITY analysis, distinct from the two pre-defined
+    # 36-item families (which are retained unchanged above).
+    joint_rows = []
+    for key, _ in PAIRS:
+        for r in families[key]["rows"]:
+            joint_rows.append((key, r))
+    joint_p = [r["mcnemar_exact_p"] for _, r in joint_rows]
+    joint_holm = holm_correction(joint_p, alpha=0.05)
+    for (key, r), adj, rej in zip(joint_rows, joint_holm["adjusted"], joint_holm["reject"]):
+        r["holm_adjusted_p_joint72"] = adj
+        r["significant_joint72"] = rej
+    joint = {
+        "n_comparisons": len(joint_rows),
+        "holm_alpha": 0.05,
+        "n_significant_raw": joint_holm["n_reject_raw"],
+        "n_significant_holm_joint72": joint_holm["n_reject_holm"],
+        "per_family": {key: {"n_significant_raw": families[key]["n_significant_raw"],
+                             "n_significant_holm_36": families[key]["n_significant_holm"]}
+                       for key, _ in PAIRS},
+        "interpretation": ("joint 72-item Holm is a sensitivity analysis; the two pre-defined "
+                           "36-item families remain the primary confirmatory tests. Statistical "
+                           "significance is NOT practical equivalence."),
+    }
     return {
         "stage": "4B-R1-comparisons", "protocol_sha256": proto["protocol_sha256"],
         "target_pfa": target,
-        "ci_method": "newcombe_hybrid_wilson_score_method10 (paired); exact McNemar retained; "
-                     "Wald shown for comparison only",
-        "multiplicity": "Holm-Bonferroni within each 36-cell family (6 geometries x 6 SNR)",
+        "ci_method": "newcombe_method10 (continuity-corrected phi, paired); exact McNemar retained; "
+                     "Wald and uncorrected Method 8 shown for comparison only",
+        "multiplicity": "Holm-Bonferroni within each 36-cell family (6 geometries x 6 SNR); "
+                        "plus a joint 72-item Holm sensitivity analysis",
         "interpretation_rule": "non-rejection is NOT proof of equivalence (no TOST margin pre-specified)",
         "families": families,
+        "joint_72": joint,
     }

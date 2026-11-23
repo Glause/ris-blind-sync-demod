@@ -1,0 +1,938 @@
+{
+  "stage": "4B-R1-Fix-coverage",
+  "n_sim": 20000,
+  "n_values": [
+    60,
+    360,
+    1500
+  ],
+  "base_seed": 20261123,
+  "methods": {
+    "m10": "Newcombe Method 10 (continuity-corrected phi)",
+    "m8": "Newcombe Method 8 (uncorrected phi)",
+    "wald": "Wald paired interval"
+  },
+  "note": "coverage is per-scenario; mean alone is insufficient. Boundary and small-discordant scenarios are where Method 10 differs from Method 8/Wald.",
+  "scenarios": [
+    {
+      "scenario": "moderate_pos_corr",
+      "description": "positive association, delta=+0.02",
+      "true_probs": {
+        "p11": 0.66,
+        "p10": 0.04,
+        "p01": 0.02,
+        "p00": 0.28
+      },
+      "true_delta": 0.02,
+      "true_phi": 0.8607533668498877,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20261183,
+      "coverage": {
+        "m10": 0.9824,
+        "m8": 0.9422,
+        "wald": 0.90205
+      },
+      "mean_width": {
+        "m10": 0.1407543909606315,
+        "m8": 0.12485600559502773,
+        "wald": 0.11762806722217434
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0251
+      }
+    },
+    {
+      "scenario": "moderate_pos_corr",
+      "description": "positive association, delta=+0.02",
+      "true_probs": {
+        "p11": 0.66,
+        "p10": 0.04,
+        "p01": 0.02,
+        "p00": 0.28
+      },
+      "true_delta": 0.02,
+      "true_phi": 0.8607533668498877,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20261483,
+      "coverage": {
+        "m10": 0.9566,
+        "m8": 0.95075,
+        "wald": 0.9486
+      },
+      "mean_width": {
+        "m10": 0.05162225674057721,
+        "m8": 0.050461102993614025,
+        "wald": 0.05006667793982807
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "moderate_pos_corr",
+      "description": "positive association, delta=+0.02",
+      "true_probs": {
+        "p11": 0.66,
+        "p10": 0.04,
+        "p01": 0.02,
+        "p00": 0.28
+      },
+      "true_delta": 0.02,
+      "true_phi": 0.8607533668498877,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20262623,
+      "coverage": {
+        "m10": 0.95215,
+        "m8": 0.9513,
+        "wald": 0.95035
+      },
+      "mean_width": {
+        "m10": 0.024852882929968356,
+        "m8": 0.024715105831761237,
+        "wald": 0.0246697311681882
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "strong_pos_corr",
+      "description": "strong positive association, delta=+0.10",
+      "true_probs": {
+        "p11": 0.6,
+        "p10": 0.12,
+        "p01": 0.02,
+        "p00": 0.26
+      },
+      "true_delta": 0.09999999999999999,
+      "true_phi": 0.704787688017245,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20262183,
+      "coverage": {
+        "m10": 0.95215,
+        "m8": 0.9428,
+        "wald": 0.93405
+      },
+      "mean_width": {
+        "m10": 0.18989338599135372,
+        "m8": 0.1787664155046609,
+        "wald": 0.17873416069552356
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0001
+      }
+    },
+    {
+      "scenario": "strong_pos_corr",
+      "description": "strong positive association, delta=+0.10",
+      "true_probs": {
+        "p11": 0.6,
+        "p10": 0.12,
+        "p01": 0.02,
+        "p00": 0.26
+      },
+      "true_delta": 0.09999999999999999,
+      "true_phi": 0.704787688017245,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20262483,
+      "coverage": {
+        "m10": 0.9515,
+        "m8": 0.949,
+        "wald": 0.94875
+      },
+      "mean_width": {
+        "m10": 0.07495841213565972,
+        "m8": 0.07416863456249842,
+        "wald": 0.07420047000701545
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "strong_pos_corr",
+      "description": "strong positive association, delta=+0.10",
+      "true_probs": {
+        "p11": 0.6,
+        "p10": 0.12,
+        "p01": 0.02,
+        "p00": 0.26
+      },
+      "true_delta": 0.09999999999999999,
+      "true_phi": 0.704787688017245,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20263623,
+      "coverage": {
+        "m10": 0.94995,
+        "m8": 0.94905,
+        "wald": 0.94905
+      },
+      "mean_width": {
+        "m10": 0.03654663350228607,
+        "m8": 0.036453232434880065,
+        "wald": 0.0364579143435228
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "negative_corr",
+      "description": "negative association, delta=0",
+      "true_probs": {
+        "p11": 0.2,
+        "p10": 0.3,
+        "p01": 0.3,
+        "p00": 0.2
+      },
+      "true_delta": 0.0,
+      "true_phi": -0.19999999999999996,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20263183,
+      "coverage": {
+        "m10": 0.94845,
+        "m8": 0.94845,
+        "wald": 0.94455
+      },
+      "mean_width": {
+        "m10": 0.3766563582945068,
+        "m8": 0.3763696875743468,
+        "wald": 0.38797560346174903
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "negative_corr",
+      "description": "negative association, delta=0",
+      "true_probs": {
+        "p11": 0.2,
+        "p10": 0.3,
+        "p01": 0.3,
+        "p00": 0.2
+      },
+      "true_delta": 0.0,
+      "true_phi": -0.19999999999999996,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20263483,
+      "coverage": {
+        "m10": 0.9537,
+        "m8": 0.9537,
+        "wald": 0.95305
+      },
+      "mean_width": {
+        "m10": 0.15899439255892794,
+        "m8": 0.15899437217676515,
+        "wald": 0.15983745439306493
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "negative_corr",
+      "description": "negative association, delta=0",
+      "true_probs": {
+        "p11": 0.2,
+        "p10": 0.3,
+        "p01": 0.3,
+        "p00": 0.2
+      },
+      "true_delta": 0.0,
+      "true_phi": -0.19999999999999996,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20264623,
+      "coverage": {
+        "m10": 0.9498,
+        "m8": 0.9498,
+        "wald": 0.9498
+      },
+      "mean_width": {
+        "m10": 0.07825830208792946,
+        "m8": 0.07825830208792946,
+        "wald": 0.07835836248229469
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "near_zero_corr",
+      "description": "independent detectors, delta=0",
+      "true_probs": {
+        "p11": 0.25,
+        "p10": 0.25,
+        "p01": 0.25,
+        "p00": 0.25
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.0,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20264183,
+      "coverage": {
+        "m10": 0.94445,
+        "m8": 0.94445,
+        "wald": 0.94145
+      },
+      "mean_width": {
+        "m10": 0.3462049468587727,
+        "m8": 0.34342944091957633,
+        "wald": 0.3539754952086807
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "near_zero_corr",
+      "description": "independent detectors, delta=0",
+      "true_probs": {
+        "p11": 0.25,
+        "p10": 0.25,
+        "p01": 0.25,
+        "p00": 0.25
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.0,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20264483,
+      "coverage": {
+        "m10": 0.9505,
+        "m8": 0.95015,
+        "wald": 0.94965
+      },
+      "mean_width": {
+        "m10": 0.14527549626200773,
+        "m8": 0.1450791993165443,
+        "wald": 0.1458479747793068
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "near_zero_corr",
+      "description": "independent detectors, delta=0",
+      "true_probs": {
+        "p11": 0.25,
+        "p10": 0.25,
+        "p01": 0.25,
+        "p00": 0.25
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.0,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20265623,
+      "coverage": {
+        "m10": 0.9489,
+        "m8": 0.9489,
+        "wald": 0.9488
+      },
+      "mean_width": {
+        "m10": 0.07146980702788372,
+        "m8": 0.07144629453951323,
+        "wald": 0.07153763092681939
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "low_discordant",
+      "description": "low discordant probability (0.03), delta=+0.01",
+      "true_probs": {
+        "p11": 0.95,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.02
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.562400557583895,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20265183,
+      "coverage": {
+        "m10": 0.9983,
+        "m8": 0.99575,
+        "wald": 0.82835
+      },
+      "mean_width": {
+        "m10": 0.14850235963169708,
+        "m8": 0.1382746855613434,
+        "wald": 0.07673990987766194
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.16035
+      }
+    },
+    {
+      "scenario": "low_discordant",
+      "description": "low discordant probability (0.03), delta=+0.01",
+      "true_probs": {
+        "p11": 0.95,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.02
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.562400557583895,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20265483,
+      "coverage": {
+        "m10": 0.96675,
+        "m8": 0.9619,
+        "wald": 0.9446
+      },
+      "mean_width": {
+        "m10": 0.04158868706033292,
+        "m8": 0.0401226550705723,
+        "wald": 0.0351756996425493
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "low_discordant",
+      "description": "low discordant probability (0.03), delta=+0.01",
+      "true_probs": {
+        "p11": 0.95,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.02
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.562400557583895,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20266623,
+      "coverage": {
+        "m10": 0.95505,
+        "m8": 0.95105,
+        "wald": 0.9486
+      },
+      "mean_width": {
+        "m10": 0.01824395833225456,
+        "m8": 0.01805508544787975,
+        "wald": 0.017448344211834506
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "high_concordant",
+      "description": "high concordant probability (0.98), delta=0",
+      "true_probs": {
+        "p11": 0.9,
+        "p10": 0.01,
+        "p01": 0.01,
+        "p00": 0.08
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.877899877899878,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20266183,
+      "coverage": {
+        "m10": 0.9995,
+        "m8": 0.9995,
+        "wald": 0.99635
+      },
+      "mean_width": {
+        "m10": 0.13519983207418612,
+        "m8": 0.11915789510854652,
+        "wald": 0.05808091618734211
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.2927
+      }
+    },
+    {
+      "scenario": "high_concordant",
+      "description": "high concordant probability (0.98), delta=0",
+      "true_probs": {
+        "p11": 0.9,
+        "p10": 0.01,
+        "p01": 0.01,
+        "p00": 0.08
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.877899877899878,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20266483,
+      "coverage": {
+        "m10": 0.9822,
+        "m8": 0.96385,
+        "wald": 0.9537
+      },
+      "mean_width": {
+        "m10": 0.035250578997936606,
+        "m8": 0.033512217966161634,
+        "wald": 0.02868893025228911
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.00075
+      }
+    },
+    {
+      "scenario": "high_concordant",
+      "description": "high concordant probability (0.98), delta=0",
+      "true_probs": {
+        "p11": 0.9,
+        "p10": 0.01,
+        "p01": 0.01,
+        "p00": 0.08
+      },
+      "true_delta": 0.0,
+      "true_phi": 0.877899877899878,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20267623,
+      "coverage": {
+        "m10": 0.9572,
+        "m8": 0.95275,
+        "wald": 0.9448
+      },
+      "mean_width": {
+        "m10": 0.015061683165702413,
+        "m8": 0.014832197964343758,
+        "wald": 0.014241859043278004
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "margins_near_0",
+      "description": "both marginals near 0 (0.03/0.02), delta=+0.01",
+      "true_probs": {
+        "p11": 0.01,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.96
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20267183,
+      "coverage": {
+        "m10": 0.9989,
+        "m8": 0.99725,
+        "wald": 0.82745
+      },
+      "mean_width": {
+        "m10": 0.14693280336287373,
+        "m8": 0.14037095874140187,
+        "wald": 0.07672749886167506
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.16115
+      }
+    },
+    {
+      "scenario": "margins_near_0",
+      "description": "both marginals near 0 (0.03/0.02), delta=+0.01",
+      "true_probs": {
+        "p11": 0.01,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.96
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20267483,
+      "coverage": {
+        "m10": 0.96595,
+        "m8": 0.95915,
+        "wald": 0.94105
+      },
+      "mean_width": {
+        "m10": 0.041841866914394656,
+        "m8": 0.040414929025966446,
+        "wald": 0.035290568300260144
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 5e-05
+      }
+    },
+    {
+      "scenario": "margins_near_0",
+      "description": "both marginals near 0 (0.03/0.02), delta=+0.01",
+      "true_probs": {
+        "p11": 0.01,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.96
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20268623,
+      "coverage": {
+        "m10": 0.95555,
+        "m8": 0.95155,
+        "wald": 0.94935
+      },
+      "mean_width": {
+        "m10": 0.018265188030067606,
+        "m8": 0.01807628951659047,
+        "wald": 0.017444694954850466
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "margins_near_1",
+      "description": "both marginals near 1 (0.98/0.97), delta=+0.01",
+      "true_probs": {
+        "p11": 0.96,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.01
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20268183,
+      "coverage": {
+        "m10": 0.99895,
+        "m8": 0.99735,
+        "wald": 0.83155
+      },
+      "mean_width": {
+        "m10": 0.1470266788143038,
+        "m8": 0.14040866272794802,
+        "wald": 0.07693123554662232
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.1584
+      }
+    },
+    {
+      "scenario": "margins_near_1",
+      "description": "both marginals near 1 (0.98/0.97), delta=+0.01",
+      "true_probs": {
+        "p11": 0.96,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.01
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20268483,
+      "coverage": {
+        "m10": 0.9703,
+        "m8": 0.96205,
+        "wald": 0.9438
+      },
+      "mean_width": {
+        "m10": 0.04181946752796233,
+        "m8": 0.04039198526813895,
+        "wald": 0.03526911794942504
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "margins_near_1",
+      "description": "both marginals near 1 (0.98/0.97), delta=+0.01",
+      "true_probs": {
+        "p11": 0.96,
+        "p10": 0.02,
+        "p01": 0.01,
+        "p00": 0.01
+      },
+      "true_delta": 0.01,
+      "true_phi": 0.393598399182083,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20269623,
+      "coverage": {
+        "m10": 0.9579,
+        "m8": 0.9534,
+        "wald": 0.95165
+      },
+      "mean_width": {
+        "m10": 0.018256791499156166,
+        "m8": 0.01806781443235525,
+        "wald": 0.017435776144782745
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "near_saturation",
+      "description": "both detectors near saturation, delta=+0.001",
+      "true_probs": {
+        "p11": 0.99,
+        "p10": 0.005,
+        "p01": 0.004,
+        "p00": 0.001
+      },
+      "true_delta": 0.001,
+      "true_phi": 0.17807640285838117,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20269183,
+      "coverage": {
+        "m10": 1.0,
+        "m8": 1.0,
+        "wald": 0.41315
+      },
+      "mean_width": {
+        "m10": 0.12798358974633983,
+        "m8": 0.12707366217313534,
+        "wald": 0.029938340995657547
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.5866
+      }
+    },
+    {
+      "scenario": "near_saturation",
+      "description": "both detectors near saturation, delta=+0.001",
+      "true_probs": {
+        "p11": 0.99,
+        "p10": 0.005,
+        "p01": 0.004,
+        "p00": 0.001
+      },
+      "true_delta": 0.001,
+      "true_phi": 0.17807640285838117,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20269483,
+      "coverage": {
+        "m10": 0.99485,
+        "m8": 0.99075,
+        "wald": 0.9392
+      },
+      "mean_width": {
+        "m10": 0.028841015614046204,
+        "m8": 0.028193591647863697,
+        "wald": 0.018536015793996323
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.03965
+      }
+    },
+    {
+      "scenario": "near_saturation",
+      "description": "both detectors near saturation, delta=+0.001",
+      "true_probs": {
+        "p11": 0.99,
+        "p10": 0.005,
+        "p01": 0.004,
+        "p00": 0.001
+      },
+      "true_delta": 0.001,
+      "true_phi": 0.17807640285838117,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20270623,
+      "coverage": {
+        "m10": 0.9634,
+        "m8": 0.9583,
+        "wald": 0.9507
+      },
+      "mean_width": {
+        "m10": 0.011008451965671963,
+        "m8": 0.010759909251846143,
+        "wald": 0.009505885050961636
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 0.0
+      }
+    },
+    {
+      "scenario": "identical",
+      "description": "identical detection results, delta=0, phi=1",
+      "true_probs": {
+        "p11": 0.7,
+        "p10": 0.0,
+        "p01": 0.0,
+        "p00": 0.3
+      },
+      "true_delta": 0.0,
+      "true_phi": 1.0,
+      "n": 60,
+      "n_sim": 20000,
+      "seed": 20270183,
+      "coverage": {
+        "m10": 1.0,
+        "m8": 1.0,
+        "wald": 1.0
+      },
+      "mean_width": {
+        "m10": 0.08030424745308976,
+        "m8": 0.04801031853281255,
+        "wald": 0.0
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0007,
+        "wald": 1.0
+      }
+    },
+    {
+      "scenario": "identical",
+      "description": "identical detection results, delta=0, phi=1",
+      "true_probs": {
+        "p11": 0.7,
+        "p10": 0.0,
+        "p01": 0.0,
+        "p00": 0.3
+      },
+      "true_delta": 0.0,
+      "true_phi": 1.0,
+      "n": 360,
+      "n_sim": 20000,
+      "seed": 20270483,
+      "coverage": {
+        "m10": 1.0,
+        "m8": 1.0,
+        "wald": 1.0
+      },
+      "mean_width": {
+        "m10": 0.013752604414860226,
+        "m8": 0.008435641099405493,
+        "wald": 0.0
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 1.0
+      }
+    },
+    {
+      "scenario": "identical",
+      "description": "identical detection results, delta=0, phi=1",
+      "true_probs": {
+        "p11": 0.7,
+        "p10": 0.0,
+        "p01": 0.0,
+        "p00": 0.3
+      },
+      "true_delta": 0.0,
+      "true_phi": 1.0,
+      "n": 1500,
+      "n_sim": 20000,
+      "seed": 20271623,
+      "coverage": {
+        "m10": 1.0,
+        "m8": 1.0,
+        "wald": 1.0
+      },
+      "mean_width": {
+        "m10": 0.0033171205893003587,
+        "m8": 0.0020450789375310676,
+        "wald": 0.0
+      },
+      "zero_width_fraction": {
+        "m10": 0.0,
+        "m8": 0.0,
+        "wald": 1.0
+      }
+    }
+  ],
+  "summary": {
+    "m10": {
+      "mean_coverage": 0.9701783333333334,
+      "min_coverage": 0.94445,
+      "max_coverage": 1.0,
+      "n_scenarios_below_0.93": 0
+    },
+    "m8": {
+      "mean_coverage": 0.9658383333333334,
+      "min_coverage": 0.9422,
+      "max_coverage": 1.0,
+      "n_scenarios_below_0.93": 0
+    },
+    "wald": {
+      "mean_coverage": 0.922815,
+      "min_coverage": 0.41315,
+      "max_coverage": 1.0,
+      "n_scenarios_below_0.93": 5
+    }
+  }
+}

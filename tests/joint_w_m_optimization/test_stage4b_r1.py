@@ -232,18 +232,12 @@ def test_comparisons_energy_no_significance(comp):
     fam = comp["families"]["glrt_T_vs_energy_detector"]
     assert fam["n_significant_raw"] == 0
     assert fam["n_significant_holm"] == 0
-    # The exact McNemar test (the reported significance criterion) rejects nowhere.
-    # The Newcombe score CI need not agree with the exact test at the boundary when
-    # discordant pairs are few: exactly one cell (M16_N80/+2dB, b/c=7/1) has a score CI
-    # that barely excludes 0 while McNemar p=0.070 does not reject.  This is a known
-    # score-CI vs exact-test boundary effect, not a significant detection difference.
+    # After the Stage 4B-R1-Fix Newcombe Method 10 continuity correction, ALL 36 score CIs
+    # span 0, consistent with the exact McNemar test rejecting nowhere.  (Before the fix,
+    # the uncorrected Method 8 gave a CI barely excluding 0 at M16_N80/+2dB while McNemar
+    # p=0.070 did not reject -- a score-CI vs exact-test boundary effect now resolved.)
     exclude = [r for r in fam["rows"] if not (r["ci_newcombe"][0] <= 0 <= r["ci_newcombe"][1])]
-    assert len(exclude) <= 1
-    for r in exclude:
-        assert r["mcnemar_exact_p"] > 0.05      # CI excludes 0 but test does not reject
-        assert r["significant_holm"] is False
-    # the vast majority of CIs span 0
-    assert len(exclude) <= 1
+    assert len(exclude) == 0
 
 
 def test_comparisons_mf_holm_reduces(comp):
