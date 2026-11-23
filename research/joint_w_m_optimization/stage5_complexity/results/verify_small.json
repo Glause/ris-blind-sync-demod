@@ -1,0 +1,68 @@
+{
+  "stage": "5A-verify-small",
+  "seed": 20261123,
+  "sweep_equivalence": {
+    "n_cases": 240,
+    "n_mismatch": 0,
+    "mismatches": []
+  },
+  "admissibility": {
+    "n_cases": 240,
+    "n_violations": 0,
+    "violations": [],
+    "mean_U_over_Jstar": {
+      "noise": {
+        "sum": 1.079546739586849,
+        "g2": 1.0296239196479569,
+        "g4": 1.0597104638104378
+      },
+      "signal": {
+        "sum": 1.0000000000000007,
+        "g2": 1.0000000000000007,
+        "g4": 1.0000000000000007
+      }
+    }
+  },
+  "prune_proxy_M16_L200": {
+    "h0": {
+      "sum_moduli": {
+        "solved_fraction": 0.005,
+        "prune_fraction": 0.995
+      },
+      "groupwise_G4": {
+        "solved_fraction": 0.005,
+        "prune_fraction": 0.995
+      },
+      "groupwise_G8": {
+        "solved_fraction": 0.005,
+        "prune_fraction": 0.995
+      }
+    },
+    "h1": {
+      "sum_moduli": {
+        "solved_fraction": 0.02,
+        "prune_fraction": 0.98
+      },
+      "groupwise_G4": {
+        "solved_fraction": 0.005,
+        "prune_fraction": 0.995
+      },
+      "groupwise_G8": {
+        "solved_fraction": 0.005,
+        "prune_fraction": 0.995
+      }
+    }
+  },
+  "modulus_bounds": {
+    "n": 64,
+    "triangle_le_component_everywhere": true,
+    "mean_component_over_triangle": 1.0000000000004374
+  },
+  "timing_B64": {
+    "B": 64,
+    "reps": 5,
+    "reference_s": 0.044760939991101624,
+    "accelerated_s": 0.007451459998264909,
+    "speedup": 6.007002654717911
+  }
+}
