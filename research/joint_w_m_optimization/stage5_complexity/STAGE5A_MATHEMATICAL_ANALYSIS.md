@@ -47,18 +47,19 @@ GLRT 统计量 `T = max_k max_{m∈Q^M} J_k(m)`；已知方差 `logΛ = T/σ²`�
 |---|---|---|---|
 | C 增量系数+内剪枝 | 否 | 无（精确等价，已验证） | 定理见 EXACT_PHASE_SWEEP_ACCELERATION.md |
 | A 三角模/精确E_x | 否 | 无（admissible） | 命题见 UPPER_BOUND_ANALYSIS.md |
-| A 分组松弛 | 否 | 无（admissible，可调） | 定理见 UPPER_BOUND_ANALYSIS.md |
+| A 分组松弛 | 否 | 无（admissible，可调） | 定理见 UPPER_BOUND；**R1 净收益负→降可选** |
 | B 预筛排序 | 否 | 低（仅排序，精确阶段兜底） | 见 CANDIDATE_COMPARISON.md |
 | B 可证明安全筛选 | 否 | 中（需严格误差界） | 见 CANDIDATE_COMPARISON.md |
 | E 噪声界/早停 | 否 | 中（须确定性 admissible） | 见 H0_SPECIFIC_ACCELERATION.md |
 | E 重要抽样 | 否(标定方法) | 高（不得替代 MC 标定） | 见 H0_SPECIFIC_ACCELERATION.md |
 | D 分段先验 | **可能改模型** | 高（须单独适用性分析） | 见 CANDIDATE_COMPARISON.md |
 
-## 6. 数值验证摘要（verify_small.json）
+## 6. 数值验证摘要（R1 更新，verify_small.json）
 
 - sweep 等价（加速 vs 参考 vs 4^B 穷举）：M=1–8，240 例，**0 失配**（含零块、|R|=|I|、并列、抵消）。
-- admissibility（sum/g2/g4 ≥ J*）：240 例，**0 违反**。
-- 紧度 mean U/J*：noise sum=1.080、g2=1.030、g4=1.060；signal 全≈1.000（小 M 平均；大 M 渐近 1.2345，定理 3.2）。
-- 三角模 ≤ 分量模：64/64 成立。
-- 计时 B=64：参考 0.036s vs 加速 0.0052s，**~6.9×**（B=320 渐近更大，O(B²)→O(B log B)）。
-- 序贯剪枝代理（M=16,L=200）：仅定性显示更紧界不增解窗比例；**不**复现生产 10.3%（小 M/合成设置不同），生产证据以冻结 profiling 为准。
+- **复杂度计数（P1-01）**：B=16…256 时 `n_block_visits==B`（线性，非二次）；加速比 2.1×@16→35.2×@256，证实 O(B²)→O(B log B)。**B=64 计时仅作小规模参考，非 M=320 实测。**
+- **严格有理 admissibility（P1-02）**：sum/g2/g4 ≥ J* 在 **Fraction 域**比较，240 例 **0 违反**（无浮点容差）；sqrt_upper 满足 env²≥x（67 例 0 违反，含极大/极小/大分子分母），与 60 位 decimal 参考相对误差 ≤1e-4。
+- 紧度 mean U/J*：noise sum≈1.08–1.17、g2≈1.02–1.03、g4≈1.05–1.07（随 M）；signal ≈1.000（大 M 渐近 1.2345，定理 3.2）。
+- 三角模 ≤ 分量模：float 64/64 与**认证有理版**均成立。
+- **H0/H1 分组对照（P2-02）**：多组独立窗、M=8/16/32、G=2/4；groupwise 更紧且减 S，但**四组合成本模型下净收益为负**（界成本 outweigh）⇒ 分组加速 **UNKNOWN/降可选**；合成剪枝率**不是**正式 M=320 虚警性能证据。
+- 测试：test_stage5a.py（26）+ test_stage5a_r1.py（12）=38 项；全量回归见 FIX 报告。

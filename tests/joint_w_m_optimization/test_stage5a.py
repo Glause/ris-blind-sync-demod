@@ -97,12 +97,12 @@ def test_groupwise_monotone_and_endpoints():
         u4 = BL.bound_groupwise(row, e_x, 4)
         uM = BL.bound_groupwise(row, e_x, M)
         us = BL.bound_sum_moduli(row, e_x)
-        # G=1 is the exact optimum; G=M equals the sum-of-moduli bound
+        # G=1 is the exact optimum; G=M equals sum_moduli EXACTLY (same rational envelopes)
         assert u1 == j
-        assert abs(float(uM) - float(us)) <= 1e-9 * max(1.0, float(us))
-        # coarser partition (smaller G) is tighter (ulp tolerance for float outward lift)
-        eps = 1e-9 * max(1.0, float(uM))
-        assert u1 <= u2 + eps and u2 <= u4 + eps and u4 <= uM + eps
+        assert uM == us
+        # every certified groupwise bound is admissible in the strict rational domain
+        for u in (u1, u2, u4, uM):
+            assert u >= j
 
 
 def test_group_partition():

@@ -52,6 +52,6 @@
 - 代码：`bounds_lab.py`、`sweep_accel.py`、`verify_small.py`、`results/verify_small.json`
 - 测试：`tests/joint_w_m_optimization/test_stage5a.py`
 
-## 7. 本轮结论预览
+## 7. 本轮结论预览（R1 修订）
 
-根因：B1 上界把离散 QPSK 松弛为连续相位（sum-of-moduli），噪声下松弛间隙 U/J*≈1.23 叠加噪声窗 U 的集中性 → H0 剪枝弱；sweep 的 O(B²) 有理区间求值是单窗成本主因。最安全最大杠杆是 **C 的数学等价重写**（增量区间系数 O(B²)→O(B log B) + Cauchy-Schwarz 区间内安全剪枝，实测 B=64 约 6×，B=320 渐近更大），其次是 **A 分组松弛更紧界**（admissible、可调）。重要抽样与分段先验因认证/模型风险列第三优先或淘汰。详见各报告。
+根因：B1 上界把离散 QPSK 松弛为连续相位（sum-of-moduli），噪声下松弛间隙 U/J*≈1.23 叠加噪声窗 U 的集中性 → H0 剪枝弱；sweep 的 O(B²) 有理区间求值是单窗成本主因。**R1 修复后**：C 的增量事件映射（event_to_blocks）+内剪枝为**真 O(B log B)**（计数验证 n_block_visits=B，2→35×@B16→256），是最安全最大杠杆；A 的严格有理向上包络（isqrt）使 admissibility 可在有理域证明，但**分组松弛作为加速手段在 R1 四组合成本对照中净收益为负**，降为可选/条件、原 1.5–2× 标 UNKNOWN。重要抽样与分段先验因认证/模型风险列第三优先或淘汰。详见各报告与 STAGE5A_R1_FIX_REPORT.md。
