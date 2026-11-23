@@ -271,8 +271,12 @@ def test_cat7_receiver_never_sees_the_true_segmentation(contract):
     sig = inspect.signature(glrt_detect)
     assert "seg" not in sig.parameters and "segmentation" not in sig.parameters
     assert "m_true" not in sig.parameters and "m_side" not in sig.parameters
+    # Stage 5B-C added sweep_impl / sweep_counters: implementation selectors + diagnostics
+    # that carry NO side information (no segmentation / no true sequence).  The security
+    # intent (receiver never sees seg / m_true / m_side) is unchanged and asserted above.
     assert set(sig.parameters) <= {"y", "x", "contract", "allow_exact_sweep",
-                                   "max_exact_B", "allow_exact_enumeration"}
+                                   "max_exact_B", "allow_exact_enumeration",
+                                   "sweep_impl", "sweep_counters"}
     seg = receiver_segmentation(16)
     assert seg.B == 16 and tuple(seg.lengths) == (1,) * 16
     y, x, tr = sim.h1_record(16, 80, snr_db=8.0, mode="uniform_long", seed=SEEDS["h1"])

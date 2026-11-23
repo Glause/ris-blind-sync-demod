@@ -329,7 +329,9 @@ class GLRTResult:
 
 def glrt_detect(y, x, *, contract: Optional[R141Contract] = None,
                 allow_exact_sweep: bool = True, max_exact_B: int = 8,
-                allow_exact_enumeration: bool = False) -> GLRTResult:
+                allow_exact_enumeration: bool = False,
+                sweep_impl: str = "reference",
+                sweep_counters: Optional[dict] = None) -> GLRTResult:
     """Exact GLRT statistic and joint estimates, samplewise, dtype-checked.
 
     Calls R1.4.1's certified solver (which wraps R1.4 -> R1.3 -> R1.2's rational sweep).
@@ -355,7 +357,9 @@ def glrt_detect(y, x, *, contract: Optional[R141Contract] = None,
     r = certified_bnb_r1_4_1(y_c, x_c, seg, GainModel.COMPLEX,
                              allow_exact_enumeration=allow_exact_enumeration,
                              allow_exact_sweep=allow_exact_sweep,
-                             max_exact_B=max_exact_B, contract=c)
+                             max_exact_B=max_exact_B,
+                             sweep_impl=sweep_impl, sweep_counters=sweep_counters,
+                             contract=c)
     t_exact = Fraction(r.explained_exact)
     rho = rho_interval(t_exact, r.r13.y_norm2_lo, r.r13.y_norm2_hi)
     aligned, q = gauge_align(r.symbols)
@@ -384,6 +388,9 @@ def glrt_detect(y, x, *, contract: Optional[R141Contract] = None,
         timings_s=dict(r.timings_s),
         inner_route_policy={"allow_exact_enumeration": bool(allow_exact_enumeration),
                             "allow_exact_sweep": bool(allow_exact_sweep),
-                            "max_exact_B": int(max_exact_B), "B": int(x_c.size)},
+                            "max_exact_B": int(max_exact_B), "B": int(x_c.size),
+                            "sweep_impl_requested": sweep_impl,
+                            "sweep_impl_used": r.sweep_impl,
+                            "sweep_counters": dict(r.sweep_counters)},
         input_dtypes={"y": y_info, "x": x_info},
     )

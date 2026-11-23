@@ -91,11 +91,21 @@ class R141Result:
     def r13(self):
         return self.r14.r13
 
+    @property
+    def sweep_impl(self) -> str:
+        return self.r14.r13.sweep_impl
+
+    @property
+    def sweep_counters(self) -> dict:
+        return self.r14.r13.sweep_counters
+
 
 def certified_bnb_r1_4_1(y, x, seg, gain_model, *,
                          allow_exact_enumeration: bool = False,
                          max_exact_B: int = 8,
                          allow_exact_sweep: bool = True,
+                         sweep_impl: str = "reference",
+                         sweep_counters: Optional[dict] = None,
                          contract: Optional[R141Contract] = None) -> R141Result:
     """R1.4's certified search, gated by the full R1.4.1 contract.
 
@@ -108,5 +118,6 @@ def certified_bnb_r1_4_1(y, x, seg, gain_model, *,
                              allow_exact_enumeration=allow_exact_enumeration,
                              max_exact_B=max_exact_B,
                              allow_exact_sweep=allow_exact_sweep,
+                             sweep_impl=sweep_impl, sweep_counters=sweep_counters,
                              contract=c.r14)
     return R141Result(r14=r14, environment_r1_4_1=c.as_dict())

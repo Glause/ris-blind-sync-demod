@@ -58,6 +58,7 @@ from ..stage3b_r1_2.exact_rational import (
     exact_tightness_certificate,
 )
 from ..stage3b_r1_2.exact_phase_sweep import exact_complex_window_optimum_sweep
+from ..stage3b_r1_2.exact_phase_sweep_accel import exact_complex_window_optimum_sweep_accel
 from ..stage3b_r1_1.exact_rational import fr
 from .interval_sum import (
     add_down_nonneg,
@@ -110,16 +111,21 @@ class InnerResult:
 
 def solve_inner(c_exact: Sequence, e_x: Fraction, gain_model: GainModel, *,
                 max_enum_B: int = 8, allow_sweep: bool = True,
-                symbols_hint: Optional[np.ndarray] = None) -> InnerResult:
+                symbols_hint: Optional[np.ndarray] = None,
+                sweep_impl: str = "reference",
+                sweep_counters: Optional[dict] = None) -> InnerResult:
     """Exact inner optimum, choosing the cheapest route that is still a proof.
 
     Order for a complex gain: ``4^B`` enumeration while ``B <= max_enum_B`` (it is the
     structurally independent oracle), then the ``O(B)`` tightness certificate when the
-    triangle bound is attained, then the ``O(B^2)`` rational phase sweep.  For a
-    positive-real gain the ``O(B)`` closed form applies at any ``B`` and is used first.
+    triangle bound is attained, then the rational phase sweep.  For a positive-real gain
+    the ``O(B)`` closed form applies at any ``B`` and is used first.
 
-    Raises ``InnerNotCertified`` if every route is exhausted or disabled; the caller
-    must then report ``UNRESOLVED`` rather than pass a float64 answer off as proved.
+    ``sweep_impl`` selects the phase-sweep implementation: ``"reference"`` (default, the
+    untouched O(B^2) reference) or ``"accelerated"`` (Stage 5B-C, O(B log B), value-identical).
+    The chosen route is recorded in ``InnerResult.method``.  ``sweep_counters`` is an optional
+    mutable dict aggregated with the accelerated sweep's diagnostic counters (never affects
+    the statistic).  Raises ``InnerNotCertified`` if every route is exhausted or disabled.
     """
     if gain_model is GainModel.POSITIVE_REAL:
         o = exact_positive_real_window_optimum(c_exact, e_x)
@@ -141,6 +147,15 @@ def solve_inner(c_exact: Sequence, e_x: Fraction, gain_model: GainModel, *,
                            "tightness_certificate", 4 ** n_zero if n_zero else 1, None)
 
     if allow_sweep:
+        if sweep_impl == "accelerated":
+            local: dict = {}
+            j, syms, n_local, _ = exact_complex_window_optimum_sweep_accel(
+                c_exact, e_x, stats=local)
+            if sweep_counters is not None:
+                for ck, cv in local.items():
+                    sweep_counters[ck] = sweep_counters.get(ck, 0) + cv
+            return InnerResult(j, np.asarray(syms, dtype=np.complex128),
+                               "exact_rational_phase_sweep_accel", None, n_local)
         j, syms, n_local, _ = exact_complex_window_optimum_sweep(c_exact, e_x)
         return InnerResult(j, np.asarray(syms, dtype=np.complex128),
                            "exact_rational_phase_sweep", None, n_local)

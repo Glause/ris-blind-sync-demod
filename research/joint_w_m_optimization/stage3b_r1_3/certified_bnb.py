@@ -54,7 +54,7 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Optional, Sequence
 
@@ -196,6 +196,12 @@ class R13Result:
     elapsed_s: float
     safety_level: str
     environment: dict
+    #: Stage 5B-C: which phase-sweep implementation produced the inner optima
+    #: ("reference" = untouched O(B^2); "accelerated" = O(B log B), value-identical).
+    sweep_impl: str = "reference"
+    #: Stage 5B-C: aggregated diagnostic counters of the accelerated sweep (empty for
+    #: reference).  Diagnostic only; never affects the statistic or certification.
+    sweep_counters: dict = field(default_factory=dict)
 
 
 def _validate(y, x, seg, gain_model):
@@ -239,16 +245,24 @@ def _best_exact(w: SolvedWindow) -> Fraction:
 def certified_bnb_r1_3(y, x, seg: Segmentation, gain_model, *,
                        allow_exact_enumeration: bool = True,
                        max_exact_B: int = 8,
-                       allow_exact_sweep: bool = True) -> R13Result:
+                       allow_exact_sweep: bool = True,
+                       sweep_impl: str = "reference",
+                       sweep_counters: Optional[dict] = None) -> R13Result:
     """Bound-pruned exact search certified against the original binary64 input.
 
     ``allow_exact_sweep=False`` trades the sweep's ``O(B^2)`` cost per solved window
     for a possibly inconclusive verdict; the status then says ``UNRESOLVED`` and names
     the switch.  It is never made silently.
+
+    ``sweep_impl`` selects the inner phase-sweep implementation (Stage 5B-C): the default
+    ``"reference"`` is the untouched O(B^2) reference; ``"accelerated"`` is the value-identical
+    O(B log B) migration.  ``sweep_counters`` optionally aggregates diagnostic counters.
     """
     t0 = time.perf_counter()
     y, x, gm = _validate(y, x, seg, gain_model)
     L = num_legal_windows(y.size, seg.M)
+    if sweep_impl == "accelerated" and sweep_counters is None:
+        sweep_counters = {}          # record diagnostics by default when accelerated
 
     # The outward-rounding argument depends on gradual underflow.  Check it, do not
     # assume it: with FTZ/DAZ every bound in this package is invalid.
@@ -322,7 +336,8 @@ def certified_bnb_r1_3(y, x, seg: Segmentation, gain_model, *,
         try:
             inner = solve_inner(c_exact, e_x_exact, gm,
                                 max_enum_B=(max_exact_B if allow_exact_enumeration else 0),
-                                allow_sweep=allow_exact_sweep, symbols_hint=hint)
+                                allow_sweep=allow_exact_sweep, symbols_hint=hint,
+                                sweep_impl=sweep_impl, sweep_counters=sweep_counters)
             j_star, symbols = inner.j_star, inner.symbols
             inner_ok, method = True, inner.method
             n_opt, n_local = inner.n_optimal_sequences, inner.n_tied_at_selected_parameter
@@ -420,7 +435,9 @@ def certified_bnb_r1_3(y, x, seg: Segmentation, gain_model, *,
         safety_level=("certified_exact_original_input"
                       if status in (CERTIFIED_UNIQUE, CERTIFIED_TIED_MIN_K)
                       else "not_certified"),
-        environment=env)
+        environment=env,
+        sweep_impl=sweep_impl,
+        sweep_counters=dict(sweep_counters or {}))
 
 
 def _certify(best: SolvedWindow, solved: Sequence[SolvedWindow], L: int,

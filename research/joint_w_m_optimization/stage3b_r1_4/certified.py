@@ -196,6 +196,8 @@ def certified_bnb_r1_4(y, x, seg, gain_model, *,
                        allow_exact_enumeration: bool = True,
                        max_exact_B: int = 8,
                        allow_exact_sweep: bool = True,
+                       sweep_impl: str = "reference",
+                       sweep_counters: Optional[dict] = None,
                        contract: Optional[EnvironmentContract] = None) -> R14Result:
     """R1.3's certified search, gated by the full environment contract.
 
@@ -211,7 +213,8 @@ def certified_bnb_r1_4(y, x, seg, gain_model, *,
     r13 = certified_bnb_r1_3(y, x, seg, gain_model,
                              allow_exact_enumeration=allow_exact_enumeration,
                              max_exact_B=max_exact_B,
-                             allow_exact_sweep=allow_exact_sweep)
+                             allow_exact_sweep=allow_exact_sweep,
+                             sweep_impl=sweep_impl, sweep_counters=sweep_counters)
     j_exact = Fraction(r13.explained_exact)
     corrected = explained_abs_err_upper(j_exact, r13.explained)
     return R14Result(

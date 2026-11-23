@@ -1,0 +1,88 @@
+{
+  "phase1": {
+    "n_cases": 176,
+    "n_mismatch": 0,
+    "mismatches": []
+  },
+  "phase3": [
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 2,
+      "acc_solved": 2,
+      "ref_pruned": 15,
+      "acc_pruned": 15,
+      "acc_counters": {},
+      "M": 8,
+      "hyp": "h0"
+    },
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 1,
+      "acc_solved": 1,
+      "ref_pruned": 16,
+      "acc_pruned": 16,
+      "acc_counters": {},
+      "M": 8,
+      "hyp": "h1"
+    },
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 16,
+      "acc_solved": 16,
+      "ref_pruned": 17,
+      "acc_pruned": 17,
+      "acc_counters": {},
+      "M": 16,
+      "hyp": "h0"
+    },
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 1,
+      "acc_solved": 1,
+      "ref_pruned": 32,
+      "acc_pruned": 32,
+      "acc_counters": {},
+      "M": 16,
+      "hyp": "h1"
+    },
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 8,
+      "acc_solved": 8,
+      "ref_pruned": 57,
+      "acc_pruned": 57,
+      "acc_counters": {},
+      "M": 32,
+      "hyp": "h0"
+    },
+    {
+      "equal": true,
+      "diffs": [],
+      "ref_status": "CERTIFIED_UNIQUE",
+      "acc_status": "CERTIFIED_UNIQUE",
+      "ref_solved": 2,
+      "acc_solved": 2,
+      "ref_pruned": 63,
+      "acc_pruned": 63,
+      "acc_counters": {},
+      "M": 32,
+      "hyp": "h1"
+    }
+  ],
+  "phase3_all_equal": true
+}
