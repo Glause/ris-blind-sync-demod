@@ -1,0 +1,72 @@
+{
+  "stage": "5C",
+  "M": 320,
+  "N": 3200,
+  "geometries": [
+    [
+      320,
+      3200
+    ]
+  ],
+  "snrs_db": [
+    -4.0,
+    -2.0,
+    0.0,
+    2.0,
+    4.0,
+    8.0
+  ],
+  "modes": [
+    "uniform_short",
+    "uniform_medium",
+    "uniform_long",
+    "nonuniform",
+    "random_blocks",
+    "samplewise"
+  ],
+  "n_calib": 4603,
+  "n_test": 3000,
+  "h1_replicates": 250,
+  "n_h1": 9000,
+  "n_total": 16603,
+  "target_pfas": [
+    0.05,
+    0.001
+  ],
+  "confidence": 0.95,
+  "sigma2": 1.0,
+  "detectors": [
+    "matched_filter",
+    "energy_detector",
+    "glrt_T",
+    "glrt_rho",
+    "genie_phase_aware"
+  ],
+  "seed_prefix": "stage5c_m320",
+  "pilot_prefix": "stage5c_m320_pilot",
+  "seed_derivation": "int(sha256(identity)[:16],16) mod 2^63",
+  "seed_identity_patterns": {
+    "h0calib": "stage5c_m320|h0calib|i",
+    "h0test": "stage5c_m320|h0test|i",
+    "h1": "stage5c_m320|h1|mode|snr|rep",
+    "pilot_h0": "stage5c_m320_pilot|h0|i",
+    "pilot_h1": "stage5c_m320_pilot|h1|mode|snr|rep"
+  },
+  "receiver_model": "samplewise_S_is_I_M_B_equals_M",
+  "sweep_impl_default": "accelerated",
+  "calibration_justification": {
+    "alpha_family_wise": 0.010000000000000009,
+    "n_detectors": 5,
+    "minimum_n_per_target": {
+      "0.05": 90,
+      "0.001": 4603
+    },
+    "max_required": 4603,
+    "N_CALIB": 4603,
+    "sufficient": true
+  },
+  "decision_rule": "z > eta (strict)",
+  "calibration_method": "one-sided order-statistic tolerance bound (distribution-free)",
+  "independent_of_stage4b": true,
+  "protocol_sha256": "8d1cd3ff730f64b61279fa493f1668042d3afcf5fed75a941b0aef23b364cfd9"
+}

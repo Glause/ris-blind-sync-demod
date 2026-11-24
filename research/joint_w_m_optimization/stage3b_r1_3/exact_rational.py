@@ -131,6 +131,8 @@ def solve_inner(c_exact: Sequence, e_x: Fraction, gain_model: GainModel, *,
         o = exact_positive_real_window_optimum(c_exact, e_x)
         return InnerResult(o.j_star, np.asarray(o.symbols, dtype=np.complex128),
                            "closed_form_positive_real", o.n_tied, None)
+    if sweep_impl not in ("reference", "accelerated"):
+        raise ValueError(f"illegal sweep_impl {sweep_impl!r}; choose reference|accelerated")
 
     B = len(list(c_exact))
     if B <= max_enum_B:

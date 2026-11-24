@@ -69,6 +69,13 @@ DECISION_H1 = "H1"
 DECISION_UNRESOLVED = "UNRESOLVED"
 _CERTIFIED = (CERTIFIED_UNIQUE, CERTIFIED_TIED_MIN_K)
 
+#: Stage 5C: the production default phase-sweep implementation.  Stage 5B-C proved the
+#: accelerated sweep Fraction-identical to the reference (value / symbols / tie-break / BnB
+#: certification path) and measured real M=320 speedups; it is now the production default.
+#: The reference remains available as an EXPLICIT fallback via sweep_impl="reference".
+PRODUCTION_DEFAULT_SWEEP = "accelerated"
+VALID_SWEEP_IMPLS = ("reference", "accelerated")
+
 #: Dtypes whose every value embeds exactly into binary64 by widening.
 _EXACT_WIDENING_DTYPES = frozenset(
     np.dtype(t) for t in (np.float16, np.float32, np.float64, np.complex64, np.complex128))
@@ -330,7 +337,7 @@ class GLRTResult:
 def glrt_detect(y, x, *, contract: Optional[R141Contract] = None,
                 allow_exact_sweep: bool = True, max_exact_B: int = 8,
                 allow_exact_enumeration: bool = False,
-                sweep_impl: str = "reference",
+                sweep_impl: str = PRODUCTION_DEFAULT_SWEEP,
                 sweep_counters: Optional[dict] = None) -> GLRTResult:
     """Exact GLRT statistic and joint estimates, samplewise, dtype-checked.
 
@@ -344,6 +351,9 @@ def glrt_detect(y, x, *, contract: Optional[R141Contract] = None,
     """
     y_arr, y_info = validate_input_dtype(y, "y")
     x_arr, x_info = validate_input_dtype(x, "x")
+    if sweep_impl not in VALID_SWEEP_IMPLS:
+        raise ValueError(f"illegal sweep_impl {sweep_impl!r}; choose from {VALID_SWEEP_IMPLS}. "
+                         "Refusing to silently fall back.")
     if x_arr.size == 0:
         raise ValueError("empty reference")
     if y_arr.size < x_arr.size:
