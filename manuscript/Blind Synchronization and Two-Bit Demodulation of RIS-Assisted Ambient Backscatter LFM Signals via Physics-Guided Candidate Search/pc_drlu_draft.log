@@ -784,17 +784,12 @@ Underfull \vbox (badness 1406) has occurred while \output is active []
 [4] [5] [6]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 550.
- [7] [8]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
+ [7]
 File: figures//consolidated/performance_1.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_1.pdf>
 File: figures//consolidated/performance_2.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_2.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [9]
+ [8]
 File: figures//consolidated/performance_3.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_3.pdf>
 File: figures//consolidated/compression_level_snr.pdf Graphic file (type pdf)
@@ -802,6 +797,15 @@ File: figures//consolidated/compression_level_snr.pdf Graphic file (type pdf)
 File: figures//consolidated/compression_peak_hit_snr.pdf Graphic file (type pdf
 )
 <use figures//consolidated/compression_peak_hit_snr.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 File: figures//consolidated/validation_receiver_1.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_1.pdf>
 File: figures//consolidated/validation_receiver_2.pdf Graphic file (type pdf)
@@ -816,39 +820,35 @@ File: figures//consolidated/validation_receiver_6.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_6.pdf>
 File: figures//consolidated/validation_receiver_7.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_7.pdf>
-
+ [10]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10]
 File: figures//consolidated/optimization_penalty.pdf Graphic file (type pdf)
 <use figures//consolidated/optimization_penalty.pdf>
 File: figures//consolidated/optimization_topK.pdf Graphic file (type pdf)
 <use figures//consolidated/optimization_topK.pdf>
 File: figures//consolidated/optimization_radius.pdf Graphic file (type pdf)
 <use figures//consolidated/optimization_radius.pdf>
-File: figures//consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
-<use figures//consolidated/efficiency_accuracy.pdf>
-File: figures//consolidated/efficiency_coverage.pdf Graphic file (type pdf)
-<use figures//consolidated/efficiency_coverage.pdf>
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-Underfull \hbox (badness 1715) in paragraph at lines 874--875
-[]\T1/ptm/m/n/10.28844 Within a fixed win-dow, the gain and dynamic-
- []
-
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 87
-6.
-(t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+File: figures//consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
+<use figures//consolidated/efficiency_accuracy.pdf>
+File: figures//consolidated/efficiency_coverage.pdf Graphic file (type pdf)
+<use figures//consolidated/efficiency_coverage.pdf>
 
+Underfull \hbox (badness 1715) in paragraph at lines 875--876
+[]\T1/ptm/m/n/10.28844 Within a fixed win-dow, the gain and dynamic-
+ []
+
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 87
+7.
+(t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12]
@@ -860,6 +860,6 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [13]
 (pc_drlu_draft.bbl [14]) [15] (pc_drlu_draft.aux)
 Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
-(rerunfilecheck)             Checksum: 27F05909FBC148E4C8AEED0160967549;9682.
+(rerunfilecheck)             Checksum: AC626D319674C195E0D08708855446E3;9695.
  )
-Output written on pc_drlu_draft.xdv (15 pages, 164464 bytes).
+Output written on pc_drlu_draft.xdv (15 pages, 164460 bytes).

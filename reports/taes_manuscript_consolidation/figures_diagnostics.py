@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
+from matplotlib.colors import to_rgb
 
 from pulse_compression import compression
 
@@ -39,34 +40,31 @@ def plot_validation(data, save, colors):
                             compression_peak=peak, accuracy_percent=float(accuracy)))
         color = colors[index]
         fig, (left, right) = plt.subplots(1, 2, figsize=(7.12, 1.0 if index == 6 else .66),
-                                          gridspec_kw={"width_ratios": [1, 1.05]}, layout="constrained")
+                                          gridspec_kw={"width_ratios": [1, 1.05]})
+        last = index == len(methods) - 1
+        fig.subplots_adjust(left=.069, right=.984, wspace=.21, top=.94, bottom=.38 if last else .09)
         m = np.arange(len(truth))
         left.step(m, phase_state(truth), where="post", color="0.3", lw=1.15, zorder=3)
         left.step(m, phase_state(phase), where="post", color=color, lw=.95, ls="--", zorder=4)
         left.set(xlim=(0, len(m)-1), ylim=(-.3, 3.4), yticks=[0, 1, 2, 3],
                  yticklabels=["1", "$j$", "$-1$", "$-j$"], xticks=[0, 80, 160, 240, 319])
-        left.text(.99, .95, f"{accuracy:.1f}%", transform=left.transAxes, ha="right", va="top",
-                  fontsize=7.4, bbox=dict(fc="white", ec="none", alpha=.9, pad=.6))
         n = np.arange(curve.size)
         right.plot(n, oracle_db, color=".4", lw=.8)
         right.plot(n, curve_db, color=color, lw=1.05, ls="--")
         right.axvline(k0, color=".38", ls=":", lw=.9)
-        right.plot(delay, curve_db[delay], marker="o", mfc="white", mec=color, ms=4.4, linestyle="none", zorder=5)
-        right.plot(peak, curve_db[peak], marker="^", color=color, ms=4, linestyle="none", zorder=6)
+        right.plot(delay, curve_db[delay], marker="o", mfc="white", mec=color, ms=6.4, linestyle="none", zorder=5)
+        right.plot(peak, curve_db[peak], marker="^", color=color, ms=3.6, linestyle="none", zorder=6)
         right.set(xlim=(k0-32, k0+32), ylim=(-28, 8), yticks=[-20, 0],
                   xticks=[k0-32, k0-16, k0, k0+16, k0+32])
-        right.text(.015, .94, f"$\\hat k={delay}$, peak {peak}", transform=right.transAxes,
-                   ha="left", va="top", fontsize=7.2,
-                   bbox=dict(fc="white", ec="none", alpha=.92, pad=.65))
         for ax in (left, right):
             ax.tick_params(labelsize=7., pad=1.4, length=2)
-        if index == len(methods)-1:
-            left.set(xlabel="Within-pulse sample")
-            right.set(xlabel="Trial delay (samples)")
+        if last:
+            left.set(xlabel="Within-pulse sample", ylabel="State")
+            right.set(xlabel="Trial delay (samples)", ylabel="Level (dB)")
         else:
             left.tick_params(labelbottom=False)
             right.tick_params(labelbottom=False)
-        save(fig, f"validation_receiver_{index+1}")
+        save(fig, f"validation_receiver_{index+1}", bbox_inches=None)
     return outputs
 
 
@@ -271,6 +269,11 @@ def plot_overview(data, save, colors):
     save(fig,"receiver_overview")
 
 
+def band_color(color):
+    # Opaque pale fills keep uncertainty bands vector-based in EPS as well as PDF.
+    return .86 + .14 * np.asarray(to_rgb(color))
+
+
 def comparison_panel(wide=False):
     # Companion panels share their plotting dimensions.
     fig, ax = plt.subplots(figsize=(3.45, 3.23) if wide else (2.45, 2.26))
@@ -282,7 +285,7 @@ def panel_legend(ax, handles, labels, columns, anchor, fontsize=6.8):
     return ax.legend(handles, labels, loc="lower left", bbox_to_anchor=anchor,
                      ncol=columns, fontsize=fontsize, handlelength=1.15, handletextpad=.25,
                      columnspacing=.42, labelspacing=.12, borderpad=.35, borderaxespad=0,
-                     frameon=True, framealpha=1, facecolor="white", edgecolor="#d1d9dd")
+                     frameon=True, framealpha=1, facecolor="white", edgecolor="#bcbcbc")
 
 
 def plot_population(save, colors):
@@ -292,8 +295,8 @@ def plot_population(save, colors):
             summaries.setdefault(row["method"], {})[int(row["snr_db"])] = row
     styles = {
         "Unmodulated LFM": (".38", "s", ":"),
-        "STCI": (colors[5], "^", "--"),
-        "STCI + LS": (colors[3], "D", "-."),
+        "STCI": (colors[5], "P", "--"),
+        "STCI + LS": (colors[6], "o", "-."),
         "Proposed": (colors[0], "o", "-"),
         "True sequence": (".26", "x", (0, (6, 2))),
     }
@@ -308,12 +311,14 @@ def plot_population(save, colors):
             vals = [float(row[metric]) for row in rows]
             if metric == "median_db" and method == "Proposed":
                 ax.fill_between(snr, [float(row["q25_db"]) for row in rows],
-                                [float(row["q75_db"]) for row in rows], color=color, alpha=.12)
-            ax.plot(snr, vals, color=color, marker=marker, linestyle=line, markersize=3.4, label=method)
+                                [float(row["q75_db"]) for row in rows], color=band_color(color), linewidth=0)
+            ax.plot(snr, vals, color=color, marker=marker, linestyle=line,
+                    markerfacecolor="none" if method == "STCI + LS" else color,
+                    markersize=5.1 if method == "STCI + LS" else 3.4, label=method)
         ax.set(xlabel="SNR (dB)", ylabel=ylabel, xticks=snr)
         handles, labels = ax.get_legend_handles_labels()
         labels = [{"Unmodulated LFM": "Bare LFM", "True sequence": "True states"}.get(label, label)
                   for label in labels]
-        anchor = (.668, .213) if metric == "median_db" else (.479, .556)
+        anchor = (.643, .213) if metric == "median_db" else (.479, .556)
         panel_legend(ax, handles, labels, 1, anchor, fontsize=6.5)
         save(fig, name, bbox_inches=None)

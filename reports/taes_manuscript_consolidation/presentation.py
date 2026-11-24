@@ -1,14 +1,16 @@
 """Render manuscript tables and figures from the frozen campaign and paired summary."""
 from pathlib import Path
-import json
+import argparse
+import shutil
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 import numpy as np
 
 from aggregate import OUT, SNRS, read
-from figures_diagnostics import comparison_panel, panel_legend, plot_overview, plot_population, plot_validation
+from figures_diagnostics import band_color, comparison_panel, panel_legend, plot_overview, plot_population, plot_validation
 
 FIGURE_INPUTS = Path("results/figure_inputs")
 
@@ -32,7 +34,7 @@ FACTORS = [
     ("topK", "Retained candidates", ("1", "4", "8", "17")),
     ("radius", "Search radius (samples)", ("2", "4", "8", "16")),
 ]
-COLORS = ["#126382", "#a14a13", "#624981", "#28704e", "#91526e", "#535353", "#3976b9"]
+COLORS = ["#006c91", "#b34e15", "#744885", "#29824f", "#8d4c62", "#424242", "#377ac0"]
 
 
 def update_manuscript_block(name, contents):
@@ -54,6 +56,47 @@ def save(fig, name, *, bbox_inches="tight"):
     fig.savefig(FIGURES / f"{name}.pdf", bbox_inches=bbox_inches,
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
+
+
+def save_experiment(fig, name, *, bbox_inches="tight"):
+    output = Path("results/figures")
+    output.mkdir(parents=True, exist_ok=True)
+    for ext in ("pdf", "eps", "png"):
+        metadata = {"CreationDate": None, "ModDate": None} if ext == "pdf" else None
+        fig.savefig(output / f"{name}.{ext}", bbox_inches=bbox_inches, dpi=300, metadata=metadata)
+    shutil.copyfile(output / f"{name}.pdf", FIGURES / f"{name}.pdf")
+    plt.close(fig)
+
+
+def experiment_style(font_dir):
+    if font_dir:
+        for file in font_dir.iterdir():
+            if file.suffix.lower() in {".ttf", ".otf"}:
+                font_manager.fontManager.addfont(file)
+    family = "Times New Roman"
+    for style in ("normal", "italic"):
+        font_manager.findfont(font_manager.FontProperties(family=family, style=style),
+                              fallback_to_default=False)
+    return {
+        "font.family": family, "font.size": 8.4,
+        "mathtext.fontset": "custom", "mathtext.rm": family,
+        "mathtext.cal": family + ":italic", "mathtext.it": family + ":italic", "mathtext.bf": family + ":bold",
+        "pdf.fonttype": 42, "ps.fonttype": 42,
+        "figure.facecolor": "white", "axes.facecolor": "white",
+        "axes.edgecolor": "#363636", "axes.linewidth": .65,
+        "axes.spines.top": True, "axes.spines.right": True,
+        "axes.spines.bottom": True, "axes.spines.left": True,
+        "xtick.top": True, "xtick.bottom": True, "xtick.labeltop": False,
+        "ytick.right": True, "ytick.left": True, "ytick.labelright": False,
+        "axes.grid": True, "axes.grid.axis": "both", "axes.axisbelow": True,
+        "grid.color": "#dadada", "grid.alpha": 1, "grid.linestyle": ":",
+        "grid.linewidth": .5, "xtick.direction": "in", "ytick.direction": "in",
+        "xtick.labelsize": 8, "ytick.labelsize": 8,
+        "xtick.major.width": .65, "ytick.major.width": .65,
+        "lines.linewidth": 1.2, "lines.markersize": 3.6,
+        "legend.framealpha": 1, "legend.fancybox": False,
+        "legend.edgecolor": "#bcbcbc", "legend.facecolor": "white",
+    }
 
 
 def table(caption, label, columns, headings, rows):
@@ -142,7 +185,7 @@ def plot_curves(axes, methods, metrics, values, *, bands=False):
                             linestyle=["-", "--", "-.", ":", "-", "--", "-."][i])
             if bands:
                 low, high = np.array([row[key]["CI95"] for row in rows]).T
-                ax.fill_between(SNRS, low, high, color=COLORS[i], alpha=.12, linewidth=0)
+                ax.fill_between(SNRS, low, high, color=band_color(COLORS[i]), linewidth=0)
             ax.set(xlabel="SNR (dB)", ylabel=METRICS[key], xticks=SNRS)
         handles.append(line)
     return handles
@@ -190,7 +233,7 @@ def plot_main(paired, budgets):
             point = [row["estimate"] for row in rows]
             low, high = np.array([row["CI95"] for row in rows]).T
             color = COLORS[i]
-            ax.fill_between(SNRS, low, high, color=color, alpha=.11, linewidth=0, zorder=1)
+            ax.fill_between(SNRS, low, high, color=band_color(color), linewidth=0, zorder=1)
             open_marker = i in (3, 6)
             line, = ax.plot(SNRS, point, color=color, linestyle=dashes[i], marker=markers[i],
                             markerfacecolor="none" if open_marker else color,
@@ -200,17 +243,19 @@ def plot_main(paired, budgets):
         ax.set(xlabel="SNR (dB)", ylabel=METRICS[metric], xticks=SNRS)
         if j < 2:
             ax.set(xlim=(-4.5, 7.8), ylim=(0, 105))
-        columns, anchor = [(3, (.221, .025)), (1, (.654, .066)), (1, (.514, .206))][j]
+        columns, anchor = [(3, (.221, .025)), (1, (.654, .066)), (1, (.488, .206))][j]
         panel_legend(ax, handles, [LABELS[m] for m in TEST_METHODS], columns, anchor,
                      fontsize=6.8 if j < 2 else 6.5)
-        save(fig, f"performance_{j+1}", bbox_inches=None)
+        save_experiment(fig, f"performance_{j+1}", bbox_inches=None)
 
     for factor, _, settings in FACTORS:
-        fig, ax = plt.subplots(figsize=(2.45, 2.26), layout="constrained")
+        fig, ax = comparison_panel()
+        ax.set(ylim=(35, 103), yticks=[40, 60, 80, 100])
         methods = [f"{factor}:{value}" for value in settings]
         handles = plot_curves([ax], methods, ["Modulation_Accuracy"], get)
-        ax.legend(handles, [curve_label(m) for m in methods], loc="lower right", fontsize=6.5)
-        save(fig, f"optimization_{factor}")
+        ax.legend(handles, [curve_label(m) for m in methods], loc="lower right",
+                  bbox_to_anchor=(.99, 0), fontsize=6.5)
+        save_experiment(fig, f"optimization_{factor}", bbox_inches=None)
 
     x = [budgets[key] for key in ("low", "medium", "high")]
     for metric, name, ylabel in [("Modulation_Accuracy", "accuracy", "Accuracy (%)"),
@@ -221,7 +266,7 @@ def plot_main(paired, budgets):
                 continue
             rows = [get(method, budget=key) for key in ("low", "medium", "high")]
             values = [r[metric]["estimate"] if name == "accuracy" else 100*r[metric] for r in rows]
-            ax.plot(x, values, "o-", color=COLORS[i], label=method)
+            ax.plot(x, values, marker=markers[i], linestyle=dashes[i], color=COLORS[i], label=method)
         if name == "accuracy":
             for variant, marker, label in [
                 ("rounds:2", "v", "2 rounds, K=8"),
@@ -237,19 +282,34 @@ def plot_main(paired, budgets):
             ax.legend(loc="lower right", bbox_to_anchor=(1, .21), fontsize=6.4, ncol=2)
         else:
             ax.legend(loc="upper left", fontsize=7)
-        save(fig, f"efficiency_{name}")
+        save_experiment(fig, f"efficiency_{name}")
 
 
 def plot_diagnostics():
     with np.load(FIGURE_INPUTS / "compression_validation.npz") as data:
-        plot_overview(data, save, COLORS)
-        outputs = plot_validation(data, save, COLORS)
-    Path("results/tables/validation_compression.json").write_text(
-        json.dumps(outputs, indent=2) + "\n")
-    plot_population(save, COLORS)
+        outputs = plot_validation(data, save_experiment, COLORS)
+    expected = read(Path("results/tables/validation_compression.json"))
+    if outputs != expected:
+        raise ValueError("Validation figure values differ from the published record")
+    captions = []
+    for i, row in enumerate(outputs, 1):
+        method = row["method"]
+        accuracy = row["accuracy_percent"]
+        captions.append(
+            rf"\subfloat[{method}, {accuracy:.2f}\% accuracy, "
+            rf"$\widehat k={row['receiver_delay']}$, peak at {row['compression_peak']}."
+            rf"\label{{fig:validation_receiver_{i}}}]{{%"
+            "\n" + rf"  \includegraphics[width=.94\textwidth]{{consolidated/validation_receiver_{i}.pdf}}}}"
+        )
+    update_manuscript_block("validation-panels", "\n\\par\n".join(captions))
+    plot_population(save_experiment, COLORS)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--experiments-only", action="store_true", help="Redraw Figures 3–7 only")
+    parser.add_argument("--font-dir", type=Path, help="Directory with Times New Roman if not installed")
+    args = parser.parse_args()
     FIGURES.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "serif",
                          "font.serif": ["Nimbus Roman", "Times New Roman", "Liberation Serif"],
@@ -269,11 +329,15 @@ def main():
                                 for key, row in scans["groups"].items()
                                 for method, snr in [key.split("|")]}
     lock = read(FIGURE_INPUTS / "locked_config.json")
-    write_tables(groups)
-    write_scan_findings(scans)
-    write_round_table(groups, paired["recall"])
-    plot_main(groups, lock["budgets"])
-    plot_diagnostics()
+    if not args.experiments_only:
+        write_tables(groups)
+        write_scan_findings(scans)
+        write_round_table(groups, paired["recall"])
+        with np.load(FIGURE_INPUTS / "compression_validation.npz") as data:
+            plot_overview(data, save, COLORS)
+    with plt.rc_context(experiment_style(args.font_dir)):
+        plot_main(groups, lock["budgets"])
+        plot_diagnostics()
 
 
 if __name__ == "__main__":

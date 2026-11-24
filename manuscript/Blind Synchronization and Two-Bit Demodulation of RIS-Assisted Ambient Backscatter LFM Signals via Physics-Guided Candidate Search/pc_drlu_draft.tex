@@ -705,31 +705,6 @@ LM+L+HM+H\log H\\
 Constructing the shifted reference and dechirped record costs $O(N)$ time and storage. The CNN then requires a fixed-size one-dimensional forward pass on a 2-by-321 input. Its computational cost is independent of the received-record length $N$ once the context is extracted. The corrected window is then processed by one additional LS-EXPP-I refinement, adding $O(I_OI_LM)$ work. The CNN-assisted end-to-end cost is therefore the mathematical solver cost plus $O(N)$ feature extraction, fixed-size network inference, and one corrected-window modulation solve.
 
 The complexity expression reflects the current implementation, including repeated candidate refinements. The historical iterative-delay comparator additionally requires $O(AI_E L\log L)$; that term is absent from the confirmed main receiver. It is not an asymptotic claim that the method is linear in all parameters.
-\section{Experimental Results}\label{sec:experiments}
-
-\subsection{Signal Generation and Paired Design}
-The chirp has $T_p=8~\mu$s, $B=10$ MHz, and $f_s=40$ MHz ($M=320$, $N=3200$). We draw an effective range $R$ uniformly from $[5,6)$ km and round the round-trip time $2R/c$ to the nearest sample. The generator draws a uniform QPSK state every 20 samples ($0.5~\mu$s) and holds it between updates. This gives $\lfloor 2T_p f_{\mathrm{mod}}\rfloor=16$ draws at the configured $f_{\mathrm{mod}}=1$ MHz. Repeated draws leave the state unchanged. The receiver estimates a samplewise sequence without knowing the update interval or boundaries.
-
-We set $\sigma_w^2=1$ and define the in-pulse SNR as $10\log_{10}(|g|^2/\sigma_w^2)$. Each seed shares its delay, state sequence, and noise across six SNRs ($-4,-2,0,2,4,6$ dB) and both gain conditions. The positive-real condition uses $g=|g|$. The random-phase condition rotates only the noiseless return by a phase drawn uniformly from $(-\pi,\pi]$ and held across SNRs.
-
-The 200 test seeds (1001000--1001199) give 2400 paired observations. Every receiver uses the same inputs, including both complete-delay scans. Supplementary runs use the locked method settings and timing procedure. The six CNN checkpoints use their original training families and fixed weights.
-
-\subsection{Methods Compared}
-Table~\ref{tab:paired_main} groups the receivers by how they choose the pulse window. The upper four methods score multiple delay--sequence hypotheses. The lower three locate the pulse with one statistic and demodulate only the window at its maximum.
-
-\emph{Proposed.} Algorithm~\ref{alg:math_solver} starts at the short-time coherent integration (STCI) peak. In each round, it finds the gated correlation peak using the current template, screens its neighboring windows, and applies LS-EXPP-I to each retained window. The continuous gain-profiled score with quadratic variation in~\eqref{eq:refined_candidate_score} selects the next window and template. The receiver quantizes the final winning sequence. We use $\alpha=6$, gate half-width $\lfloor M/2\rfloor$, local radius $H=8$, $K=8$ retained candidates, and three rounds. Each window fit uses two passes of 60 projected steps.
-
-\emph{Genetic algorithm (GA).} Each chromosome encodes one legal delay and $M$ four-state genes. We evaluate it by $J(k,\bm m)$, the objective in~\eqref{eq:joint_discrete_problem} with the gain fitted exactly for the hard sequence. One initial chromosome uses the STCI delay and the compensated slicer described below. The other chromosomes sample legal delays and phase genes. The population has 64 members, with two elites, three-way tournaments, uniform crossover, global delay mutation with probability 0.3, and per-gene phase mutation with probability $1/M$. Each of five runs returns its best evaluated chromosome after at most 500 generations or 100 stalled generations. The locked STCI configuration was selected using one validation seed across 12 conditions. A post-lock check on nine other historical validation seeds gave 64.96\% accuracy for energy initialization and 59.95\% for STCI initialization.
-
-\emph{Alternating minimization with dynamic programming (AM-DP).} The receiver visits windows in descending STCI order. At each delay it initializes the phase sequence with the compensated slicer and performs at most six alternating updates. It fits $g$ by exact least squares and then minimizes over the four-state sequence with dynamic programming. At sample $i$, each state $q$ adds $|y[k+i]-gx[i]q|^2/2$ to the lowest cumulative predecessor cost including the transition penalty $\alpha|q-q'|^2/2$. Backtracking gives the sequence for that gain. The receiver returns the best fitted window and hard sequence by $J$. The five repeats use the same deterministic start, and the time cutoff can change the number of windows visited.
-
-\emph{Full-delay EXPP-I.} The receiver scans all 2881 legal delays in STCI order in the complete-scan comparison. It applies the same initialization, LS-EXPP-I iterations, and quantizer as Proposed at each delay. It then refits the gain on the hard sequence and returns the window and sequence with the lowest $J$. Thus the comparison changes both the set of fitted windows and the point at which the sequence is quantized for scoring.
-
-\emph{Matched filter (MF).} Correlate the full received record with the unmodulated LFM reference and take the legal delay with the largest squared correlation magnitude. Extract the $M$ received samples at that delay. For a selected window starting at $k$, the shared direct slicer dechirps the samples as $z_i=y[k+i]x^*[i]$, estimates the common phase as $\widehat\phi=\tfrac14\arg(\sum_i z_i^4)$, and maps each $z_i e^{-j\widehat\phi}$ to its nearest QPSK state. Raising to the fourth power removes the QPSK state in an aligned noiseless window, leaving a gain phase estimate modulo $\pi/2$.
-
-\emph{STCI.} Select the delay with the highest short-time coherent integration statistic in~\eqref{eq:stci_statistic}. It sums the squared magnitudes of short coherent sums of the dechirped samples. Extract the selected window and use the same direct slicer as MF. This pair compares the timing statistics with the demodulation rule fixed.
-
-\emph{STCI + LS.} Use the identical STCI delay and hold it fixed. Initialize and run the same LS-EXPP-I window solver as Proposed, then quantize its output to QPSK. The two STCI baselines therefore have identical timing estimates and differ in how they recover the phase sequence.
 \begin{figure*}[!t]
 \centering
 \subfloat[Modulation recovery.]{\includegraphics[width=.48\textwidth]{consolidated/performance_1.pdf}}\hfill
@@ -738,24 +713,14 @@ Table~\ref{tab:paired_main} groups the receivers by how they choose the pulse wi
 \label{fig:paired_performance}
 \end{figure*}
 
-\subsection{Metrics and Statistical Analysis}
-For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. The mean absolute error (MAE) is the average number of samples by which the estimate misses the true onset, with exact hits contributing zero. The hit rate is the percentage of zero-error estimates.
-\begin{equation}
-\mathrm{MAE}_k=\frac{1}{T}\sum_i e_i,\qquad
-\mathrm{Hit}_k=\frac{100}{T}\sum_i\mathbb I\{e_i=0\}.
-\end{equation}
-Modulation accuracy is computed after optimizing over the four possible common QPSK rotations:
-\begin{equation}
-\mathrm{Acc}_m=\frac{100}{T}\sum_i\max_{q\in\mathcal Q}
-\frac{1}{M}\sum_t\mathbb I\{q\widehat m_i[t]=m_i[t]\}.
-\label{eq:modulation_accuracy}
-\end{equation}
-This is sample-level phase-state accuracy, not decoded message-bit accuracy.
+\section{Experimental Results}\label{sec:experiments}
 
-For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals.
+\subsection{Signal Generation and Paired Design}
+The chirp has $T_p=8~\mu$s, $B=10$ MHz, and $f_s=40$ MHz ($M=320$, $N=3200$). We draw an effective range $R$ uniformly from $[5,6)$ km and round the round-trip time $2R/c$ to the nearest sample. The generator draws a uniform QPSK state every 20 samples ($0.5~\mu$s) and holds it between updates. This gives $\lfloor 2T_p f_{\mathrm{mod}}\rfloor=16$ draws at the configured $f_{\mathrm{mod}}=1$ MHz. Repeated draws leave the state unchanged. The receiver estimates a samplewise sequence without knowing the update interval or boundaries.
 
-\subsection{Synchronization and Demodulation Performance}
-Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records. At $-4$, 0 and 6 dB, respectively, sample accuracy is 59.85\%, 92.82\% and 99.70\%, and exact-delay recovery is 36.00\%, 93.75\% and 100\% (400 paired observations per SNR). Across all six SNRs, the 403 missed delays have a mean absolute error of 4.05 samples.
+We set $\sigma_w^2=1$ and define the in-pulse SNR as $10\log_{10}(|g|^2/\sigma_w^2)$. Each seed shares its delay, state sequence, and noise across six SNRs ($-4,-2,0,2,4,6$ dB) and both gain conditions. The positive-real condition uses $g=|g|$. The random-phase condition rotates only the noiseless return by a phase drawn uniformly from $(-\pi,\pi]$ and held across SNRs.
+
+The 200 test seeds (1001000--1001199) give 2400 paired observations. Every receiver uses the same inputs, including both complete-delay scans. Supplementary runs use the locked method settings and timing procedure. The six CNN checkpoints use their original training families and fixed weights.
 
 \begin{figure*}[!t]
 \centering
@@ -768,6 +733,11 @@ Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fi
 \caption{Receiver delay error and post-recovery pulse compression by SNR. (a) Mean absolute receiver delay error with pointwise 95\% intervals. STCI and STCI + LS overlap. (b) Median level relative to the true-sequence filter at the true onset. Shading is the interquartile range for Proposed. (c) Percentage of compression curves with a global peak at the true onset. These peak locations are recomputed from the templates.}
 \label{fig:delay_mae}
 \end{figure*}
+
+\subsection{Methods Compared}
+Table~\ref{tab:paired_main} groups the receivers by how they choose the pulse window. The upper four methods score multiple delay--sequence hypotheses. The lower three locate the pulse with one statistic and demodulate only the window at its maximum.
+
+\emph{Proposed.} Algorithm~\ref{alg:math_solver} starts at the short-time coherent integration (STCI) peak. In each round, it finds the gated correlation peak using the current template, screens its neighboring windows, and applies LS-EXPP-I to each retained window. The continuous gain-profiled score with quadratic variation in~\eqref{eq:refined_candidate_score} selects the next window and template. The receiver quantizes the final winning sequence. We use $\alpha=6$, gate half-width $\lfloor M/2\rfloor$, local radius $H=8$, $K=8$ retained candidates, and three rounds. Each window fit uses two passes of 60 projected steps.
 
 % BEGIN GENERATED: main-table
 \begin{table*}[!t]
@@ -793,46 +763,68 @@ STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] &
 \end{table*}
 % END GENERATED: main-table
 
-\subsection{Validation Record and Pulse Compression}
-Figure~\ref{fig:campaign_single_record} uses the prespecified validation record (seed 120000 at $-2$ dB). Proposed recovers 94.38\% of the phase states and locates the true onset at sample 1432. GA and AM-DP return offsets of $+1$ and $-1$ sample, with accuracies of 51.88\% and 49.38\%. Full-delay EXPP-I also returns the true onset. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
+\emph{Genetic algorithm (GA).} Each chromosome encodes one legal delay and $M$ four-state genes. We evaluate it by $J(k,\bm m)$, the objective in~\eqref{eq:joint_discrete_problem} with the gain fitted exactly for the hard sequence. One initial chromosome uses the STCI delay and the compensated slicer described below. The other chromosomes sample legal delays and phase genes. The population has 64 members, with two elites, three-way tournaments, uniform crossover, global delay mutation with probability 0.3, and per-gene phase mutation with probability $1/M$. Each of five runs returns its best evaluated chromosome after at most 500 generations or 100 stalled generations. The locked STCI configuration was selected using one validation seed across 12 conditions. A post-lock check on nine other historical validation seeds gave 64.96\% accuracy for energy initialization and 59.95\% for STCI initialization.
 
-To visualize what each recovered template preserves, we form $C_{\bm m}(k)=|\bm y_k^H(\bm x\odot\bm m)|/\|\bm x\odot\bm m\|_2$ over all legal delays. The curve uses $\bm m=\widehat{\bm m}$ for each receiver and $\bm m=\bm m_{\rm true}$ for the reference. Figure~\ref{fig:campaign_single_record} plots $20\log_{10}(C_{\bm m}(k)/C_{\bm m_{\rm true}}(k_0))$ about the true onset. The algorithm's returned delay and the compression argmax are reported separately.
+\emph{Alternating minimization with dynamic programming (AM-DP).} The receiver visits windows in descending STCI order. At each delay it initializes the phase sequence with the compensated slicer and performs at most six alternating updates. It fits $g$ by exact least squares and then minimizes over the four-state sequence with dynamic programming. At sample $i$, each state $q$ adds $|y[k+i]-gx[i]q|^2/2$ to the lowest cumulative predecessor cost including the transition penalty $\alpha|q-q'|^2/2$. Backtracking gives the sequence for that gain. The receiver returns the best fitted window and hard sequence by $J$. The five repeats use the same deterministic start, and the time cutoff can change the number of windows visited.
+
+\emph{Full-delay EXPP-I.} The receiver scans all 2881 legal delays in STCI order in the complete-scan comparison. It applies the same initialization, LS-EXPP-I iterations, and quantizer as Proposed at each delay. It then refits the gain on the hard sequence and returns the window and sequence with the lowest $J$. Thus the comparison changes both the set of fitted windows and the point at which the sequence is quantized for scoring.
+
+\emph{Matched filter (MF).} Correlate the full received record with the unmodulated LFM reference and take the legal delay with the largest squared correlation magnitude. Extract the $M$ received samples at that delay. For a selected window starting at $k$, the shared direct slicer dechirps the samples as $z_i=y[k+i]x^*[i]$, estimates the common phase as $\widehat\phi=\tfrac14\arg(\sum_i z_i^4)$, and maps each $z_i e^{-j\widehat\phi}$ to its nearest QPSK state. Raising to the fourth power removes the QPSK state in an aligned noiseless window, leaving a gain phase estimate modulo $\pi/2$.
+
+\emph{STCI.} Select the delay with the highest short-time coherent integration statistic in~\eqref{eq:stci_statistic}. It sums the squared magnitudes of short coherent sums of the dechirped samples. Extract the selected window and use the same direct slicer as MF. This pair compares the timing statistics with the demodulation rule fixed.
+
+\emph{STCI + LS.} Use the identical STCI delay and hold it fixed. Initialize and run the same LS-EXPP-I window solver as Proposed, then quantize its output to QPSK. The two STCI baselines therefore have identical timing estimates and differ in how they recover the phase sequence.
 
 \begin{figure*}[!t]
 \centering
 \captionsetup[subfloat]{farskip=2pt,nearskip=0pt,captionskip=2pt}
-\subfloat[Proposed.\label{fig:validation_receiver_1}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_1.pdf}}
+% BEGIN GENERATED: validation-panels
+\subfloat[Proposed, 94.38\% accuracy, $\widehat k=1432$, peak at 1432.\label{fig:validation_receiver_1}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_1.pdf}}
 \par
-\subfloat[GA.\label{fig:validation_receiver_2}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_2.pdf}}
+\subfloat[GA, 51.88\% accuracy, $\widehat k=1433$, peak at 1433.\label{fig:validation_receiver_2}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_2.pdf}}
 \par
-\subfloat[AM-DP.\label{fig:validation_receiver_3}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_3.pdf}}
+\subfloat[AM-DP, 49.38\% accuracy, $\widehat k=1431$, peak at 1431.\label{fig:validation_receiver_3}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_3.pdf}}
 \par
-\subfloat[Full-delay EXPP-I.\label{fig:validation_receiver_4}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_4.pdf}}
+\subfloat[Full-delay EXPP-I, 94.38\% accuracy, $\widehat k=1432$, peak at 1432.\label{fig:validation_receiver_4}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_4.pdf}}
 \par
-\subfloat[MF.\label{fig:validation_receiver_5}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_5.pdf}}
+\subfloat[MF, 46.25\% accuracy, $\widehat k=1433$, peak at 1433.\label{fig:validation_receiver_5}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_5.pdf}}
 \par
-\subfloat[STCI.\label{fig:validation_receiver_6}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_6.pdf}}
+\subfloat[STCI, 46.25\% accuracy, $\widehat k=1433$, peak at 1433.\label{fig:validation_receiver_6}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_6.pdf}}
 \par
-\subfloat[STCI + LS.\label{fig:validation_receiver_7}]{%
-  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_7.pdf}}
+\subfloat[STCI + LS, 53.12\% accuracy, $\widehat k=1433$, peak at 1433.\label{fig:validation_receiver_7}]{%
+  \includegraphics[width=.94\textwidth]{consolidated/validation_receiver_7.pdf}}
+% END GENERATED: validation-panels
 \caption{Phase states (left) and pulse compression in dB (right) on the same validation record. Solid gray denotes the true phase sequence or its template response. Dashed color denotes the recovered sequence or its template response. Phase states are aligned by a common QPSK rotation, and percentages give sample accuracy. On the right, the vertical dotted line marks the true onset, the open circle marks the receiver delay, and the triangle marks the global compression peak.}
 \label{fig:campaign_single_record}
 \end{figure*}
 
-The same compression diagnostic was evaluated descriptively on the 2400 locked observations for the unmodulated LFM template, the recovered STCI and STCI + LS templates, and Proposed (Fig.~\ref{fig:delay_mae}(b)--(c)). Each SNR uses 400 observations across both gain conditions. At $-4$ dB, the median true-onset levels of unmodulated LFM, STCI + LS, and Proposed are $-12.98$, $-4.59$, and $-1.33$ dB relative to the true-template response. The compression peak falls at the true onset on 2.75\%, 17.75\%, and 36.00\% of those observations, respectively. The templates derived from estimates are evaluated on the same received record used for recovery. Their level differences characterize the matched-filter responses on those records.
+\subsection{Metrics and Statistical Analysis}
+For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. The mean absolute error (MAE) is the average number of samples by which the estimate misses the true onset, with exact hits contributing zero. The hit rate is the percentage of zero-error estimates.
+\begin{equation}
+\mathrm{MAE}_k=\frac{1}{T}\sum_i e_i,\qquad
+\mathrm{Hit}_k=\frac{100}{T}\sum_i\mathbb I\{e_i=0\}.
+\end{equation}
+Modulation accuracy is computed after optimizing over the four possible common QPSK rotations:
+\begin{equation}
+\mathrm{Acc}_m=\frac{100}{T}\sum_i\max_{q\in\mathcal Q}
+\frac{1}{M}\sum_t\mathbb I\{q\widehat m_i[t]=m_i[t]\}.
+\label{eq:modulation_accuracy}
+\end{equation}
+This is sample-level phase-state accuracy, not decoded message-bit accuracy.
 
+For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals.
 
+\subsection{Synchronization and Demodulation Performance}
+Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records. At $-4$, 0 and 6 dB, respectively, sample accuracy is 59.85\%, 92.82\% and 99.70\%, and exact-delay recovery is 36.00\%, 93.75\% and 100\% (400 paired observations per SNR). Across all six SNRs, the 403 missed delays have a mean absolute error of 4.05 samples.
 
-\subsection{Search and Optimization Ablations}
-Figure~\ref{fig:paired_ablation} varies the penalty, retained count $K$, and radius $H$ separately. The scheduled penalty gives higher accuracy than either a fixed terminal penalty or zero penalty. Increasing $K$ from one to eight accounts for most of the gain through $K=17$. Radius four performs similarly to the locked radius eight. The exact gated maximizer and the projected delay iteration give identical hard outputs on the frozen cases. Raw correlation, stabilized profiling and the hard-decision data-fit score each give 83.10\% accuracy. Including quadratic variation in the continuous score adds 4.75 points relative to raw correlation (paired pointwise 95\% interval $[3.83,5.67]$). The schedule ablation changes both the penalty and the step size, which can affect subsequent gain fits and candidate sets.
-
-A post hoc replay compared the recorded continuous winner with the minimizer of the full hard-sequence objective $J$ on the same eight candidates, using the archived full-delay window fits. The winner agreed in all 7200 rounds. Extending the hard comparison to all delays changed the final window on 202 records, correcting 55 previously missed delays and losing 29 previously correct ones. The resulting net gain of 26 hits accounts for the 1.08-point difference in Table~\ref{tab:paired_main}. The agreement applies to the visited candidates under the locked configuration.
+\subsection{Validation Record and Pulse Compression}
+Figure~\ref{fig:campaign_single_record} uses the prespecified validation record (seed 120000 at $-2$ dB). Proposed recovers 94.38\% of the phase states and locates the true onset at sample 1432. GA and AM-DP return offsets of $+1$ and $-1$ sample, with accuracies of 51.88\% and 49.38\%. Full-delay EXPP-I also returns the true onset. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
 
 \begin{figure*}[!t]
 \centering
@@ -843,13 +835,14 @@ A post hoc replay compared the recorded continuous winner with the minimizer of 
 \label{fig:paired_ablation}
 \end{figure*}
 
-\begin{figure*}[!t]
-\centering
-\subfloat[Modulation recovery.]{\includegraphics[width=.48\textwidth]{consolidated/efficiency_accuracy.pdf}}\hfill
-\subfloat[Delay windows visited.]{\includegraphics[width=.48\textwidth]{consolidated/efficiency_coverage.pdf}}
-\caption{Search budgets and fixed-schedule operating points. Lines use the allocated cutoff. The three separate markers in (a) use measured mean times. Each result averages both gain conditions.}
-\label{fig:paired_efficiency}
-\end{figure*}
+To visualize what each recovered template preserves, we form $C_{\bm m}(k)=|\bm y_k^H(\bm x\odot\bm m)|/\|\bm x\odot\bm m\|_2$ over all legal delays. The curve uses $\bm m=\widehat{\bm m}$ for each receiver and $\bm m=\bm m_{\rm true}$ for the reference. Figure~\ref{fig:campaign_single_record} plots $20\log_{10}(C_{\bm m}(k)/C_{\bm m_{\rm true}}(k_0))$ about the true onset. The algorithm's returned delay and the compression argmax are reported separately.
+
+The same compression diagnostic was evaluated descriptively on the 2400 locked observations for the unmodulated LFM template, the recovered STCI and STCI + LS templates, and Proposed (Fig.~\ref{fig:delay_mae}(b)--(c)). Each SNR uses 400 observations across both gain conditions. At $-4$ dB, the median true-onset levels of unmodulated LFM, STCI + LS, and Proposed are $-12.98$, $-4.59$, and $-1.33$ dB relative to the true-template response. The compression peak falls at the true onset on 2.75\%, 17.75\%, and 36.00\% of those observations, respectively. The templates derived from estimates are evaluated on the same received record used for recovery. Their level differences characterize the matched-filter responses on those records.
+
+\subsection{Search and Optimization Ablations}
+Figure~\ref{fig:paired_ablation} varies the penalty, retained count $K$, and radius $H$ separately. The scheduled penalty gives higher accuracy than either a fixed terminal penalty or zero penalty. Increasing $K$ from one to eight accounts for most of the gain through $K=17$. Radius four performs similarly to the locked radius eight. The exact gated maximizer and the projected delay iteration give identical hard outputs on the frozen cases. Raw correlation, stabilized profiling and the hard-decision data-fit score each give 83.10\% accuracy. Including quadratic variation in the continuous score adds 4.75 points relative to raw correlation (paired pointwise 95\% interval $[3.83,5.67]$). The schedule ablation changes both the penalty and the step size, which can affect subsequent gain fits and candidate sets.
+
+A post hoc replay compared the recorded continuous winner with the minimizer of the full hard-sequence objective $J$ on the same eight candidates, using the archived full-delay window fits. The winner agreed in all 7200 rounds. Extending the hard comparison to all delays changed the final window on 202 records, correcting 55 previously missed delays and losing 29 previously correct ones. The resulting net gain of 26 hits accounts for the 1.08-point difference in Table~\ref{tab:paired_main}. The agreement applies to the visited candidates under the locked configuration.
 
 \subsection{Iteration Progress}
 Table~\ref{tab:search_progress} reports the proposed method stopped after one, two or three rounds. Each additional round uses eight candidate fits. The mean hard-decision objective falls and modulation accuracy rises, with a smaller gain from the second to the third round. On the tested observations, $J$ decreased by more than $10^{-8}$ in 160 cases from round one to two and 13 cases from round two to three. The remaining cases were unchanged within that tolerance. The search changes the candidate set at each round. The fixed-subproblem descent bound in~\eqref{eq:fixed_descent} therefore gives no convergence guarantee for this complete search. At the third round, the true delay is absent from the local set in 34 observations, lost in screening in 144, and loses the final comparison in 225.
@@ -871,11 +864,17 @@ Rounds & Local set (\%) & Top 8 (\%) & Delay hit (\%) & Mean $J$ & Modulation ac
 \end{table*}
 % END GENERATED: rounds-table
 
+\begin{figure*}[!t]
+\centering
+\subfloat[Modulation recovery.]{\includegraphics[width=.48\textwidth]{consolidated/efficiency_accuracy.pdf}}\hfill
+\subfloat[Delay windows visited.]{\includegraphics[width=.48\textwidth]{consolidated/efficiency_coverage.pdf}}
+\caption{Search budgets and fixed-schedule operating points. Lines use the allocated cutoff. The three separate markers in (a) use measured mean times. Each result averages both gain conditions.}
+\label{fig:paired_efficiency}
+\end{figure*}
+
 Within a fixed window, the gain and dynamic-programming steps of AM-DP each minimize their own block of the same objective, so a full update cannot increase that objective in exact arithmetic. GA tracks an incumbent whose cost can only improve as candidates are evaluated. These descent properties concern the evaluated paths under their finite stopping rules. The proposed method's fixed-subproblem inequality and its measured round-by-round progress characterize different levels of its search.
 
 On 36 supplied windows, projected updates and SciPy \texttt{trust-constr} share the start and $\lambda$ schedule and update their gains from their own iterates. Their mean $J$ values are 1775.72 and 1732.69, with mean times of 5.56 ms and 21.44 s. Both recover about 71\% of the states. The \texttt{trust-constr} time includes schedule preparation, and 28 runs report at least one non-success stage.
-
-
 
 \subsection{Run Time and Optimization Quality}
 Table~\ref{tab:paired_main} reports mean runtime per GA seed or AM-DP repeat. Complete scans include STCI ordering and all 2881 window fits. The hard-sequence $J$ uses an exact gain refit.
@@ -910,7 +909,6 @@ Random phase & Mathematical & 82.33 & 87.44 & 0.748 & --- & ---\\
 
 \subsection{CNN Enhancement and Phase Generalization}
 Under random constant phase, the mathematical receiver attains 87.44\% accuracy. Phase augmentation improves on it by 3.16 percentage points, whereas positive-only training reduces accuracy by 17.36 points. Table~\ref{tab:campaign_cnn} gives the paired differences for both test conditions. Each interval resamples the 200 test-seed clusters after averaging the three fixed networks within each observation. The training-seed standard deviation measures variation across those three networks.
-
 
 On the 1200 random-phase observations, the three positive-only networks corrected 62, 56 and 61 missed delays, respectively, and displaced 514, 537 and 510 correct delays. The phase-augmented networks corrected 78, 90 and 70 and displaced 44, 37 and 37. Thus the net direction of the timing effect was consistent across the three initializations in each family.
 On common exact-delay records, the same corrected window is passed to the same physical demodulator. The CNN changes the synchronization hypothesis rather than the aligned-window phase estimator. Across both gain conditions, modulation recovery on the true window attains 93.99\% accuracy. It supplies the true delay but still uses finite phase recovery, and is therefore a diagnostic reference rather than a strict accuracy upper bound.
