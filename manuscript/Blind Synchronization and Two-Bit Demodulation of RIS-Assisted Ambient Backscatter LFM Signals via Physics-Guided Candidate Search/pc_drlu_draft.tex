@@ -45,32 +45,8 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \end{IEEEkeywords}
 \begin{figure*}[!t]
 \centering
-\begin{tikzpicture}[
-  font=\small, >=Latex,
-  stage/.style={draw=teal!68!black, fill=teal!4, rounded corners=2pt,
-    text width=.24\textwidth, align=center, minimum height=12mm, inner sep=3pt},
-  input/.style={stage, draw=black!55, fill=black!4},
-  learn/.style={stage, draw=orange!70!black, fill=orange!7},
-  flow/.style={->, semithick, draw=black!70}]
-\node[input] (in) at (0,0) {Received record $\bm y$\\Known chirp $\bm x$};
-\node[stage] (coarse) at (5.6,0) {Short-time coherent\\localization};
-\node[stage] (peak) at (11.2,0) {Gated correlation\\peak $k_{\rm raw}$};
-\node[stage] (screen) at (11.2,-2.0) {Screen nearby delays\\Retain $K$ windows};
-\node[stage] (fit) at (5.6,-2.0) {Fit gain and phase\\in each retained window};
-\node[stage] (rank) at (0,-2.0) {Rank by regularized fit\\Select $(k,\bm m)$};
-\draw[flow] (in)--(coarse); \draw[flow] (coarse)--(peak);
-\draw[flow] (peak)--(screen); \draw[flow] (screen)--(fit);
-\draw[flow] (fit)--(rank);
-\draw[flow,teal!70!black] (rank.north)--++(0,.42) -|
-  node[pos=.3,above,fill=white,inner sep=1pt,font=\footnotesize]{update template and gate centre} ([xshift=-1cm]peak.south);
-\node[learn] (cnn) at (5.6,-3.95) {Optional residual CNN\\Delay offset from I/Q};
-\node[stage] (correct) at (11.2,-3.95) {Refit corrected window\\Quantize phase states};
-\node[input] (math) at (0,-3.95) {Model-based output\\$\widehat{k}\in\mathcal K$, $\widehat{\bm m}\in\mathcal Q^M$};
-\draw[flow] (rank)--(math);
-\draw[flow,dashed,orange!75!black] (rank.south east) -- (cnn.west);
-\draw[flow] (cnn)--(correct);
-\end{tikzpicture}
-\caption{Candidate search and optional delay correction. Each search round feeds a continuous phase estimate back to the correlation stage. The final window or its CNN-corrected counterpart supplies the hard QPSK decisions.}
+\includegraphics[width=.98\textwidth]{consolidated/receiver_overview.pdf}
+\caption{Joint receiver for a RIS-modulated LFM pulse. The diamonds show the complex phase estimates for all pulse samples at three successive penalties in the winning window's final fixed-gain pass. As $\lambda$ increases, the cloud concentrates at the four QPSK vertices. The receiver ranks continuous fits before hard quantization. The cost shown is for candidate fitting. The optional CNN shifts the window and repeats the fit. Both compression plots share a scale and mark the true onset $k_0$. Traces use the validation record; geometry and window offsets are schematic.}
 \label{fig:overall_framework}
 \end{figure*}
 \section{Introduction}\label{sec:introduction}
@@ -86,11 +62,11 @@ Pulse compression ordinarily provides the timing reference for an LFM return \ci
 
 Chirp-based radar--communication waveforms also couple information recovery to waveform estimation \cite{roberton2003chirped,sturm2011waveform}. In passive reception of data-modulated LFM, for example, chirp parameters and symbol rate have been estimated given rough start synchronization \cite{zhang2025ncdcft}. Timing recovery in a conventional digital receiver can exploit a succession of symbols to update a sampling clock \cite{proakis2008digital,nasir2016timing}. Examples include the Gardner timing-error detector for sampled BPSK/QPSK \cite{gardner1986timing}, decision-directed timing recovery \cite{mueller1976timing}, and extraction of a timing component by a square-law operation \cite{oerder1988digital}. The timing information in a single reflected pulse depends on the particular states drawn during that pulse. Consecutive draws of the same state produce no observable transition. Even where a transition is visible, it marks a change in the surface state somewhere inside the pulse. Its position alone does not identify the onset. Here timing therefore means the integer origin of the entire pulse. A candidate near the true onset includes almost the entire return, so neighboring windows can have similar energy even though they yield different phase decisions. A useful timing criterion must assess how well each window explains the received samples under the known chirp and the four-state reflection model.
 
-The unknown propagation gain introduces a second ambiguity. Rotating all four-state decisions by a quarter-turn and applying the opposite rotation to the gain produces the same waveform at the same delay. The onset remains physically distinguishable because it moves the pulse boundaries. This difference has a practical consequence for evaluating a receiver. A sequence can agree with the transmitted states up to a common rotation even when its absolute phase is unavailable, whereas a delay estimate several samples away represents a genuine alignment error. Reporting exact delay recovery alongside rotation-aligned phase accuracy exposes cases in which one task succeeds while the other remains difficult.
+A common QPSK rotation of the sequence is absorbed by the complex gain. We therefore report exact onset recovery and phase accuracy after common rotation alignment.
 
 One direct approach fits the modulation separately at every admissible onset. This gives a reference for assessing recovery, but requires thousands of phase fits per record at the dimensions studied here. Short-time coherent integration (STCI) offers a cheaper first pass. Samples within a persistent reflection state still add coherently over short intervals, including on pulses for which full-pulse integration suffers cancellation. We use this property to locate a neighborhood and retain several plausible windows for refinement (Fig.~\ref{fig:overall_framework}). Each retained window receives its own gain and phase estimate. Eliminating the gain and accounting for variation between adjacent phase states gives a common score for comparing the resulting fits. The score uses temporal persistence without assuming that the receiver knows the switching times.
 
-Two windows that overlap almost completely illustrate why a comparison of fitted sequences is useful. Their received energies may be nearly equal, yet only one places the known chirp at the correct origin. In the displaced window, some of the residual phase slope can be fitted by introducing extra changes of state. A data-fit score alone gives no explicit cost to these changes. The variation term assigns such a cost, but it also penalizes genuine transitions. This tradeoff is especially relevant when the surface switches several times during a short coherent integration interval. Testing different holding times therefore probes a physical assumption shared by localization and phase recovery.
+A misplaced window can absorb some of its residual phase slope through extra state changes. The variation term penalizes these changes as well as genuine transitions, making state holding time a useful sensitivity check.
 
 Within a retained window, the four states form a quadrature phase-shift keying (QPSK) alphabet. Its convex hull permits a simple projection, while an extreme point pursuit (EXPP) penalty favors the discrete states \cite{boyd2004convex,liu2024exppI,liu2024exppII}. Learned radio receivers offer another way to exploit waveform structure \cite{oshea2016radio,oshea2017deepwireless}. We use learning only for the residual timing decision. The network can shift the selected window, after which the same physical demodulator is run again. A constant propagation phase rotates both input channels jointly in the I/Q plane. The mathematical gain fit can absorb this rotation, whereas a learned timing decision can depend on which phases appeared in training.
 
@@ -129,6 +105,10 @@ m[i]\in\mathcal Q,\qquad
 \end{equation}
 where each sample takes one of the four prescribed phase states, and $\bm m=[m[0],\ldots,m[M-1]]^T$ denotes the length-$M$ modulation vector.
 
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{16pt}{5pt}{\sectionfont}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{13pt}{4pt}{\subsectionfont}}
+\makeatother
 \flushbottom
 \subsection{Full-Record Observation Model}
 Let $\bm y\in\mathbb C^N$ denote the complete received record, with $N\geq M$. The unknown pulse delay is an integer
@@ -344,8 +324,16 @@ For fixed $k$ and $g$, if
 then $F_k(\bm m,g;\lambda)$ is strictly concave over $\mathcal D^M$. Every global minimizer of this fixed-gain problem is an extreme point of $\mathcal D^M$, and hence belongs to $\mathcal Q^M$.
 \end{proposition}
 \begin{IEEEproof}
-Condition~\eqref{eq:strict_concavity_condition} makes
-$\bm H_g-\lambda\bm I$ negative definite, so the quadratic function is strictly concave. The set $\mathcal D^M$ is a compact polytope whose extreme points are exactly $\mathcal Q^M$. If a global minimizer were not an extreme point, it could be written as a nontrivial convex combination of two distinct feasible points. Strict concavity would make its objective strictly greater than the weighted average of the endpoint objectives, which cannot be smaller than the global minimum. This is a contradiction; hence every global minimizer is an extreme point.
+Let $f(\bm m)=F_k(\bm m,g;\lambda)$. The condition
+$\bm H_g-\lambda\bm I\prec 0$ makes $f$ strictly concave.
+If $\bm m^\star=t\bm u+(1-t)\bm v$ for distinct
+$\bm u,\bm v\in\mathcal D^M$ and $0<t<1$, then
+\begin{equation*}
+f(\bm m^\star)>tf(\bm u)+(1-t)f(\bm v)
+\geq\min\{f(\bm u),f(\bm v)\}.
+\end{equation*}
+Thus any global minimizer lies in
+$\operatorname{ext}(\mathcal D^M)=\mathcal Q^M$.
 \end{IEEEproof}
 
 This condition applies to global minimizers at a fixed gain. The finite solver quantizes its final iterate to enforce feasibility.
@@ -636,7 +624,7 @@ A context of length $2R_c+1=321$, with $R_c=160$, is extracted around the candid
 The same feature-construction operation is used in training and inference; $\sigma_r$ is the population standard deviation and the feature stabilizer is $10^{-12}$, distinct from the $10^{-8}$ gain stabilizer.
 
 \subsection{Network Architecture and Training}
-The network contains three one-dimensional convolutional blocks with channel widths 32, 64, and 128 and kernel sizes 9, 7, and 5, respectively. The first two blocks are followed by max pooling. Adaptive max pooling maps the final temporal representation to 16 bins. The flattened representation is processed by a fully connected layer of width 128, a ReLU activation, dropout with probability 0.2, and a final 17-class output layer. The predicted residual is
+The lower path of Fig.~\ref{fig:overall_framework} shows where the residual CNN enters the receiver. The network contains three one-dimensional convolutional blocks with channel widths 32, 64, and 128 and kernel sizes 9, 7, and 5, respectively. The first two blocks are followed by max pooling. Adaptive max pooling maps the final temporal representation to 16 bins. The flattened representation is processed by a fully connected layer of width 128, a ReLU activation, dropout with probability 0.2, and a final 17-class output layer. The predicted residual is
 \begin{equation}
 \widehat{\Delta k}
 =
@@ -718,11 +706,11 @@ The complexity expression reflects the current implementation, including repeate
 \section{Experimental Results}\label{sec:experiments}
 
 \subsection{Signal Generation and Paired Design}
-The reference has $T_p=8~\mu$s, $B=10$ MHz, and $f_s=40$ MHz ($M=320$, $N=3200$). The simulator maps an effective range $R\sim\mathcal U[5,6)$ km to the nearest sample of the equivalent round-trip delay $2R/c$. In the frozen generator, the phase state is drawn independently and uniformly from $\mathcal Q$ at each 20-sample update and held between updates. Adjacent draws can coincide. Updates are spaced by $0.5~\mu$s (2 MHz). Phase transitions occur only when a new draw differs from its predecessor. The generator sets this interval using the configured modulation frequency of 1 MHz and $\lfloor 2T_p f_{\mathrm{mod}}\rfloor=16$ draws. The receiver estimates a samplewise sequence without access to the generator's number of draws, update interval, or boundaries.
+The chirp has $T_p=8~\mu$s, $B=10$ MHz, and $f_s=40$ MHz ($M=320$, $N=3200$). We draw an effective range $R$ uniformly from $[5,6)$ km and round the round-trip time $2R/c$ to the nearest sample. The generator draws a uniform QPSK state every 20 samples ($0.5~\mu$s) and holds it between updates. This gives $\lfloor 2T_p f_{\mathrm{mod}}\rfloor=16$ draws at the configured $f_{\mathrm{mod}}=1$ MHz. Repeated draws leave the state unchanged. The receiver estimates a samplewise sequence without knowing the update interval or boundaries.
 
-The power ratio is the in-pulse sample SNR, $10\log_{10}(|g|^2/\sigma_w^2)$, with $\sigma_w^2=1$. Each seed supplies matched delay, RIS state sequence, and noise for the two gain conditions at every SNR. The positive-real gain is $|g|$ and the other gain is $|g|e^{j\phi}$, with one independent $\phi$ drawn uniformly on $(-\pi,\pi]$ for each seed and reused across SNRs. Only the noiseless return is rotated. This phase is the common propagation phase of the return and leaves its RIS states unchanged.
+We set $\sigma_w^2=1$ and define the in-pulse SNR as $10\log_{10}(|g|^2/\sigma_w^2)$. Each seed shares its delay, state sequence, and noise across six SNRs ($-4,-2,0,2,4,6$ dB) and both gain conditions. The positive-real condition uses $g=|g|$. The random-phase condition rotates only the noiseless return by a phase drawn uniformly from $(-\pi,\pi]$ and held across SNRs.
 
-A test seed identifies the shared underlying signal and noise. The test set contains seeds 1001000--1001199 at $-4,-2,0,2,4,6$ dB. Its 2400 observations form 200 independent record-seed clusters, each containing 12 observations. All compared methods are evaluated on these same inputs. The complete-delay results include all 200 seeds. Supplementary runs used the locked method settings and timing procedure. Each of the six CNN checkpoints is evaluated separately with its original training family and fixed weights.
+The 200 test seeds (1001000--1001199) give 2400 paired observations. Every receiver uses the same inputs, including both complete-delay scans. Supplementary runs use the locked method settings and timing procedure. The six CNN checkpoints use their original training families and fixed weights.
 
 \subsection{Methods Compared}
 Table~\ref{tab:paired_main} groups the receivers by how they choose the pulse window. The upper four methods score multiple delay--sequence hypotheses. The lower three locate the pulse with one statistic and demodulate only the window at its maximum.
@@ -749,7 +737,7 @@ Table~\ref{tab:paired_main} groups the receivers by how they choose the pulse wi
 \end{figure*}
 
 \subsection{Metrics and Statistical Analysis}
-For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. We report delay mean absolute error (MAE) and exact-delay hit rate,
+For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. The mean absolute error (MAE) is the average number of samples by which the estimate misses the true onset, with exact hits contributing zero. The hit rate is the percentage of zero-error estimates.
 \begin{equation}
 \mathrm{MAE}_k=\frac{1}{T}\sum_i e_i,\qquad
 \mathrm{Hit}_k=\frac{100}{T}\sum_i\mathbb I\{e_i=0\}.
@@ -767,12 +755,17 @@ For the main mathematical summaries, seed clusters contribute equally, each with
 \subsection{Synchronization and Demodulation Performance}
 Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records. At $-4$, 0 and 6 dB, respectively, sample accuracy is 59.85\%, 92.82\% and 99.70\%, and exact-delay recovery is 36.00\%, 93.75\% and 100\% (400 paired observations per SNR). Across all six SNRs, the 403 missed delays have a mean absolute error of 4.05 samples.
 
-\begin{figure}[!t]
+\begin{figure*}[!t]
 \centering
-\includegraphics[width=.99\columnwidth]{consolidated/performance_3.pdf}
-\caption{Delay MAE across SNR over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals.}
+\subfloat[Receiver delay MAE.\label{fig:delay_mae_panel}]{%
+  \includegraphics[width=.323\textwidth]{consolidated/performance_3.pdf}}\hfill
+\subfloat[Compression at the true onset.]{%
+  \includegraphics[width=.323\textwidth]{consolidated/compression_level_snr.pdf}}\hfill
+\subfloat[Exact compression-peak hit.]{%
+  \includegraphics[width=.323\textwidth]{consolidated/compression_peak_hit_snr.pdf}}
+\caption{Receiver delay error and post-recovery pulse compression by SNR. (a) Mean absolute receiver delay error with pointwise 95\% intervals. STCI and STCI + LS overlap. (b) Median level relative to the true-sequence filter at the true onset. Shading is the interquartile range for Proposed. (c) Percentage of compression curves with a global peak at the true onset. These peak locations are recomputed from the templates.}
 \label{fig:delay_mae}
-\end{figure}
+\end{figure*}
 
 % BEGIN GENERATED: main-table
 \begin{table*}[!t]
@@ -798,30 +791,44 @@ STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] &
 \end{table*}
 % END GENERATED: main-table
 
-\subsection{Validation Record}
-Figure~\ref{fig:campaign_single_record} shows a validation record selected before test evaluation. At $-2$ dB, the proposed receiver locates the pulse exactly and recovers 94.38\% of its states. GA and AM-DP miss the onset by one sample in opposite directions and recover 51.88\% and 49.38\%, respectively. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
+\subsection{Validation Record and Pulse Compression}
+Figure~\ref{fig:campaign_single_record} uses the prespecified validation record (seed 120000 at $-2$ dB). Proposed recovers 94.38\% of the phase states and locates the true onset at sample 1432. GA and AM-DP return offsets of $+1$ and $-1$ sample, with accuracies of 51.88\% and 49.38\%. Full-delay EXPP-I also returns the true onset. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
+
+To visualize what each recovered template preserves, we form $C_{\bm m}(k)=|\bm y_k^H(\bm x\odot\bm m)|/\|\bm x\odot\bm m\|_2$ over all legal delays. The curve uses $\bm m=\widehat{\bm m}$ for each receiver and $\bm m=\bm m_{\rm true}$ for the reference. Figure~\ref{fig:campaign_single_record} plots $20\log_{10}(C_{\bm m}(k)/C_{\bm m_{\rm true}}(k_0))$ about the true onset. The algorithm's returned delay and the compression argmax are reported separately.
 
 \begin{figure*}[!t]
 \centering
-\begin{minipage}[c]{.57\textwidth}
-\centering
-\subfloat[Phase-state recovery.\label{fig:validation_phase_states}]{%
-  \includegraphics[width=\linewidth]{consolidated/validation_phase_states.pdf}}
-\end{minipage}\hfill
-\begin{minipage}[c]{.38\textwidth}
-\centering
-\subfloat[Received pulse.\label{fig:validation_received_pulse}]{%
-  \includegraphics[width=\linewidth]{consolidated/validation_received_pulse.pdf}}\\[2pt]
-\subfloat[Signed delay error.\label{fig:validation_delay_error}]{%
-  \includegraphics[width=\linewidth]{consolidated/validation_delay_error.pdf}}
-\end{minipage}
-\caption{Phase recovery and pulse localization on validation seed 120000. The phase estimates share the truth's QPSK orientation after alignment. The shaded interval locates the pulse in the common received record. Signed errors are relative to its onset at sample 1432.}
-
+\captionsetup[subfloat]{farskip=2pt,nearskip=0pt,captionskip=2pt}
+\subfloat[Proposed.\label{fig:validation_receiver_1}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_1.pdf}}
+\par
+\subfloat[GA.\label{fig:validation_receiver_2}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_2.pdf}}
+\par
+\subfloat[AM-DP.\label{fig:validation_receiver_3}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_3.pdf}}
+\par
+\subfloat[Full-delay EXPP-I.\label{fig:validation_receiver_4}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_4.pdf}}
+\par
+\subfloat[MF.\label{fig:validation_receiver_5}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_5.pdf}}
+\par
+\subfloat[STCI.\label{fig:validation_receiver_6}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_6.pdf}}
+\par
+\subfloat[STCI + LS.\label{fig:validation_receiver_7}]{%
+  \includegraphics[width=.94\textwidth,trim=0 3pt 0 3pt,clip]{consolidated/validation_receiver_7.pdf}}
+\caption{Phase states (left) and pulse compression in dB (right) on the same validation record. Solid gray denotes the true phase sequence or its template response. Dashed color denotes the recovered sequence or its template response. Phase states are aligned by a common QPSK rotation, and percentages give sample accuracy. On the right, the vertical dotted line marks the true onset, the open circle marks the receiver delay, and the triangle marks the global compression peak.}
 \label{fig:campaign_single_record}
 \end{figure*}
 
+The same compression diagnostic was evaluated descriptively on the 2400 locked observations for the unmodulated LFM template, the recovered STCI and STCI + LS templates, and Proposed (Fig.~\ref{fig:delay_mae}(b)--(c)). Each SNR uses 400 observations across both gain conditions. At $-4$ dB, the median true-onset levels of unmodulated LFM, STCI + LS, and Proposed are $-12.98$, $-4.59$, and $-1.33$ dB relative to the true-template response. The compression peak falls at the true onset on 2.75\%, 17.75\%, and 36.00\% of those observations, respectively. The templates derived from estimates are evaluated on the same received record used for recovery. Their level differences characterize the matched-filter responses on those records.
+
+
+
 \subsection{Search and Optimization Ablations}
-Figure~\ref{fig:paired_ablation} shows how the penalty, number of retained candidates, and local search radius affect recovery. The scheduled penalty gives higher accuracy than the fixed terminal penalty or no negative quadratic penalty. Increasing the number of candidates from one to eight gives a large gain. Expanding to 17 gives a smaller additional gain with more refinements. Radius four remains competitive with the locked radius eight. The exact gated maximizer and the historical projected delay iteration give the same hard outputs in the frozen cases. Raw correlation, stabilized profiling and the hard-decision data-fit score each give 83.10\% accuracy. Including quadratic variation in the continuous score adds 4.75 points relative to raw correlation (paired pointwise 95\% interval $[3.83,5.67]$). The schedule ablation changes both the penalty and the step size, which can affect subsequent gain fits and candidate sets.
+Figure~\ref{fig:paired_ablation} varies the penalty, retained count $K$, and radius $H$ separately. The scheduled penalty gives higher accuracy than either a fixed terminal penalty or zero penalty. Increasing $K$ from one to eight accounts for most of the gain through $K=17$. Radius four performs similarly to the locked radius eight. The exact gated maximizer and the projected delay iteration give identical hard outputs on the frozen cases. Raw correlation, stabilized profiling and the hard-decision data-fit score each give 83.10\% accuracy. Including quadratic variation in the continuous score adds 4.75 points relative to raw correlation (paired pointwise 95\% interval $[3.83,5.67]$). The schedule ablation changes both the penalty and the step size, which can affect subsequent gain fits and candidate sets.
 
 A post hoc replay compared the recorded continuous winner with the minimizer of the full hard-sequence objective $J$ on the same eight candidates, using the archived full-delay window fits. The winner agreed in all 7200 rounds. Extending the hard comparison to all delays changed the final window on 202 records, correcting 55 previously missed delays and losing 29 previously correct ones. The resulting net gain of 26 hits accounts for the 1.08-point difference in Table~\ref{tab:paired_main}. The agreement applies to the visited candidates under the locked configuration.
 
@@ -864,7 +871,20 @@ Rounds & Local set (\%) & Top 8 (\%) & Delay hit (\%) & Mean $J$ & Modulation ac
 
 Within a fixed window, the gain and dynamic-programming steps of AM-DP each minimize their own block of the same objective, so a full update cannot increase that objective in exact arithmetic. GA tracks an incumbent whose cost can only improve as candidates are evaluated. These descent properties concern the evaluated paths under their finite stopping rules. The proposed method's fixed-subproblem inequality and its measured round-by-round progress characterize different levels of its search.
 
-A fixed-window control isolates modulation refinement on 36 observations. The solvers share the window, initial state and numerical $\lambda$ schedule, then update their gains from their own iterates. At the same supplied windows, the projected updates and SciPy \texttt{trust-constr} returned mean $J$ values of 1775.72 and 1732.69, with mean times of 5.56 ms and 21.44 s, respectively. Both recover about 71\% of the modulation states in this control. The \texttt{trust-constr} time includes preparing the shared schedule, and 28 of 36 runs had at least one stage with a non-success status.
+On 36 supplied windows, projected updates and SciPy \texttt{trust-constr} share the start and $\lambda$ schedule and update their gains from their own iterates. Their mean $J$ values are 1775.72 and 1732.69, with mean times of 5.56 ms and 21.44 s. Both recover about 71\% of the states. The \texttt{trust-constr} time includes schedule preparation, and 28 runs report at least one non-success stage.
+
+
+
+\subsection{Run Time and Optimization Quality}
+Table~\ref{tab:paired_main} reports mean runtime per GA seed or AM-DP repeat. Complete scans include STCI ordering and all 2881 window fits. The hard-sequence $J$ uses an exact gain refit.
+
+% BEGIN GENERATED: scan-findings
+Proposed returns 87.85\% modulation accuracy in 0.255 s per record. GA and AM-DP return 64.92\% and 75.20\%, respectively. Full-delay EXPP-I returns 88.25\% in 14.348 s and its exact-delay hit rate differs from Proposed by +1.08 percentage points. The paired modulation-accuracy difference (Proposed minus full-delay EXPP-I) has a pointwise 95\% interval of [-1.04, 0.20] percentage points. AM-DP attains the lowest mean $J$ among the four optimizers. Its lower objective coincides with lower phase recovery accuracy.
+% END GENERATED: scan-findings
+
+The original and supplementary scans ran in separate sessions on a 3.00 GHz Intel Xeon Gold 5317 with up to 24 pinned single-thread workers (Python 3.11.15, NumPy 2.2.6, SciPy 1.15.3, Numba 0.68.1, PyTorch 2.10.0 on CPU). Timings include setup and monitoring, plus tracing and profiling for Proposed, and exclude warmup and I/O.
+
+Figure~\ref{fig:paired_efficiency} compares the 0.161, 0.483 and 1.609 s budgets with fixed schedules at their mean runtimes. None of the 2400 three-round, $K=8$ runs met the shortest budget. Two rounds took 0.201 s at 87.73\% accuracy. Three rounds with $K=17$ took 0.408 s at 88.54\%. Longer budgets increased scan coverage for AM-DP and full-delay EXPP-I. Cutoffs were checked at discrete stopping points, allowing overruns. Failed returns counted as zero for hit and accuracy. MAE and objective summaries include feasible returns only.
 
 \begin{table*}[t]
 \centering
@@ -885,19 +905,6 @@ Random phase & Mathematical & 82.33 & 87.44 & 0.748 & --- & ---\\
 \bottomrule
 \end{tabular}
 \end{table*}
-
-\subsection{Run Time and Optimization Quality}
-The last two columns in Table~\ref{tab:paired_main} report the objective $J$ of the returned hard sequence after exact gain refitting and the mean time per run without a cutoff. The two columns measure different aspects of optimization. The delay and phase columns measure agreement with the true signal. Runs of GA are timed per optimizer seed and AM-DP per deterministic repeat. For complete delay scans, the reported time includes the STCI ordering and all 2881 window fits.
-
-% BEGIN GENERATED: scan-findings
-Proposed returns 87.85\% modulation accuracy in 0.255 s per record. GA and AM-DP return 64.92\% and 75.20\%, respectively. Full-delay EXPP-I returns 88.25\% in 14.348 s and its exact-delay hit rate differs from Proposed by +1.08 percentage points. The paired modulation-accuracy difference (Proposed minus full-delay EXPP-I) has a pointwise 95\% interval of [-1.04, 0.20] percentage points. AM-DP attains the lowest mean $J$ among the four optimizers. Its lower objective coincides with lower phase recovery accuracy.
-% END GENERATED: scan-findings
-
-The campaign used an Intel Xeon Gold 5317 at 3.00 GHz with up to 24 workers pinned to separate cores, each limited to one compute thread. The environment used Python 3.11.15, NumPy 2.2.6, SciPy 1.15.3, Numba 0.68.1, and PyTorch 2.10.0 with CPU inference. Time includes per-call setup and monitoring and excludes worker warmup and I/O. Timing for Proposed includes tracing and profiling. The original and supplementary scans were timed in separate sessions on the same platform. RSS is sampled every 10 ms and includes process libraries and loaded models. Historical CNN training time is unavailable.
-
-Figure~\ref{fig:paired_efficiency} compares accuracy under time budgets of 0.161, 0.483 and 1.609 s over all test records. The accuracy panel places fixed-schedule searches at their measured mean times. None of the 2400 three-round, $K=8$ runs finished within the shortest budget. Stopping after two rounds costs 0.201 s for 87.73\% accuracy. Retaining 17 candidates for three rounds costs 0.408 s for 88.54\% accuracy. AM-DP and full-delay EXPP-I gain search coverage as the allotted time increases. Searches check the time limit at discrete stopping points, so a run can overrun its budget. Runs that produce no solution count as zero hit and accuracy. MAE and objective use feasible returns.
-
-
 
 \subsection{CNN Enhancement and Phase Generalization}
 Under random constant phase, the mathematical receiver attains 87.44\% accuracy. Phase augmentation improves on it by 3.16 percentage points, whereas positive-only training reduces accuracy by 17.36 points. Table~\ref{tab:campaign_cnn} gives the paired differences for both test conditions. Each interval resamples the 200 test-seed clusters after averaging the three fixed networks within each observation. The training-seed standard deviation measures variation across those three networks.
@@ -937,6 +944,8 @@ A known LFM reference and piecewise-constant reflection states permit a short li
 These measurements concern one isolated pulse with integer delay, Gaussian noise and constant gain. The supplemental holding-time experiment also shows a loss of about 12 accuracy points when the update interval halves at the two low SNRs tested. Direct-path interference, multipath, Doppler, hardware imperfections and measured returns require separate evaluation. The GA comparison also depends on a configuration selected using one validation seed, and several stages of the fixed-window nonlinear-solver check terminated without convergence.
 \newcommand{\BIBdecl}{\interlinepenalty=10000\relax}
 \newcommand{\BIBdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\IEEEtriggercmd{\raggedbottom\newpage}
+\IEEEtriggeratref{21}
 \bibliographystyle{IEEEtaes}
 \bibliography{references}
 \end{document}

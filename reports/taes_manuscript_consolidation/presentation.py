@@ -5,11 +5,10 @@ import json
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.colors import ListedColormap
-from matplotlib.patches import Patch
 import numpy as np
 
 from aggregate import OUT, SNRS, read
+from figures_diagnostics import comparison_panel, panel_legend, plot_overview, plot_population, plot_validation
 
 FIGURE_INPUTS = Path("results/figure_inputs")
 
@@ -51,8 +50,8 @@ def update_manuscript_block(name, contents):
         MANUSCRIPT.write_text(updated)
 
 
-def save(fig, name):
-    fig.savefig(FIGURES / f"{name}.pdf", bbox_inches="tight",
+def save(fig, name, *, bbox_inches="tight"):
+    fig.savefig(FIGURES / f"{name}.pdf", bbox_inches=bbox_inches,
                 metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
 
@@ -183,7 +182,7 @@ def plot_main(paired, budgets):
     markers = ("o", "s", "^", "D", "v", "P", "o")
     dashes = ("-", "--", "-.", ":", (0, (6, 2)), (0, (4, 4)), (4, (4, 4)))
     for j, metric in enumerate(METRICS):
-        fig, ax = plt.subplots(figsize=(3.45, 2.92 if j < 2 else 2.48), layout="constrained")
+        fig, ax = comparison_panel(wide=j < 2)
 
         handles = []
         for i, method in enumerate(TEST_METHODS):
@@ -191,7 +190,7 @@ def plot_main(paired, budgets):
             point = [row["estimate"] for row in rows]
             low, high = np.array([row["CI95"] for row in rows]).T
             color = COLORS[i]
-            ax.fill_between(SNRS, low, high, color=color, alpha=.08, linewidth=0, zorder=1)
+            ax.fill_between(SNRS, low, high, color=color, alpha=.11, linewidth=0, zorder=1)
             open_marker = i in (3, 6)
             line, = ax.plot(SNRS, point, color=color, linestyle=dashes[i], marker=markers[i],
                             markerfacecolor="none" if open_marker else color,
@@ -199,17 +198,12 @@ def plot_main(paired, budgets):
                             zorder=4 if open_marker else 3)
             handles.append(line)
         ax.set(xlabel="SNR (dB)", ylabel=METRICS[metric], xticks=SNRS)
-        if j == 0:
-            ax.set_ylim(0, 105)
-            ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="lower right",
-                      ncol=3, fontsize=6.8, columnspacing=.7, handletextpad=.35,
-                      labelspacing=.24, borderaxespad=.55)
-        elif j == 2:
-            ax.set_ylim(bottom=-.55, top=17)
-            ax.legend(handles, [LABELS[m] for m in TEST_METHODS], loc="upper right",
-                      ncol=3, fontsize=6.8, columnspacing=.65, handletextpad=.32,
-                      labelspacing=.22, borderaxespad=.5)
-        save(fig, f"performance_{j+1}")
+        if j < 2:
+            ax.set(xlim=(-4.5, 7.8), ylim=(0, 105))
+        columns, anchor = [(3, (.221, .025)), (1, (.654, .066)), (1, (.514, .206))][j]
+        panel_legend(ax, handles, [LABELS[m] for m in TEST_METHODS], columns, anchor,
+                     fontsize=6.8 if j < 2 else 6.5)
+        save(fig, f"performance_{j+1}", bbox_inches=None)
 
     for factor, _, settings in FACTORS:
         fig, ax = plt.subplots(figsize=(2.45, 2.26), layout="constrained")
@@ -246,70 +240,21 @@ def plot_main(paired, budgets):
         save(fig, f"efficiency_{name}")
 
 
-def plot_qualitative(lock):
-    sources = {}
-    for filename in ("qualitative_outputs.npz", "qualitative_CNN.npz"):
-        with np.load(FIGURE_INPUTS / filename) as arrays:
-            sources.update({key: arrays[key] for key in arrays.files})
-    truth, y, k0 = sources["truth"], sources["y"], int(sources["k_true"])
-    assert k0 == 1432 and len(truth) == 320
-
-    def state(array):
-        return np.rint(np.angle(array)/(np.pi/2)).astype(int) % 4
-
-    rows = []
-    phases = [state(truth)]
-    row_labels = ["True"]
-    for key, label in [
-        ("proposed", "Proposed"), ("GA", "GA, seed 0"),
-        ("AMDP", "AM-DP, first repeat"), ("CNN", "Proposed + positive-only CNN, seed 0"),
-    ]:
-        seq, k = sources[key], int(sources[key + "_k"])
-        aligned = max((q*seq for q in [1, 1j, -1, -1j]), key=lambda a: np.mean(abs(a-truth)<1e-3))
-        accuracy = 100 * np.count_nonzero(abs(aligned-truth) < 1e-3) / len(truth)
-        if key != "CNN":
-            phases.append(state(aligned))
-            row_labels.append(label.split(",")[0])
-        else:
-            assert k == rows[0]["delay"] and np.array_equal(state(aligned), phases[1])
-        rows.append(dict(method=label, delay=k, signed_error=k-k0, accuracy_percent=accuracy))
-
-    colors = ["#eff3fa", "#68b5bc", "#bd7139", "#39365e"]
-    phase_fig, left = plt.subplots(figsize=(4.27, 2.83), layout="constrained")
-    pulse_fig, right = plt.subplots(figsize=(2.75, 1.29), layout="constrained")
-    delay_fig, onset = plt.subplots(figsize=(2.75, 1.29), layout="constrained")
-    left.grid(False)
-    left.imshow(phases, cmap=ListedColormap(colors), vmin=-.5, vmax=3.5,
-                interpolation="nearest", aspect="auto", origin="upper")
-    left.hlines([.5, 1.5, 2.5], -.5, len(truth)-.5, color="white", linewidth=1.1)
-    left.set(xlabel="Within-pulse sample", yticks=range(len(row_labels)), yticklabels=row_labels,
-             xticks=[0, 80, 160, 240, 319])
-    left.legend(handles=[Patch(facecolor=c, edgecolor=".75", linewidth=.35, label=label)
-                         for c, label in zip(colors, ["1", "$j$", "$-1$", "$-j$"])],
-                loc="upper center", bbox_to_anchor=(.5, -.15), ncol=4, frameon=False,
-                handlelength=1, columnspacing=1, borderaxespad=0)
-    right.axvspan(k0, k0 + len(truth), color=COLORS[0], alpha=.16, linewidth=0)
-    right.plot(np.arange(len(y)), abs(y), color="#495561", lw=.42)
-    right.set(xlabel="Received-record sample", ylabel="Magnitude",
-              xlim=(0, len(y)-1), ylim=(0, None), xticks=[0, 1600, 3199])
-    for i, row in enumerate(rows[:3]):
-        onset.plot(row["signed_error"], i, ["s", "o", "^"][i], color=COLORS[i], markersize=5.2)
-    onset.axvline(0, color="#647180", linewidth=.75, linestyle="--", zorder=0)
-    onset.set(xlim=(-1.55, 1.55), ylim=(2.5, -.5), xticks=[-1, 0, 1], yticks=[0, 1, 2],
-              yticklabels=["Proposed", "GA", "AM-DP"], xlabel="Delay error (samples)")
-    left.tick_params(axis="y", length=0)
-    save(phase_fig, "validation_phase_states")
-    save(pulse_fig, "validation_received_pulse")
-    save(delay_fig, "validation_delay_error")
-    checkpoint = next(c for c in lock["checkpoints"] if c["family"]=="positive_real" and c["training_seed"]==0)
-    (OUT/"qualitative_identity.json").write_text(json.dumps(dict(
-        seed=120000, snr_db=-2, gain="positive_real", true_delay=k0, outputs=rows,
-        checkpoint=checkpoint["path"], sha256=checkpoint["sha256"]), indent=2)+"\n")
+def plot_diagnostics():
+    with np.load(FIGURE_INPUTS / "compression_validation.npz") as data:
+        plot_overview(data, save, COLORS)
+        outputs = plot_validation(data, save, COLORS)
+    Path("results/tables/validation_compression.json").write_text(
+        json.dumps(outputs, indent=2) + "\n")
+    plot_population(save, COLORS)
 
 
 def main():
     FIGURES.mkdir(parents=True, exist_ok=True)
-    plt.rcParams.update({"font.size": 8.8, "pdf.fonttype": 42, "legend.framealpha": .93,
+    plt.rcParams.update({"font.family": "serif",
+                         "font.serif": ["Nimbus Roman", "Times New Roman", "Liberation Serif"],
+                         "mathtext.fontset": "stix", "font.size": 8.8, "pdf.fonttype": 42,
+                         "legend.framealpha": .96, "legend.edgecolor": "#d4dae0",
                          "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True,
                          "axes.spines.top": False, "axes.spines.right": False,
                          "axes.edgecolor": "#78828a", "axes.linewidth": .65,
@@ -328,7 +273,7 @@ def main():
     write_scan_findings(scans)
     write_round_table(groups, paired["recall"])
     plot_main(groups, lock["budgets"])
-    plot_qualitative(lock)
+    plot_diagnostics()
 
 
 if __name__ == "__main__":

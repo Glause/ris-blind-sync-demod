@@ -1,0 +1,44 @@
+[
+  {
+    "method": "Proposed",
+    "receiver_delay": 1432,
+    "compression_peak": 1432,
+    "accuracy_percent": 94.375
+  },
+  {
+    "method": "GA",
+    "receiver_delay": 1433,
+    "compression_peak": 1433,
+    "accuracy_percent": 51.87500000000001
+  },
+  {
+    "method": "AM-DP",
+    "receiver_delay": 1431,
+    "compression_peak": 1431,
+    "accuracy_percent": 49.375
+  },
+  {
+    "method": "Full-delay EXPP-I",
+    "receiver_delay": 1432,
+    "compression_peak": 1432,
+    "accuracy_percent": 94.375
+  },
+  {
+    "method": "MF",
+    "receiver_delay": 1433,
+    "compression_peak": 1433,
+    "accuracy_percent": 46.25
+  },
+  {
+    "method": "STCI",
+    "receiver_delay": 1433,
+    "compression_peak": 1433,
+    "accuracy_percent": 46.25
+  },
+  {
+    "method": "STCI + LS",
+    "receiver_delay": 1433,
+    "compression_peak": 1433,
+    "accuracy_percent": 53.125
+  }
+]
