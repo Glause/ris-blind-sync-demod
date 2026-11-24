@@ -24,7 +24,7 @@ LaTeX Font Info:    Trying to load font information for T1+ptm on input line 38
 (t1ptm.fd
 File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
 )
--- Using 8.25in x 10.75in (IEEE Photonics PaperSize) paper.
+-- Using 8.5in x 11in (IEEE Photonics PaperSize) paper.
 -- Using DVI output.
 \@IEEEnormalsizeunitybaselineskip=\dimen140
 -- This is a 10 point document.
@@ -423,9 +423,6 @@ ablecaptionsepspace \else \@IEEEfigurecaptionsepspace \setbox \@tempboxa \hbox
 \c@lotdepth=\count299
 \sf@top=\skip67
 \sf@bottom=\skip68
-) (balance.sty
-Package: balance 1999/02/23 4.3 (PWD)
-\oldvsize=\dimen256
 ) (algorithm.sty
 Package: algorithm 2009/08/24 v0.1 Document Style `algorithm' - floating enviro
 nment
@@ -441,10 +438,10 @@ Package: ifthen 2020/11/24 v1.1c Standard LaTeX ifthen package (DPC)
 )
 \@float@every@algorithm=\toks33
 \c@algorithm=\count301
-)
-(algpseudocode.sty
+) (algpseudocode.sty
 Package: algpseudocode 
- (algorithmicx.sty
+
+(algorithmicx.sty
 Package: algorithmicx 2005/04/27 v1.2 Algorithmicx
 
 Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
@@ -462,8 +459,8 @@ Document Style algorithmicx 1.2 - a greatly improved `algorithmic' style
 Document Style - pseudocode environments for use with the `algorithmicx' style
 ) (tikz.sty (pgf.sty (pgfrcs.sty (pgfutil-common.tex
 \pgfutil@everybye=\toks34
-\pgfutil@tempdima=\dimen257
-\pgfutil@tempdimb=\dimen258
+\pgfutil@tempdima=\dimen256
+\pgfutil@tempdimb=\dimen257
  (pgfutil-common-lists.tex)) (pgfutil-latex.def
 \pgfutil@abb=\box66
 ) (pgfrcs.code.tex (pgf.revision.tex)
@@ -479,16 +476,16 @@ Package: pgfsys 2021/05/15 v3.1.9a (3.1.9a)
  (pgfkeysfiltered.code.tex
 \pgfkeys@tmptoks=\toks37
 ))
-\pgf@x=\dimen259
-\pgf@y=\dimen260
-\pgf@xa=\dimen261
-\pgf@ya=\dimen262
-\pgf@xb=\dimen263
-\pgf@yb=\dimen264
-\pgf@xc=\dimen265
-\pgf@yc=\dimen266
-\pgf@xd=\dimen267
-\pgf@yd=\dimen268
+\pgf@x=\dimen258
+\pgf@y=\dimen259
+\pgf@xa=\dimen260
+\pgf@ya=\dimen261
+\pgf@xb=\dimen262
+\pgf@yb=\dimen263
+\pgf@xc=\dimen264
+\pgf@yc=\dimen265
+\pgf@xd=\dimen266
+\pgf@yd=\dimen267
 \w@pgf@writea=\write3
 \r@pgf@reada=\read2
 \c@pgf@counta=\count309
@@ -539,7 +536,7 @@ Package xcolor Info: Model `wave' substituted by `hsb' on input line 1375.
 Package: pgfcore 2021/05/15 v3.1.9a (3.1.9a)
  (pgfmath.code.tex (pgfmathcalc.code.tex (pgfmathutil.code.tex) (pgfmathparser.
 code.tex
-\pgfmath@dimen=\dimen269
+\pgfmath@dimen=\dimen268
 \pgfmath@count=\count317
 \pgfmath@box=\box67
 \pgfmath@toks=\toks41
@@ -554,29 +551,29 @@ code.tex
 \c@pgfmathroundto@lastzeros=\count318
 )) (pgfint.code.tex) (pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@picminx=\dimen270
-\pgf@picmaxx=\dimen271
-\pgf@picminy=\dimen272
-\pgf@picmaxy=\dimen273
-\pgf@pathminx=\dimen274
-\pgf@pathmaxx=\dimen275
-\pgf@pathminy=\dimen276
-\pgf@pathmaxy=\dimen277
-\pgf@xx=\dimen278
-\pgf@xy=\dimen279
-\pgf@yx=\dimen280
-\pgf@yy=\dimen281
-\pgf@zx=\dimen282
-\pgf@zy=\dimen283
+\pgf@picminx=\dimen269
+\pgf@picmaxx=\dimen270
+\pgf@picminy=\dimen271
+\pgf@picmaxy=\dimen272
+\pgf@pathminx=\dimen273
+\pgf@pathmaxx=\dimen274
+\pgf@pathminy=\dimen275
+\pgf@pathmaxy=\dimen276
+\pgf@xx=\dimen277
+\pgf@xy=\dimen278
+\pgf@yx=\dimen279
+\pgf@yy=\dimen280
+\pgf@zx=\dimen281
+\pgf@zy=\dimen282
 )
 (pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@path@lastx=\dimen284
-\pgf@path@lasty=\dimen285
+\pgf@path@lastx=\dimen283
+\pgf@path@lasty=\dimen284
 ) (pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@shorten@end@additional=\dimen286
-\pgf@shorten@start@additional=\dimen287
+\pgf@shorten@end@additional=\dimen285
+\pgf@shorten@start@additional=\dimen286
 )
 (pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
@@ -586,13 +583,13 @@ File: pgfcorescopes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 \pgf@picture@serial@count=\count319
 ) (pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgflinewidth=\dimen288
+\pgflinewidth=\dimen287
 )
 (pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@pt@x=\dimen289
-\pgf@pt@y=\dimen290
-\pgf@pt@temp=\dimen291
+\pgf@pt@x=\dimen288
+\pgf@pt@y=\dimen289
+\pgf@pt@temp=\dimen290
 ) (pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
@@ -603,10 +600,10 @@ File: pgfcorepathprocessing.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
 (pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfarrowsep=\dimen292
+\pgfarrowsep=\dimen291
 ) (pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@max=\dimen293
+\pgf@max=\dimen292
 \pgf@sys@shading@range@num=\count320
 \pgf@shadingcount=\count321
 ) (pgfcoreimage.code.tex
@@ -632,8 +629,8 @@ File: pgfmoduleplot.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
 (pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@nodesepstart=\dimen294
-\pgf@nodesepend=\dimen295
+\pgf@nodesepstart=\dimen293
+\pgf@nodesepend=\dimen294
 ) (pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2021/05/15 v3.1.9a (3.1.9a)
 )) (pgffor.sty (pgfkeys.sty (pgfkeys.code.tex)) (pgfmath.sty (pgfmath.code.tex)
@@ -641,8 +638,8 @@ Package: pgfcomp-version-1-18 2021/05/15 v3.1.9a (3.1.9a)
 Package: pgffor 2021/05/15 v3.1.9a (3.1.9a)
 
 (pgfmath.code.tex)
-\pgffor@iter=\dimen296
-\pgffor@skip=\dimen297
+\pgffor@iter=\dimen295
+\pgffor@skip=\dimen296
 \pgffor@stack=\toks44
 \pgffor@toks=\toks45
 )) (tikz.code.tex
@@ -650,16 +647,16 @@ Package: tikz 2021/05/15 v3.1.9a (3.1.9a)
  (pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 \pgf@plot@mark@count=\count322
-\pgfplotmarksize=\dimen298
+\pgfplotmarksize=\dimen297
 )
-\tikz@lastx=\dimen299
-\tikz@lasty=\dimen300
-\tikz@lastxsaved=\dimen301
-\tikz@lastysaved=\dimen302
-\tikz@lastmovetox=\dimen303
-\tikz@lastmovetoy=\dimen304
-\tikzleveldistance=\dimen305
-\tikzsiblingdistance=\dimen306
+\tikz@lastx=\dimen298
+\tikz@lasty=\dimen299
+\tikz@lastxsaved=\dimen300
+\tikz@lastysaved=\dimen301
+\tikz@lastmovetox=\dimen302
+\tikz@lastmovetoy=\dimen303
+\tikzleveldistance=\dimen304
+\tikzsiblingdistance=\dimen305
 \tikz@figbox=\box73
 \tikz@figbox@bg=\box74
 \tikz@tempbox=\box75
@@ -681,10 +678,10 @@ File: tikzlibrarytopaths.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )))
 (pgflibraryarrows.meta.code.tex
 File: pgflibraryarrows.meta.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfarrowinset=\dimen307
-\pgfarrowlength=\dimen308
-\pgfarrowwidth=\dimen309
-\pgfarrowlinewidth=\dimen310
+\pgfarrowinset=\dimen306
+\pgfarrowlength=\dimen307
+\pgfarrowwidth=\dimen308
+\pgfarrowlinewidth=\dimen309
 ) (tikzlibrarypositioning.code.tex
 File: tikzlibrarypositioning.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
@@ -692,7 +689,7 @@ File: tikzlibrarypositioning.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 File: tikzlibrarycalc.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )
 \c@proposition=\count331
-Package hyperref Info: Option `hypertexnames' set `false' on input line 19.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 18.
  (l3backend-xetex.def
 File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 \c__kernel_sys_dvipdfmx_version_int=\count332
@@ -706,32 +703,32 @@ File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 ) (pc_drlu_draft.aux)
 \openout1 = `pc_drlu_draft.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 25.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-5.
+4.
  (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 25.
-LaTeX Font Info:    ... okay on input line 25.
-Package hyperref Info: Link coloring ON on input line 25.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
+LaTeX Font Info:    ... okay on input line 24.
+Package hyperref Info: Link coloring ON on input line 24.
  (nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
  (refcount.sty
@@ -741,9 +738,9 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count339
 )
-LaTeX Info: Redefining \ref on input line 25.
-LaTeX Info: Redefining \pageref on input line 25.
-LaTeX Info: Redefining \nameref on input line 25.
+LaTeX Info: Redefining \ref on input line 24.
+LaTeX Info: Redefining \pageref on input line 24.
+LaTeX Info: Redefining \nameref on input line 24.
  (pc_drlu_draft.out)
 (pc_drlu_draft.out)
 \@outlinefile=\write4
@@ -752,53 +749,51 @@ LaTeX Info: Redefining \nameref on input line 25.
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: subfig package v1.3 is loaded.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 40
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 39
 .
  (t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
-LaTeX Font Info:    Calculating math sizes for size <8.25> on input line 40.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+LaTeX Font Info:    Calculating math sizes for size <8.25> on input line 39.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 39.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 39.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 4
-0.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
+9.
  (ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 File: figures//consolidated/receiver_overview.pdf Graphic file (type pdf)
 <use figures//consolidated/receiver_overview.pdf>
-
-Underfull \hbox (badness 1735) in paragraph at lines 63--64
-[]\T1/ptm/m/n/10.28844 Chirp-based radar--communication wave-forms also
- []
-
-[1
+ [1
 
 ] [2]
-LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 86
+LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 88
 .
- [3] [4] [5] [6]
+
+Underfull \vbox (badness 1406) has occurred while \output is active []
+
+ [3]
+[4] [5] [6]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 548.
-
-Underfull \vbox (badness 2735) has occurred while \output is active []
-
- [7]
-[8]
+put line 550.
+ [7] [8]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 File: figures//consolidated/performance_1.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_1.pdf>
 File: figures//consolidated/performance_2.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_2.pdf>
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
  [9]
 File: figures//consolidated/performance_3.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_3.pdf>
@@ -807,9 +802,6 @@ File: figures//consolidated/compression_level_snr.pdf Graphic file (type pdf)
 File: figures//consolidated/compression_peak_hit_snr.pdf Graphic file (type pdf
 )
 <use figures//consolidated/compression_peak_hit_snr.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 File: figures//consolidated/validation_receiver_1.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_1.pdf>
 File: figures//consolidated/validation_receiver_2.pdf Graphic file (type pdf)
@@ -842,12 +834,12 @@ File: figures//consolidated/efficiency_coverage.pdf Graphic file (type pdf)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
-Underfull \hbox (badness 1715) in paragraph at lines 872--873
+Underfull \hbox (badness 1715) in paragraph at lines 874--875
 []\T1/ptm/m/n/10.28844 Within a fixed win-dow, the gain and dynamic-
  []
 
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 87
-4.
+6.
 (t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
@@ -866,12 +858,8 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
-(pc_drlu_draft.bbl
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [14])
-[15] (pc_drlu_draft.aux)
+(pc_drlu_draft.bbl [14]) [15] (pc_drlu_draft.aux)
 Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
-(rerunfilecheck)             Checksum: EECD34DBFD1D90A412F996DDD31D932A;9508.
+(rerunfilecheck)             Checksum: 27F05909FBC148E4C8AEED0160967549;9682.
  )
-Output written on pc_drlu_draft.xdv (15 pages, 158960 bytes).
+Output written on pc_drlu_draft.xdv (15 pages, 164464 bytes).

@@ -48,6 +48,12 @@ Q.~Wu and R.~Zhang
   Commun.}, vol.~18, no.~11, pp. 5394--5409, Nov. 2019,
   doi:~\BIBdoi{10.1109/TWC.2019.2936025}.
 
+\bibitem{wu2020towards}
+Q.~Wu and R.~Zhang
+\newblock  Towards smart and reconfigurable environment: Intelligent reflecting
+  surface aided wireless network \newblock  \emph{IEEE Commun. Mag.}, vol.~58,
+  no.~1, pp. 106--112, Jan. 2020, doi:~\BIBdoi{10.1109/MCOM.001.1900107}.
+
 \bibitem{huang2019energy}
 C.~Huang, A.~Zappone, G.~C. Alexandropoulos, M.~Debbah, and C.~Yuen
 \newblock  Reconfigurable intelligent surfaces for energy efficiency in
@@ -55,11 +61,11 @@ C.~Huang, A.~Zappone, G.~C. Alexandropoulos, M.~Debbah, and C.~Yuen
   vol.~18, no.~8, pp. 4157--4170, Aug. 2019,
   doi:~\BIBdoi{10.1109/TWC.2019.2922609}.
 
-\bibitem{wu2020towards}
-Q.~Wu and R.~Zhang
-\newblock  Towards smart and reconfigurable environment: Intelligent reflecting
-  surface aided wireless network \newblock  \emph{IEEE Commun. Mag.}, vol.~58,
-  no.~1, pp. 106--112, Jan. 2020, doi:~\BIBdoi{10.1109/MCOM.001.1900107}.
+\bibitem{haider2023risisac}
+M.~A. Haider and Y.~D. Zhang
+\newblock  {RIS}-aided integrated sensing and communication: A mini-review
+  \newblock  \emph{Front. Signal Process.}, vol.~3, 2023, Art. no.~1197240,
+  doi:~\BIBdoi{10.3389/frsip.2023.1197240}.
 
 \bibitem{liu2013ambient}
 V.~Liu, A.~Parks, V.~Talla, S.~Gollakota, D.~Wetherall, and J.~R. Smith
@@ -108,6 +114,74 @@ R.~Long, Y.-C. Liang, H.~Guo, G.~Yang, and R.~Zhang
   of things \newblock  \emph{IEEE Internet Things J.}, vol.~7, no.~2, pp.
   1350--1363, Feb. 2020, doi:~\BIBdoi{10.1109/JIOT.2019.2954678}.
 
+\bibitem{klauder1960chirp}
+\BIBentryALTinterwordspacing
+J.~R. Klauder, A.~C. Price, S.~Darlington, and W.~J. Albersheim
+\newblock  The theory and design of chirp radars \newblock  \emph{Bell Syst.
+  Tech. J.}, vol.~39, no.~4, pp. 745--808, Jul. 1960,
+  doi:~\BIBdoi{10.1002/j.1538-7305.1960.tb03942.x}.
+\BIBentrySTDinterwordspacing
+
+\bibitem{levanon2004radarsignals}
+N.~Levanon and E.~Mozeson
+\newblock \emph{Radar Signals}. John Wiley and Sons, 2004.
+
+\bibitem{richards2014radar}
+M.~A. Richards
+\newblock \emph{Fundamentals of Radar Signal Processing}, 2nd~ed. McGraw-Hill
+  Education, 2014.
+
+\bibitem{xiao2025compression}
+G.~Xiao \emph{et~al.}
+\newblock  Theoretical analysis of random phase modulation effects on radar
+  pulse compression by the time-modulated metasurface \newblock  \emph{IEEE
+  Trans. Microw. Theory Techn.}, vol.~73, no.~8, pp. 5443--5456, Aug. 2025,
+  doi:~\BIBdoi{10.1109/tmtt.2025.3539663}.
+
+\bibitem{chambers2004screen}
+B.~Chambers and A.~Tennant
+\newblock  The phase-switched screen \newblock  \emph{IEEE Antennas Propag.
+  Mag.}, vol.~46, no.~6, pp. 23--37, Dec. 2004,
+  doi:~\BIBdoi{10.1109/map.2004.1396733}.
+
+\bibitem{zhang2018spacetime}
+L.~Zhang \emph{et~al.}
+\newblock  Space-time-coding digital metasurfaces \newblock  \emph{Nat.
+  Commun.}, vol.~9, no.~1, Oct. 2018, Art. no.~4334,
+  doi:~\BIBdoi{10.1038/s41467-018-06802-0}.
+
+\bibitem{dai2018harmonics}
+J.~Y. Dai, J.~Zhao, Q.~Cheng, and T.~J. Cui
+\newblock  Independent control of harmonic amplitudes and phases via a
+  time-domain digital coding metasurface \newblock  \emph{Light Sci. Appl.},
+  vol.~7, no.~1, Nov. 2018, Art. no.~90,
+  doi:~\BIBdoi{10.1038/s41377-018-0092-z}.
+
+\bibitem{liu2019spectral}
+M.~Liu, A.~B. Kozyrev, and I.~V. Shadrivov
+\newblock  Time-varying metasurfaces for broadband spectral camouflage
+  \newblock  \emph{Phys. Rev. Appl.}, vol.~12, no.~5, Nov. 2019, Art.
+  no.~054052, doi:~\BIBdoi{10.1103/physrevapplied.12.054052}.
+
+\bibitem{chen2025isac}
+X.~Q. Chen \emph{et~al.}
+\newblock  Integrated sensing and communication based on space-time-coding
+  metasurfaces \newblock  \emph{Nat. Commun.}, vol.~16, no.~1, Feb. 2025, Art.
+  no.~1836, doi:~\BIBdoi{10.1038/s41467-025-57137-6}.
+
+\bibitem{wang2024micro}
+S.~R. Wang \emph{et~al.}
+\newblock  Radar {Micro-Doppler} signature generation based on time-domain
+  digital coding metasurface \newblock  \emph{Adv. Sci.}, vol.~11, no.~19, May
+  2024, Art. no.~2306850, doi:~\BIBdoi{10.1002/advs.202306850}.
+
+\bibitem{zhang2024deconv}
+Y.~Zhang, H.~Xu, Z.~Chen, and Y.~Quan
+\newblock  An improved deconvolution algorithm for time-varying phase
+  modulation signals \newblock  In \emph{Proc. IEEE Int. Conf. Signal, Inf.
+  Data Process. (ICSIDP)}, Nov. 2024, pp. 1--5,
+  doi:~\BIBdoi{10.1109/icsidp62679.2024.10867866}.
+
 \bibitem{xu2025coa}
 \BIBentryALTinterwordspacing
 H.~Xu, Y.~Zhang, Z.~Chen, Q.~Pan, and Y.~Quan
@@ -126,34 +200,37 @@ Z.~Guo, H.~Xu, Y.~Zhang, and Y.~Quan
   doi:~\BIBdoi{10.1109/jsen.2025.3582073}.
 \BIBentrySTDinterwordspacing
 
-\bibitem{klauder1960chirp}
-\BIBentryALTinterwordspacing
-J.~R. Klauder, A.~C. Price, S.~Darlington, and W.~J. Albersheim
-\newblock  The theory and design of chirp radars \newblock  \emph{Bell Syst.
-  Tech. J.}, vol.~39, no.~4, pp. 745--808, Jul. 1960,
-  doi:~\BIBdoi{10.1002/j.1538-7305.1960.tb03942.x}.
-\BIBentrySTDinterwordspacing
+\bibitem{cui2026reconstruction}
+G.~Cui \emph{et~al.}
+\newblock  Pseudorandom time-modulated metasurface cloaked target detection
+  based on encoded modulation sequence reconstruction \newblock  \emph{IEEE
+  Trans. Radar Syst.}, vol.~4, pp. 709--729, 2026,
+  doi:~\BIBdoi{10.1109/trs.2026.3676208}.
 
-\bibitem{levanon2004radarsignals}
-N.~Levanon and E.~Mozeson
-\newblock \emph{Radar Signals}. John Wiley and Sons, 2004.
+\bibitem{dai2019qpsk}
+J.~Y. Dai \emph{et~al.}
+\newblock  Wireless communications through a simplified architecture based on
+  time-domain digital coding metasurface \newblock  \emph{Adv. Mater.
+  Technol.}, vol.~4, no.~7, Jul. 2019, Art. no.~1900044,
+  doi:~\BIBdoi{10.1002/admt.201900044}.
 
-\bibitem{richards2014radar}
-M.~A. Richards
-\newblock \emph{Fundamentals of Radar Signal Processing}, 2nd~ed. McGraw-Hill
-  Education, 2014.
+\bibitem{an2022ranging}
+S.~An, X.~Bu, H.~Wymeersch, H.~Zirath, and Z.~S. He
+\newblock  Millimeter-wave multi-channel backscatter communication and ranging
+  with an {FMCW} radar \newblock  \emph{Sensors}, vol.~22, no.~19, Sep. 2022,
+  Art. no.~7104, doi:~\BIBdoi{10.3390/s22197104}.
 
-\bibitem{roberton2003chirped}
-M.~Roberton and E.~R. Brown
-\newblock  Integrated radar and communications based on chirped spread-spectrum
-  techniques \newblock  In \emph{Proc. IEEE {MTT-S} Int. Microw. Symp. Dig.},
-  vol.~1, 2003, pp. 611--614, doi:~\BIBdoi{10.1109/MWSYM.2003.1211013}.
+\bibitem{okubo2024biscatter}
+R.~Okubo, L.~Jacobs, J.~Wang, S.~Bowers, and E.~Soltanaghai
+\newblock  Integrated two-way radar backscatter communication and sensing with
+  low-power {IoT} tags \newblock  In \emph{Proc. ACM SIGCOMM Conf.}, Aug. 2024,
+  pp. 327--339, doi:~\BIBdoi{10.1145/3651890.3672226}.
 
-\bibitem{sturm2011waveform}
-C.~Sturm and W.~Wiesbeck
-\newblock  Waveform design and signal processing aspects for fusion of wireless
-  communications and radar sensing \newblock  \emph{Proc. IEEE}, vol.~99,
-  no.~7, pp. 1236--1259, Jul. 2011, doi:~\BIBdoi{10.1109/JPROC.2011.2131110}.
+\bibitem{venturino2023radar}
+L.~Venturino, E.~Grossi, M.~Lops, J.~Johnston, and X.~Wang
+\newblock  Radar-enabled ambient backscatter communications \newblock
+  \emph{IEEE Trans. Wireless Commun.}, vol.~22, no.~12, pp. 8666--8680, Dec.
+  2023, doi:~\BIBdoi{10.1109/twc.2023.3264726}.
 
 \bibitem{zhang2025ncdcft}
 K.~Zhang, F.~K. Coutts, and J.~Thompson
@@ -161,35 +238,6 @@ K.~Zhang, F.~K. Coutts, and J.~Thompson
   modulated {LFM} waveforms \newblock  \emph{IEEE Trans. Aerosp. Electron.
   Syst.}, vol.~61, no.~1, pp. 135--150, Feb. 2025,
   doi:~\BIBdoi{10.1109/taes.2024.3445321}.
-
-\bibitem{proakis2008digital}
-J.~G. Proakis and M.~Salehi
-\newblock \emph{Digital Communications}, 5th~ed. McGraw-Hill, 2008.
-
-\bibitem{nasir2016timing}
-A.~A. Nasir, S.~Durrani, H.~Mehrpouyan, S.~D. Blostein, and R.~A. Kennedy
-\newblock  Timing and carrier synchronization in wireless communication
-  systems: A survey and classification of research in the last 5 years
-  \newblock  \emph{EURASIP J. Wireless Commun. Netw.}, vol. 2016, Dec. 2016,
-  Art. no.~180, doi:~\BIBdoi{10.1186/s13638-016-0670-9}.
-
-\bibitem{gardner1986timing}
-F.~M. Gardner
-\newblock  A {BPSK}/{QPSK} timing-error detector for sampled receivers
-  \newblock  \emph{IEEE Trans. Commun.}, vol.~34, no.~5, pp. 423--429, May
-  1986, doi:~\BIBdoi{10.1109/TCOM.1986.1096561}.
-
-\bibitem{mueller1976timing}
-K.~H. Mueller and M.~Muller
-\newblock  Timing recovery in digital synchronous data receivers \newblock
-  \emph{IEEE Trans. Commun.}, vol.~24, no.~5, pp. 516--531, May 1976,
-  doi:~\BIBdoi{10.1109/TCOM.1976.1093326}.
-
-\bibitem{oerder1988digital}
-M.~Oerder and H.~Meyr
-\newblock  Digital filter and square timing recovery \newblock  \emph{IEEE
-  Trans. Commun.}, vol.~36, no.~5, pp. 605--612, 1988,
-  doi:~\BIBdoi{10.1109/26.1476}.
 
 \bibitem{boyd2004convex}
 S.~Boyd and L.~Vandenberghe

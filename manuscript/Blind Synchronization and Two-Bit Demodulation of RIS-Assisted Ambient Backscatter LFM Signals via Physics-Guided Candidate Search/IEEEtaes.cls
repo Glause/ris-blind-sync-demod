@@ -291,8 +291,8 @@
                             \setlength{\paperwidth}{8.5in}%
                             \@IEEEusingAfourpaperfalse
                             \def\CLASSOPTIONpaper{IEEE Photonics PaperSize}%
-                            \def\CLASSINFOpaperwidth{8.25in}%
-                            \def\CLASSINFOpaperheight{10.75in}}
+                            \def\CLASSINFOpaperwidth{8.5in}%
+                            \def\CLASSINFOpaperheight{11in}}
 %
 \DeclareOption{a4paper}{\setlength{\paperheight}{297mm}%
                         \setlength{\paperwidth}{210mm}%
