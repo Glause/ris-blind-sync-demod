@@ -18,7 +18,7 @@
 
 ## 3. Block 完成条件
 
-`status=complete` 当且仅当：全部预期记录存在、seed 有效且与协议一致、无 FAILED、无 UNCERTIFIED、统计完整有限、认证状态全 ∈ CERTIFIED、记录数与协议一致、protocol SHA256 正确。否则 `partial`（有 FAILED）或 `blocked`（有 UNCERTIFIED）。**不**仅凭 checkpoint 存在判 complete。
+`run_block` 在合并数组后调用 `_completion_violations(a, recs, proto_hash)` **显式校验全部条件**：记录数==协议块大小、seed 列表与协议逐一对应（无缺失/不符）、seed 无重复、无 FAILED、无 UNCERTIFIED、record_status 全 SUCCESS、cert_status 全 ∈ CERTIFIED、stats 全有限、NPZ 逐记录 protocol_sha256 正确。返回违例列表；`status=complete` 当且仅当违例为空且无 FAILED/UNCERTIFIED；否则 partial（FAILED）/ blocked（UNCERTIFIED）/ incomplete（其他违例）。entry 记录 `completion_violations`。**不**仅凭 checkpoint 存在或“无 FAILED”判 complete。resume 跳过 complete 前另经 `verify_checkpoint` 重算 SHA256。
 
 ## 4. Resume 时 SHA256 验证（P1-02）
 
@@ -36,9 +36,9 @@
 
 ## 7. 测试结果
 
-- 新增 `test_stage5c_integrity.py` **20 项**：P1-01 十项（单失败保留成功/仅重试失败/重试仍失败不 complete/重试成功 complete/FAILED 拒入 analysis/UNCERTIFIED 拒入/TIED_MIN_K 通过/缺记录拒/重复 seed 拒/UNCERTIFIED 不自动重试）；P1-02 八项（正常 SHA 验证/改字节 resume 失败/改字节 analysis 失败/删 checkpoint 失败/manifest SHA 不符失败/protocol 不符失败/partial 哈希正确可恢复/partial 哈希错误禁恢复）；P2-03 长 T_exact；P2-02 family-wise 字段；P2-01 路由计数自洽。
+- 新增 `test_stage5c_integrity.py` **23 项**：P1-01 十项 + 完成门三项（SUCCESS 但 cert 越界/统计 NaN/seed 不符 均不得 complete）；P1-02 八项；P2-03 长 T_exact；P2-02 family-wise 字段；P2-01 路由计数自洽。
 - 更新 `test_stage5c.py`（7 项）适配新状态/路由列/协议不符拒绝。
-- 全量 `tests/joint_w_m_optimization`：**6861 passed / 0 failed**（含 Stage 4B、Stage 3B 精确求解回归）。
+- 全量 `tests/joint_w_m_optimization`：**6864 passed / 0 failed**（含 Stage 4B、Stage 3B 精确求解回归）。
 - 未重跑 81min 旧 H0 基准、Stage 5B-C 性能验证、pilot、正式 H0/H1。
 
 ## 8. Protocol SHA256 保持不变核验

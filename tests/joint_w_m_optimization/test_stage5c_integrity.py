@@ -332,6 +332,55 @@ def test_family_wise_full_fields():
         assert k in fw2
 
 
+# ------------------------------------------- block completion gate (2.2)
+def _run_with(env, monkeypatch, exec_cls):
+    ph = env
+    recs = _specs(ph)
+    orig = CM.ProcessPoolExecutor
+    CM.ProcessPoolExecutor = exec_cls
+    try:
+        return CM.run_block("b0", "h0calib", recs, ph, _prog(ph), workers=2)
+    finally:
+        CM.ProcessPoolExecutor = orig
+
+
+def test_success_but_cert_outside_allowed_not_complete(env, monkeypatch):
+    class BadCert(_FakeExec):
+        def map(self, fn, specs):
+            return [_rec(s, "SUCCESS", "UNRESOLVED") for s in specs]
+    e = _run_with(env, monkeypatch, BadCert)
+    assert e["status"] != "complete"
+    assert "cert_status_outside_allowed" in e["completion_violations"]
+
+
+def test_success_but_nan_stats_not_complete(env, monkeypatch):
+    class NanStats(_FakeExec):
+        def map(self, fn, specs):
+            out = []
+            for s in specs:
+                r = _rec(s, "SUCCESS", "CERTIFIED_UNIQUE")
+                r["stats"] = {k: float("nan") for k in r["stats"]}
+                out.append(r)
+            return out
+    e = _run_with(env, monkeypatch, NanStats)
+    assert e["status"] != "complete"
+    assert "incomplete_statistics" in e["completion_violations"]
+
+
+def test_success_but_seed_mismatch_not_complete(env, monkeypatch):
+    class BadSeed(_FakeExec):
+        def map(self, fn, specs):
+            out = []
+            for s in specs:
+                r = _rec(s, "SUCCESS", "CERTIFIED_UNIQUE")
+                r["seed"] = s["seed"] + 999
+                out.append(r)
+            return out
+    e = _run_with(env, monkeypatch, BadSeed)
+    assert e["status"] != "complete"
+    assert "seed_missing_or_mismatch" in e["completion_violations"]
+
+
 # ---------------------------------------------------------------- P2-01
 def test_route_counts_consistent_small_M():
     rng = np.random.default_rng(1)

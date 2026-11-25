@@ -289,6 +289,39 @@ def _save_progress(prog):
     tmp.replace(PROGRESS_PATH)
 
 
+def _completion_violations(a, recs, proto_hash):
+    """P1-01 (2.2): explicit block-completion conditions, checked on the MERGED arrays.
+
+    Returns a list of violated conditions (empty == complete).  A block is complete ONLY if
+    every expected record is present with a valid original seed matching the protocol, no
+    FAILED and no UNCERTIFIED, complete finite statistics, every certification status in the
+    allowed set, the record count equals the protocol block size, and the protocol SHA256
+    (both manifest-bound and per-record NPZ metadata) is correct.
+    """
+    v = []
+    n = len(recs)
+    if a["seeds"].size != n:
+        v.append("record_count_mismatch")
+    expected = [int(r["seed"]) for r in recs]
+    if [int(s) for s in a["seeds"]] != expected:
+        v.append("seed_missing_or_mismatch")
+    if len(set(int(s) for s in a["seeds"])) != a["seeds"].size:
+        v.append("duplicate_seed")
+    if np.any(a["record_status"] == FAILED):
+        v.append("has_failed")
+    if np.any(a["record_status"] == UNCERTIFIED):
+        v.append("has_uncertified")
+    if not np.all(a["record_status"] == SUCCESS):
+        v.append("non_success_record")
+    if not np.all(np.isin(a["cert_status"], CERTIFIED)):
+        v.append("cert_status_outside_allowed")
+    if not np.all(np.isfinite(a["stats"])):
+        v.append("incomplete_statistics")
+    if not np.all(a["protocol_sha256"] == proto_hash):
+        v.append("protocol_sha_mismatch")
+    return v
+
+
 def run_block(bid, family, recs, proto_hash, prog, workers):
     n = len(recs)
     is_h1 = family == "h1"
@@ -363,15 +396,19 @@ def run_block(bid, family, recs, proto_hash, prog, workers):
     np.savez_compressed(tmp, **a)
     tmp.replace(path)
     sha = _sha_file(path)
+    violations = _completion_violations(a, recs, proto_hash)
     if uncert:
         status = "blocked"
     elif failures:
         status = "partial"
+    elif violations:
+        status = "incomplete"
     else:
         status = "complete"
     entry = {"status": status, "protocol_sha256": proto_hash, "sha256": sha,
              "n_records": n, "n_failed": len(failures), "n_uncertified": len(uncert),
-             "failures": failures, "uncertified": uncert}
+             "failures": failures, "uncertified": uncert,
+             "completion_violations": violations}
     prog["blocks"][bid] = entry
     _save_progress(prog)
     return entry
