@@ -115,7 +115,11 @@ class _FakeExec:
                              ("matched_filter", "energy_detector", "glrt_T", "glrt_rho",
                               "genie_phase_aware")},
                    "glrt_wall_s": 0.01, "timings_s": {}, "sweep_impl_requested": "accelerated",
-                   "sweep_impl_used": "accelerated", "sweep_counters": {"n_events": 3},
+                   "sweep_impl_used": "accelerated", "sweep_impl_selected": "accelerated",
+                   "sweep_counters": {"n_events": 3},
+                   "record_status": "SUCCESS", "n_retries": 0,
+                   "n_accelerated_sweep_calls": 3, "n_reference_sweep_calls": 0,
+                   "n_tightness_certificate_calls": 0, "n_inner_uncertified": 0,
                    "error": None}
             out.append(rec)
         return out
@@ -138,9 +142,9 @@ def test_checkpoint_resume_atomic_and_protocol_binding(tmp_path, monkeypatch):
     e2 = CM.run_block(bid, family, recs, proto["protocol_sha256"], prog, workers=2)
     assert _FakeExec.calls == 1
     assert e2["sha256"] == e1["sha256"]
-    # different protocol hash forces recompute
-    e3 = CM.run_block(bid, family, recs, "otherhash", prog, workers=2)
-    assert _FakeExec.calls == 2
+    # different protocol hash is refused (integrity), not silently recomputed
+    with pytest.raises(CM.IntegrityError):
+        CM.run_block(bid, family, recs, "otherhash", prog, workers=2)
 
 
 def test_analysis_structure_on_synthetic():
@@ -165,6 +169,8 @@ def test_analysis_structure_on_synthetic():
           "degenerate": np.array([""] * n),
           "n_scored": np.full(n, 10), "n_solved": np.full(n, 3), "n_pruned": np.full(n, 7),
           "glrt_wall_s": rng.random(n), "sweep_used": np.array(["accelerated"] * n),
+          "n_accel_calls": np.full(n, 3), "n_ref_calls": np.zeros(n, np.int64),
+          "n_tight_calls": np.zeros(n, np.int64),
           "sw_events": np.full(n, 3), "sw_intervals": np.full(n, 4),
           "sw_block_visits": np.full(n, 3), "sw_intervals_skipped": np.full(n, 1),
           "sw_candidates_evaluated": np.full(n, 2), "sw_fraction_comparisons": np.full(n, 5)}
@@ -180,5 +186,5 @@ def test_analysis_structure_on_synthetic():
     assert "samplewise" in r["p_d_by_mode"]["glrt_T"]["0.05"]["8.0"]
     assert r["holm"]["0.05"]["glrt_T_vs_matched_filter"]["n_cells"] == 36
     assert "conditional_on_detection" in r["recovery"]["8.0"]
-    assert r["accelerated_sweep_calls"] == n
+    assert r["accelerated_sweep_calls"] == 3 * n
     assert r["n_accounting_violations"] == 0

@@ -47,6 +47,42 @@ PROGRESS_PATH = P.RESULTS_DIR / "campaign_progress.json"
 H0_CHUNK = 25
 CERTIFIED = ("CERTIFIED_UNIQUE", "CERTIFIED_TIED_MIN_K")
 
+#: Per-record lifecycle states (P1-01).
+SUCCESS = "SUCCESS"          # generated AND GLRT certified (UNIQUE or TIED_MIN_K)
+FAILED = "FAILED"            # exception during computation; retryable with the SAME seed
+UNCERTIFIED = "UNCERTIFIED"  # computed but GLRT not in CERTIFIED; blocked, awaits author
+
+
+class IntegrityError(RuntimeError):
+    """Checkpoint / progress / protocol integrity violation; refuse to proceed."""
+
+
+def _sha_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def verify_checkpoint(bid, entry, proto_hash, expected_n):
+    """P1-02: recompute the checkpoint SHA256 and cross-check metadata BEFORE trusting it.
+
+    Raises IntegrityError if the file is missing, the manifest SHA differs from the actual
+    file bytes, the protocol hash differs, or the record count differs.  Never silently
+    skips and never overwrites a corrupt file.
+    """
+    path = CKPT_DIR / f"{bid}.npz"
+    if not path.exists():
+        raise IntegrityError(f"checkpoint missing for block {bid}")
+    if entry is None:
+        raise IntegrityError(f"no progress entry for block {bid}")
+    if entry.get("protocol_sha256") != proto_hash:
+        raise IntegrityError(f"block {bid} protocol hash mismatch")
+    actual = _sha_file(path)
+    if entry.get("sha256") != actual:
+        raise IntegrityError(f"block {bid} checkpoint SHA256 mismatch "
+                             f"(manifest {entry.get('sha256')} != actual {actual})")
+    if entry.get("n_records") != expected_n:
+        raise IntegrityError(f"block {bid} record count {entry.get('n_records')} != {expected_n}")
+    return path
+
 _CONTRACT = None
 
 
@@ -107,23 +143,45 @@ def measure_one(spec):
                  "energy_detector": energy_detector_statistic(y, x),
                  "glrt_T": r.T, "glrt_rho": r.rho,
                  "genie_phase_aware": genie_phase_aware_statistic(y, x, m_side)}
+        # P2-01: distinguish requested / selected / ACTUAL inner routes.  At B=M>8 with a
+        # complex gain and enumeration disabled, the only inner routes are the selected
+        # sweep, the tightness certificate, or failure.  The accelerated sweep contributes
+        # exactly B to counters["n_blocks"] per call, so its call count is n_blocks // M;
+        # tightness-certified windows never call the sweep and are the residual.
+        selected = r.inner_route_policy.get("sweep_impl_used")
+        sc = dict(r.inner_route_policy.get("sweep_counters", {}))
+        certified_solved = int(r.n_windows_exact_solved) - int(r.n_inner_uncertified)
+        if selected == "accelerated":
+            n_accel = int(sc.get("n_blocks", 0)) // M
+            n_ref = 0
+        else:
+            n_accel = 0
+            n_ref = certified_solved   # upper bound; tightness split not observable here
+        n_tight = max(0, certified_solved - n_accel - n_ref)
         rec = {
             "seed": seed, "hyp": spec["hyp"], "family": spec["family"], "i": spec["i"],
             "M": M, "N": N, "snr": spec["snr"], "mode": spec["mode"], "rep": spec["rep"],
             "y_sha256": _sha(y), "x_sha256": _sha(x),
             "T_exact": r.T_exact, "T": r.T, "rho": r.rho,
             "k_hat": int(r.k_hat), "certification_status": r.certification_status,
+            "record_status": SUCCESS if r.certification_status in CERTIFIED else UNCERTIFIED,
+            "n_retries": int(spec.get("n_retries", 0)),
             "safety_level": r.safety_level,
             "degenerate_flags": list(r.degenerate_flags),
             "n_windows_scored": int(r.n_windows_scored),
             "n_windows_exact_solved": int(r.n_windows_exact_solved),
             "n_windows_valid_pruned": int(r.n_windows_valid_pruned),
+            "n_inner_uncertified": int(r.n_inner_uncertified),
             "stats": stats,
             "glrt_wall_s": wall,
             "timings_s": dict(r.timings_s),
             "sweep_impl_requested": spec["sweep_impl"],
-            "sweep_impl_used": r.inner_route_policy.get("sweep_impl_used"),
-            "sweep_counters": dict(r.inner_route_policy.get("sweep_counters", {})),
+            "sweep_impl_selected": selected,
+            "sweep_impl_used": selected,
+            "sweep_counters": sc,
+            "n_accelerated_sweep_calls": n_accel,
+            "n_reference_sweep_calls": n_ref,
+            "n_tightness_certificate_calls": n_tight,
             "error": None,
         }
         if spec["hyp"] == "h1":
@@ -136,35 +194,86 @@ def measure_one(spec):
                        whole_frame=bool(np.array_equal(a, b)),
                        m_true_samplewise=[complex(z) for z in m_true])
         return rec
-    except Exception as exc:  # keep the batch; record the failure separately
+    except Exception as exc:  # keep the batch; record the failure separately (retryable)
         return {"seed": seed, "hyp": spec["hyp"], "family": spec["family"], "i": spec["i"],
                 "M": M, "N": N, "snr": spec["snr"], "mode": spec["mode"], "rep": spec["rep"],
-                "error": f"{type(exc).__name__}: {exc}", "certification_status": "FAILED"}
+                "error": f"{type(exc).__name__}: {exc}", "certification_status": "FAILED",
+                "record_status": FAILED, "n_retries": int(spec.get("n_retries", 0))}
 
 
-def _empty_arrays(n, is_h1):
+def _empty_arrays(n, is_h1, t_width=1):
+    # P2-03: T_exact uses a DYNAMIC unicode width (max observed length), never truncated,
+    # never object dtype; allow_pickle=False stays valid.
     a = {"seeds": np.zeros(n, np.int64), "y_sha": np.empty(n, "U64"),
-         "x_sha": np.empty(n, "U64"), "T_exact": np.empty(n, "U1024"),
-         "cert_status": np.empty(n, "U32"), "safety": np.empty(n, "U32"),
+         "x_sha": np.empty(n, "U64"), "T_exact": np.empty(n, f"U{max(1, t_width)}"),
+         "cert_status": np.empty(n, "U32"), "record_status": np.empty(n, "U16"),
+         "n_retries": np.zeros(n, np.int64),
+         "safety": np.empty(n, "U32"),
          "degenerate": np.empty(n, "U256"),
          "k_hat": np.zeros(n, np.int64),
          "n_scored": np.zeros(n, np.int64), "n_solved": np.zeros(n, np.int64),
-         "n_pruned": np.zeros(n, np.int64),
+         "n_pruned": np.zeros(n, np.int64), "n_inner_uncert": np.zeros(n, np.int64),
          "stats": np.zeros((n, len(DETECTOR_NAMES)), np.float64),
          "glrt_wall_s": np.zeros(n, np.float64),
-         "sweep_used": np.empty(n, "U16"),
+         "sweep_requested": np.empty(n, "U16"), "sweep_selected": np.empty(n, "U16"),
+         "n_accel_calls": np.zeros(n, np.int64), "n_ref_calls": np.zeros(n, np.int64),
+         "n_tight_calls": np.zeros(n, np.int64),
          "sw_events": np.zeros(n, np.int64), "sw_intervals": np.zeros(n, np.int64),
          "sw_block_visits": np.zeros(n, np.int64),
          "sw_intervals_skipped": np.zeros(n, np.int64),
          "sw_candidates_evaluated": np.zeros(n, np.int64),
          "sw_fraction_comparisons": np.zeros(n, np.int64),
-         "error": np.empty(n, "U256")}
+         "error": np.empty(n, "U256"),
+         "protocol_sha256": np.empty(n, "U64"), "block_id": np.empty(n, "U64"),
+         "family": np.empty(n, "U16")}
     if is_h1:
         a.update(snr=np.zeros(n, np.float64), mode=np.empty(n, "U32"),
                  rep=np.zeros(n, np.int64), k_true=np.zeros(n, np.int64),
                  delay_correct=np.zeros(n, bool), delay_abs_err=np.zeros(n, np.int64),
                  ser=np.zeros(n, np.float64), whole_frame=np.zeros(n, bool))
     return a
+
+
+def _fill_record(a, j, rec, is_h1, bid, family, proto_hash):
+    a["seeds"][j] = rec["seed"]
+    a["record_status"][j] = rec.get("record_status", FAILED)
+    a["n_retries"][j] = rec.get("n_retries", 0)
+    a["error"][j] = (rec.get("error") or "")[:256]
+    a["cert_status"][j] = rec.get("certification_status", "FAILED")
+    a["protocol_sha256"][j] = proto_hash
+    a["block_id"][j] = bid
+    a["family"][j] = family
+    if rec.get("record_status") == FAILED:
+        return  # leave zero-initialized stats; NEVER treated as real results
+    a["y_sha"][j] = rec["y_sha256"]; a["x_sha"][j] = rec["x_sha256"]
+    a["T_exact"][j] = rec["T_exact"]          # full string, no truncation
+    a["safety"][j] = rec["safety_level"]
+    a["degenerate"][j] = "|".join(rec["degenerate_flags"])[:256]
+    a["k_hat"][j] = rec["k_hat"]
+    a["n_scored"][j] = rec["n_windows_scored"]
+    a["n_solved"][j] = rec["n_windows_exact_solved"]
+    a["n_pruned"][j] = rec["n_windows_valid_pruned"]
+    a["n_inner_uncert"][j] = rec.get("n_inner_uncertified", 0)
+    for d, name in enumerate(DETECTOR_NAMES):
+        a["stats"][j, d] = rec["stats"][name]
+    a["glrt_wall_s"][j] = rec["glrt_wall_s"]
+    a["sweep_requested"][j] = rec.get("sweep_impl_requested") or ""
+    a["sweep_selected"][j] = rec.get("sweep_impl_selected") or ""
+    a["n_accel_calls"][j] = rec.get("n_accelerated_sweep_calls", 0)
+    a["n_ref_calls"][j] = rec.get("n_reference_sweep_calls", 0)
+    a["n_tight_calls"][j] = rec.get("n_tightness_certificate_calls", 0)
+    sc = rec.get("sweep_counters", {})
+    a["sw_events"][j] = sc.get("n_events", 0)
+    a["sw_intervals"][j] = sc.get("n_intervals", 0)
+    a["sw_block_visits"][j] = sc.get("n_block_visits", 0)
+    a["sw_intervals_skipped"][j] = sc.get("n_intervals_skipped", 0)
+    a["sw_candidates_evaluated"][j] = sc.get("n_candidates_evaluated", 0)
+    a["sw_fraction_comparisons"][j] = sc.get("n_fraction_comparisons", 0)
+    if is_h1:
+        a["snr"][j] = rec["snr"]; a["mode"][j] = rec["mode"]; a["rep"][j] = rec["rep"]
+        a["k_true"][j] = rec["k_true"]; a["delay_correct"][j] = rec["delay_correct"]
+        a["delay_abs_err"][j] = rec["delay_abs_err"]; a["ser"][j] = rec["ser"]
+        a["whole_frame"][j] = rec["whole_frame"]
 
 
 def _load_progress():
@@ -181,54 +290,88 @@ def _save_progress(prog):
 
 
 def run_block(bid, family, recs, proto_hash, prog, workers):
-    existing = prog["blocks"].get(bid)
-    if existing and existing.get("status") == "complete" \
-            and existing.get("protocol_sha256") == proto_hash:
-        return existing
-    is_h1 = family == "h1"
-    with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as ex:
-        results = list(ex.map(measure_one, recs))
     n = len(recs)
-    a = _empty_arrays(n, is_h1)
-    failures = []
-    for j, rec in enumerate(results):
-        a["seeds"][j] = rec["seed"]
-        a["error"][j] = (rec.get("error") or "")[:256]
-        a["cert_status"][j] = rec.get("certification_status", "FAILED")
-        if rec.get("error"):
-            failures.append({"seed": rec["seed"], "error": rec["error"]})
+    is_h1 = family == "h1"
+    path = CKPT_DIR / f"{bid}.npz"
+    existing = prog["blocks"].get(bid)
+    if existing and existing.get("protocol_sha256") not in (None, proto_hash):
+        raise IntegrityError(f"block {bid} bound to a different protocol")
+    # A completed block is skipped ONLY after re-verifying file existence + SHA256 + protocol.
+    if existing and existing.get("status") == "complete":
+        verify_checkpoint(bid, existing, proto_hash, n)
+        return existing
+    # Recover a partial / blocked checkpoint (hash must verify) to keep SUCCESS records.
+    prior = None
+    if existing and path.exists():
+        verify_checkpoint(bid, existing, proto_hash, n)
+        with np.load(path, allow_pickle=False) as z:
+            prior = {k: z[k] for k in z.files}
+        if prior["record_status"].size != n:
+            raise IntegrityError(f"block {bid} prior record count != {n}")
+    # Decide which indices to (re)compute: only FAILED or absent; SUCCESS kept, UNCERTIFIED
+    # blocked (no auto-retry).  Retries reuse the ORIGINAL seed (recs[j] unchanged).
+    need = []
+    for j in range(n):
+        if prior is not None and prior["record_status"][j] in (SUCCESS, UNCERTIFIED):
             continue
-        a["y_sha"][j] = rec["y_sha256"]; a["x_sha"][j] = rec["x_sha256"]
-        a["T_exact"][j] = rec["T_exact"][:1024]
-        a["safety"][j] = rec["safety_level"]
-        a["degenerate"][j] = "|".join(rec["degenerate_flags"])[:256]
-        a["k_hat"][j] = rec["k_hat"]
-        a["n_scored"][j] = rec["n_windows_scored"]
-        a["n_solved"][j] = rec["n_windows_exact_solved"]
-        a["n_pruned"][j] = rec["n_windows_valid_pruned"]
-        for d, name in enumerate(DETECTOR_NAMES):
-            a["stats"][j, d] = rec["stats"][name]
-        a["glrt_wall_s"][j] = rec["glrt_wall_s"]
-        a["sweep_used"][j] = rec["sweep_impl_used"] or ""
-        sc = rec.get("sweep_counters", {})
-        a["sw_events"][j] = sc.get("n_events", 0)
-        a["sw_intervals"][j] = sc.get("n_intervals", 0)
-        a["sw_block_visits"][j] = sc.get("n_block_visits", 0)
-        a["sw_intervals_skipped"][j] = sc.get("n_intervals_skipped", 0)
-        a["sw_candidates_evaluated"][j] = sc.get("n_candidates_evaluated", 0)
-        a["sw_fraction_comparisons"][j] = sc.get("n_fraction_comparisons", 0)
-        if is_h1:
-            a["snr"][j] = rec["snr"]; a["mode"][j] = rec["mode"]; a["rep"][j] = rec["rep"]
-            a["k_true"][j] = rec["k_true"]; a["delay_correct"][j] = rec["delay_correct"]
-            a["delay_abs_err"][j] = rec["delay_abs_err"]; a["ser"][j] = rec["ser"]
-            a["whole_frame"][j] = rec["whole_frame"]
+        need.append(j)
+    specs = []
+    for j in need:
+        sp = dict(recs[j])
+        sp["n_retries"] = (int(prior["n_retries"][j]) + 1) if prior is not None else 0
+        specs.append((j, sp))
+    results = {}
+    if specs:
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker) as ex:
+            outs = list(ex.map(measure_one, [sp for _, sp in specs]))
+        for (j, _), rec in zip(specs, outs):
+            results[j] = rec
+    # P2-03: dynamic T_exact width over every non-FAILED value (new + kept).
+    t_len = 1
+    for j in range(n):
+        if j in results:
+            if results[j].get("record_status") != FAILED:
+                t_len = max(t_len, len(results[j]["T_exact"]))
+        elif prior is not None and prior["record_status"][j] != FAILED:
+            t_len = max(t_len, len(str(prior["T_exact"][j])))
+    a = _empty_arrays(n, is_h1, t_width=t_len)
+    for j in range(n):
+        if j in results:
+            _fill_record(a, j, results[j], is_h1, bid, family, proto_hash)
+        elif prior is not None:
+            for key in a:
+                if key in prior:
+                    a[key][j] = prior[key][j]
+            a["protocol_sha256"][j] = proto_hash
+            a["block_id"][j] = bid
+            a["family"][j] = family
+        else:
+            _fill_record(a, j, {"seed": recs[j]["seed"], "record_status": FAILED,
+                                "error": "missing record", "certification_status": "FAILED"},
+                         is_h1, bid, family, proto_hash)
+    failures, uncert = [], []
+    for j in range(n):
+        st = str(a["record_status"][j])
+        if st == FAILED:
+            failures.append({"seed": int(a["seeds"][j]), "error": str(a["error"][j]),
+                             "n_retries": int(a["n_retries"][j])})
+        elif st == UNCERTIFIED:
+            uncert.append({"seed": int(a["seeds"][j]),
+                           "certification_status": str(a["cert_status"][j])})
     CKPT_DIR.mkdir(parents=True, exist_ok=True)
     tmp = CKPT_DIR / f"{bid}.tmp.npz"
     np.savez_compressed(tmp, **a)
-    tmp.replace(CKPT_DIR / f"{bid}.npz")
-    sha = hashlib.sha256((CKPT_DIR / f"{bid}.npz").read_bytes()).hexdigest()
-    entry = {"status": "complete", "protocol_sha256": proto_hash, "sha256": sha,
-             "n_records": n, "n_failed": len(failures), "failures": failures}
+    tmp.replace(path)
+    sha = _sha_file(path)
+    if uncert:
+        status = "blocked"
+    elif failures:
+        status = "partial"
+    else:
+        status = "complete"
+    entry = {"status": status, "protocol_sha256": proto_hash, "sha256": sha,
+             "n_records": n, "n_failed": len(failures), "n_uncertified": len(uncert),
+             "failures": failures, "uncertified": uncert}
     prog["blocks"][bid] = entry
     _save_progress(prog)
     return entry

@@ -25,7 +25,8 @@ from ..stage4_detection_r1.threshold_calibration import (
 )
 from ..stage4b_detection_r1.paired_stats import holm_correction, paired_comparison
 from . import protocol as P
-from .campaign import CKPT_DIR, block_specs
+from .campaign import (CKPT_DIR, block_specs, verify_checkpoint, IntegrityError,
+                       SUCCESS, CERTIFIED, _load_progress)
 
 __all__ = ["load_all", "run_analysis"]
 
@@ -35,21 +36,56 @@ OUT = P.RESULTS_DIR
 
 
 def load_all():
+    """P1-01/P1-02: admission pre-check BEFORE any formal statistic is read.
+
+    Refuses (IntegrityError) if any block is missing / not complete / has FAILED or
+    UNCERTIFIED records / wrong record count / missing or duplicate seeds / a certification
+    status outside CERTIFIED / protocol-hash mismatch / checkpoint-SHA256 mismatch.  Applied
+    uniformly to H0 calibration, H0 test and H1.  Never drops failed records and continues,
+    and never keeps zero-initialized failed statistics.
+    """
     proto = P.load_frozen_protocol()
+    ph = proto["protocol_sha256"]
+    prog = _load_progress()
+    if prog.get("protocol_sha256") != ph:
+        raise IntegrityError("progress manifest protocol hash != frozen protocol")
     calib, test, h1parts = [], [], []
     calib_wall, test_wall = [], []
     for bid, family, recs in block_specs(proto):
-        path = CKPT_DIR / f"{bid}.npz"
-        if not path.exists():
-            raise FileNotFoundError(f"missing checkpoint {bid}; run the campaign first")
+        entry = prog["blocks"].get(bid)
+        if entry is None:
+            raise IntegrityError(f"block {bid}: no progress entry")
+        if entry.get("status") != "complete":
+            raise IntegrityError(f"block {bid}: status {entry.get('status')} != complete")
+        path = verify_checkpoint(bid, entry, ph, len(recs))
         with np.load(path, allow_pickle=False) as z:
             d = {k: z[k] for k in z.files}
+        if not np.all(d["protocol_sha256"] == ph):
+            raise IntegrityError(f"block {bid}: npz protocol hash mismatch")
+        if not np.all(d["block_id"] == bid):
+            raise IntegrityError(f"block {bid}: npz block_id mismatch")
+        if not np.all(d["family"] == family):
+            raise IntegrityError(f"block {bid}: npz family mismatch")
+        if d["seeds"].size != len(recs):
+            raise IntegrityError(f"block {bid}: record count {d['seeds'].size} != {len(recs)}")
+        if [int(s) for s in d["seeds"]] != [int(r["seed"]) for r in recs]:
+            raise IntegrityError(f"block {bid}: seed list mismatch / missing seed")
+        if len(set(int(s) for s in d["seeds"])) != d["seeds"].size:
+            raise IntegrityError(f"block {bid}: duplicate seeds")
+        if not np.all(d["record_status"] == SUCCESS):
+            raise IntegrityError(f"block {bid}: FAILED/UNCERTIFIED records present")
+        if not np.all(np.isin(d["cert_status"], CERTIFIED)):
+            raise IntegrityError(f"block {bid}: certification status outside CERTIFIED")
+        if not np.all(np.isfinite(d["stats"])):
+            raise IntegrityError(f"block {bid}: non-finite statistics")
         if family == "h0calib":
             calib.append(d["stats"]); calib_wall.append(d["glrt_wall_s"])
         elif family == "h0test":
             test.append(d["stats"]); test_wall.append(d["glrt_wall_s"])
         else:
             h1parts.append(d)
+    if not calib or not test or not h1parts:
+        raise IntegrityError("missing H0 calibration / H0 test / H1 blocks")
     h1 = {k: np.concatenate([p[k] for p in h1parts], axis=0) for k in h1parts[0]}
     return {"calib": np.concatenate(calib, axis=0),
             "test": np.concatenate(test, axis=0), "h1": h1, "proto": proto,
@@ -113,9 +149,15 @@ def run_analysis(data=None, write=True):
             pc.pop("raw_statistics", None)
             fw = calibrate_threshold(calib[:, d], p, confidence=1 - afw)
             cal[name][str(p)] = {"per_cell": pc,
-                                 "family_wise": {"status": fw["status"],
-                                                 "rank": fw.get("rank"),
-                                                 "alpha": afw}}
+                                 "family_wise": {
+                                     "status": fw["status"],
+                                     "rank": fw.get("rank"),
+                                     "eta": fw.get("eta"),
+                                     "achieved_confidence": fw.get("achieved_confidence"),
+                                     "achieved_tail_probability": fw.get("achieved_tail_probability"),
+                                     "minimum_n_required": fw.get("minimum_n_required"),
+                                     "rank_is_sample_max": fw.get("rank_is_sample_max"),
+                                     "alpha": afw}}
     pfa = {}
     for d, name in enumerate(DETECTOR_NAMES):
         pfa[name] = {}
@@ -194,7 +236,9 @@ def run_analysis(data=None, write=True):
         cert[str(s)] = int(c)
     n_acct_bad = int(np.sum(h1["n_solved"] + h1["n_pruned"] != h1["n_scored"]))
     n_degen = int(np.sum(h1["degenerate"] != ""))
-    accel_calls = int(np.sum(h1["sweep_used"] == "accelerated"))
+    accel_calls = int(np.sum(h1["n_accel_calls"]))
+    ref_calls = int(np.sum(h1["n_ref_calls"]))
+    tight_calls = int(np.sum(h1["n_tight_calls"]))
     counters = {k: int(np.sum(h1[k])) for k in
                 ("sw_events", "sw_intervals", "sw_block_visits", "sw_intervals_skipped",
                  "sw_candidates_evaluated", "sw_fraction_comparisons")}
@@ -211,6 +255,8 @@ def run_analysis(data=None, write=True):
               "paired": paired, "holm": holm, "recovery": recovery,
               "certification": cert, "n_accounting_violations": n_acct_bad,
               "n_degenerate": n_degen, "accelerated_sweep_calls": accel_calls,
+              "reference_sweep_calls": ref_calls,
+              "tightness_certificate_calls": tight_calls,
               "sweep_counters_totals": counters, "runtime": runtime}
     if write:
         OUT.mkdir(parents=True, exist_ok=True)
