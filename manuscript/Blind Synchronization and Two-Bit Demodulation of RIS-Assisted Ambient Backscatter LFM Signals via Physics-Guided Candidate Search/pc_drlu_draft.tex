@@ -37,7 +37,7 @@
 \markboth{GUO}{BLIND SYNCHRONIZATION AND TWO-BIT DEMODULATION}
 \maketitle
 \begin{abstract}
-A receiver observing a single reflected linear-frequency-modulated (LFM) pulse must locate the pulse before it can recover the phase states imposed by a reconfigurable intelligent surface. We assume a known chirp reference, an unknown integer delay and an unknown constant complex gain. Our receiver screens candidate delays by local coherence and correlation, then fits eight windows per round using a four-state relaxation and ranks them using a quadratic variation penalty. On synthetic pulses with a phase state drawn every 20 samples, 200 independent seeds yield 2400 paired observations across six SNRs and two gain conditions. Three rounds attain \PairedAccuracy\ rotation-aligned sample accuracy and \PairedHit\ exact-delay recovery in a mean of 0.255 s. Fitting all 2881 windows takes 14.348 s and yields 88.25\% accuracy. The paired accuracy difference is $-0.40$ percentage points (95\% interval $[-1.04,0.20]$). At $-4$ dB the local search finds the exact delay in 36.00\% of observations. At the two lowest SNRs, halving the state holding time in a separate experiment costs about 12 accuracy points. Under random constant gain phase, a phase-augmented residual CNN raises accuracy from 87.44\% to 90.60\%, while training only on positive-real gains yields 70.08\%.
+Time-varying phase modulation by a reconfigurable intelligent surface (RIS) can defocus the pulse-compression response of a linear frequency-modulated (LFM) radar echo, making the target harder to localize. This paper presents a receiver that jointly estimates the arrival time and demodulates the two-bit reflection states from a single echo. The receiver uses short-time coherence and a correlation search to identify plausible timing windows. Within each window, a homotopy-based extreme point pursuit method estimates the complex gain and phase sequence, gradually steering the relaxed solution toward the four discrete states. A score based on waveform fit and temporal variation selects a window, and its recovered waveform guides the next search round. An optional convolutional neural network corrects residual timing errors before the phase sequence is re-estimated. In paired simulations, the model-based receiver achieves 83.21\% exact-delay recovery and 87.85\% samplewise phase-state accuracy after common phase alignment. It comes within 0.40 percentage points of the phase-state accuracy of a full delay scan while reducing mean runtime from 14.348 s to 0.255 s per record.
 \end{abstract}
 \begin{IEEEkeywords}
 Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurable intelligent surface, two-bit demodulation.
@@ -50,44 +50,40 @@ Ambient backscatter, blind synchronization, LFM, phase modulation, reconfigurabl
 \end{figure*}
 \section{Introduction}\label{sec:introduction}
 
-A reconfigurable intelligent surface (RIS) is a programmable electromagnetic surface whose elements can change their response to an incident field \cite{basar2019wireless,diRenzo2020smart,bidabadi2025survey}. In wireless communications, controlling the relative phases of the reflected waves enables passive beamforming and coverage enhancement \cite{wuZhang2019joint,wu2020towards}, with energy efficiency as a system design objective \cite{huang2019energy}. In integrated sensing and communications, the controlled reflection can also support observations of the propagation environment \cite{haider2023risisac}. A further application is to convey information through changes in the reflection coefficient itself. Ambient and Wi-Fi backscatter systems illustrate how a device can communicate using an existing illumination waveform \cite{liu2013ambient,boyer2014backscatter,huynh2018ambient,kellogg2014wifibackscatter,bharadia2015backfi}. Work on ambient OFDM detection and symbiotic radio likewise shows how the illuminator and the modulation jointly determine what can be recovered from the reflected signal \cite{wang2016ambient,yang2018modulation,long2020symbiotic}.
-
-In electronic warfare, a time-modulated reflecting surface can also act as a passive countermeasure to radar detection. Pulse compression of a linear-frequency-modulated (LFM) echo relies on coherent addition at the delay of the transmitted chirp \cite{klauder1960chirp,levanon2004radarsignals,richards2014radar}. Time variation of the surface breaks the match between the return and the transmitted chirp. Dechirping at the true delay leaves the reflection-state sequence in the signal. Samples from different states can then partially cancel. The compressed peak may weaken, and the largest response in noise may occur at a neighboring delay \cite{xiao2025compression}. This loss of timing evidence matters both to a radar locating a return and to a backscatter receiver trying to read the surface states. In the latter case, an erroneous onset shifts the state sequence and leaves a phase ramp after dechirping, so the initial timing error also affects demodulation.
+A reconfigurable intelligent surface (RIS) is a programmable electromagnetic surface whose elements can modify their response to an incident field \cite{basar2019wireless,diRenzo2020smart,bidabadi2025survey,chen2016metasurfaces,hu2021metadevices}. When fitted to a radar target, a time-modulated RIS can vary the phase of the reflected field within a pulse. Conventional pulse compression matches the echo against delayed replicas of the transmitted waveform \cite{klauder1960chirp,levanon2004radarsignals,richards2014radar}. The location of the compressed peak normally indicates where the echo begins in the received record. Time-varying reflection can weaken this peak or make it difficult to distinguish from other peaks \cite{xiao2025compression}, so the pulse onset inferred from conventional pulse compression may be unreliable. For a modulated return, the receiver must therefore estimate where the pulse begins as well as how the surface changed its phase. The delay aligns the transmitted waveform with the return, and the reflection-state sequence accounts for the phase variations within that interval. This motivates joint recovery of the delay and the reflection-state sequence from the same echo.
 
 \subsection{Related Work}
-\emph{Effects of time-varying reflection on radar observations.}
-In \cite{chambers2004screen}, spectral redistribution by a phase-switched screen was analyzed. In \cite{zhang2018spacetime}, the angular scattering pattern was shown to vary across harmonics. Independent control of harmonic amplitude and phase was demonstrated in \cite{dai2018harmonics}. Broadband spectral redistribution was examined in \cite{liu2019spectral}. In \cite{chen2025isac}, communication was carried on the fundamental while sensing observations were obtained from spatially distributed harmonics. In \cite{wang2024micro}, micro-Doppler signatures induced by temporal coding were measured in the time--frequency plane.
 
-For a pulsed radar, the distribution of energy across delay is also of interest. In \cite{xiao2025compression}, the spreading of the compressed response was related to the mean energy spectrum, and the average peak loss was derived for one- and two-bit random phase modulation. Such averages quantify the loss of coherence over many sequences. For synchronization, the question is which delay will be selected for one particular realization.
+\emph{Effects of time-varying reflection on radar observations.} In \cite{cui2014coding}, different digital coding states were shown experimentally to produce distinct scattering patterns, linking discrete surface configurations to observable changes in the reflected field. A time-switched array model was used in \cite{tennant2009array} to describe how switching at the element level shapes the scattering of a phase-switched screen. In \cite{chambers2004screen}, measurements of phase-switched screens showed that the reflected level measured within a receiver's passband could decrease when energy was redistributed in frequency. Spectral broadening of a narrowband incident signal was also reported for a broadband time-varying metasurface in \cite{liu2019spectral}. These results show that a change in the measured echo level depends in part on which frequencies the receiver observes. The angular distribution was also shown to vary across harmonics in \cite{zhang2018spacetime}, and measurements in \cite{dai2018harmonics} demonstrated that harmonic amplitude and phase could vary independently. In \cite{zhang2020multibit}, measurements on a two-bit time-coded surface demonstrated effective phase responses beyond its four physical states. This distinction matters when interpreting the return because a harmonic phase is a property of the received field and can differ from the instantaneous state of the surface. In \cite{chen2025isac}, the measured relative harmonic amplitudes were found to depend on the angle of incidence, providing information about the direction of the incoming field. In \cite{wang2024micro}, it was demonstrated that a stationary surface with time-varying reflection can produce micro-Doppler structure in a time--frequency measurement. Taken together, these observations show that the recorded spectrum, angular response, and time--frequency signature can all reflect the dynamics of the surface.
 
-\emph{Receiver processing of metasurface-modulated returns.}
-In \cite{zhang2024deconv}, deconvolution was proposed to recover the time-varying modulation from radar echoes. In \cite{xu2025coa}, the attenuation and phase sequence were estimated jointly using total variation and phase constraints, and the reconstruction was evaluated on both simulated and measured echoes. In \cite{guo2025hmo}, discrete one- and two-bit alphabets were incorporated into a manifold formulation and sequence error was evaluated on simulated LFM returns. Localization was considered in \cite{cui2026reconstruction}, where a binary pseudorandom sequence was reconstructed for targets of unknown range and velocity. Recovery of the range profile was demonstrated experimentally. A peak at the correct range can coexist with errors in the recovered states.
+For pulse compression, the relevant question is how the modulated echo correlates with the transmitted pulse at each trial delay. In \cite{xu2025periodic}, the effect of nonideal phase shifts on the matched-filter response under periodic modulation was quantified and checked against simulations and measurements. The results showed that departures from the intended phase states affect the observed peak amplitudes. For random modulation, in \cite{xiao2025compression}, the average energy spectrum under random phase modulation was related to the spread of the compressed response, and the mean peak-amplitude loss was derived for both one- and two-bit modulation. The analysis thus explains how a change in the reflected spectrum can translate into reduced concentration in delay. These ensemble results characterize the degradation of pulse compression and motivate assessing how accurately the onset and reflection states can be recovered from an individual echo.
 
-Backscatter receivers differ in the timing information available to them. In \cite{dai2019qpsk}, quadrature phase-shift keying was demonstrated over a link in which the symbols were imposed by a time-coded reflecting surface. In \cite{an2022ranging}, uplink data transmission from an active tag was combined with frequency-modulated continuous-wave ranging. In \cite{okubo2024biscatter}, a packet structure was introduced to synchronize the tag and radar for two-way communication. Periodic clutter was exploited in \cite{venturino2023radar} to decode tag data without knowledge of the transmitted radar waveform. For data carried by the illuminating LFM waveform itself, the symbol rate was estimated in \cite{zhang2025ncdcft}. In the present setting, the chirp is known, but only one isolated pulse is observed. Its onset and the reflection states within it must be recovered from the same record.
+\emph{Recovery of the modulation and the echo delay.} Receiver-side methods are evaluated against different objectives. In \cite{bandiera2010detection}, adaptive detection was used to distinguish target echoes from coherent interference, with performance characterized by detection and false-alarm probabilities. State reconstruction addresses an additional question about the waveform that was observed. In \cite{zhang2024deconv,xu2025coa}, the attenuation and modulation sequence were treated as coupled unknowns in a constrained deconvolution model, and recovery was validated with both simulated and measured echoes in \cite{xu2025coa}. In \cite{guo2025hmo}, a homotopy manifold formulation was used to incorporate the discrete phase alphabet into sequence recovery. In the reported LFM simulations, it reduced reconstruction error and runtime relative to the general-purpose constrained solver used for comparison.
 
-\subsection{Joint Synchronization and Demodulation}
-Our receiver observes one isolated reflection in a record longer than the pulse. It knows the transmitted chirp and the four reflection states. The pulse onset, the state sequence, and a constant complex gain are unknown. A transition marks a change within the pulse, but consecutive draws of the same state leave no transition. An observed transition therefore cannot serve as an absolute pulse reference. The gain also absorbs any common quadrature rotation of the states, so sequence accuracy is defined up to that rotation.
+Sequence reconstruction has also been used to recover range information. In \cite{cui2026reconstruction}, range profiles for targets of unknown range and velocity were recovered in simulation and measurements by reconstructing a one-bit pseudorandom surface sequence from a single receive channel. This connects phase-sequence estimation to localization. The location of the recovered range peak measures localization, and the state decisions across the pulse measure how faithfully the modulation is reconstructed.
 
-An exhaustive receiver would fit a phase sequence at every admissible onset. Short-time coherent integration (STCI) exploits the persistence of each state to identify a smaller set of plausible windows (Fig.~\ref{fig:overall_framework}). Several neighboring windows can have similar energy. What distinguishes their phase fits is that a timing offset leaves a residual phase slope after dechirping. A sequence estimate can absorb part of this slope through extra state changes. Scoring each fit on both its residual and its temporal variation makes these changes count when comparing windows.
-
-Within a window, the convex hull of the quadrature phase-shift keying (QPSK) alphabet admits a simple projection. An extreme point pursuit (EXPP) penalty favors its four vertices \cite{boyd2004convex,liu2024exppI,liu2024exppII}. Drawing on learned radio receivers \cite{oshea2016radio,oshea2017deepwireless}, we also examine whether a network can correct the remaining timing error. After a correction, the same demodulator estimates the states in the shifted window. This retains a common basis for comparing the two timing decisions.
+The available observations determine which timing information can support recovery. In \cite{venturino2023radar}, repetition across radar illuminations enabled ambient backscatter decoding without prior knowledge of the illuminating waveform. In \cite{zhang2025ncdcft}, a noncoherent chirp--Fourier transform was used to estimate the symbol rate of a data-modulated LFM waveform. That rate describes the spacing of symbols. The problem studied here is to identify the absolute start of a single echo and recover its two-bit reflection states from the same record. The transmitted chirp is available as a reference, and the echo itself supplies the timing and modulation evidence.
 
 \subsection{Contributions}
+
 \begin{enumerate}
-\item \emph{Joint timing and phase recovery from the full record.}
-We formulate the unknown pulse onset and the four-state reflection sequence as a single inverse problem with an unknown complex gain. Short-time coherent integration and template correlation generate a small set of plausible windows. Each retained window receives a separate gain and sequence fit. The receiver ranks these fits by their gain-profiled residual and phase variation, then uses the winning template to refine the next search round.
-\item \emph{A discrete-phase fit with explicit guarantees.}
-The convex hull of the four-state alphabet gives a separable projection in each candidate window. We derive a curvature threshold that places all global minimizers of the fixed-gain penalized subproblem at vertices. For the projected updates used in the receiver, we establish a descent bound at fixed gain and penalty. Together these results explain the role of the penalty and identify the setting in which each guarantee applies.
-\item \emph{A measured tradeoff between delay coverage and recovery.}
-We compare the local search with a complete scan using the same window solver. A replay with the retained windows fixed separates the effect of the candidate set from that of the final ranking. Tracking the true onset through each stage exposes failures that a pooled accuracy can hide. Repeating the phase fit at the true onset while varying the state holding time reveals how much of the loss persists under exact alignment.
-\item \emph{Residual timing correction under different gain phases.}
-A convolutional neural network (CNN) predicts a bounded offset to the model-based delay estimate. Both the original and corrected windows are evaluated with the same demodulator. Paired tests across gain-phase conditions measure how often the correction recovers a missed onset and how often it displaces a correct one.
+\item \emph{Joint synchronization and two-bit demodulation.} We formulate pulse onset, reflection states, and a constant complex gain as a joint inverse problem. The receiver screens candidate delays using short-time coherence and template correlation, fits a phase sequence in each retained window, and ranks the fits by their residual and temporal variation. The selected template informs the next round of the search (Fig.~\ref{fig:overall_framework}).
+\item \emph{Discrete-phase relaxation and analysis.} The phase fit uses a convex-hull relaxation of the four-state alphabet and a homotopy-based extreme point pursuit penalty \cite{boyd2004convex,liu2024exppI,liu2024exppII}. We derive a penalty threshold from the curvature of the fixed-gain objective. Above this threshold, every global minimizer of the penalized subproblem belongs to the discrete alphabet. We also establish a descent bound for projected updates at fixed gain and penalty.
+\item \emph{Evaluation of search, phase recovery, and timing correction.} We compare local search with a full-delay scan using the same phase fitter. We track the true delay through candidate generation, screening, and ranking, and evaluate state recovery with the timing fixed at its true value. We also assess an optional convolutional network for residual timing correction \cite{oshea2016radio,oshea2017deepwireless}, including its sensitivity to how the gain phase is represented in training.
 \end{enumerate}
 
-\subsection{Notation}
-Bold lowercase and uppercase letters denote vectors and matrices, respectively. Superscripts $(\cdot)^*$ and $(\cdot)^H$ denote complex conjugation and Hermitian transpose. We use $\odot$ for componentwise multiplication, $\|\cdot\|_2$ for the Euclidean norm, $\operatorname{conv}(\cdot)$ for the convex hull and $\Proj_{\mathcal C}$ for Euclidean projection onto $\mathcal C$. Sample indices start at zero.
+\subsection{Paper Organization and Notation}
+
+Section \ref{sec:physical} introduces the signal and observation models. Sections \ref{sec:formulation} and \ref{sec:solver} formulate the inverse problem and describe the receiver. Section \ref{sec:cnn} presents the residual timing correction. Sections \ref{sec:analysis} and \ref{sec:experiments} give the analysis and simulation results, and Section \ref{sec:conclusion} concludes the paper.
+
+Bold lowercase and uppercase letters denote vectors and matrices, respectively. The superscripts $(\cdot)^*$ and $(\cdot)^H$ denote complex conjugation and Hermitian transpose. The symbols $\odot$ and $\|\cdot\|_2$ denote elementwise multiplication and the Euclidean norm. Sample indices start at zero.
 
 \section{Physical Signal and Observation Model}\label{sec:physical}
+
+A conventional matched filter tests the transmitted pulse as a template at each trial delay. Its output is a linear correlation, which can be computed by multiplying the spectrum of the received record by the conjugate of the reference spectrum and taking the inverse FFT with sufficient zero padding. For a delayed replica of the reference, the correlation peak indicates the pulse onset. Time-varying RIS reflection alters the waveform within the pulse. As a result, a search with the transmitted template alone can produce a weak or misplaced peak.
+
+One way to account for this mismatch is to reconstruct the reflected waveform before evaluating its fit. At a supplied onset, this requires estimating the surface phase sequence and a complex gain from a single aligned window. If the onset is unknown, the reconstructed waveform must also be placed in the received record. We model this placement explicitly so that the quality of the reconstruction can be compared across delays.
+
 \subsection{LFM Reference and RIS Phase Modulation}
 Consider an LFM pulse of duration $T_p$ and bandwidth $B$, sampled at $T_s=1/f_s$. It contains $M=\lfloor T_p/T_s\rfloor$ samples. Within its rectangular support, the reference is
 \begin{equation}
@@ -145,16 +141,16 @@ Under the single-pulse, single-complex-gain model, the observation is
 where $g\in\mathbb C$ is an unknown complex propagation coefficient and
 $\bm w\sim\mathcal{CN}(\bm 0,\sigma_w^2\bm I_N)$ is circular complex Gaussian noise. The present study assumes one isolated pulse, a constant complex gain over the pulse, and zero intra-pulse Doppler. No multipath, clutter, carrier-frequency offset, phase noise, or nonideal RIS-state model is included in the experiments.
 
-The model represents one effective RIS-modulated return observed against a known LFM reference. The complex scalar $g$ absorbs the net gain and common phase of that return over the pulse. The synthetic record contains no separate direct-path or unmodulated echo component. This model specifies neither the geometry of a physical deployment nor a front-end cancellation procedure.
-
-For a candidate delay $k$, applying $\bm P_k^H$ to the full record gives
+\subsection{Aligned and Misaligned Windows}
+At the true delay, applying $\bm P_{k_0}^H$ to the full record gives
 \begin{equation}
-\bm y_k=g\bm X\bm m+\bm n_k
+\bm y_{k_0}=g\bm X\bm m+\bm n_{k_0},
+\qquad \bm n_{k_0}=\bm P_{k_0}^H\bm w.
 \label{eq:candidate_window_model}
 \end{equation}
-when $k=k_0$. For $k\neq k_0$, the extracted segment may contain only a truncated part of the pulse, or a mixture of pulse and noise samples. Therefore, the residual under an incorrect candidate is not merely receiver noise: it also contains model mismatch caused by temporal truncation and reference misalignment. This distinction is important when interpreting the candidate-window objective below.
+Multiplying the $i$th sample by $x^*[i]$ removes the chirp phase and leaves $g\,m[i]$ plus noise. The fixed-window fit in Section~\ref{sec:fixed_window_fit} estimates the gain and sequence from these samples. A window at a wrong delay may omit pulse samples or include noise-only samples. Even within the overlap, it pairs the received samples with different reference indices.
 
-The misalignment has a specific form for an LFM reference. Write $k=k_0+\ell$. At overlapping pulse samples ($0\le i,i+\ell<M$), dechirping with the candidate reference gives
+Let $\ell=k-k_0$ be the window offset in samples. At index $i$ of the candidate window, the signal component of $y[k+i]$ comes from index $i+\ell$ of the true pulse. When both indices lie within the pulse, dechirping multiplies $g\,x[i+\ell]m[i+\ell]$ by $x^*[i]$. Expanding $(i+\ell)^2-i^2$ in the phase of $x[i+\ell]x^*[i]$ gives
 \begin{equation}
 \begin{aligned}
  y[k+i]x^*[i] &= g\,m[i+\ell]\,e^{j\phi_\ell(i)}
@@ -163,7 +159,7 @@ The misalignment has a specific form for an LFM reference. Write $k=k_0+\ell$. A
 \end{aligned}
 \label{eq:offset_phase}
 \end{equation}
-Thus an offset changes both the symbol index and the phase slope of the dechirped return. A single constant gain absorbs the constant term in $\phi_\ell$. The slope remains in the sequence presented to the demodulator.
+Equation~\eqref{eq:offset_phase} gives two sources of error in a fit to a misaligned window. The state indices are shifted, and the samples carry a residual rotation. A constant gain can absorb the constant part of this rotation, while its slope changes the phase across samples. This explains why the quality of a within-window fit depends on the chosen delay even when the window overlaps most of the pulse.
 
 \subsection{Identifiability and Global Phase Ambiguity}
 The pair $(g,\bm m)$ is not uniquely identifiable without fixing a global phase convention. For any $q\in\mathcal Q$,
@@ -175,57 +171,60 @@ g\bm X\bm m
 \end{equation}
 For $g\ne0$, the noiseless return occupies exactly the $M$ consecutive samples beginning at $k_0$, because both the reference and the discrete modulation have unit modulus. This support identifies $k_0$. Dividing by the known reference then identifies $|g|$ and the relative modulation phases, with the remaining fourfold ambiguity in~\eqref{eq:global_phase_ambiguity}. If $g=0$, the observation law is independent of $k_0$ and $\bm m$. This ambiguity does not affect the reconstructed noiseless waveform. Accordingly, the modulation-accuracy metric in Section~\ref{sec:experiments} maximizes symbol agreement over all four possible global rotations.
 
-\subsection{Likelihood and a Profiled Delay Criterion}
-Under the Gaussian noise model, the negative log-likelihood, up to an additive constant and a positive scale, is
-\begin{equation}
-\mathcal L(k,g,\bm m)
-=
-\frac{1}{2\sigma_w^2}
-\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2.
-\label{eq:negative_log_likelihood}
-\end{equation}
-For fixed $k$ and $\bm m$, the least-squares estimate of the complex gain is
-\begin{equation}
-\widehat g(k,\bm m)
-=
-\frac{\bm m^H\bm X^H\bm P_k^H\bm y}
-{\bm m^H\bm X^H\bm X\bm m+\epsilon},
-\label{eq:profile_gain}
-\end{equation}
-where $\epsilon>0$ is a small numerical stabilizer. For the analytical profile, set $\epsilon=0$ and assume $\bm X\bm m\ne\bm0$. Eliminating the exact least-squares gain gives
-\begin{equation}
-\min_g
-\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
-=
-\|\bm y\|_2^2-
-\frac{|\bm m^H\bm X^H\bm y_k|^2}
-{\bm m^H\bm X^H\bm X\bm m}.
-\label{eq:profile_likelihood}
-\end{equation}
-For hard QPSK the denominator equals $M$. It is also common to all windows screened with the same continuous template. Once each window receives its own fit, both its template energy and its variation cost enter the comparison.
-
-\section{Joint Inverse Problem and Extreme-Point Relaxation}\label{sec:formulation}
-\subsection{Joint Blind Synchronization and Demodulation}
-The unknowns in~\eqref{eq:full_observation} comprise the integer delay $k$, the complex gain $g$, and the discrete phase sequence $\bm m$. We impose a quadratic variation prior:
+\section{Joint Delay and Phase Estimation}\label{sec:formulation}
+\subsection{From a Fixed Window to a Joint Objective}
+When the delay is supplied, the receiver can fit $g\bm X\bm m$ to the corresponding window by least squares. To favor phase states that persist over adjacent samples, we add the quadratic variation penalty
 \begin{equation}
 \mathcal R(\bm m)=\frac{\alpha}{2}\|\bm D\bm m\|_2^2,
 \label{eq:quadratic_variation}
 \end{equation}
-where $\bm D\in\mathbb R^{(M-1)\times M}$ is the first-order difference matrix. This quadratic variation penalty is the regularizer used by the implemented solver; it is distinct from an $\ell_1$ total-variation penalty.
+where $\bm D\in\mathbb R^{(M-1)\times M}$ is the first-order difference matrix and $\alpha$ controls the penalty weight.
 
-The ideal joint estimator is
+For an unknown delay, a fit at a trial $k$ is a hypothesis about the entire record. By inserting the fitted waveform at $k$ and evaluating the residual over all $N$ samples, we account for any observed energy left outside the fitted window. This yields the joint estimator
 \begin{equation}
 \begin{aligned}
 \min_{k,g,\bm m}\quad&
 \frac12\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
-+\frac{\alpha}{2}\|\bm D\bm m\|_2^2\\
++\mathcal R(\bm m)\\
 \text{s.t.}\quad&
 k\in\mathcal K,\quad g\in\mathbb C,\quad
 \bm m\in\mathcal Q^M.
 \end{aligned}
 \label{eq:joint_discrete_problem}
 \end{equation}
-The parameter $\alpha$ absorbs the noise scaling. For any fixed sequence, \eqref{eq:profile_likelihood} eliminates the gain. The remaining search couples the window location to the sequence through $\bm y_k$.
+The Gaussian observation model gives the squared-error data term. At fixed $k$, only the error within that window depends on $g$ and $\bm m$:
+\begin{equation}
+\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
+=\left\|\bm y_k-g\bm X\bm m\right\|_2^2
++\|\bm y\|_2^2-\|\bm y_k\|_2^2.
+\label{eq:full_residual_decomposition}
+\end{equation}
+Thus the inner phase fit can use window samples alone. The full-record residual provides the common basis for comparing the resulting fits across delays.
+
+\subsection{Comparing Delays by Gain Profiling}
+For a given $k$ and phase vector with $\bm X\bm m\ne\bm0$, the least-squares gain is
+\begin{equation}
+\widehat g(k,\bm m)=
+\frac{\bm m^H\bm X^H\bm y_k}
+{\bm m^H\bm X^H\bm X\bm m}.
+\label{eq:profile_gain}
+\end{equation}
+Substitution into the full-record objective gives
+\begin{equation}
+J(k,\bm m)=
+\frac{\|\bm y\|_2^2}{2}
+-\frac{|\bm m^H\bm X^H\bm y_k|^2}{2\|\bm X\bm m\|_2^2}
++\mathcal R(\bm m).
+\label{eq:profile_likelihood}
+\end{equation}
+The fraction is proportional to the squared normalized correlation with the fitted template. With $\bm m$ held fixed, the denominator and penalty are constant across delays, so minimizing $J$ is equivalent to maximizing the correlation magnitude. Taking $\bm m=\bm1$ recovers the conventional pulse-compression ordering. If each window has its own fitted sequence, its template energy and phase variation also enter the comparison.
+
+The joint problem now takes the form
+\begin{equation}
+\min_{k\in\mathcal K}\ \min_{\bm m\in\mathcal Q^M} J(k,\bm m).
+\label{eq:nested_delay_search}
+\end{equation}
+A direct procedure is to fit the phase sequence at each admissible delay and then select the best fit. The following subsections develop the fixed-window fit used in both the complete scan and the local search.
 
 \subsection{Convex-Hull Geometry of the Two-Bit Alphabet}
 The four points in $\mathcal Q$ are the vertices of the diamond shown in Fig.~\ref{fig:qpsk_hull}. Their convex hull is
@@ -355,96 +354,8 @@ C_g=|g|^2\max_i|x[i]|^2+4\alpha+\epsilon
 \end{equation}
 upper-bounds $\lambda_{\max}(\bm H_g)$ because
 $\lambda_{\max}(\bm D^H\bm D)\leq4$. For the unit-modulus LFM reference and $\alpha=6$, $C_g$ is greater than 24, so the final schedule value $\lambda_{I_L}=2.5C_g-1$ exceeds the sufficient threshold. This is a property of the final fixed-gain subproblem at the end of the schedule, not a convergence guarantee for the finite-step continuation algorithm.
-\section{Physics-Guided Mathematical Solver}\label{sec:solver}
-\subsection{Sliding-Window Representation}
-Let $L=N-M+1$ be the number of admissible integer delays. The sliding-window matrix is
-\begin{equation}
-\bm Y=
-[\bm y_0,\bm y_1,\ldots,\bm y_{L-1}]
-\in\mathbb C^{M\times L},
-\label{eq:sliding_matrix}
-\end{equation}
-where column $k$ contains the samples beginning at delay $k$.
-
-\subsection{STCI Coarse Delay Initialization}
-For a candidate window $\bm y_k$, define its dechirped samples
-\begin{equation}
-z_k[i]=y_k[i]x^*[i].
-\label{eq:dechirped_window}
-\end{equation}
-The known LFM phase is removed, leaving the RIS phase sequence, complex gain, and noise when the window is correctly aligned. A short moving coherent integration of length $W$ is then computed:
-\begin{equation}
-\begin{aligned}
-J_{\mathrm{STCI}}[k]
-&=
-\sum_{i=0}^{M-W}
-\left|
-\sum_{r=0}^{W-1}z_k[i+r]
-\right|^2,
-\\
-k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
-\end{aligned}
-\label{eq:stci_statistic}
-\end{equation}
-The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$. The implementation agrees with \eqref{eq:stci_statistic} for $W>1$. Its separate $W=1$ branch accumulates prefix-sum energy and is outside the configuration evaluated here.
-
-\subsection{Exact Gated Correlation Localization}
-Given the current modulation estimate, form
-\begin{equation}
-\bm v=\bm Y^H(\bm x\odot\bm m)\in\mathbb C^L.
-\label{eq:delay_correlation}
-\end{equation}
-The admissible gate is $\mathcal G(k_c)=\{k\in\mathcal K:|k-k_c|\leq G\}$,
-with $G=\lfloor M/2\rfloor$. The confirmed receiver directly computes
-\begin{equation}
-k_{\rm raw}=\arg\max_{k\in\mathcal G(k_c)}|v_k|^2.
-\label{eq:raw_delay}
-\end{equation}
-Indices outside the gate are ineligible. The implementation returns the current centre if $\sum_{k\in\mathcal G}|v_k|^2<10^{-20}$ and uses the smallest index for ties in the maximization.
-
-To explain this simplification, consider the previously used delay-simplex objective
-\begin{equation}
-\begin{aligned}
-&\max_{\bm u\in\Delta_L}|\bm v_{\mathcal G}^H\bm u|^2+\gamma\|\bm u\|^2,\quad\gamma\geq0,\\
-&\Delta_L=\{\bm u\geq0:\bm1^T\bm u=1\}.
-\end{aligned}
-\label{eq:delay_expp}
-\end{equation}
-For any feasible $\bm u$,
-\begin{equation}
-|\bm v_{\mathcal G}^H\bm u|^2
-\leq\sum_k u_k|v_{\mathcal G,k}|^2
-\leq\max_{k\in\mathcal G}|v_k|^2,\quad\|\bm u\|^2\leq1.
-\label{eq:delay_closed_form_bound}
-\end{equation}
-A best-correlation vertex attains both bounds. Thus~\eqref{eq:raw_delay} gives a global solution of this fixed-modulation subproblem; a positive $\gamma$ does not change the best-vertex ranking. The finite projected accelerated iteration is retained only as a historical comparator. It is unnecessary for exact solution of this subproblem and is absent from the confirmed inference algorithm. This result does not solve the joint unknown-modulation problem: a correlation peak formed from an incorrect $\bm m$ can still be wrong, motivating candidate-wise refinement.
-
-\subsection{Local Candidate Generation and Screening}
-The raw delay estimate is not immediately accepted. Instead, a local candidate set is formed:
-\begin{equation}
-\mathcal K_{\mathrm{loc}}
-=
-\left\{
-k\in\mathcal K:
-|k-k_{\mathrm{raw}}|\leq H
-\right\}.
-\label{eq:local_candidate_set}
-\end{equation}
-For each candidate, a fast modulation-aware correlation score is computed:
-\begin{equation}
-S_{\mathrm{fast}}(k)
-=
-\left|
-\bm y_k^H(\bm x\odot\bm m_{\mathrm{cur}})
-\right|^2,
-\label{eq:fast_candidate_score}
-\end{equation}
-where $\bm m_{\mathrm{cur}}$ is the current modulation estimate. The $K$ candidates with the largest scores are retained for expensive modulation refinement. In the final preset, $H=8$ and $K=8$, so no more than eight of the 17 local windows are refined.
-
-All candidates share $\bm m_{\rm cur}$ during screening. Consequently, $\|\bm X\bm m_{\rm cur}\|^2$ is constant across $k$, even for relaxed values, and~\eqref{eq:fast_candidate_score} has exactly the same within-round ordering as its profiled data-fit improvement. This does not make it an exact joint objective, because candidate-specific modulation vectors have not yet been fitted.
-
-\subsection{Candidate-Wise LS-EXPP-I Modulation Recovery}
-For each retained candidate delay $k$, the solver estimates the complex gain and relaxed modulation vector by alternating minimization of~\eqref{eq:expp_penalized_objective}. Holding $\bm m$ fixed, differentiation of the data term in $g^*$ gives the stabilized gain update
+\subsection{Fixed-Window LS-EXPP-I Fit}\label{sec:fixed_window_fit}
+At a fixed delay $k$, the solver alternates between a gain update and projected phase updates for~\eqref{eq:expp_penalized_objective}. Holding $\bm m$ fixed, differentiation of the data term in $g^*$ gives the stabilized gain update
 \begin{equation}
 g^{(s+1)}
 =
@@ -517,7 +428,7 @@ m_i^{(0)}=\operatorname{sgn}(\Re u_i)+j\operatorname{sgn}(\Im u_i).
 \end{equation}
 The implementation takes $\arg(0)=0$ and replaces each zero entry of $\bm m^{(0)}$ by $1+j$. The first projected update places the iterate in $\mathcal D^M$.
 
-The gain update and the prescribed sequence of projected modulation updates are repeated for two outer refinement passes, with 60 inner iterations in each pass in the final preset. After the final search round, each component of the selected continuous estimate is mapped to its nearest axis point in the alphabet:
+The gain update and the prescribed sequence of projected modulation updates are repeated for two outer refinement passes, with 60 inner iterations in each pass in the final preset. A hard sequence is obtained by mapping each component of a continuous fit to the nearest point in the alphabet:
 \begin{equation}
 \widehat m[i]=
 \begin{cases}
@@ -530,14 +441,92 @@ j\operatorname{sgn}(\operatorname{Im}\{m[i]\}),
 \end{equation}
 with zero signs assigned consistently to a valid state.
 
+\subsection{Full-Delay Reference}
+If the inner minimization in~\eqref{eq:nested_delay_search} were solved exactly at every delay, a complete scan would attain the joint minimum. Our full-delay reference uses the finite-step fit above, quantizes the sequence at each delay, and evaluates $J$ with exact gain profiling. It returns the best among the fitted hard sequences for all admissible delays. A complete scan requires $N-M+1$ phase fits per record. This repeated fit is the operation that the local search seeks to reduce.
+
+\section{Local Search for Joint Delay and Phase Estimation}\label{sec:solver}
+The profiled objective suggests two levels of comparison. Holding a single phase template fixed allows a cheap correlation-based comparison of delays. Refitting the phase sequence at a retained delay evaluates that delay with its own template. Each search round uses the first comparison to select windows and the second to update the delay and template.
+
+\subsection{Sliding-Window Representation}
+Let $L=N-M+1$ be the number of admissible integer delays. The sliding-window matrix is
+\begin{equation}
+\bm Y=
+[\bm y_0,\bm y_1,\ldots,\bm y_{L-1}]
+\in\mathbb C^{M\times L},
+\label{eq:sliding_matrix}
+\end{equation}
+where column $k$ contains the samples beginning at delay $k$.
+
+\subsection{STCI Coarse Delay Initialization}
+For a candidate window $\bm y_k$, define its dechirped samples
+\begin{equation}
+z_k[i]=y_k[i]x^*[i].
+\label{eq:dechirped_window}
+\end{equation}
+The known LFM phase is removed, leaving the RIS phase sequence, complex gain, and noise when the window is correctly aligned. A short moving coherent integration of length $W$ is then computed:
+\begin{equation}
+\begin{aligned}
+J_{\mathrm{STCI}}[k]
+&=
+\sum_{i=0}^{M-W}
+\left|
+\sum_{r=0}^{W-1}z_k[i+r]
+\right|^2,
+\\
+k_{\mathrm{init}}&=\arg\max_{k\in\mathcal K}J_{\mathrm{STCI}}[k].
+\end{aligned}
+\label{eq:stci_statistic}
+\end{equation}
+The inner sum accumulates local coherent evidence, while the outer sum aggregates the energy of the local integrations across the pulse. This statistic is inexpensive and provides a useful initialization. It is not treated as a final synchronization decision because the RIS phase changes can reduce coherent accumulation and noise can create competing peaks. In the implementation, $W=\max(1,\lfloor M/50\rfloor)$, which gives $W=6$ for $M=320$. The implementation agrees with \eqref{eq:stci_statistic} for $W>1$. Its separate $W=1$ branch accumulates prefix-sum energy and is outside the configuration evaluated here.
+
+\subsection{Exact Gated Correlation Localization}
+Given the current modulation estimate, form
+\begin{equation}
+\bm v=\bm Y^H(\bm x\odot\bm m)\in\mathbb C^L.
+\label{eq:delay_correlation}
+\end{equation}
+The admissible gate is $\mathcal G(k_c)=\{k\in\mathcal K:|k-k_c|\leq G\}$,
+with $G=\lfloor M/2\rfloor$. The confirmed receiver directly computes
+\begin{equation}
+k_{\rm raw}=\arg\max_{k\in\mathcal G(k_c)}|v_k|^2.
+\label{eq:raw_delay}
+\end{equation}
+Indices outside the gate are ineligible. The implementation returns the current centre if $\sum_{k\in\mathcal G}|v_k|^2<10^{-20}$ and uses the smallest index for ties in the maximization.
+
+For a fixed template, its energy and variation penalty are constant across delays. Equation~\eqref{eq:raw_delay} therefore minimizes the profiled joint objective over the gate with the template held fixed. It also attains the maximum of the earlier simplex formulation. For nonnegative weights $u_k$ summing to one, Jensen's inequality gives $|\sum_k u_k v_k|^2\leq\max_k |v_k|^2$ and $\|\bm u\|^2\leq1$. A vertex at the largest correlation attains both bounds, including when a nonnegative multiple of $\|\bm u\|^2$ is added. The current template can still be inaccurate, which motivates refitting at several nearby delays.
+
+\subsection{Local Candidate Generation and Screening}
+The raw delay estimate is not immediately accepted. Instead, a local candidate set is formed:
+\begin{equation}
+\mathcal K_{\mathrm{loc}}
+=
+\left\{
+k\in\mathcal K:
+|k-k_{\mathrm{raw}}|\leq H
+\right\}.
+\label{eq:local_candidate_set}
+\end{equation}
+For each candidate, a fast modulation-aware correlation score is computed:
+\begin{equation}
+S_{\mathrm{fast}}(k)
+=
+\left|
+\bm y_k^H(\bm x\odot\bm m_{\mathrm{cur}})
+\right|^2,
+\label{eq:fast_candidate_score}
+\end{equation}
+where $\bm m_{\mathrm{cur}}$ is the current modulation estimate. The $K$ candidates with the largest scores are retained for expensive modulation refinement. In the final preset, $H=8$ and $K=8$, so no more than eight of the 17 local windows are refined.
+
+All candidates share $\bm m_{\rm cur}$ during screening. Consequently, $\|\bm X\bm m_{\rm cur}\|^2$ is constant across $k$, even for relaxed values, and~\eqref{eq:fast_candidate_score} has exactly the same within-round ordering as its profiled data-fit improvement. This does not make it an exact joint objective, because candidate-specific modulation vectors have not yet been fitted.
+
 \subsection{Profiled Regularized Candidate Selection}
-After fitting each candidate, its continuous estimate $\bm m_k$ can have a different norm. Define $c_k=\bm m_k^H\bm X^H\bm y_k$ and $d_k=\|\bm X\bm m_k\|^2$. The confirmed ranking is
+The receiver approximates the profiled comparison in~\eqref{eq:nested_delay_search} by scoring the returned continuous sequence $\bm m_k$ at each retained delay. These sequences can have different norms. Define $c_k=\bm m_k^H\bm X^H\bm y_k$ and $d_k=\|\bm X\bm m_k\|^2$. The confirmed ranking is
 \begin{equation}
 S_{\rm reg}(k)=\frac{|c_k|^2}{2d_k}-\frac{\alpha}{2}\|\bm D\bm m_k\|^2,
 \qquad d_k>0.
 \label{eq:refined_candidate_score}
 \end{equation}
-This is the negative full-record gain-profiled residual and quadratic prior, up to the common constant $-\|\bm y\|^2/2$. Its analytical evaluation uses the exact zero-stabilizer profile; the implementation sets the data improvement to zero when $d_k\le10^{-30}$. The stabilized gain is still used inside modulation fitting. The EXPP coefficient is not inserted into cross-candidate ranking, since its curvature-based value varies with candidate gain.
+By~\eqref{eq:profile_likelihood}, this score equals $\|\bm y\|^2/2-J(k,\bm m_k)$ evaluated at the continuous fit. The score uses exact gain profiling; the implementation sets the data improvement to zero when $d_k\le10^{-30}$. The stabilized gain is still used inside modulation fitting. The EXPP penalty drives the within-window relaxation toward discrete phases. Window ranking uses the fit and variation terms of~\eqref{eq:joint_discrete_problem}.
 
 The data-fit term in $S_{\rm reg}$ is invariant to rescaling $\bm m_k$ by $0<t<1$, since the profiled gain absorbs the scale. The variation cost then falls by a factor of $t^2$. For a nonconstant template this raises the continuous score without changing the fitted waveform. The receiver evaluates only the templates returned by its finite inner fits, whose terminal penalty favors unit magnitudes. Section~\ref{sec:experiments} checks whether evaluating the full score after hard decisions changes the winning window on those trajectories.
 
@@ -585,7 +574,7 @@ Algorithm~\ref{alg:math_solver} summarizes the complete model-based procedure. I
 \end{algorithmic}
 \end{algorithm}
 \section{CNN-Based Residual Delay Correction}\label{sec:cnn}
-The mathematical solver explicitly exploits the known LFM waveform and the two-bit phase alphabet. Its remaining errors at low SNR are dominated by incorrect delay selection rather than by the modulation estimator on an exactly aligned window. We therefore introduce a lightweight CNN to predict a bounded residual delay correction. The CNN is applied after the mathematical solver and does not replace the model-based phase estimator.
+The mathematical solver explicitly exploits the known LFM waveform and the two-bit phase alphabet. The true-window comparisons in Section~\ref{sec:experiments} isolate the loss associated with an unknown onset. We introduce a lightweight CNN to adjust the onset reported by the local search. After this adjustment, the fixed-window fit in Section~\ref{sec:fixed_window_fit} is applied again at the corrected delay.
 
 \subsection{Residual Classification Formulation}
 Let $\widehat k_{\mathrm{math}}$ denote the delay estimate produced by Algorithm~\ref{alg:math_solver}. For a training view centred at $k_c$, the bounded classification target is
@@ -684,6 +673,14 @@ The implemented step size in~\eqref{eq:ls_step_size} uses $C_g+|\lambda|$ as an 
 
 The gain changes between passes, and $\lambda$ changes at every inner step. The bound in \eqref{eq:fixed_descent} therefore applies to a single update with its current objective. A subsequent search round can change both the window and the fitted gain. The measured progress over rounds is an empirical property of those trajectories. Hard quantization supplies a feasible QPSK sequence at the selected delay.
 
+\begin{figure*}[!t]
+\centering
+\subfloat[Modulation recovery.]{\includegraphics[width=.48\textwidth]{consolidated/performance_1.pdf}}\hfill
+\subfloat[Exact delay recovery.]{\includegraphics[width=.48\textwidth]{consolidated/performance_2.pdf}}
+\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b).}
+\label{fig:paired_performance}
+\end{figure*}
+
 \subsection{Computational Complexity}
 Let $L=N-M+1$ denote the number of sliding windows, $A$ the number of outer delay-search iterations, $H$ the local search half-width, $K$ the number of retained candidates, $I_O$ the number of modulation outer passes, and $I_L$ the number of inner modulation iterations.
 
@@ -705,13 +702,7 @@ LM+L+HM+H\log H\\
 Constructing the shifted reference and dechirped record costs $O(N)$ time and storage. The CNN then requires a fixed-size one-dimensional forward pass on a 2-by-321 input. Its computational cost is independent of the received-record length $N$ once the context is extracted. The corrected window is then processed by one additional LS-EXPP-I refinement, adding $O(I_OI_LM)$ work. The CNN-assisted end-to-end cost is therefore the mathematical solver cost plus $O(N)$ feature extraction, fixed-size network inference, and one corrected-window modulation solve.
 
 The complexity expression reflects the current implementation, including repeated candidate refinements. The historical iterative-delay comparator additionally requires $O(AI_E L\log L)$; that term is absent from the confirmed main receiver. It is not an asymptotic claim that the method is linear in all parameters.
-\begin{figure*}[!t]
-\centering
-\subfloat[Modulation recovery.]{\includegraphics[width=.48\textwidth]{consolidated/performance_1.pdf}}\hfill
-\subfloat[Exact delay recovery.]{\includegraphics[width=.48\textwidth]{consolidated/performance_2.pdf}}
-\caption{Performance of the seven methods in Table~\ref{tab:paired_main} across SNR, averaged over all 200 seeds and both gain conditions. Shading shows pointwise 95\% bootstrap intervals. STCI and STCI + LS have identical delay estimates, so their curves overlap in (b).}
-\label{fig:paired_performance}
-\end{figure*}
+
 
 \section{Experimental Results}\label{sec:experiments}
 
@@ -769,12 +760,6 @@ STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] &
 
 \emph{Full-delay EXPP-I.} The receiver scans all 2881 legal delays in STCI order in the complete-scan comparison. It applies the same initialization, LS-EXPP-I iterations, and quantizer as Proposed at each delay. It then refits the gain on the hard sequence and returns the window and sequence with the lowest $J$. Thus the comparison changes both the set of fitted windows and the point at which the sequence is quantized for scoring.
 
-\emph{Matched filter (MF).} Correlate the full received record with the unmodulated LFM reference and take the legal delay with the largest squared correlation magnitude. Extract the $M$ received samples at that delay. For a selected window starting at $k$, the shared direct slicer dechirps the samples as $z_i=y[k+i]x^*[i]$, estimates the common phase as $\widehat\phi=\tfrac14\arg(\sum_i z_i^4)$, and maps each $z_i e^{-j\widehat\phi}$ to its nearest QPSK state. Raising to the fourth power removes the QPSK state in an aligned noiseless window, leaving a gain phase estimate modulo $\pi/2$.
-
-\emph{STCI.} Select the delay with the highest short-time coherent integration statistic in~\eqref{eq:stci_statistic}. It sums the squared magnitudes of short coherent sums of the dechirped samples. Extract the selected window and use the same direct slicer as MF. This pair compares the timing statistics with the demodulation rule fixed.
-
-\emph{STCI + LS.} Use the identical STCI delay and hold it fixed. Initialize and run the same LS-EXPP-I window solver as Proposed, then quantize its output to QPSK. The two STCI baselines therefore have identical timing estimates and differ in how they recover the phase sequence.
-
 \begin{figure*}[!t]
 \centering
 \captionsetup[subfloat]{farskip=2pt,nearskip=0pt,captionskip=2pt}
@@ -804,6 +789,14 @@ STCI + LS & 69.50 [67.36, 71.58] & 34.96 [30.67, 39.29] & 1.363 [1.232, 1.499] &
 \label{fig:campaign_single_record}
 \end{figure*}
 
+\emph{Matched filter (MF).} Correlate the full received record with the unmodulated LFM reference and take the legal delay with the largest squared correlation magnitude. Extract the $M$ received samples at that delay. For a selected window starting at $k$, the shared direct slicer dechirps the samples as $z_i=y[k+i]x^*[i]$, estimates the common phase as $\widehat\phi=\tfrac14\arg(\sum_i z_i^4)$, and maps each $z_i e^{-j\widehat\phi}$ to its nearest QPSK state. Raising to the fourth power removes the QPSK state in an aligned noiseless window, leaving a gain phase estimate modulo $\pi/2$.
+
+\emph{STCI.} Select the delay with the highest short-time coherent integration statistic in~\eqref{eq:stci_statistic}. It sums the squared magnitudes of short coherent sums of the dechirped samples. Extract the selected window and use the same direct slicer as MF. This pair compares the timing statistics with the demodulation rule fixed.
+
+\emph{STCI + LS.} Use the identical STCI delay and hold it fixed. Initialize and run the same LS-EXPP-I window solver as Proposed, then quantize its output to QPSK. The two STCI baselines therefore have identical timing estimates and differ in how they recover the phase sequence.
+
+
+
 \subsection{Metrics and Statistical Analysis}
 For each record, the delay error is $e_i=|\widehat k_i-k_{0,i}|$. The mean absolute error (MAE) is the average number of samples by which the estimate misses the true onset, with exact hits contributing zero. The hit rate is the percentage of zero-error estimates.
 \begin{equation}
@@ -820,12 +813,6 @@ This is sample-level phase-state accuracy, not decoded message-bit accuracy.
 
 For the main mathematical summaries, seed clusters contribute equally, each with both gain conditions and all six SNRs (or both conditions at the plotted SNR). GA seeds and repeated AM-DP runs are averaged within observation before estimating unconditional performance. Pointwise 95\% percentile intervals use 10000 cluster-bootstrap draws (random seed 1729), with 200 seed clusters. Each draw retains all paired observations in the sampled seed. The complete-set comparisons report descriptive effects and intervals.
 
-\subsection{Synchronization and Demodulation Performance}
-Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records. At $-4$, 0 and 6 dB, respectively, sample accuracy is 59.85\%, 92.82\% and 99.70\%, and exact-delay recovery is 36.00\%, 93.75\% and 100\% (400 paired observations per SNR). Across all six SNRs, the 403 missed delays have a mean absolute error of 4.05 samples.
-
-\subsection{Validation Record and Pulse Compression}
-Figure~\ref{fig:campaign_single_record} uses the prespecified validation record (seed 120000 at $-2$ dB). Proposed recovers 94.38\% of the phase states and locates the true onset at sample 1432. GA and AM-DP return offsets of $+1$ and $-1$ sample, with accuracies of 51.88\% and 49.38\%. Full-delay EXPP-I also returns the true onset. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
-
 \begin{figure*}[!t]
 \centering
 \subfloat[Extreme-point penalty.]{\includegraphics[width=.323\textwidth]{consolidated/optimization_penalty.pdf}}\hfill
@@ -834,6 +821,16 @@ Figure~\ref{fig:campaign_single_record} uses the prespecified validation record 
 \caption{Effects of the penalty and search settings on modulation accuracy. Each panel varies one setting.}
 \label{fig:paired_ablation}
 \end{figure*}
+
+\subsection{Synchronization and Demodulation Performance}
+Table~\ref{tab:paired_main} summarizes the gain-averaged results. Figure~\ref{fig:paired_performance} compares modulation accuracy and exact-delay hit rate across SNR. Figure~\ref{fig:delay_mae} compares the magnitude of the delay errors. Proposed obtains \PairedAccuracy\ modulation accuracy and \PairedHit\ exact-delay hit over all test records. At $-4$, 0 and 6 dB, respectively, sample accuracy is 59.85\%, 92.82\% and 99.70\%, and exact-delay recovery is 36.00\%, 93.75\% and 100\% (400 paired observations per SNR). Across all six SNRs, the 403 missed delays have a mean absolute error of 4.05 samples.
+
+
+
+\subsection{Validation Record and Pulse Compression}
+Figure~\ref{fig:campaign_single_record} uses the prespecified validation record (seed 120000 at $-2$ dB). Proposed recovers 94.38\% of the phase states and locates the true onset at sample 1432. GA and AM-DP return offsets of $+1$ and $-1$ sample, with accuracies of 51.88\% and 49.38\%. Full-delay EXPP-I also returns the true onset. The positive-only CNN (initialization 0) leaves the proposed estimate unchanged.
+
+
 
 To visualize what each recovered template preserves, we form $C_{\bm m}(k)=|\bm y_k^H(\bm x\odot\bm m)|/\|\bm x\odot\bm m\|_2$ over all legal delays. The curve uses $\bm m=\widehat{\bm m}$ for each receiver and $\bm m=\bm m_{\rm true}$ for the reference. Figure~\ref{fig:campaign_single_record} plots $20\log_{10}(C_{\bm m}(k)/C_{\bm m_{\rm true}}(k_0))$ about the true onset. The algorithm's returned delay and the compression argmax are reported separately.
 

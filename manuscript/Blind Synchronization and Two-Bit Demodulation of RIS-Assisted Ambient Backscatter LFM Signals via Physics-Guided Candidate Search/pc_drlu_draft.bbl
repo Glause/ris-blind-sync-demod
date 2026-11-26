@@ -41,78 +41,17 @@ S.~Bidabadi, M.~A. Ouameur, M.~Bagaa, D.~Massicotte, F.~D. Figueiredo, and
   communication---a survey \newblock  \emph{Comput. Netw.}, vol. 257, Feb.
   2025, Art. no.~110963, doi:~\BIBdoi{10.1016/j.comnet.2024.110963}.
 
-\bibitem{wuZhang2019joint}
-Q.~Wu and R.~Zhang
-\newblock  Intelligent reflecting surface enhanced wireless network via joint
-  active and passive beamforming \newblock  \emph{IEEE Trans. Wireless
-  Commun.}, vol.~18, no.~11, pp. 5394--5409, Nov. 2019,
-  doi:~\BIBdoi{10.1109/TWC.2019.2936025}.
+\bibitem{chen2016metasurfaces}
+H.-T. Chen, A.~J. Taylor, and N.~Yu
+\newblock  A review of metasurfaces: Physics and applications \newblock
+  \emph{Rep. Prog. Phys.}, vol.~79, no.~7, 2016, Art. no.~076401,
+  doi:~\BIBdoi{10.1088/0034-4885/79/7/076401}.
 
-\bibitem{wu2020towards}
-Q.~Wu and R.~Zhang
-\newblock  Towards smart and reconfigurable environment: Intelligent reflecting
-  surface aided wireless network \newblock  \emph{IEEE Commun. Mag.}, vol.~58,
-  no.~1, pp. 106--112, Jan. 2020, doi:~\BIBdoi{10.1109/MCOM.001.1900107}.
-
-\bibitem{huang2019energy}
-C.~Huang, A.~Zappone, G.~C. Alexandropoulos, M.~Debbah, and C.~Yuen
-\newblock  Reconfigurable intelligent surfaces for energy efficiency in
-  wireless communication \newblock  \emph{IEEE Trans. Wireless Commun.},
-  vol.~18, no.~8, pp. 4157--4170, Aug. 2019,
-  doi:~\BIBdoi{10.1109/TWC.2019.2922609}.
-
-\bibitem{haider2023risisac}
-M.~A. Haider and Y.~D. Zhang
-\newblock  {RIS}-aided integrated sensing and communication: A mini-review
-  \newblock  \emph{Front. Signal Process.}, vol.~3, 2023, Art. no.~1197240,
-  doi:~\BIBdoi{10.3389/frsip.2023.1197240}.
-
-\bibitem{liu2013ambient}
-V.~Liu, A.~Parks, V.~Talla, S.~Gollakota, D.~Wetherall, and J.~R. Smith
-\newblock  Ambient backscatter: Wireless communication out of thin air
-  \newblock  In \emph{Proc. ACM {SIGCOMM}}, 2013, pp. 39--50,
-  doi:~\BIBdoi{10.1145/2486001.2486015}.
-
-\bibitem{boyer2014backscatter}
-C.~Boyer and S.~Roy
-\newblock  Backscatter communication and {RFID}: Coding, energy, and {MIMO}
-  analysis \newblock  \emph{IEEE Trans. Commun.}, vol.~62, no.~3, pp. 770--785,
-  Mar. 2014, doi:~\BIBdoi{10.1109/TCOMM.2013.120713.130417}.
-
-\bibitem{huynh2018ambient}
-N.~V. Huynh, D.~T. Hoang, X.~Lu, D.~Niyato, P.~Wang, and D.~I. Kim
-\newblock  Ambient backscatter communications: A contemporary survey \newblock
-  \emph{IEEE Commun. Surveys Tuts.}, vol.~20, no.~4, pp. 2889--2922, 2018,
-  doi:~\BIBdoi{10.1109/COMST.2018.2841964}.
-
-\bibitem{kellogg2014wifibackscatter}
-B.~Kellogg, A.~N. Parks, S.~Gollakota, J.~R. Smith, and D.~Wetherall
-\newblock  {Wi-Fi} backscatter: Internet connectivity for {RF}-powered devices
-  \newblock  In \emph{Proc. ACM {SIGCOMM}}, 2014, pp. 607--618,
-  doi:~\BIBdoi{10.1145/2619239.2626319}.
-
-\bibitem{bharadia2015backfi}
-D.~Bharadia, K.~R. Joshi, M.~Kotaru, and S.~Katti
-\newblock  Backfi: High throughput {WiFi} backscatter \newblock  In \emph{Proc.
-  ACM {SIGCOMM}}, 2015, pp. 283--296, doi:~\BIBdoi{10.1145/2785956.2787490}.
-
-\bibitem{wang2016ambient}
-G.~Wang, F.~Gao, R.~Fan, and C.~Tellambura
-\newblock  Ambient backscatter communication systems: Detection and performance
-  analysis \newblock  \emph{IEEE Trans. Commun.}, vol.~64, no.~11, pp.
-  4836--4846, Nov. 2016, doi:~\BIBdoi{10.1109/TCOMM.2016.2602341}.
-
-\bibitem{yang2018modulation}
-G.~Yang, Y.-C. Liang, R.~Zhang, and Y.~Pei
-\newblock  Modulation in the air: Backscatter communication over ambient {OFDM}
-  carrier \newblock  \emph{IEEE Trans. Commun.}, vol.~66, no.~3, pp.
-  1219--1233, Mar. 2018, doi:~\BIBdoi{10.1109/TCOMM.2017.2772261}.
-
-\bibitem{long2020symbiotic}
-R.~Long, Y.-C. Liang, H.~Guo, G.~Yang, and R.~Zhang
-\newblock  Symbiotic radio: A new communication paradigm for passive internet
-  of things \newblock  \emph{IEEE Internet Things J.}, vol.~7, no.~2, pp.
-  1350--1363, Feb. 2020, doi:~\BIBdoi{10.1109/JIOT.2019.2954678}.
+\bibitem{hu2021metadevices}
+J.~Hu, S.~Bandyopadhyay, Y.-h. Liu, and L.-y. Shao
+\newblock  A review on metasurface: From principle to smart metadevices
+  \newblock  \emph{Front. Phys.}, vol.~8, 2021, Art. no.~586087,
+  doi:~\BIBdoi{10.3389/fphy.2020.586087}.
 
 \bibitem{klauder1960chirp}
 \BIBentryALTinterwordspacing
@@ -138,11 +77,29 @@ G.~Xiao \emph{et~al.}
   Trans. Microw. Theory Techn.}, vol.~73, no.~8, pp. 5443--5456, Aug. 2025,
   doi:~\BIBdoi{10.1109/tmtt.2025.3539663}.
 
+\bibitem{cui2014coding}
+T.~J. Cui, M.~Q. Qi, X.~Wan, J.~Zhao, and Q.~Cheng
+\newblock  Coding metamaterials, digital metamaterials and programmable
+  metamaterials \newblock  \emph{Light Sci. Appl.}, vol.~3, 2014, Art.
+  no.~e218, doi:~\BIBdoi{10.1038/lsa.2014.99}.
+
+\bibitem{tennant2009array}
+A.~Tennant and B.~Chambers
+\newblock  Time-switched array analysis of phase-switched screens \newblock
+  \emph{IEEE Trans. Antennas Propag.}, vol.~57, no.~3, pp. 808--812, 2009,
+  doi:~\BIBdoi{10.1109/TAP.2009.2013448}.
+
 \bibitem{chambers2004screen}
 B.~Chambers and A.~Tennant
 \newblock  The phase-switched screen \newblock  \emph{IEEE Antennas Propag.
   Mag.}, vol.~46, no.~6, pp. 23--37, Dec. 2004,
   doi:~\BIBdoi{10.1109/map.2004.1396733}.
+
+\bibitem{liu2019spectral}
+M.~Liu, A.~B. Kozyrev, and I.~V. Shadrivov
+\newblock  Time-varying metasurfaces for broadband spectral camouflage
+  \newblock  \emph{Phys. Rev. Appl.}, vol.~12, no.~5, Nov. 2019, Art.
+  no.~054052, doi:~\BIBdoi{10.1103/physrevapplied.12.054052}.
 
 \bibitem{zhang2018spacetime}
 L.~Zhang \emph{et~al.}
@@ -157,11 +114,12 @@ J.~Y. Dai, J.~Zhao, Q.~Cheng, and T.~J. Cui
   vol.~7, no.~1, Nov. 2018, Art. no.~90,
   doi:~\BIBdoi{10.1038/s41377-018-0092-z}.
 
-\bibitem{liu2019spectral}
-M.~Liu, A.~B. Kozyrev, and I.~V. Shadrivov
-\newblock  Time-varying metasurfaces for broadband spectral camouflage
-  \newblock  \emph{Phys. Rev. Appl.}, vol.~12, no.~5, Nov. 2019, Art.
-  no.~054052, doi:~\BIBdoi{10.1103/physrevapplied.12.054052}.
+\bibitem{zhang2020multibit}
+L.~Zhang \emph{et~al.}
+\newblock  Dynamically realizing arbitrary multi-bit programmable phases using
+  a 2-bit time-domain coding metasurface \newblock  \emph{IEEE Trans. Antennas
+  Propag.}, vol.~68, no.~4, pp. 2984--2992, 2020,
+  doi:~\BIBdoi{10.1109/tap.2019.2955219}.
 
 \bibitem{chen2025isac}
 X.~Q. Chen \emph{et~al.}
@@ -174,6 +132,19 @@ S.~R. Wang \emph{et~al.}
 \newblock  Radar {Micro-Doppler} signature generation based on time-domain
   digital coding metasurface \newblock  \emph{Adv. Sci.}, vol.~11, no.~19, May
   2024, Art. no.~2306850, doi:~\BIBdoi{10.1002/advs.202306850}.
+
+\bibitem{xu2025periodic}
+H.~Xu \emph{et~al.}
+\newblock  Effect of periodic phase modulation on the matched filtering with
+  insufficient phase-shift capability \newblock  \emph{IEEE Trans. Aerosp.
+  Electron. Syst.}, vol.~61, no.~3, pp. 5755--5770, 2025,
+  doi:~\BIBdoi{10.1109/taes.2024.3520959}.
+
+\bibitem{bandiera2010detection}
+F.~Bandiera, A.~Farina, D.~Orlando, and G.~Ricci
+\newblock  Detection algorithms to discriminate between radar targets and {ECM}
+  signals \newblock  \emph{IEEE Trans. Signal Process.}, vol.~58, no.~12, pp.
+  5984--5993, 2010, doi:~\BIBdoi{10.1109/TSP.2010.2077283}.
 
 \bibitem{zhang2024deconv}
 Y.~Zhang, H.~Xu, Z.~Chen, and Y.~Quan
@@ -206,25 +177,6 @@ G.~Cui \emph{et~al.}
   based on encoded modulation sequence reconstruction \newblock  \emph{IEEE
   Trans. Radar Syst.}, vol.~4, pp. 709--729, 2026,
   doi:~\BIBdoi{10.1109/trs.2026.3676208}.
-
-\bibitem{dai2019qpsk}
-J.~Y. Dai \emph{et~al.}
-\newblock  Wireless communications through a simplified architecture based on
-  time-domain digital coding metasurface \newblock  \emph{Adv. Mater.
-  Technol.}, vol.~4, no.~7, Jul. 2019, Art. no.~1900044,
-  doi:~\BIBdoi{10.1002/admt.201900044}.
-
-\bibitem{an2022ranging}
-S.~An, X.~Bu, H.~Wymeersch, H.~Zirath, and Z.~S. He
-\newblock  Millimeter-wave multi-channel backscatter communication and ranging
-  with an {FMCW} radar \newblock  \emph{Sensors}, vol.~22, no.~19, Sep. 2022,
-  Art. no.~7104, doi:~\BIBdoi{10.3390/s22197104}.
-
-\bibitem{okubo2024biscatter}
-R.~Okubo, L.~Jacobs, J.~Wang, S.~Bowers, and E.~Soltanaghai
-\newblock  Integrated two-way radar backscatter communication and sensing with
-  low-power {IoT} tags \newblock  In \emph{Proc. ACM SIGCOMM Conf.}, Aug. 2024,
-  pp. 327--339, doi:~\BIBdoi{10.1145/3651890.3672226}.
 
 \bibitem{venturino2023radar}
 L.~Venturino, E.~Grossi, M.~Lops, J.~Johnston, and X.~Wang

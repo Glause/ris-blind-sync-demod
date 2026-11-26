@@ -775,21 +775,20 @@ File: figures//consolidated/receiver_overview.pdf Graphic file (type pdf)
  [1
 
 ] [2]
-LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 88
+LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 79
 .
-
-Underfull \vbox (badness 1406) has occurred while \output is active []
-
  [3]
 [4] [5] [6]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 550.
+put line 539.
  [7]
 File: figures//consolidated/performance_1.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_1.pdf>
 File: figures//consolidated/performance_2.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_2.pdf>
  [8]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
 File: figures//consolidated/performance_3.pdf Graphic file (type pdf)
 <use figures//consolidated/performance_3.pdf>
 File: figures//consolidated/compression_level_snr.pdf Graphic file (type pdf)
@@ -797,9 +796,6 @@ File: figures//consolidated/compression_level_snr.pdf Graphic file (type pdf)
 File: figures//consolidated/compression_peak_hit_snr.pdf Graphic file (type pdf
 )
 <use figures//consolidated/compression_peak_hit_snr.pdf>
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
@@ -820,9 +816,10 @@ File: figures//consolidated/validation_receiver_6.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_6.pdf>
 File: figures//consolidated/validation_receiver_7.pdf Graphic file (type pdf)
 <use figures//consolidated/validation_receiver_7.pdf>
- [10]
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
+ [10]
 File: figures//consolidated/optimization_penalty.pdf Graphic file (type pdf)
 <use figures//consolidated/optimization_penalty.pdf>
 File: figures//consolidated/optimization_topK.pdf Graphic file (type pdf)
@@ -840,26 +837,32 @@ File: figures//consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
 File: figures//consolidated/efficiency_coverage.pdf Graphic file (type pdf)
 <use figures//consolidated/efficiency_coverage.pdf>
 
-Underfull \hbox (badness 1715) in paragraph at lines 875--876
+Underfull \hbox (badness 1715) in paragraph at lines 872--873
 []\T1/ptm/m/n/10.28844 Within a fixed win-dow, the gain and dynamic-
  []
 
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 87
-7.
-(t1pcr.fd
-File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
-)
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 87
+4.
+
+(t1pcr.fd
+File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
-(pc_drlu_draft.bbl [14]) [15] (pc_drlu_draft.aux)
+(pc_drlu_draft.bbl [14]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+) [15]
+(pc_drlu_draft.aux)
 Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
-(rerunfilecheck)             Checksum: AC626D319674C195E0D08708855446E3;9695.
+(rerunfilecheck)             Checksum: BA125BD038ED2D3CB22049D460C9D0EB;9785.
  )
-Output written on pc_drlu_draft.xdv (15 pages, 164460 bytes).
+Output written on pc_drlu_draft.xdv (15 pages, 162488 bytes).
