@@ -214,41 +214,39 @@
 	\begin{proposition}[Noiseless exact delay identifiability]\label{prop:delay_identifiability}
 		Suppose $\bm w=\bm 0$ and $g_0\neq 0$. For every wrong delay $k=k_0+\ell$ ($\ell\neq 0$) and every $\bm m\in\mathcal Q^M$, $|\rho(k,\bm m)|\le (M-|\ell|)/M<1$, and
 		\begin{equation}
-			J(k,\bm m)-J(k_0,\bm m_0)
-			=\frac{|g_0|^2 M}{2}\!\left(1-|\rho(k,\bm m)|^2\right)+\mathcal R(\bm m)-\mathcal R(\bm m_0).
+			\begin{aligned}
+				J(k,\bm m)-J(k_0,\bm m_0)
+				&=\frac{|g_0|^2 M}{2}\!\left(1-|\rho(k,\bm m)|^2\right)\\
+				&\quad+\mathcal R(\bm m)-\mathcal R(\bm m_0).
+			\end{aligned}
 			\label{eq:noiseless_gap}
 		\end{equation}
 		Consequently, when $\alpha=0$, $k_0$ is the unique global minimizer of~\eqref{eq:nested_delay_search} with strict margin at least $|g_0|^2(1-1/(2M))$. When $\alpha>0$, $k_0$ remains the unique global minimizer whenever $\mathcal R(\bm m_0)-\mathcal R(\bm m_k^\star)<\frac12|g_0|^2M(1-|\rho(k,\bm m_k^\star)|^2)$ for all $k\neq k_0$, where $\bm m_k^\star\in\arg\min_{\bm m\in\mathcal Q^M}J(k,\bm m)$.
 	\end{proposition}
 	\begin{IEEEproof}
-		First, since $|m[i]|=|m_0[i+\ell]|=|e^{j\phi_\ell(i)}|=1$ for every $i\in\Omega_\ell$, applying the triangle inequality to~\eqref{eq:ambiguity_factor} yields
+		Every summand in~\eqref{eq:ambiguity_factor} has unit modulus. The triangle inequality gives
 		\begin{equation*}
-			|\rho(k,\bm m)|
-			\le \frac{1}{M}\sum_{i\in\Omega_\ell}\left|m^*[i]\,m_0[i+\ell]\,e^{j\phi_\ell(i)}\right|
-			=\frac{|\Omega_\ell|}{M}
+			|\rho(k,\bm m)|\le \frac{|\Omega_\ell|}{M}
 			=\frac{\max(0,M-|\ell|)}{M}.
 		\end{equation*}
 		Hence, for every $\ell\neq 0$, we have $|\ell|\ge 1$ and $|\rho(k,\bm m)|\le (M-|\ell|)/M\le 1-1/M<1$.
 		
-		Second, in the noiseless case $\bm y=g_0\sqrt M\,\bm u_0$, the unit-norm property $\|\bm u_0\|_2=1$ and the definition~\eqref{eq:ambiguity_factor} give
+		For $\bm y=g_0\sqrt M\,\bm u_0$, the two projections have squared magnitudes
 		\begin{equation*}
-			\left|\bm u_0^H\bm y\right|^2=|g_0|^2 M,\qquad
-			\left|\bm u_{k,\bm m}^H\bm y\right|^2=|g_0|^2 M\left|\bm u_{k,\bm m}^H\bm u_0\right|^2=|g_0|^2 M|\rho(k,\bm m)|^2.
+			|\bm u_0^H\bm y|^2=|g_0|^2 M,\quad
+			|\bm u_{k,\bm m}^H\bm y|^2=|g_0|^2 M|\rho|^2,
 		\end{equation*}
-		Substituting these two identities into~\eqref{eq:unit_profile} and taking the difference $J(k,\bm m)-J(k_0,\bm m_0)$ cancels the common term $\frac12\|\bm y\|_2^2$ and yields~\eqref{eq:noiseless_gap}.
+		where $\rho=\bm u_{k,\bm m}^H\bm u_0$. Substituting these two identities into~\eqref{eq:unit_profile} and taking the difference $J(k,\bm m)-J(k_0,\bm m_0)$ cancels the common term $\frac12\|\bm y\|_2^2$ and yields~\eqref{eq:noiseless_gap}.
 		
-		Finally, for any $k\neq k_0$, let $\bm m_k^\star\in\arg\min_{\bm m\in\mathcal Q^M}J(k,\bm m)$. Because $\min_{\bm m\in\mathcal Q^M}J(k_0,\bm m)\le J(k_0,\bm m_0)$, it follows that
+		Write $J_\star(k)=\min_{\bm m\in\mathcal Q^M}J(k,\bm m)$ and let $\bm m_k^\star$ attain that minimum. Since $J_\star(k_0)\le J(k_0,\bm m_0)$,
 		\begin{equation*}
-			\min_{\bm m\in\mathcal Q^M}J(k,\bm m)-\min_{\bm m\in\mathcal Q^M}J(k_0,\bm m)
-			\ge J(k,\bm m_k^\star)-J(k_0,\bm m_0).
+			J_\star(k)-J_\star(k_0)\ge J(k,\bm m_k^\star)-J(k_0,\bm m_0).
 		\end{equation*}
-		When $\alpha=0$, we have $\mathcal R(\cdot)\equiv 0$ and $1-|\rho(k,\bm m_k^\star)|^2\ge 1-(1-1/M)^2=\frac{2}{M}-\frac{1}{M^2}$, which gives the strict lower bound
+		For $\alpha=0$, substituting $|\rho(k,\bm m_k^\star)|\le 1-1/M$ into~\eqref{eq:noiseless_gap} gives the lower bound
 		\begin{equation*}
-			J(k,\bm m_k^\star)-J(k_0,\bm m_0)
-			\ge \frac{|g_0|^2 M}{2}\!\left(\frac{2}{M}-\frac{1}{M^2}\right)
-			=|g_0|^2\!\left(1-\frac{1}{2M}\right)>0.
+			J_\star(k)-J_\star(k_0)\ge |g_0|^2\!\left(1-\frac{1}{2M}\right)>0.
 		\end{equation*}
-		When $\alpha>0$, the stated condition $\mathcal R(\bm m_0)-\mathcal R(\bm m_k^\star)<\frac12|g_0|^2M(1-|\rho(k,\bm m_k^\star)|^2)$ ensures $J(k,\bm m_k^\star)-J(k_0,\bm m_0)>0$ for all $k\neq k_0$, so $k_0$ is the unique global minimizer of~\eqref{eq:nested_delay_search}.
+		For $\alpha>0$, the condition in the proposition ensures the right-hand side of~\eqref{eq:noiseless_gap} is positive at $\bm m_k^\star$ for every $k\neq k_0$. Hence the minimum over delays occurs uniquely at $k_0$.
 	\end{IEEEproof}
 	
 	\begin{proposition}[Noisy pairwise margin and error decay]\label{prop:noisy_margin}
@@ -266,16 +264,17 @@
 		\end{equation}
 	\end{proposition}
 	\begin{IEEEproof}
-		If $|\rho|=1$, then $\bm u_{k,\bm m}$ and $\bm u_0$ are collinear, so $\Delta T=0$ identically and~\eqref{eq:noisy_mean}--\eqref{eq:noisy_var} hold trivially. Assume therefore that $|\rho|<1$, and decompose $\bm u_{k,\bm m}$ orthogonally with respect to $\bm u_0$ as
+		If $|\rho|=1$, then $\bm u_{k,\bm m}$ and $\bm u_0$ are collinear, so $\Delta T=0$ identically and~\eqref{eq:noisy_mean}--\eqref{eq:noisy_var} hold trivially. Assume therefore that $|\rho|<1$, and let $\bm u_\perp$ be a unit vector orthogonal to $\bm u_0$ such that
 		\begin{equation*}
-			\bm u_{k,\bm m}=\rho^*\bm u_0+\sqrt{1-|\rho|^2}\,\bm u_\perp,
-			\qquad \bm u_\perp^H\bm u_0=0,\quad \|\bm u_\perp\|_2=1.
+			\bm u_{k,\bm m}=\rho^*\bm u_0+\sqrt{1-|\rho|^2}\,\bm u_\perp.
 		\end{equation*}
 		Define $z_0=\bm u_0^H\bm y=g_0\sqrt M+\eta_0$ and $\eta_\perp=\bm u_\perp^H\bm y=\bm u_\perp^H\bm w$. By unitary invariance of $\bm w\sim\mathcal{CN}(\bm 0,\sigma_w^2\bm I_N)$ and orthogonality $\bm u_\perp^H\bm u_0=0$, the noise projections $\eta_0$ and $\eta_\perp$ are independent $\mathcal{CN}(0,\sigma_w^2)$ random variables. Since $z_1=\bm u_{k,\bm m}^H\bm y=\rho z_0+\sqrt{1-|\rho|^2}\,\eta_\perp$, expanding $2\Delta T=|z_0|^2-|z_1|^2$ yields
 		\begin{equation*}
-			2\Delta T
-			=\underbrace{(1-|\rho|^2)\!\left(|z_0|^2-|\eta_\perp|^2\right)}_{A}
-			\underbrace{-2\sqrt{1-|\rho|^2}\operatorname{Re}\!\left\{\rho^* z_0^*\eta_\perp\right\}}_{B}.
+			\begin{aligned}
+				2\Delta T
+				&=\underbrace{(1-|\rho|^2)\!\left(|z_0|^2-|\eta_\perp|^2\right)}_{A}\\
+				&\quad+\underbrace{\left(-2\sqrt{1-|\rho|^2}\operatorname{Re}\!\left\{\rho^* z_0^*\eta_\perp\right\}\right)}_{B}.
+			\end{aligned}
 		\end{equation*}
 		
 		To evaluate the first two moments, note that $\mathbb E[|z_0|^2]=|g_0|^2 M+\sigma_w^2=\sigma_w^2(M\gamma+1)$, $\operatorname{Var}(|z_0|^2)=\sigma_w^4(2M\gamma+1)$, $\mathbb E[|\eta_\perp|^2]=\sigma_w^2$, and $\operatorname{Var}(|\eta_\perp|^2)=\sigma_w^4$. Because $\eta_\perp$ is zero-mean and independent of $z_0$, we have $\mathbb E[B]=0$, and thus
@@ -307,15 +306,19 @@
 		\end{equation*}
 		where $I_0(\cdot)$ is the zeroth-order modified Bessel function of the first kind and
 		\begin{equation*}
-			a=\sqrt{\frac{M\gamma}{2}\!\left(1-\sqrt{1-|\rho|^2}\right)},\qquad
-			b=\sqrt{\frac{M\gamma}{2}\!\left(1+\sqrt{1-|\rho|^2}\right)}.
+			\begin{aligned}
+				a&=\sqrt{\frac{M\gamma}{2}\!\left(1-\sqrt{1-|\rho|^2}\right)},\\
+				b&=\sqrt{\frac{M\gamma}{2}\!\left(1+\sqrt{1-|\rho|^2}\right)}.
+			\end{aligned}
 		\end{equation*}
 		Since $0\le a<b$ for $|\rho|<1$ and $I_0(ab)>0$, applying the standard exponential bound $Q_1(a,b)\le\exp(-(b-a)^2/2)$ together with $b^2+a^2=M\gamma$ and $2ab=M\gamma|\rho|$ yields
 		\begin{equation*}
-			\Pr(\Delta T<0)
-			<Q_1(a,b)
-			\le \exp\!\left(-\frac{(b-a)^2}{2}\right)
-			=\exp\!\left(-\frac{M\gamma}{2}\left(1-|\rho|\right)\right),
+			\begin{aligned}
+				\Pr(\Delta T<0)
+				&<Q_1(a,b)
+				\le \exp\!\left(-\frac{(b-a)^2}{2}\right)\\
+				&=\exp\!\left(-\frac{M\gamma}{2}\left(1-|\rho|\right)\right),
+			\end{aligned}
 		\end{equation*}
 		which establishes~\eqref{eq:noisy_chernoff}.
 	\end{IEEEproof}
@@ -385,10 +388,12 @@
 	\end{equation}
 	For $\lambda>0$, minimizing~\eqref{eq:expp_penalized_objective} rewards larger values of $\|\bm m\|_2^2$, which by~\eqref{eq:vector_vertex_equivalence} attains its maximum $M$ precisely on $\mathcal Q^M$. Defining the positive semidefinite quadratic Hessian $\bm H_g=|g|^2\bm X^H\bm X+\alpha\bm D^H\bm D$ and ignoring terms independent of $\bm m$,~\eqref{eq:expp_penalized_objective} becomes
 	\begin{equation}
-		F_k(\bm m,g;\lambda)
-		=\frac12\bm m^H(\bm H_g-\lambda\bm I)\bm m
-		-\operatorname{Re}\!\left\{\overline g\,\bm m^H\bm X^H\bm y_k\right\}
-		+\mathrm{const}.
+		\begin{aligned}
+			F_k(\bm m,g;\lambda)
+			&=\frac12\bm m^H(\bm H_g-\lambda\bm I)\bm m\\
+			&\quad-\operatorname{Re}\!\left\{\overline g\,\bm m^H\bm X^H\bm y_k\right\}
+			+\mathrm{const}.
+		\end{aligned}
 		\label{eq:quadratic_form}
 	\end{equation}
 	
@@ -453,10 +458,10 @@
 	\end{equation}
 	so $\bm D^H\bm D\bm m$ is evaluated directly via adjacent differences in $\mathcal O(M)$ arithmetic without forming a dense matrix.
 	
-	\emph{Homotopy Continuation and Hard Quantization:} Imposing a large positive $\lambda$ from the outset can trap iterates in poor discrete local minima before the data-fit and smoothness terms align the phase sequence. Within each of $I_O$ outer gain passes, we sweep $\lambda$ smoothly from a negative value to a terminal value exceeding~\eqref{eq:strict_concavity_condition} over $I_L\ge 2$ inner steps:
+	\emph{Homotopy Continuation and Hard Quantization:} Imposing a large positive $\lambda$ from the outset can trap iterates in poor discrete local minima before the data-fit and smoothness terms align the phase sequence. Within each of $I_O$ outer gain passes, we sweep $\lambda$ smoothly from a negative value to a terminal value exceeding~\eqref{eq:strict_concavity_condition} for inner iterations $r=1,\ldots,I_L$, with $I_L\ge 2$:
 	\begin{equation}
 		\rho_r=-1+\frac{6(r-1)}{I_L-1},\qquad
-		\lambda_r=\frac{\rho_r C_g}{2}-1,\qquad r=1,\ldots,I_L,
+		\lambda_r=\frac{\rho_r C_g}{2}-1,
 		\label{eq:homotopy_schedule}
 	\end{equation}
 	where the curvature bound $C_g=|g|^2\max_i|x[i]|^2+4\alpha+\epsilon$ upper-bounds $\lambda_{\max}(\bm H_g)$ because $\lambda_{\max}(\bm D^H\bm D)\le 4$, and the step size is
