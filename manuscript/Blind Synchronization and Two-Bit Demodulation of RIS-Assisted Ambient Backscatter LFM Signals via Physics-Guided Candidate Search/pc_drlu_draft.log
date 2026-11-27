@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.1.9)  26 NOV 2026 19:46
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.1.9)  27 NOV 2026 09:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -940,7 +940,7 @@ LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 
-<figures/consolidated/receiver_overview.pdf, id=155, 540.5796pt x 296.307pt>
+<figures/consolidated/receiver_overview.pdf, id=123, 540.5796pt x 296.307pt>
 File: figures/consolidated/receiver_overview.pdf Graphic file (type pdf)
 <use figures/consolidated/receiver_overview.pdf>
 Package pdftex.def Info: figures/consolidated/receiver_overview.pdf  used on in
@@ -960,13 +960,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.92 \item \emph
-                {Evaluation of search, phase recovery, and timing correction...
- <./figures/consolidated/receiver_overview.pdf>]
+l.93 	\end{enumerate}
+                      <./figures/consolidated/receiver_overview.pdf>]
 LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 99
 .
 
-Underfull \hbox (badness 2680) in paragraph at lines 112--114
+Underfull \hbox (badness 2680) in paragraph at lines 110--112
 \OT1/ptm/m/n/10.28844 where $\OML/cmm/m/it/10 ^^V \OT1/cmr/m/n/10 = \OML/cmm/m/
 it/10 B=T[]$ \OT1/ptm/m/n/10.28844 is the chirp rate. Let $\OML/cmm/b/it/10 x \
 OT1/cmr/m/n/10 =
@@ -979,15 +978,106 @@ OT1/cmr/m/n/10 =
 [3]
 
 
+Overfull \hbox (37.31117pt too wide) detected at line 220
+[][][]\OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML/cmm/b/it/10 m
+\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/
+cmm/m/it/10 k[]; \OML/cmm/b/it/10 m[]\OT1/cmr/m/n/10 ) = []  [] + \OMS/cmsy/m/n
+/10 R\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 m\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ 
+R\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 m[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 :
+ []
 
-[4
-pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.260 \end{equation}
-                    ]
-Overfull \hbox (18.35933pt too wide) detected at line 290
+
+Underfull \hbox (badness 4886) in paragraph at lines 220--222
+\OT1/ptm/m/it/10.28844 Consequently, when $\OML/cmm/m/it/10  \OT1/cmr/m/n/10 =
+ 0$\OT1/ptm/m/it/10.28844 , $\OML/cmm/m/it/10 k[]$ \OT1/ptm/m/it/10.28844 is th
+e unique
+ []
+
+
+Overfull \hbox (62.97202pt too wide) detected at line 230
+\OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 ^^Z\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML
+/cmm/b/it/10 m\OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 j ^^T [] [] [] \OT1/cmr/m/n/10 
+= [] = []\OML/cmm/m/it/10 :
+ []
+
+
+Overfull \hbox (79.43227pt too wide) detected at line 237
+[][] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 g[]\OMS/cmsy/m/n/10 j
+[]\OML/cmm/m/it/10 M;  [][] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 j\OML/cmm/m/it/1
+0 g[]\OMS/cmsy/m/n/10 j[]\OML/cmm/m/it/10 M [][] \OT1/cmr/m/n/10 = \OMS/cmsy/m/
+n/10 j\OML/cmm/m/it/10 g[]\OMS/cmsy/m/n/10 j[]\OML/cmm/m/it/10 M\OMS/cmsy/m/n/1
+0 j\OML/cmm/m/it/10 ^^Z\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML/cmm/b/it/10 m\
+OT1/cmr/m/n/10 )\OMS/cmsy/m/n/10 j[]\OML/cmm/m/it/10 :
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 240--241
+[]\OT1/ptm/m/n/10.28844 Finally, for any $\OML/cmm/m/it/10 k \OMS/cmsy/m/n/10 6
+\OT1/cmr/m/n/10 = \OML/cmm/m/it/10 k[]$\OT1/ptm/m/n/10.28844 , let $\OML/cmm/b/
+it/10 m[] \OMS/cmsy/m/n/10 2
+ []
+
+
+Overfull \hbox (6.34894pt too wide) detected at line 244
+[] \OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML/cmm/b/it/10 m\OT
+1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ [] \OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/
+cmm/m/it/10 k[]; \OML/cmm/b/it/10 m\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^U \OML/
+cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML/cmm/b/it/10 m[]\OT1/cmr/
+m/n/10 ) \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it/
+10 k[]; \OML/cmm/b/it/10 m[]\OT1/cmr/m/n/10 )\OML/cmm/m/it/10 :
+ []
+
+
+Overfull \hbox (58.86685pt too wide) detected at line 250
+\OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; \OML/cmm/b/it/10 m[]\OT1
+/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 J\OT1/cmr/m/n/10 (\OML/cmm/
+m/it/10 k[]; \OML/cmm/b/it/10 m[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^U []  [] 
+\OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 j\OML/cmm/m/it/10 g[]\OMS/cmsy/m/n/10 j[]  [
+] \OML/cmm/m/it/10 > \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :
+ []
+
+
+Underfull \hbox (badness 5161) in paragraph at lines 250--252
+\OT1/ptm/m/n/10.28844 When $\OML/cmm/m/it/10  > \OT1/cmr/m/n/10 0$\OT1/ptm/m/n
+/10.28844 , the stated con-di-tion $\OMS/cmsy/m/n/10 R\OT1/cmr/m/n/10 (\OML/cmm
+/b/it/10 m[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^^@
+ []
+
+
+
+[4]
+Overfull \hbox (15.41154pt too wide) detected at line 273
+\OML/cmm/b/it/10 u[] \OT1/cmr/m/n/10 = \OML/cmm/m/it/10 ^^Z[]\OML/cmm/b/it/10 u
+[] \OT1/cmr/m/n/10 + [] \OML/cmm/b/it/10 u[]\OML/cmm/m/it/10 ;  \OML/cmm/b/it/1
+0 u[]u[] \OT1/cmr/m/n/10 = 0\OML/cmm/m/it/10 ;  \OMS/cmsy/m/n/10 k\OML/cmm/b/it
+/10 u[]\OMS/cmsy/m/n/10 k[] \OT1/cmr/m/n/10 = 1\OML/cmm/m/it/10 :
+ []
+
+
+Overfull \hbox (12.95338pt too wide) detected at line 279
+\OT1/cmr/m/n/10 2^^A\OML/cmm/m/it/10 T \OT1/cmr/m/n/10 = [] [] \OML/cmm/m/it/10
+ :
+ []
+
+
+Overfull \hbox (26.93619pt too wide) detected at line 312
+\OML/cmm/m/it/10 a \OT1/cmr/m/n/10 = []\OML/cmm/m/it/10 ;  b \OT1/cmr/m/n/10 = 
+[]\OML/cmm/m/it/10 :
+ []
+
+
+Overfull \hbox (60.22028pt too wide) detected at line 319
+[]\OT1/cmr/m/n/10 (^^A\OML/cmm/m/it/10 T < \OT1/cmr/m/n/10 0) \OML/cmm/m/it/10 
+< Q[]\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 a; b\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 ^
+^T []  [] \OT1/cmr/m/n/10 = []  [] \OML/cmm/m/it/10 ;
+ []
+
+
+
+
+
+[5]
+Overfull \hbox (18.35933pt too wide) detected at line 393
 [][][]\OML/cmm/m/it/10 F[]\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 m\OML/cmm/m/it/10 ;
  g\OT1/cmr/m/n/10 ; \OML/cmm/m/it/10 ^^U\OT1/cmr/m/n/10 ) = []\OML/cmm/b/it/10 
 m[]\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 H[] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 
@@ -998,7 +1088,7 @@ m[]\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 H[] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10
 
 
 
-Overfull \hbox (9.3943pt too wide) detected at line 363
+Overfull \hbox (9.3943pt too wide) detected at line 461
 [][][]\OML/cmm/m/it/10 ^^Z[] \OT1/cmr/m/n/10 = \OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n
 /10 1 + []\OML/cmm/m/it/10 ;  ^^U[] \OT1/cmr/m/n/10 = [] \OMS/cmsy/m/n/10 ^^@ \
 OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ;  r \OT1/cmr/m/n/10 = 1\OML/cmm/m/it/10 ; [] 
@@ -1007,16 +1097,42 @@ OT1/cmr/m/n/10 1\OML/cmm/m/it/10 ;  r \OT1/cmr/m/n/10 = 1\OML/cmm/m/it/10 ; []
 
 
 
-[5]
+[6
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.466 	\end{equation}
+                     ]
+Underfull \hbox (badness 10000) in paragraph at lines 479--480
+[]\OT1/ptm/m/it/10.28844 Fixed-Parameter De-scent Guar-an-tee: \OT1/ptm/m/n/10.
+28844 At fixed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 479--480
+\OT1/cmr/m/n/10 (\OML/cmm/m/it/10 k; g; ^^U\OT1/cmr/m/n/10 )$\OT1/ptm/m/n/10.28
+844 , $\OML/cmm/m/it/10 f\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 m\OT1/cmr/m/n/10 ) =
+ \OML/cmm/m/it/10 F[]\OT1/cmr/m/n/10 (\OML/cmm/b/it/10 m\OML/cmm/m/it/10 ; g\OT
+1/cmr/m/n/10 ; \OML/cmm/m/it/10 ^^U\OT1/cmr/m/n/10 )$ \OT1/ptm/m/n/10.28844 has
+ Lipschitz-
+ []
+
+
+Underfull \hbox (badness 1629) in paragraph at lines 479--480
+\OT1/ptm/m/n/10.28844 For any fea-si-ble $\OML/cmm/b/it/10 m \OMS/cmsy/m/n/10 2
+ D[]$ \OT1/ptm/m/n/10.28844 and pro-jected up-date
+ []
 
 
 
-[6]
 
+
+[7]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 470.
+put line 539.
 
-Underfull \hbox (badness 1852) in paragraph at lines 489--490
+Underfull \hbox (badness 1852) in paragraph at lines 558--559
 [] $\OML/cmm/b/it/10 m[] \OMS/cmsy/m/n/10   [][]\OT1/cmr/m/n/10 (\OML/cmm/b/it/
 10 m[] \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 ^^L[]\OMS/cmsy/m/n/10 r[]\OML/cmm/
 m/it/10 F[]\OT1/cmr/m/n/10 )$
@@ -1024,252 +1140,263 @@ m/it/10 F[]\OT1/cmr/m/n/10 )$
 
 
 
-[7]
 
-<figures/consolidated/performance_1.pdf, id=446, 249.3315pt x 233.4321pt>
+
+[8]
+
+<figures/consolidated/performance_1.pdf, id=433, 249.3315pt x 233.4321pt>
 File: figures/consolidated/performance_1.pdf Graphic file (type pdf)
 <use figures/consolidated/performance_1.pdf>
 Package pdftex.def Info: figures/consolidated/performance_1.pdf  used on input 
-line 569.
+line 622.
 (pdftex.def)             Requested size: 236.1579pt x 221.10028pt.
-<figures/consolidated/performance_2.pdf, id=447, 249.3315pt x 233.4321pt>
+<figures/consolidated/performance_2.pdf, id=434, 249.3315pt x 233.4321pt>
 File: figures/consolidated/performance_2.pdf Graphic file (type pdf)
 <use figures/consolidated/performance_2.pdf>
 Package pdftex.def Info: figures/consolidated/performance_2.pdf  used on input 
-line 570.
+line 623.
 (pdftex.def)             Requested size: 236.1579pt x 221.10028pt.
 
-Underfull \hbox (badness 2689) in paragraph at lines 589--590
+Underfull \hbox (badness 2689) in paragraph at lines 661--662
 []\OT1/ptm/m/n/10.28844 We eval-u-ate all re-ceivers on a syn-thetic LFM
  []
 
 
 
-[8]
-<figures/consolidated/performance_3.pdf, id=467, 177.0615pt x 163.3302pt>
+[9]
+<figures/consolidated/performance_3.pdf, id=451, 177.0615pt x 163.3302pt>
 File: figures/consolidated/performance_3.pdf Graphic file (type pdf)
 <use figures/consolidated/performance_3.pdf>
 Package pdftex.def Info: figures/consolidated/performance_3.pdf  used on input 
-line 619.
+line 669.
 (pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
-<figures/consolidated/compression_level_snr.pdf, id=468, 177.0615pt x 163.3302p
+<figures/consolidated/compression_level_snr.pdf, id=452, 177.0615pt x 163.3302p
 t>
 File: figures/consolidated/compression_level_snr.pdf Graphic file (type pdf)
 <use figures/consolidated/compression_level_snr.pdf>
 Package pdftex.def Info: figures/consolidated/compression_level_snr.pdf  used o
-n input line 621.
+n input line 671.
 (pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
-<figures/consolidated/compression_peak_hit_snr.pdf, id=469, 177.0615pt x 163.33
+<figures/consolidated/compression_peak_hit_snr.pdf, id=453, 177.0615pt x 163.33
 02pt>
 File: figures/consolidated/compression_peak_hit_snr.pdf Graphic file (type pdf)
 
 <use figures/consolidated/compression_peak_hit_snr.pdf>
 Package pdftex.def Info: figures/consolidated/compression_peak_hit_snr.pdf  use
-d on input line 623.
+d on input line 673.
 (pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
 
+Underfull \hbox (badness 1527) in paragraph at lines 678--680
+\OT1/ptm/m/n/10.28844 multi-hypothesis op-ti-miz-ers (up-per four) and single-
+ []
 
-
-
-[9
-pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.641 
-       <./figures/consolidated/performance_1.pdf> <./figures/consolidated/perfo
-rmance_2.pdf>]
-<figures/consolidated/validation_receiver_1.pdf, id=514, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_1.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_1.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_1.pdf  used o
-n input line 651.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_2.pdf, id=515, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_2.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_2.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_2.pdf  used o
-n input line 654.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_3.pdf, id=516, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_3.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_3.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_3.pdf  used o
-n input line 657.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_4.pdf, id=517, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_4.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_4.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_4.pdf  used o
-n input line 660.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_5.pdf, id=518, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_5.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_5.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_5.pdf  used o
-n input line 663.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_6.pdf, id=519, 514.56241pt x 47.6982p
-t>
-File: figures/consolidated/validation_receiver_6.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_6.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_6.pdf  used o
-n input line 666.
-(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
-<figures/consolidated/validation_receiver_7.pdf, id=520, 514.56241pt x 72.27pt>
-
-File: figures/consolidated/validation_receiver_7.pdf Graphic file (type pdf)
-<use figures/consolidated/validation_receiver_7.pdf>
-Package pdftex.def Info: figures/consolidated/validation_receiver_7.pdf  used o
-n input line 669.
-(pdftex.def)             Requested size: 462.4812pt x 64.95857pt.
 
 
 
 
 [10
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.690 	\begin{equation}
+                       
 pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.697 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
-s been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.697 
-       <./figures/consolidated/performance_3.pdf> <./figures/consolidated/compr
-ession_level_snr.pdf> <./figures/consolidated/compression_peak_hit_snr.pdf>]
-<figures/consolidated/optimization_penalty.pdf, id=576, 177.0615pt x 163.3302pt
->
-File: figures/consolidated/optimization_penalty.pdf Graphic file (type pdf)
-<use figures/consolidated/optimization_penalty.pdf>
-Package pdftex.def Info: figures/consolidated/optimization_penalty.pdf  used on
- input line 701.
-(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
-<figures/consolidated/optimization_topK.pdf, id=577, 177.0615pt x 163.3302pt>
-File: figures/consolidated/optimization_topK.pdf Graphic file (type pdf)
-<use figures/consolidated/optimization_topK.pdf>
-Package pdftex.def Info: figures/consolidated/optimization_topK.pdf  used on in
-put line 702.
-(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
-<figures/consolidated/optimization_radius.pdf, id=578, 177.0615pt x 163.3302pt>
+l.690 	\begin{equation}
+                        <./figures/consolidated/performance_1.pdf> <./figures/c
+onsolidated/performance_2.pdf>]
+<figures/consolidated/validation_receiver_1.pdf, id=496, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_1.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_1.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_1.pdf  used o
+n input line 705.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_2.pdf, id=497, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_2.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_2.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_2.pdf  used o
+n input line 708.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_3.pdf, id=498, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_3.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_3.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_3.pdf  used o
+n input line 711.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_4.pdf, id=499, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_4.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_4.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_4.pdf  used o
+n input line 714.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_5.pdf, id=500, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_5.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_5.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_5.pdf  used o
+n input line 717.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_6.pdf, id=501, 514.56241pt x 47.6982p
+t>
+File: figures/consolidated/validation_receiver_6.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_6.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_6.pdf  used o
+n input line 720.
+(pdftex.def)             Requested size: 462.4812pt x 42.87263pt.
+<figures/consolidated/validation_receiver_7.pdf, id=502, 514.56241pt x 72.27pt>
 
-File: figures/consolidated/optimization_radius.pdf Graphic file (type pdf)
-<use figures/consolidated/optimization_radius.pdf>
-Package pdftex.def Info: figures/consolidated/optimization_radius.pdf  used on 
-input line 703.
-(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
+File: figures/consolidated/validation_receiver_7.pdf Graphic file (type pdf)
+<use figures/consolidated/validation_receiver_7.pdf>
+Package pdftex.def Info: figures/consolidated/validation_receiver_7.pdf  used o
+n input line 723.
+(pdftex.def)             Requested size: 462.4812pt x 64.95857pt.
 
 
 
 
 [11
-pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.730 \subsection
-                 {Ablation Studies on Penalty, Candidate Search, and Scoring} <
-./figures/consolidated/validation_receiver_1.pdf> <./figures/consolidated/valid
-ation_receiver_2.pdf> <./figures/consolidated/validation_receiver_3.pdf> <./fig
-ures/consolidated/validation_receiver_4.pdf> <./figures/consolidated/validation
-_receiver_5.pdf> <./figures/consolidated/validation_receiver_6.pdf> <./figures/
-consolidated/validation_receiver_7.pdf>]
-
-<figures/consolidated/efficiency_accuracy.pdf, id=705, 261.376pt x 169.59308pt>
-
-File: figures/consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
-<use figures/consolidated/efficiency_accuracy.pdf>
-Package pdftex.def Info: figures/consolidated/efficiency_accuracy.pdf  used on 
-input line 739.
-(pdftex.def)             Requested size: 236.1579pt x 153.23012pt.
-<figures/consolidated/efficiency_coverage.pdf, id=706, 261.376pt x 169.59311pt>
-
-File: figures/consolidated/efficiency_coverage.pdf Graphic file (type pdf)
-<use figures/consolidated/efficiency_coverage.pdf>
-Package pdftex.def Info: figures/consolidated/efficiency_coverage.pdf  used on 
-input line 740.
-(pdftex.def)             Requested size: 236.1579pt x 153.23015pt.
+l.741 	
+        <./figures/consolidated/performance_3.pdf> <./figures/consolidated/comp
+ression_level_snr.pdf> <./figures/consolidated/compression_peak_hit_snr.pdf>]
 LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 7
-70.
+44.
+
 (d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
 
+<figures/consolidated/optimization_penalty.pdf, id=569, 177.0615pt x 163.3302pt
+>
+File: figures/consolidated/optimization_penalty.pdf Graphic file (type pdf)
+<use figures/consolidated/optimization_penalty.pdf>
+Package pdftex.def Info: figures/consolidated/optimization_penalty.pdf  used on
+ input line 748.
+(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
+<figures/consolidated/optimization_topK.pdf, id=570, 177.0615pt x 163.3302pt>
+File: figures/consolidated/optimization_topK.pdf Graphic file (type pdf)
+<use figures/consolidated/optimization_topK.pdf>
+Package pdftex.def Info: figures/consolidated/optimization_topK.pdf  used on in
+put line 749.
+(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
+<figures/consolidated/optimization_radius.pdf, id=571, 177.0615pt x 163.3302pt>
+
+File: figures/consolidated/optimization_radius.pdf Graphic file (type pdf)
+<use figures/consolidated/optimization_radius.pdf>
+Package pdftex.def Info: figures/consolidated/optimization_radius.pdf  used on 
+input line 750.
+(pdftex.def)             Requested size: 158.91504pt x 146.60204pt.
+
+
 [12
-pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.774 
-      
-pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
- been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.774 
-       <./figures/consolidated/optimization_penalty.pdf> <./figures/consolidate
-d/optimization_topK.pdf> <./figures/consolidated/optimization_radius.pdf>]
+l.773 	
+        <./figures/consolidated/validation_receiver_1.pdf> <./figures/consolida
+ted/validation_receiver_2.pdf> <./figures/consolidated/validation_receiver_3.pd
+f> <./figures/consolidated/validation_receiver_4.pdf> <./figures/consolidated/v
+alidation_receiver_5.pdf> <./figures/consolidated/validation_receiver_6.pdf> <.
+/figures/consolidated/validation_receiver_7.pdf>]
+
+<figures/consolidated/efficiency_accuracy.pdf, id=698, 261.376pt x 169.59308pt>
+
+File: figures/consolidated/efficiency_accuracy.pdf Graphic file (type pdf)
+<use figures/consolidated/efficiency_accuracy.pdf>
+Package pdftex.def Info: figures/consolidated/efficiency_accuracy.pdf  used on 
+input line 786.
+(pdftex.def)             Requested size: 236.1579pt x 153.23012pt.
+<figures/consolidated/efficiency_coverage.pdf, id=699, 261.376pt x 169.59311pt>
+
+File: figures/consolidated/efficiency_coverage.pdf Graphic file (type pdf)
+<use figures/consolidated/efficiency_coverage.pdf>
+Package pdftex.def Info: figures/consolidated/efficiency_coverage.pdf  used on 
+input line 787.
+(pdftex.def)             Requested size: 236.1579pt x 153.23015pt.
+
+Underfull \hbox (badness 1661) in paragraph at lines 834--835
+[]\OT1/ptm/m/n/10.28844 As shown in Ta-ble [][]IV[][], halv-ing $\OML/cmm/m/it/
+10 T[]$ \OT1/ptm/m/n/10.28844 from 20
+ []
 
 
-Underfull \hbox (badness 4543) in paragraph at lines 787--788
-[]\OT1/ptm/m/n/10.28844 Because both STCI lo-cal-iza-tion and quadratic-
+Underfull \hbox (badness 2941) in paragraph at lines 834--835
+\OT1/ptm/m/n/10.28844 ter-val $\OT1/cmr/m/n/10 [\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/
+n/10 17\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 67\OML/cmm/m/it/10 ; \OMS/cmsy/m/n/10 
+^^@\OT1/cmr/m/n/10 5\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 55]$\OT1/ptm/m/n/10.28844
+ ) and 11.85 points at $\OMS/cmsy/m/n/10 ^^@\OT1/cmr/m/n/10 2$\OT1/ptm/m/n/10.2
+8844 dB
  []
 
 
 
 [13
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.835 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.835 	
+        <./figures/consolidated/optimization_penalty.pdf> <./figures/consolidat
+ed/optimization_topK.pdf> <./figures/consolidated/optimization_radius.pdf>]
+
+(./pc_drlu_draft.bbl
+
+[14
 pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
 s been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.788 
-      
+l.29 
+     
 pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.788 
-       <./figures/consolidated/efficiency_accuracy.pdf> <./figures/consolidated
-/efficiency_coverage.pdf>] (./pc_drlu_draft.bbl
-
-
-
-[14
+l.29 
+     
 pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.142 
-      ])
+l.29 
+      <./figures/consolidated/efficiency_accuracy.pdf> <./figures/consolidated/
+efficiency_coverage.pdf>]
 
+)
 
-
-[15
-
-] (./pc_drlu_draft.aux)
+[15] (./pc_drlu_draft.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
-(rerunfilecheck)             Checksum: FAB51D40C26F6E5829FA92366D67FDF2;9717.
+(rerunfilecheck)             Checksum: 61CE04C2421C8E7B9C01BED6C6142C3E;7818.
  ) 
 Here is how much of TeX's memory you used:
- 24476 strings out of 473189
- 461597 string characters out of 5712631
- 842072 words of memory out of 5000000
- 47131 multiletter control sequences out of 15000+600000
+ 24460 strings out of 473189
+ 461419 string characters out of 5712631
+ 847191 words of memory out of 5000000
+ 47127 multiletter control sequences out of 15000+600000
  607941 words of font info for 144 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,12n,93p,1976b,729s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,12n,93p,1977b,729s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx
 10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm
 /cmex10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfon
@@ -1298,10 +1425,10 @@ ype1/urw/times/utmb8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1
 /urw/times/utmbi8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/ur
 w/times/utmr8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/urw/ti
 mes/utmri8a.pfb>
-Output written on pc_drlu_draft.pdf (15 pages, 855459 bytes).
+Output written on pc_drlu_draft.pdf (15 pages, 869849 bytes).
 PDF statistics:
- 1001 PDF objects out of 1200 (max. 8388607)
- 755 compressed objects within 8 object streams
- 171 named destinations out of 1000 (max. 500000)
- 391 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 980 PDF objects out of 1000 (max. 8388607)
+ 734 compressed objects within 8 object streams
+ 159 named destinations out of 1000 (max. 500000)
+ 327 words of extra memory for PDF output out of 10000 (max. 10000000)
 
