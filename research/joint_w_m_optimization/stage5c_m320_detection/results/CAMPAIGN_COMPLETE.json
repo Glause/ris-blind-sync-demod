@@ -1,0 +1,12 @@
+{
+  "stage": "5C",
+  "protocol_sha256": "8d1cd3ff730f64b61279fa493f1668042d3afcf5fed75a941b0aef23b364cfd9",
+  "n_calib": 4603,
+  "n_test": 3000,
+  "n_h1": 9000,
+  "certification": {
+    "CERTIFIED_UNIQUE": 9000
+  },
+  "n_accounting_violations": 0,
+  "analyzed_at": 1795826332.0981312
+}
