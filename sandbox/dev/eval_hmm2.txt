@@ -1,0 +1,9 @@
+hold 10 snr -6: grid-HMM hit  13.3 MAE 10.27 acc  39.3  screen 769ms total 822ms
+hold 10 snr -4: grid-HMM hit  33.3 MAE  7.47 acc  50.6  screen 775ms total 828ms
+hold 10 snr -2: grid-HMM hit  80.0 MAE  1.33 acc  81.2  screen 769ms total 822ms
+hold 20 snr -6: grid-HMM hit  50.0 MAE  2.67 acc  67.4  screen 778ms total 833ms
+hold 20 snr -4: grid-HMM hit  96.7 MAE  0.10 acc  91.7  screen 852ms total 914ms
+hold 20 snr -2: grid-HMM hit 100.0 MAE  0.00 acc  96.6  screen 827ms total 886ms
+hold 40 snr -6: grid-HMM hit  83.3 MAE  0.27 acc  89.3  screen 801ms total 856ms
+hold 40 snr -4: grid-HMM hit 100.0 MAE  0.00 acc  97.0  screen 811ms total 867ms
+hold 40 snr -2: grid-HMM hit 100.0 MAE  0.00 acc  98.8  screen 829ms total 886ms

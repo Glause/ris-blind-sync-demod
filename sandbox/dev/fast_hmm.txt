@@ -1,0 +1,4 @@
+snr -6: fast-HMM hit  50.0 MAE  3.40 acc  65.1 t 133ms | paper hit  18.0 MAE  5.66 acc  45.4 t 153ms
+snr -4: fast-HMM hit  92.0 MAE  0.50 acc  89.8 t 148ms | paper hit  44.0 MAE  2.62 acc  59.7 t 166ms
+snr -2: fast-HMM hit 100.0 MAE  0.00 acc  96.6 t 146ms | paper hit  76.0 MAE  1.00 acc  79.9 t 167ms
+snr +0: fast-HMM hit 100.0 MAE  0.00 acc  98.1 t 137ms | paper hit  96.0 MAE  0.10 acc  94.5 t 162ms

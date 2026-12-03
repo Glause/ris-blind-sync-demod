@@ -34,7 +34,6 @@
 \makeatletter
 \def\subsection{\@startsection{subsection}{2}{\z@}{10pt plus 2pt minus 2pt}{3pt}{\subsectionfont}}
 \makeatother
-
 \begin{document}
 	\raggedbottom
 	
@@ -336,7 +335,7 @@
 	
 	At a fixed delay $k$, the inner minimization in~\eqref{eq:nested_delay_search} is a combinatorial problem over $\mathcal Q^M$. We relax the discrete alphabet to its convex hull, promote discrete vertex solutions via a negative quadratic norm penalty, establish both a vertex-optimality threshold and a fixed-parameter descent bound, and construct the exhaustive full-delay reference.
 	
-	\subsection{Diamond Convex Hull and Extreme-Point Penalization}
+	\subsection{Extreme-Point Penalization}
 	The four states in $\mathcal Q$ are the vertices of the complex diamond shown in Fig.~\ref{fig:qpsk_hull}, whose convex hull is
 	\begin{equation}
 		\mathcal D=\operatorname{conv}(\mathcal Q)

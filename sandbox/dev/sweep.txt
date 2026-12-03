@@ -1,0 +1,9 @@
+hold 10 snr -6: b=3: hit  10.0 acc  37.3 | b=5: hit   3.3 acc  34.8 | b=7: hit   0.0 acc  32.7
+hold 10 snr -4: b=3: hit  30.0 acc  52.4 | b=5: hit  16.7 acc  40.2 | b=7: hit   6.7 acc  36.7
+hold 10 snr -2: b=3: hit  76.7 acc  79.5 | b=5: hit  56.7 acc  65.6 | b=7: hit  26.7 acc  47.8
+hold 20 snr -6: b=3: hit  50.0 acc  64.6 | b=5: hit  33.3 acc  56.7 | b=7: hit  13.3 acc  44.2
+hold 20 snr -4: b=3: hit  90.0 acc  86.3 | b=5: hit  70.0 acc  75.9 | b=7: hit  43.3 acc  64.8
+hold 20 snr -2: b=3: hit  93.3 acc  91.2 | b=5: hit  96.7 acc  95.0 | b=7: hit  96.7 acc  94.0
+hold 40 snr -6: b=3: hit  76.7 acc  82.7 | b=5: hit  66.7 acc  76.6 | b=7: hit  53.3 acc  70.7
+hold 40 snr -4: b=3: hit  90.0 acc  89.8 | b=5: hit  93.3 acc  94.1 | b=7: hit  86.7 acc  88.3
+hold 40 snr -2: b=3: hit  90.0 acc  92.0 | b=5: hit  96.7 acc  97.2 | b=7: hit 100.0 acc  98.7

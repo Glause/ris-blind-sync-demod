@@ -1,0 +1,6 @@
+SNR -4 screen+polish          hit  75.0 MAE   1.40 acc  79.38 t   349.5 ms
+SNR -4 screen+polish+EXPPloc  hit  72.5 MAE   1.45 acc  78.59 t   379.8 ms
+   misses 11: k0 in screen top32 10, truth has lower cost (search failure) 1
+SNR -2 screen+polish          hit 100.0 MAE   0.00 acc  96.58 t   350.7 ms
+SNR -2 screen+polish+EXPPloc  hit 100.0 MAE   0.00 acc  96.59 t   371.6 ms
+   misses 0: k0 in screen top32 0, truth has lower cost (search failure) 0
