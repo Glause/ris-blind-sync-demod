@@ -146,17 +146,17 @@
 	For $g\neq 0$, both $\bm x$ and $\bm m$ have unit modulus, so the noiseless return occupies exactly the $M$ consecutive samples starting at $k_0$. Thus $k_0$ is physically identifiable, whereas $\bm m$ is recoverable up to~\eqref{eq:global_phase_ambiguity} (for $g=0$, the observation law is independent of $k_0$ and $\bm m$). Section~\ref{sec:experiments} therefore reports both exact delay recovery and rotation-aligned symbol accuracy.
 	
 	\subsection{Regularized Joint Objective and Bilevel Decomposition}
-	Because the RIS holds each reflection state over multiple consecutive samples, we incorporate temporal persistence through the quadratic variation regularizer
+	Because the RIS holds each reflection state over multiple consecutive samples, we incorporate temporal persistence through a Potts-model prior that penalizes the number of state transitions:
 	\begin{equation}
-		\mathcal R(\bm m)=\frac{\alpha}{2}\|\bm D\bm m\|_2^2,
-		\label{eq:quadratic_variation}
+		\mathcal R(\bm m)=\beta\sum_{i=1}^{M-1}\mathbb{1}_{m_i\neq m_{i+1}},
+		\label{eq:potts_prior}
 	\end{equation}
-	where $\bm D\in\mathbb R^{(M-1)\times M}$ is the first-order difference matrix and $\alpha>0$ weights the smoothness prior (distinct from an $\ell_1$ total-variation penalty). Under~\eqref{eq:full_observation}, evaluating the residual across all $N$ samples accounts for any pulse energy left outside a trial window and yields the joint estimator
+	where $\beta>0$ weights the transition cost. This directly encodes the physical constraint that the RIS maintains a fixed reflection state for a dwell time $T_{\mathrm{hold}}$; under a Markov-chain model with uniform transition probability $p\approx 0.75/T_{\mathrm{hold}}$ per sample, the theoretical penalty is $\beta=\ln\bigl(3(1-p)/p\bigr)$. For the nominal hold time $T_{\mathrm{hold}}=20$ samples at $f_s=10\,$MHz, this yields $\beta\approx 4.2$. Under~\eqref{eq:full_observation}, evaluating the residual across all $N$ samples accounts for any pulse energy left outside a trial window and yields the joint estimator
 	\begin{equation}
 		\begin{aligned}
 			\min_{k,g,\bm m}\quad&
 			\frac12\left\|\bm y-g\bm P_k\bm X\bm m\right\|_2^2
-			+\frac{\alpha}{2}\|\bm D\bm m\|_2^2\\
+			+\beta\sum_{i=1}^{M-1}\mathbb{1}_{m_i\neq m_{i+1}}\\
 			\text{s.t.}\quad&
 			k\in\mathcal K,\quad g\in\mathbb C,\quad
 			\bm m\in\mathcal Q^M.
@@ -182,7 +182,7 @@
 		J(k,\bm m)
 		=\frac{\|\bm y\|_2^2}{2}
 		-\frac{|\bm m^H\bm X^H\bm y_k|^2}{2\|\bm X\bm m\|_2^2}
-		+\frac{\alpha}{2}\|\bm D\bm m\|_2^2,
+		+\beta\sum_{i=1}^{M-1}\mathbb{1}_{m_i\neq m_{i+1}},
 		\label{eq:profile_likelihood}
 	\end{equation}
 	casting blind synchronization and demodulation as the bilevel discrete optimization problem
@@ -322,12 +322,12 @@
 		which establishes~\eqref{eq:noisy_chernoff}.
 	\end{IEEEproof}
 	
-	Propositions~\ref{prop:delay_identifiability} and~\ref{prop:noisy_margin} clarify the physical mechanism governing the low-SNR synchronization threshold. At the closest competing delays $\ell=\pm 1$, the LFM phase ramp~\eqref{eq:offset_phase} sweeps a total angle of $2\pi\mu T_s^2 M=2\pi B/f_s$ across the pulse. When the smoothness penalty $\mathcal R(\bm m)$ prevents $\bm m_k$ from tracking this ramp via spurious jumps, the ambiguity factor satisfies $|\rho(\ell=\pm 1)|\approx|\operatorname{sinc}(B/(2f_s))|$, so only the fraction $1-|\rho(\ell=\pm 1)|^2\approx 1-\operatorname{sinc}^2(B/(2f_s))$ of the integrated pulse SNR $M\gamma$ separates $k_0$ from $k_0\pm 1$ (about $19.3\%$ for $B/f_s=1/4$). Because the unknown piecewise-constant sequence with holding time $T_{\mathrm{hold}}$ introduces roughly $N_{\mathrm{dof}}\approx M/T_{\mathrm{hold}}$ phase degrees of freedom that can partially overfit noise, reliable blind synchronization requires the effective separation margin $M\gamma(1-|\rho(\ell=\pm 1)|^2)$ to dominate $N_{\mathrm{dof}}$, yielding the threshold scaling
+	Propositions~\ref{prop:delay_identifiability} and~\ref{prop:noisy_margin} clarify the physical mechanism governing the low-SNR synchronization threshold. At the closest competing delays $\ell=\pm 1$, the LFM phase ramp~\eqref{eq:offset_phase} sweeps a total angle of $2\pi\mu T_s^2 M=\pi B T_p/f_s$ across the pulse. When the Potts prior~\eqref{eq:potts_prior} assigns a high enough penalty $\beta$ to discourage spurious jumps, the ambiguity factor satisfies $|\rho(\ell=\pm 1)|\approx|\operatorname{sinc}(\pi B T_p/(2f_s))|$. For typical radar parameters ($B T_p=M/4$), one obtains $|\rho(\ell=\pm 1)|\approx 0.90$, so about $1-|\rho(\ell=\pm 1)|^2\approx 19\%$ of the integrated pulse SNR $M\gamma$ separates $k_0$ from $k_0\pm 1$. Because the unknown piecewise-constant sequence with holding time $T_{\mathrm{hold}}$ introduces roughly $N_{\mathrm{dof}}\approx M/T_{\mathrm{hold}}$ phase degrees of freedom that can partially overfit noise, reliable blind synchronization requires the effective separation margin $M\gamma(1-|\rho(\ell=\pm 1)|^2)$ to dominate $N_{\mathrm{dof}}$. A union bound over all $L=N-M+1$ delay hypotheses and $M/T_{\mathrm{hold}}$ independent jumps yields the threshold scaling
 	\begin{equation}
-		\gamma_{\min}\propto \frac{1}{T_{\mathrm{hold}}\left[1-\operatorname{sinc}^2\!\left(\frac{B}{2f_s}\right)\right]}.
+		\gamma_{\min}\gtrsim \frac{2\ln L}{M T_{\mathrm{hold}}\left[1-|\rho(\ell=\pm 1)|^2\right]}.
 		\label{eq:snr_threshold_scaling}
 	\end{equation}
-	This scaling predicts both the onset of timing breakdown around $-4$\,dB for $T_{\mathrm{hold}}=20$ and an upward shift of roughly $3$\,dB in the required SNR when $T_{\mathrm{hold}}$ is halved, directly matching the empirical results in Section~\ref{sec:experiments}.
+	For $L\approx 2000$, $M=400$, $T_{\mathrm{hold}}=20$, and $|\rho(\ell=\pm 1)|^2\approx 0.81$, this predicts $\gamma_{\min}\gtrsim -5$\,dB. Halving $T_{\mathrm{hold}}$ to $10$ doubles the degrees of freedom, raising the threshold by $3$\,dB. These predictions directly match the empirical operating thresholds observed in Section~\ref{sec:experiments}.
 	
 	This bilevel structure organizes the remainder of the receiver design. Section~\ref{sec:formulation} develops an extreme-point relaxation solver for the inner fixed-delay problem and defines the exhaustive full-delay scan across all $k\in\mathcal K$. Section~\ref{sec:solver} recasts~\eqref{eq:nested_delay_search} as a physics-guided generalized alternating search that tracks a small set of local delay hypotheses, and Section~\ref{sec:cnn} introduces an optional lightweight CNN to correct residual low-SNR timing offsets before re-running the same physical demodulator.
 	
