@@ -1,0 +1,24 @@
+[
+  {
+    "gain_condition": "positive_real",
+    "snr_db": -2,
+    "beta": 4.3,
+    "n_samples": 200,
+    "hit_rate": 0.355,
+    "acc_mean": 0.618890625,
+    "mae_mean": 2.1,
+    "time_ms_mean": 153.93704949645326,
+    "config": "alpha_tv=4.3 (matches locked test metadata)"
+  },
+  {
+    "gain_condition": "random_phase",
+    "snr_db": -2,
+    "beta": 4.3,
+    "n_samples": 200,
+    "hit_rate": 0.34,
+    "acc_mean": 0.5785312499999999,
+    "mae_mean": 2.635,
+    "time_ms_mean": 152.84407048951834,
+    "config": "alpha_tv=4.3 (matches locked test metadata)"
+  }
+]

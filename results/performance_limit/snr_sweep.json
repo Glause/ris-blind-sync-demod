@@ -1,0 +1,65 @@
+[
+  {
+    "snr_db": 2,
+    "n_samples": 100,
+    "hit_rate_pct": 100.0,
+    "mean_mae": 0.0,
+    "mean_accuracy_pct": 98.046875,
+    "median_accuracy_pct": 98.125,
+    "ber_pct": 1.953125
+  },
+  {
+    "snr_db": 0,
+    "n_samples": 100,
+    "hit_rate_pct": 94.0,
+    "mean_mae": 0.25,
+    "mean_accuracy_pct": 92.6125,
+    "median_accuracy_pct": 96.40625,
+    "ber_pct": 7.387500000000003
+  },
+  {
+    "snr_db": -2,
+    "n_samples": 100,
+    "hit_rate_pct": 71.0,
+    "mean_mae": 1.26,
+    "mean_accuracy_pct": 78.30625,
+    "median_accuracy_pct": 92.34375,
+    "ber_pct": 21.693749999999994
+  },
+  {
+    "snr_db": -4,
+    "n_samples": 100,
+    "hit_rate_pct": 40.0,
+    "mean_mae": 2.12,
+    "mean_accuracy_pct": 63.13125,
+    "median_accuracy_pct": 66.40625,
+    "ber_pct": 36.86875
+  },
+  {
+    "snr_db": -6,
+    "n_samples": 100,
+    "hit_rate_pct": 15.0,
+    "mean_mae": 5.01,
+    "mean_accuracy_pct": 44.31875,
+    "median_accuracy_pct": 35.78125,
+    "ber_pct": 55.68125
+  },
+  {
+    "snr_db": -8,
+    "n_samples": 100,
+    "hit_rate_pct": 11.0,
+    "mean_mae": 7.13,
+    "mean_accuracy_pct": 40.428125,
+    "median_accuracy_pct": 35.15625,
+    "ber_pct": 59.571875
+  },
+  {
+    "snr_db": -10,
+    "n_samples": 100,
+    "hit_rate_pct": 3.0,
+    "mean_mae": 79.91,
+    "mean_accuracy_pct": 35.225,
+    "median_accuracy_pct": 32.8125,
+    "ber_pct": 64.775
+  }
+]

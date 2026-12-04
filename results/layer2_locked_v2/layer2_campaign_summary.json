@@ -1,0 +1,44 @@
+[
+  {
+    "gain_condition": "positive_real",
+    "snr_db": -2,
+    "n_samples": 200,
+    "hit_rate": 0.71,
+    "acc_mean": 0.7829999999999999,
+    "mae_mean": 1.15,
+    "time_ms_mean": 145.68328399211168,
+    "config": {
+      "alpha_tv": 6.0,
+      "am_iter": 3,
+      "expp_inner": 60,
+      "gate_ratio": 0.5,
+      "search_half": 8,
+      "ls_outer": 2,
+      "ls_inner": 60,
+      "top_k": 8,
+      "delay_method": "direct_argmax",
+      "candidate_score": "regularized"
+    }
+  },
+  {
+    "gain_condition": "random_phase",
+    "snr_db": -2,
+    "n_samples": 200,
+    "hit_rate": 0.695,
+    "acc_mean": 0.7721875,
+    "mae_mean": 1.425,
+    "time_ms_mean": 146.64530449081212,
+    "config": {
+      "alpha_tv": 6.0,
+      "am_iter": 3,
+      "expp_inner": 60,
+      "gate_ratio": 0.5,
+      "search_half": 8,
+      "ls_outer": 2,
+      "ls_inner": 60,
+      "top_k": 8,
+      "delay_method": "direct_argmax",
+      "candidate_score": "regularized"
+    }
+  }
+]

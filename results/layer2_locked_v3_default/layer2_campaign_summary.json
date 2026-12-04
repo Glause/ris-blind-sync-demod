@@ -1,0 +1,22 @@
+[
+  {
+    "gain_condition": "positive_real",
+    "snr_db": -2,
+    "n_samples": 200,
+    "hit_rate": 0.41,
+    "acc_mean": 0.631125,
+    "mae_mean": 2.3,
+    "time_ms_mean": 153.9073164924048,
+    "config": "DEFAULT (no TAES_FINAL_PRESET)"
+  },
+  {
+    "gain_condition": "random_phase",
+    "snr_db": -2,
+    "n_samples": 200,
+    "hit_rate": 0.405,
+    "acc_mean": 0.6096250000000001,
+    "mae_mean": 2.765,
+    "time_ms_mean": 151.50777651462704,
+    "config": "DEFAULT (no TAES_FINAL_PRESET)"
+  }
+]
