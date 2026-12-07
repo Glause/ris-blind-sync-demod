@@ -1,3 +1,0 @@
-snr -6: C[expp] hit  27.5 acc  48.7 t 245ms | C[mpm] hit  25.0 acc  51.5 t 243ms | STCI recall {64: '100%', 128: '100%', 256: '100%'}
-snr -4: C[expp] hit  75.0 acc  71.9 t 236ms | C[mpm] hit  72.5 acc  77.9 t 242ms | STCI recall {64: '100%', 128: '100%', 256: '100%'}
-snr -2: C[expp] hit  90.0 acc  84.2 t 246ms | C[mpm] hit  92.5 acc  91.5 t 244ms | STCI recall {64: '100%', 128: '100%', 256: '100%'}

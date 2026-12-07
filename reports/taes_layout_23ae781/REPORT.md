@@ -7,7 +7,7 @@
 - [最新PDF](https://github.com/Glause/ris-blind-sync-demod/blob/bd18d24/manuscript/IEEE_TAES_regular_template_latex/pc_drlu_draft.pdf)
 - [编译和逐图版式报告](COMPILE_REPORT.md)
 - [内容、引用和保护完整性报告](INTEGRITY_REPORT.md)
-- [24张逐页截图](PAGES.md)、[全文缩略图](layout_overview.png)
+- [24张逐页截图](PAGES.md)、[全文缩略图](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_layout_23ae781/layout_overview.png)
 - [完整编译控制台](compile_console.txt)、[最终TeX日志](latex_engine.log)、[BibTeX日志](bibtex.log)
 - [机器核验结果](verification.json)、[变更保护](protection.json)
 

@@ -1,6 +1,0 @@
-SNR -4 paper              hit  42.5 MAE   2.55 acc  58.60 t   148.5 ms
-SNR -4 search+PottsDP     hit  72.5 MAE   1.23 acc  78.50 t   201.6 ms
-SNR -4 fullscan PottsDP   hit  70.0 MAE   1.48 acc  78.11 t   619.7 ms
-SNR -2 paper              hit  77.5 MAE   0.97 acc  82.16 t   148.1 ms
-SNR -2 search+PottsDP     hit  87.5 MAE   0.80 acc  88.36 t   207.4 ms
-SNR -2 fullscan PottsDP   hit 100.0 MAE   0.00 acc  96.52 t   622.6 ms

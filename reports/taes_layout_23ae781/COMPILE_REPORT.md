@@ -28,7 +28,7 @@ PDF SHA256：`1949ef777e8b64ee3af1b3875832915df51c80bf69bed1399ec05d9da8195916`�
 - `\small`的实际名义字号为**8pt**，不是scriptsize/tiny，也没有resizebox缩字；内容正常可辨。tabcolsep仍为作者的3.5pt。
 - Local、Top-8、Selected及G/S/R计数逐项与既有JSON一致。
 
-截图：[第13页](pages/page-13.png)。两张主表和Table III在第12页、CNN表在第14页，均未发现越界。
+截图：[第13页](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_layout_23ae781/pages/page-13.png)。两张主表和Table III在第12页、CNN表在第14页，均未发现越界。
 
 ## Fig.3–11逐图检查
 
@@ -66,4 +66,4 @@ PDF SHA256：`1949ef777e8b64ee3af1b3875832915df51c80bf69bed1399ec05d9da8195916`�
 
 没有空白整页、缺失子图、图片越界或图文覆盖。**仍有版式代价**：第16–22页多为独立图版，第23页左栏下方留白较大；24页版本不应被称为已经紧凑的最终投稿版。若需进一步压缩篇幅/放大原图小图例，需要作者另行决定图像设计与正文/图像分配，本轮没有越界修改。
 
-全部截图为144dpi，见[逐页索引](PAGES.md)、[全文缩略图](layout_overview.png)。
+全部截图为144dpi，见[逐页索引](PAGES.md)、[全文缩略图](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_layout_23ae781/layout_overview.png)。

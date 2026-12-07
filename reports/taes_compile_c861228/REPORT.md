@@ -20,7 +20,7 @@
 
 | 优先级 | 位置 | 核验发现 |
 |---|---|---|
-| 阻断排版验收 | `sections/07_experiments.tex:147–159`，PDF第13页，Table IV | 单栏七列表格Overfull **63.25871pt**。最右表头、数据及横线穿过栏间距，覆盖右栏CNN正文。见[第13页截图](layout_page13.png)。 |
+| 阻断排版验收 | `sections/07_experiments.tex:147–159`，PDF第13页，Table IV | 单栏七列表格Overfull **63.25871pt**。最右表头、数据及横线穿过栏间距，覆盖右栏CNN正文。见[第13页截图](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_page13.png)。 |
 | 重要可读性 | `07_experiments.tex:87–88,118–139,163–164,209–219`，PDF第12、14–16页 | 已有多panel图又以约半个textwidth并排缩放，部分字词的PDF包围框高度小于4pt，图例/轴标在正常阅读尺寸下过小。Fig.3–6、7、9及单栏Fig.10尤其明显；不能将成功载入PDF等同于达到发表可读性。 |
 | 重要内容归属 | `07_experiments.tex:215`，PDF第14页正文；Fig.10在第16页 | 正文称单记录结果来自“phase-augmented CNN”。但冻结生成代码`research/taes_baseline_redesign/campaign_driver.py:33`明确选择`family=='positive_real'`、`training_seed==0`。实际图对应positive-only家族。该例delay不变、accuracy94.375%的数字一致，但模型家族名称不一致；未替换checkpoint或重跑实验。 |
 | 引用完整性 | Fig.3–9的七个总图label | 路径、编号和caption都正常，但正文没有对这些总图执行显式ref；仅Fig.10有正文图号引用。Fig.3的两个子图label也未引用，后者本身不一定必须。具体label清单见verification.json。 |
@@ -47,7 +47,7 @@
 
 Section VII的 **17/17个includegraphics文件均存在并成功嵌入**，全部是冻结campaign的现成PDF，没有生成新数据或修改图片。相对路径、源行、SHA清单在verification.json。没有缺失图片占位框。PDF所有字体均嵌入。
 
-[全文逐页缩略图](layout_overview.png)、[主表页](layout_page12.png)、[越界页](layout_page13.png)、[末两页之一](layout_page16.png)、[最后一页](layout_page17.png)保留为视觉证据。除上述问题外，未见空白整页、正文截断或公式被图表覆盖；末页下方仍有正常留白，未为压页数调整文字。
+[全文逐页缩略图](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_overview.png)、[主表页](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_page12.png)、[越界页](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_page13.png)、[末两页之一](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_page16.png)、[最后一页](https://github.com/Glause/ris-blind-sync-demod/blob/13f8f74d6f3db81fbb160882b6ba0213c85ec276/reports/taes_compile_c861228/layout_page17.png)保留为视觉证据。除上述问题外，未见空白整页、正文截断或公式被图表覆盖；末页下方仍有正常留白，未为压页数调整文字。
 
 ## 4. 数值及结论一致性
 

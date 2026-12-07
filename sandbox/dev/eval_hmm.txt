@@ -1,9 +1,0 @@
-hold 10 snr -6: HMM-ML/MPM: hit  10.0 acc  37.5 t  329ms | paper: hit   6.7 acc  37.1 t  155ms
-hold 10 snr -4: HMM-ML/MPM: hit  20.0 acc  45.9 t  317ms | paper: hit  10.0 acc  44.6 t  154ms
-hold 10 snr -2: HMM-ML/MPM: hit  73.3 acc  78.8 t  334ms | paper: hit  26.7 acc  55.1 t  158ms
-hold 20 snr -6: HMM-ML/MPM: hit  30.0 acc  55.4 t  321ms | paper: hit  13.3 acc  48.3 t  157ms
-hold 20 snr -4: HMM-ML/MPM: hit  73.3 acc  79.8 t  329ms | paper: hit  40.0 acc  60.1 t  156ms
-hold 20 snr -2: HMM-ML/MPM: hit  86.7 acc  89.1 t  327ms | paper: hit  70.0 acc  78.0 t  157ms
-hold 40 snr -6: HMM-ML/MPM: hit  70.0 acc  79.7 t  326ms | paper: hit  23.3 acc  55.3 t  153ms
-hold 40 snr -4: HMM-ML/MPM: hit  86.7 acc  88.7 t  323ms | paper: hit  46.7 acc  67.3 t  152ms
-hold 40 snr -2: HMM-ML/MPM: hit  86.7 acc  90.3 t  342ms | paper: hit  76.7 acc  81.8 t  164ms

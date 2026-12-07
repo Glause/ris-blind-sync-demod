@@ -15,6 +15,8 @@ This repository studies blind delay synchronization and two-bit phase-sequence r
 
 An optional 1-D CNN predicts a bounded residual delay offset in `[-8, 8]`. Its corrected window is passed back to the same model-based demodulator; the CNN does not predict the phase sequence.
 
+[Claude 的质疑与新方法（白话说明）](docs/claude-method-review.md)
+
 ## Current TAES manuscript and reproduction
 
 The confirmed preset is `TAES_FINAL_PRESET`: exact gated delay argmax and the full-record profiled residual plus quadratic variation score, selected on independent validation before fresh tests. `A2_FINAL_PRESET` and the Python `solve_joint` defaults retain historical behavior for reproducibility; pass the confirmed preset explicitly. The CLI defaults to `--preset confirmed`; use `--preset historical` for prior A2 runs.

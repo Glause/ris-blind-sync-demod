@@ -18,7 +18,7 @@ Thumbs.db
 *.swp
 *.tmp
 
-# LaTeX build products (regenerable; keep PDFs/EPS/PNG and audit logs)
+# LaTeX build products (regenerable; keep PDFs/EPS/PNG and historical audit logs)
 *.aux
 *.bbl
 *.blg
@@ -32,5 +32,8 @@ Thumbs.db
 *.bcf
 *.run.xml
 
+# Active manuscript compilation log
+/manuscript/**/pc_drlu_draft.log
+
 # Local research artifacts and superseded results
-/archive/
+/archive

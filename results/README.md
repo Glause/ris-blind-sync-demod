@@ -6,9 +6,11 @@
 
 完整测试队列是 4f604720fec2，包含 200 个独立种子、6 个 SNR 和 2 种常增益条件。补充保持时长试验另用 100 个种子。详见[完整扫描结果](../reports/taes_manuscript_consolidation/FULL_200_RESULTS.md)及[中文扩展稿](../manuscript/中文学位论文扩展稿.md)。
 
+[layer2_locked/](layer2_locked/) 保存 Potts/Viterbi 的逐记录结果和汇总，适用范围见[方法说明](../docs/claude-method-review.md)。
+
 ## 本地归档与复算
 
-原始观测、逐窗轨迹、冻结运行结果和旧实验均保存在本地忽略目录 \`archive/results/\`，内部仍按原实验目录组织。归档内的历史说明和脚本命令使用归档前的路径，阅读时把被移动的输入路径 \`results/…\` 对应到 \`archive/results/…\`。需要原样执行旧流程时，可在单独的复现目录恢复原目录结构。
+原始观测、逐窗轨迹、冻结运行结果和旧实验通过本地忽略路径 `archive/results/` 读取。该路径可用软链接指向项目外的本地归档，内部仍按原实验目录组织。归档内的历史说明和脚本命令使用归档前的路径，阅读时把被移动的输入路径 `results/…` 对应到 `archive/results/…`。需要原样执行旧流程时，可在单独的复现目录恢复原目录结构。
 
 在项目根目录运行以下命令，可从锁定的结果重绘英文稿 Fig. 3–7，更新本目录中的 PDF、EPS、PNG 以及稿件使用的子图和图注。若已安装 Times New Roman，可省略 `--font-dir`。
 
