@@ -1,0 +1,40 @@
+sweep tasks: 3000
+500/3000 58s
+1000/3000 112s
+1500/3000 170s
+2000/3000 225s
+2500/3000 264s
+3000/3000 402s
+==== dwell sweep (fs=4B) ====
+D 8 snr-4: EXPP hit 11.0/acc 40.0  PROP hit 21.0/acc 45.3
+D 8 snr-2: EXPP hit 24.0/acc 48.9  PROP hit 78.0/acc 77.3
+D 8 snr+0: EXPP hit 46.0/acc 63.2  PROP hit100.0/acc 94.7
+D10 snr-4: EXPP hit 16.0/acc 46.2  PROP hit 36.0/acc 55.7
+D10 snr-2: EXPP hit 44.0/acc 61.3  PROP hit 89.0/acc 85.1
+D10 snr+0: EXPP hit 74.0/acc 80.5  PROP hit100.0/acc 95.9
+D16 snr-4: EXPP hit 37.0/acc 57.0  PROP hit 61.0/acc 71.6
+D16 snr-2: EXPP hit 64.0/acc 74.3  PROP hit 98.0/acc 94.4
+D16 snr+0: EXPP hit 95.0/acc 92.4  PROP hit100.0/acc 97.6
+D20 snr-4: EXPP hit 41.0/acc 59.0  PROP hit 72.0/acc 79.6
+D20 snr-2: EXPP hit 70.0/acc 76.9  PROP hit100.0/acc 96.3
+D20 snr+0: EXPP hit 95.0/acc 93.5  PROP hit100.0/acc 98.0
+D32 snr-4: EXPP hit 43.0/acc 60.8  PROP hit 94.0/acc 93.7
+D32 snr-2: EXPP hit 77.0/acc 82.5  PROP hit100.0/acc 98.3
+D32 snr+0: EXPP hit 97.0/acc 95.9  PROP hit100.0/acc 99.1
+D40 snr-4: EXPP hit 44.0/acc 65.5  PROP hit 93.0/acc 93.2
+D40 snr-2: EXPP hit 70.0/acc 79.7  PROP hit100.0/acc 98.3
+D40 snr+0: EXPP hit 97.0/acc 95.8  PROP hit100.0/acc 99.2
+D64 snr-4: EXPP hit 53.0/acc 68.9  PROP hit 97.0/acc 97.5
+D64 snr-2: EXPP hit 83.0/acc 87.8  PROP hit100.0/acc 99.2
+D64 snr+0: EXPP hit 96.0/acc 96.6  PROP hit100.0/acc 99.5
+==== fs sweep (physical dwell 0.5us) ====
+fs2B D10 snr-4: EXPP hit 25.0/acc 48.4  PROP hit 29.0/acc 50.1
+fs2B D10 snr-2: EXPP hit 34.0/acc 54.4  PROP hit 67.0/acc 73.6
+fs2B D10 snr+0: EXPP hit 57.0/acc 69.9  PROP hit 96.0/acc 93.6
+fs4B D20 snr-4: EXPP hit 41.0/acc 59.0  PROP hit 72.0/acc 79.6
+fs4B D20 snr-2: EXPP hit 70.0/acc 76.9  PROP hit100.0/acc 96.3
+fs4B D20 snr+0: EXPP hit 95.0/acc 93.5  PROP hit100.0/acc 98.0
+fs8B D40 snr-4: EXPP hit 46.0/acc 72.8  PROP hit 96.0/acc 96.7
+fs8B D40 snr-2: EXPP hit 75.0/acc 87.1  PROP hit100.0/acc 98.4
+fs8B D40 snr+0: EXPP hit 93.0/acc 94.0  PROP hit100.0/acc 99.2
+DONE sweep

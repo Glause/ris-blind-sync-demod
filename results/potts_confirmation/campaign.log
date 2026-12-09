@@ -1,0 +1,73 @@
+Total tasks: 5900
+200/5900 tasks, 262s
+400/5900 tasks, 477s
+600/5900 tasks, 687s
+800/5900 tasks, 888s
+1000/5900 tasks, 1125s
+1200/5900 tasks, 1316s
+1400/5900 tasks, 1517s
+1600/5900 tasks, 1740s
+1800/5900 tasks, 1946s
+2000/5900 tasks, 2146s
+2200/5900 tasks, 2363s
+2400/5900 tasks, 2590s
+2600/5900 tasks, 2806s
+2800/5900 tasks, 2998s
+3000/5900 tasks, 3056s
+3200/5900 tasks, 3114s
+3400/5900 tasks, 3179s
+3600/5900 tasks, 3179s
+3800/5900 tasks, 3202s
+4000/5900 tasks, 3220s
+4200/5900 tasks, 3230s
+4400/5900 tasks, 3248s
+4600/5900 tasks, 3273s
+4800/5900 tasks, 3298s
+5000/5900 tasks, 3323s
+5200/5900 tasks, 3353s
+5400/5900 tasks, 3383s
+5600/5900 tasks, 3472s
+5800/5900 tasks, 3597s
+DONE. summary.json written.
+main rp snr-6 expp     hit  16.0 acc  46.1 t    504ms
+main rp snr-6 full     hit  25.0 acc  52.0 t   7659ms
+main rp snr-6 mf       hit   2.5 acc   --  t     37ms
+main rp snr-6 prop     hit  25.0 acc  51.9 t    429ms
+main rp snr-6 stci_dp  hit  15.5 acc  48.9 t    231ms
+main rp snr-6 tv       hit   6.5 acc  41.3 t    493ms
+main rp snr-4 expp     hit  31.5 acc  55.5 t    483ms
+main rp snr-4 full     hit  76.5 acc  81.7 t   7355ms
+main rp snr-4 mf       hit   3.0 acc   --  t     36ms
+main rp snr-4 prop     hit  76.5 acc  81.7 t    408ms
+main rp snr-4 stci_dp  hit  21.5 acc  55.2 t    219ms
+main rp snr-4 tv       hit  26.0 acc  52.3 t    483ms
+main rp snr-2 expp     hit  68.5 acc  77.1 t    462ms
+main rp snr-2 full     hit 100.0 acc  96.6 t   7052ms
+main rp snr-2 mf       hit   2.5 acc   --  t     34ms
+main rp snr-2 prop     hit 100.0 acc  96.6 t    403ms
+main rp snr-2 stci_dp  hit  32.5 acc  65.2 t    210ms
+main rp snr-2 tv       hit  78.5 acc  83.0 t    473ms
+main rp snr+0 expp     hit  94.0 acc  93.2 t    450ms
+main rp snr+0 full     hit 100.0 acc  98.2 t   6735ms
+main rp snr+0 mf       hit   2.5 acc   --  t     33ms
+main rp snr+0 prop     hit 100.0 acc  98.2 t    405ms
+main rp snr+0 stci_dp  hit  40.0 acc  72.4 t    203ms
+main rp snr+0 tv       hit 100.0 acc  97.1 t    464ms
+main rp snr+2 expp     hit 100.0 acc  98.2 t    463ms
+main rp snr+2 full     hit 100.0 acc  99.2 t   7164ms
+main rp snr+2 mf       hit   2.5 acc   --  t     33ms
+main rp snr+2 prop     hit 100.0 acc  99.2 t    449ms
+main rp snr+2 stci_dp  hit  45.0 acc  76.7 t    214ms
+main rp snr+2 tv       hit 100.0 acc  98.7 t    499ms
+main rp snr+4 expp     hit 100.0 acc  99.1 t    410ms
+main rp snr+4 full     hit 100.0 acc  99.6 t   6320ms
+main rp snr+4 mf       hit   3.0 acc   --  t     30ms
+main rp snr+4 prop     hit 100.0 acc  99.6 t    399ms
+main rp snr+4 stci_dp  hit  52.5 acc  81.6 t    189ms
+main rp snr+4 tv       hit 100.0 acc  99.3 t    462ms
+main rp snr+6 expp     hit 100.0 acc  99.7 t    440ms
+main rp snr+6 full     hit 100.0 acc  99.9 t   6595ms
+main rp snr+6 mf       hit   2.5 acc   --  t     31ms
+main rp snr+6 prop     hit 100.0 acc  99.9 t    430ms
+main rp snr+6 stci_dp  hit  62.5 acc  87.3 t    195ms
+main rp snr+6 tv       hit 100.0 acc  99.8 t    496ms

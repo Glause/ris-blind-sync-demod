@@ -1,0 +1,17 @@
+\begin{table*}[!t]
+\centering
+\caption{Confirmation cohort, random-phase gain (200 fresh seeds $\times$ 7 SNRs, 1400 records per method). Accuracy is rotation-aligned symbol accuracy; hit is exact-delay recovery; MAE in samples; time is mean per-record runtime under identical parallel load. Brackets are 95\% cluster-bootstrap intervals. The proposed receiver matches the full-delay reference at every SNR (Fig.~\ref{fig:performance}) while running $\sim$17$\times$ faster.}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Method & Acc.\ (\%) & Hit (\%) & MAE & Time (ms) \\
+\midrule
+Matched filter & --- & 2.50 [0.50, 4.51] & 12.12 [11.02, 13.23] & 33 \\
+STCI + single-window DP & 8727.19 [8452.65, 8964.40] & 62.50 [55.99, 69.00] & 0.46 [0.37, 0.56] & 209 \\
+Quadratic-penalty DP (TV-DP) & 9975.16 [9970.94, 9979.22] & 100.00 [100.00, 100.00] & 0.00 [0.00, 0.00] & 481 \\
+Extreme-point pursuit \cite{liu2024exppI} & 9967.19 [9962.81, 9971.41] & 100.00 [100.00, 100.00] & 0.00 [0.00, 0.00] & 459 \\
+Proposed (profiled regularizer) & 9985.62 [9982.50, 9988.75] & 100.00 [100.00, 100.00] & 0.00 [0.00, 0.00] & 418 \\
+Full-delay reference & 9985.62 [9982.50, 9988.59] & 100.00 [100.00, 100.00] & 0.00 [0.00, 0.00] & 6983 \\
+\bottomrule
+\end{tabular}
+\end{table*}

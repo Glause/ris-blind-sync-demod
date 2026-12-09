@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\centering
+\caption{Demodulation accuracy (\%) at the known true delay, isolating the inner solver and regularizer from search (random phase).}
+\label{tab:abl_align}
+\begin{tabular}{lcccc}
+\toprule
+Inner solver & $-6$\,dB & $-4$\,dB & $-2$\,dB & $0$\,dB \\
+\midrule
+Extreme-point pursuit & 72.5 & 81.2 & 90.4 & 95.9 \\
+Quadratic-penalty DP & 65.9 & 81.6 & 93.4 & 97.2 \\
+Potts DP (proposed) & 83.6 & 92.8 & 96.8 & 98.2 \\
+Marginal/MPM (fixed $p$) & 87.9 & 93.4 & 96.6 & 98.2 \\
+Marginal/MPM (adaptive) & 87.7 & 93.2 & 96.6 & 98.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -26,12 +26,17 @@
 \citation{cui2026reconstruction}
 \citation{venturino2023radar}
 \citation{zhang2025ncdcft}
-\citation{boyd2004convex,liu2024exppI,liu2024exppII}
-\citation{oshea2016radio,oshea2017deepwireless}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Joint receiver for a RIS-modulated LFM pulse. The diamonds show the complex phase estimates for all pulse samples at three successive penalties in the winning window's final fixed-gain pass. As $\lambda $ increases, the cloud concentrates at the four QPSK vertices. The receiver ranks continuous fits before hard quantization. The cost shown is for candidate fitting. The optional CNN shifts the window and repeats the fit. Both compression plots share a scale and mark the true onset $k_0$. Traces use the validation record; geometry and window offsets are schematic.}}{2}{figure.1}\protected@file@percent }
-\newlabel{fig:overall_framework}{{1}{2}{Joint receiver for a RIS-modulated LFM pulse. The diamonds show the complex phase estimates for all pulse samples at three successive penalties in the winning window's final fixed-gain pass. As $\lambda $ increases, the cloud concentrates at the four QPSK vertices. The receiver ranks continuous fits before hard quantization. The cost shown is for candidate fitting. The optional CNN shifts the window and repeats the fit. Both compression plots share a scale and mark the true onset $k_0$. Traces use the validation record; geometry and window offsets are schematic}{figure.1}{}}
+\citation{forney1973,raheli1995,mengali1997,proakis2008digital}
+\citation{viterbi1967,forney1973}
+\citation{rabiner1989,kschischang2001}
+\citation{baum1970,dempster1977,wu1983}
+\citation{potts1952}
+\citation{geman1984,besag1986,boykov2001}
+\citation{rissanen1978,krichevsky1981}
+\citation{hunter2004}
 \@writefile{toc}{\contentsline {subsection}{\numberline {B}Contributions}{2}{subsection.1.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Paper Organization and Notation}{3}{subsection.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Paper Organization and Notation}{2}{subsection.1.3}\protected@file@percent }
+\citation{potts1952,geman1984}
 \@writefile{toc}{\contentsline {section}{\numberline {II}PHYSICAL SIGNAL MODEL AND BILEVEL PROBLEM FORMULATION}{3}{section.2}\protected@file@percent }
 \newlabel{sec:physical}{{II}{3}{}{section.2}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {A}Signal Model, Window Misalignment, and Identifiability}{3}{subsection.2.1}\protected@file@percent }
@@ -41,10 +46,11 @@
 \newlabel{eq:full_observation}{{4}{3}{}{equation.4}{}}
 \newlabel{eq:offset_phase}{{5}{3}{}{equation.5}{}}
 \newlabel{eq:global_phase_ambiguity}{{6}{3}{}{equation.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Regularized Joint Objective and Bilevel Decomposition}{3}{subsection.2.2}\protected@file@percent }
-\newlabel{eq:quadratic_variation}{{7}{4}{}{equation.7}{}}
-\newlabel{eq:joint_discrete_problem}{{8}{4}{}{equation.8}{}}
-\newlabel{eq:full_residual_decomposition}{{9}{4}{}{equation.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Markov Persistence Model and Regularized Joint Objective}{3}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:markov_chain}{{7}{3}{}{equation.7}{}}
+\newlabel{lem:markov_potts}{{1}{3}{Switching model yields a Potts penalty}{lemma.1}{}}
+\newlabel{eq:potts_from_markov}{{8}{3}{Switching model yields a Potts penalty}{equation.8}{}}
+\newlabel{eq:joint_discrete_problem}{{9}{4}{}{equation.9}{}}
 \newlabel{eq:profile_gain}{{10}{4}{}{equation.10}{}}
 \newlabel{eq:profile_likelihood}{{11}{4}{}{equation.11}{}}
 \newlabel{eq:nested_delay_search}{{12}{4}{}{equation.12}{}}
@@ -58,123 +64,100 @@
 \newlabel{eq:noisy_mean}{{17}{4}{Noisy pairwise margin and error decay}{equation.17}{}}
 \newlabel{eq:noisy_var}{{18}{4}{Noisy pairwise margin and error decay}{equation.18}{}}
 \newlabel{eq:noisy_chernoff}{{19}{4}{Noisy pairwise margin and error decay}{equation.19}{}}
-\newlabel{eq:snr_threshold_scaling}{{20}{5}{}{equation.20}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {III}FIXED-DELAY DEMODULATION VIA EXTREME-POINT RELAXATION AND FULL-DELAY REFERENCE}{5}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Ramp Tracking, Sequence Counting, and the Operating Threshold}{5}{subsection.2.4}\protected@file@percent }
+\newlabel{eq:ramp_angle}{{20}{5}{}{equation.20}{}}
+\newlabel{lem:ramp_tracking}{{2}{5}{Jump count bounds ramp tracking}{lemma.2}{}}
+\newlabel{eq:ramp_bound}{{21}{5}{Jump count bounds ramp tracking}{equation.21}{}}
+\newlabel{prop:union_bound}{{3}{5}{Union bound over bounded-jump competitors}{proposition.3}{}}
+\newlabel{eq:count_bound}{{22}{5}{Union bound over bounded-jump competitors}{equation.22}{}}
+\newlabel{eq:union_bound}{{23}{5}{Union bound over bounded-jump competitors}{equation.23}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}FIXED-DELAY DEMODULATION: EXACT DYNAMIC PROGRAMMING AND A PARAMETER-FREE REGULARIZER}{5}{section.3}\protected@file@percent }
 \newlabel{sec:formulation}{{III}{5}{}{section.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}Extreme-Point Penalization}{5}{subsection.3.1}\protected@file@percent }
-\newlabel{eq:qpsk_diamond}{{21}{5}{}{equation.21}{}}
-\citation{boyd2011admm,absil2008optimization}
-\citation{liu2024exppI,liu2024exppII}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The QPSK alphabet as the four vertices of its diamond convex hull $\mathcal  D$. Relaxed interior points satisfy $|z|<1$; the negative quadratic norm penalty favors larger component magnitudes and drives iterates toward the four vertices.}}{6}{figure.2}\protected@file@percent }
-\newlabel{fig:qpsk_hull}{{2}{6}{The QPSK alphabet as the four vertices of its diamond convex hull $\mathcal D$. Relaxed interior points satisfy $|z|<1$; the negative quadratic norm penalty favors larger component magnitudes and drives iterates toward the four vertices}{figure.2}{}}
-\newlabel{eq:diamond_norm_bound}{{22}{6}{}{equation.22}{}}
-\newlabel{eq:vector_vertex_equivalence}{{23}{6}{}{equation.23}{}}
-\newlabel{eq:expp_penalized_objective}{{24}{6}{}{equation.24}{}}
-\newlabel{eq:quadratic_form}{{25}{6}{}{equation.25}{}}
-\newlabel{prop:vertices}{{3}{6}{Sufficient condition for discrete global minimizers}{proposition.3}{}}
-\newlabel{eq:strict_concavity_condition}{{26}{6}{Sufficient condition for discrete global minimizers}{equation.26}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Homotopy Alternating Solver (LS-EXPP-I) and Descent Guarantee}{6}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:fixed_window_fit}{{B}{6}{}{subsection.3.2}{}}
-\newlabel{eq:fourth_power_init}{{27}{6}{}{equation.27}{}}
-\newlabel{eq:gain_update}{{28}{6}{}{equation.28}{}}
-\newlabel{eq:modulation_gradient}{{29}{6}{}{equation.29}{}}
-\newlabel{eq:modulation_projected_update}{{30}{6}{}{equation.30}{}}
-\newlabel{eq:rotated_square}{{31}{6}{}{equation.31}{}}
-\newlabel{eq:diff_gram}{{32}{6}{}{equation.32}{}}
-\newlabel{eq:homotopy_schedule}{{33}{6}{}{equation.33}{}}
-\newlabel{eq:ls_step_size}{{34}{7}{}{equation.34}{}}
-\newlabel{eq:hard_quantization}{{35}{7}{}{equation.35}{}}
-\newlabel{eq:fixed_descent}{{36}{7}{}{equation.36}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Exhaustive Full-Delay Reference (Full-Delay EXPP-I)}{7}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IV}PHYSICS-GUIDED GENERALIZED ALTERNATING SEARCH}{7}{section.4}\protected@file@percent }
+\newlabel{eq:dechirp_norm}{{24}{5}{}{equation.24}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Exact Four-State Viterbi at Fixed Gain}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:fixed_gain_obj}{{25}{5}{}{equation.25}{}}
+\citation{rissanen1978,krichevsky1981}
+\newlabel{eq:viterbi_recursion}{{26}{6}{}{equation.26}{}}
+\newlabel{lem:minplus}{{3}{6}{Min-plus reduction}{lemma.3}{}}
+\newlabel{eq:minplus}{{27}{6}{Min-plus reduction}{equation.27}{}}
+\newlabel{prop:viterbi_exact}{{4}{6}{Exactness and linear complexity}{proposition.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Parameter-Free Profiled Persistence Regularizer}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{prop:profiled_prior}{{5}{6}{Profiled regularizer is a concave entropy penalty}{proposition.5}{}}
+\newlabel{eq:profiled_prior}{{28}{6}{Profiled regularizer is a concave entropy penalty}{equation.28}{}}
+\newlabel{eq:tangent_beta}{{29}{6}{Profiled regularizer is a concave entropy penalty}{equation.29}{}}
+\newlabel{prop:mm}{{6}{6}{Monotone majorize--minimize}{proposition.6}{}}
+\newlabel{eq:mm_step}{{30}{6}{Monotone majorize--minimize}{equation.30}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Fixed-window fit (exact DP + profiled regularizer + gain alternation)}}{7}{algorithm.1}\protected@file@percent }
+\newlabel{alg:window_fit}{{1}{7}{}{algorithm.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Gain Alternation and Initialization}{7}{subsection.3.3}\protected@file@percent }
+\newlabel{eq:ls_gain_norm}{{31}{7}{}{equation.31}{}}
+\newlabel{prop:bcd}{{7}{7}{Monotone finite alternation}{proposition.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Exhaustive Full-Delay Reference}{7}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}PHYSICS-GUIDED CANDIDATE SEARCH}{7}{section.4}\protected@file@percent }
 \newlabel{sec:solver}{{IV}{7}{}{section.4}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}STCI Coarse Initialization and Local Candidate Screening}{7}{subsection.4.1}\protected@file@percent }
-\newlabel{eq:stci_statistic}{{37}{7}{}{equation.37}{}}
-\newlabel{eq:delay_correlation}{{38}{7}{}{equation.38}{}}
-\newlabel{eq:raw_delay}{{39}{8}{}{equation.39}{}}
-\newlabel{eq:fast_candidate_score}{{40}{8}{}{equation.40}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Profiled Regularized Selection and Complete Solver}{8}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:refined_candidate_score}{{41}{8}{}{equation.41}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Physics-Guided Generalized Alternating Candidate-Search Solver}}{8}{algorithm.1}\protected@file@percent }
-\newlabel{alg:math_solver}{{1}{8}{}{algorithm.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Computational Complexity Comparison}{8}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:analysis}{{C}{8}{}{subsection.4.3}{}}
-\newlabel{eq:overall_complexity}{{42}{8}{}{equation.42}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {V}OPTIONAL CNN-BASED RESIDUAL DELAY CORRECTION}{9}{section.5}\protected@file@percent }
-\newlabel{sec:cnn}{{V}{9}{}{section.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}Bounded Residual Formulation and Dechirped I/Q Features}{9}{subsection.5.1}\protected@file@percent }
-\newlabel{eq:residual_label}{{43}{9}{}{equation.43}{}}
-\newlabel{eq:iq_feature}{{44}{9}{}{equation.44}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Network Architecture, Phase-Augmented Training, and Inference}{9}{subsection.5.2}\protected@file@percent }
-\newlabel{eq:cnn_classifier}{{45}{9}{}{equation.45}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Inference with Optional Residual Timing Correction}}{9}{algorithm.2}\protected@file@percent }
-\newlabel{alg:cnn_correction}{{2}{9}{}{algorithm.2}{}}
-\newlabel{eq:cnn_delay}{{46}{9}{}{equation.46}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}EXPERIMENTAL RESULTS}{9}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Short-Time Coherence as a Marginal-Likelihood Prescreen}{7}{subsection.4.1}\protected@file@percent }
+\newlabel{eq:stci}{{32}{7}{}{equation.32}{}}
+\newlabel{prop:stci}{{8}{7}{STCI is the low-SNR blockwise marginal likelihood}{proposition.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Consistent Ranking and Local Recheck}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Computational Complexity}{7}{subsection.4.3}\protected@file@percent }
+\citation{kschischang2001,rabiner1989}
+\citation{dempster1977,baum1970,wu1983}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Receiver pipeline: STCI prescreen, exact per-window dynamic-programming fit with the profiled regularizer and least-squares gain, discrete ranking, and local recheck.}}{8}{figure.1}\protected@file@percent }
+\newlabel{fig:overview}{{1}{8}{Receiver pipeline: STCI prescreen, exact per-window dynamic-programming fit with the profiled regularizer and least-squares gain, discrete ranking, and local recheck}{figure.1}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {2}{\ignorespaces Physics-guided candidate-search receiver}}{8}{algorithm.2}\protected@file@percent }
+\newlabel{alg:receiver}{{2}{8}{}{algorithm.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Per-record operation counts (dominant terms).}}{8}{table.1}\protected@file@percent }
+\newlabel{tab:complexity}{{I}{8}{Per-record operation counts (dominant terms)}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}STATISTICAL EXTENSION: MARGINAL LIKELIHOOD AND POSTERIOR DECISIONS}{8}{section.5}\protected@file@percent }
+\newlabel{sec:hmm}{{V}{8}{}{section.5}{}}
+\newlabel{lem:forward}{{4}{8}{Exact marginal likelihood}{lemma.4}{}}
+\newlabel{eq:marginal_ll}{{33}{8}{Exact marginal likelihood}{equation.33}{}}
+\newlabel{prop:mpm}{{9}{8}{Posterior-marginal decisions are symbol-optimal}{proposition.9}{}}
+\citation{liu2024exppI,liu2024exppII,guo2025hmo}
+\citation{liu2024exppI}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Marginal-likelihood extension (optional)}}{9}{algorithm.3}\protected@file@percent }
+\newlabel{alg:hmm}{{3}{9}{}{algorithm.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}EXPERIMENTS}{9}{section.6}\protected@file@percent }
 \newlabel{sec:experiments}{{VI}{9}{}{section.6}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {A}Simulation Setup, Benchmarks, and Evaluation Metrics}{9}{subsection.6.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Performance of the seven receivers in Table~\ref {tab:paired_main} versus SNR, averaged over all 200 realizations and both gain conditions. Shading denotes pointwise 95\% cluster-bootstrap intervals. STCI and STCI + LS share identical delay estimates and overlap in~(b).}}{10}{figure.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Modulation recovery.}}}{10}{subfigure.3.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Exact delay recovery.}}}{10}{subfigure.3.2}\protected@file@percent }
-\newlabel{fig:paired_performance}{{3}{10}{Performance of the seven receivers in Table~\ref {tab:paired_main} versus SNR, averaged over all 200 realizations and both gain conditions. Shading denotes pointwise 95\% cluster-bootstrap intervals. STCI and STCI + LS share identical delay estimates and overlap in~(b)}{figure.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Overall performance across all 200 realizations (2400 paired records) and both gain conditions. Upper four methods score multiple delay--sequence hypotheses; lower three demodulate a single selected window. Brackets denote pointwise 95\% cluster-bootstrap intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit, and time denotes the unconstrained mean runtime per record (per GA run or AM-DP repeat). Bold marks the best value in each column.}}{10}{table.1}\protected@file@percent }
-\newlabel{tab:paired_main}{{I}{10}{Overall performance across all 200 realizations (2400 paired records) and both gain conditions. Upper four methods score multiple delay--sequence hypotheses; lower three demodulate a single selected window. Brackets denote pointwise 95\% cluster-bootstrap intervals. $J$ is evaluated on the returned hard sequence with an exact gain fit, and time denotes the unconstrained mean runtime per record (per GA run or AM-DP repeat). Bold marks the best value in each column}{table.1}{}}
-\newlabel{fig:delay_mae_panel}{{4a}{11}{Subfigure 4a}{subfigure.4.1}{}}
-\newlabel{sub@fig:delay_mae_panel}{{(a)}{a}{Subfigure 4a\relax }{subfigure.4.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Receiver delay error and post-recovery pulse compression versus SNR. (a)~Mean absolute delay error with pointwise 95\% intervals (STCI and STCI + LS overlap). (b)~Median matched-filter level at the true onset relative to the true-sequence template, with interquartile shading for Proposed. (c)~Percentage of post-recovery compression curves whose global peak falls at the true onset.}}{11}{figure.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Receiver delay MAE.}}}{11}{subfigure.4.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Compression at the true onset.}}}{11}{subfigure.4.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Exact compression-peak hit.}}}{11}{subfigure.4.3}\protected@file@percent }
-\newlabel{fig:delay_mae}{{4}{11}{Receiver delay error and post-recovery pulse compression versus SNR. (a)~Mean absolute delay error with pointwise 95\% intervals (STCI and STCI + LS overlap). (b)~Median matched-filter level at the true onset relative to the true-sequence template, with interquartile shading for Proposed. (c)~Percentage of post-recovery compression curves whose global peak falls at the true onset}{figure.4}{}}
-\newlabel{eq:modulation_accuracy}{{47}{11}{}{equation.47}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {B}Overall Synchronization, Demodulation, and Pulse-Compression Performance}{11}{subsection.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {C}Ablation Studies and Iteration Progress}{11}{subsection.6.3}\protected@file@percent }
-\newlabel{fig:validation_receiver_1}{{5a}{12}{Subfigure 5a}{subfigure.5.1}{}}
-\newlabel{sub@fig:validation_receiver_1}{{(a)}{a}{Subfigure 5a\relax }{subfigure.5.1}{}}
-\newlabel{fig:validation_receiver_2}{{5b}{12}{Subfigure 5b}{subfigure.5.2}{}}
-\newlabel{sub@fig:validation_receiver_2}{{(b)}{b}{Subfigure 5b\relax }{subfigure.5.2}{}}
-\newlabel{fig:validation_receiver_3}{{5c}{12}{Subfigure 5c}{subfigure.5.3}{}}
-\newlabel{sub@fig:validation_receiver_3}{{(c)}{c}{Subfigure 5c\relax }{subfigure.5.3}{}}
-\newlabel{fig:validation_receiver_4}{{5d}{12}{Subfigure 5d}{subfigure.5.4}{}}
-\newlabel{sub@fig:validation_receiver_4}{{(d)}{d}{Subfigure 5d\relax }{subfigure.5.4}{}}
-\newlabel{fig:validation_receiver_5}{{5e}{12}{Subfigure 5e}{subfigure.5.5}{}}
-\newlabel{sub@fig:validation_receiver_5}{{(e)}{e}{Subfigure 5e\relax }{subfigure.5.5}{}}
-\newlabel{fig:validation_receiver_6}{{5f}{12}{Subfigure 5f}{subfigure.5.6}{}}
-\newlabel{sub@fig:validation_receiver_6}{{(f)}{f}{Subfigure 5f\relax }{subfigure.5.6}{}}
-\newlabel{fig:validation_receiver_7}{{5g}{12}{Subfigure 5g}{subfigure.5.7}{}}
-\newlabel{sub@fig:validation_receiver_7}{{(g)}{g}{Subfigure 5g\relax }{subfigure.5.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Recovered phase states (left) and post-recovery pulse compression in dB (right) on a representative validation record at $-2$\,dB. Solid gray curves show the true sequence and true-template response; dashed curves show each receiver's output. Phase states are rotation-aligned to the truth, with sample accuracy indicated. On the right, the vertical dotted line marks the true onset ($k_0=1432$), the open circle marks the receiver delay estimate, and the triangle marks the global compression peak.}}{12}{figure.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Proposed, 94.38\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1432$, peak at 1432.}}}{12}{subfigure.5.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {GA, 51.88\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1433$, peak at 1433.}}}{12}{subfigure.5.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {AM-DP, 49.38\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1431$, peak at 1431.}}}{12}{subfigure.5.3}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(d)}{\ignorespaces {Full-delay EXPP-I, 94.38\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1432$, peak at 1432.}}}{12}{subfigure.5.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(e)}{\ignorespaces {MF, 46.25\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1433$, peak at 1433.}}}{12}{subfigure.5.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(f)}{\ignorespaces {STCI, 46.25\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1433$, peak at 1433.}}}{12}{subfigure.5.6}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(g)}{\ignorespaces {STCI + LS, 53.12\% accuracy, $\setbox \z@ \hbox {\mathsurround \z@ $\textstyle k$}\mathaccent "0362{k}=1433$, peak at 1433.}}}{12}{subfigure.5.7}\protected@file@percent }
-\newlabel{fig:campaign_single_record}{{5}{12}{Recovered phase states (left) and post-recovery pulse compression in dB (right) on a representative validation record at $-2$\,dB. Solid gray curves show the true sequence and true-template response; dashed curves show each receiver's output. Phase states are rotation-aligned to the truth, with sample accuracy indicated. On the right, the vertical dotted line marks the true onset ($k_0=1432$), the open circle marks the receiver delay estimate, and the triangle marks the global compression peak}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {D}Runtime and Optimization Quality Tradeoff}{12}{subsection.6.4}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Ablation of the extreme-point penalty schedule, number of retained candidates $K$, and local search radius $H$ on modulation accuracy.}}{13}{figure.6}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Extreme-point penalty.}}}{13}{subfigure.6.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Candidates retained ($K$).}}}{13}{subfigure.6.2}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(c)}{\ignorespaces {Search radius ($H$).}}}{13}{subfigure.6.3}\protected@file@percent }
-\newlabel{fig:paired_ablation}{{6}{13}{Ablation of the extreme-point penalty schedule, number of retained candidates $K$, and local search radius $H$ on modulation accuracy}{figure.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Progress of Algorithm~\ref {alg:math_solver} across outer search rounds on all 2400 test records. Local set and Top-8 denote the percentage of records for which the true delay survives into $\mathcal  K_{\mathrm  {loc}}$ and the retained $K=8$ candidates, respectively. $J$ is evaluated after hard quantization and exact gain refitting.}}{13}{table.2}\protected@file@percent }
-\newlabel{tab:search_progress}{{II}{13}{Progress of Algorithm~\ref {alg:math_solver} across outer search rounds on all 2400 test records. Local set and Top-8 denote the percentage of records for which the true delay survives into $\mathcal K_{\mathrm {loc}}$ and the retained $K=8$ candidates, respectively. $J$ is evaluated after hard quantization and exact gain refitting}{table.2}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {E}CNN Residual Correction and Phase Generalization}{13}{subsection.6.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {F}Sensitivity to Reflection-State Holding Time}{13}{subsection.6.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {A}Setup and Protocol}{9}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B}Main Results}{9}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C}Regularizer, Solver, and Search Ablations}{9}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D}Holding-Time and Sampling-Rate Invariance}{9}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E}Samples-per-Segment Sweep}{9}{subsection.6.5}\protected@file@percent }
+\newlabel{sec:segment_sweep}{{E}{9}{}{subsection.6.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Confirmation cohort (random-phase gain, 200 fresh seeds): (a) rotation-aligned symbol accuracy and (b) exact-delay hit rate versus SNR. Shading is the pointwise 95\% cluster-bootstrap interval. The proposed receiver tracks the full-delay reference at every SNR.}}{10}{figure.2}\protected@file@percent }
+\newlabel{fig:performance}{{2}{10}{Confirmation cohort (random-phase gain, 200 fresh seeds): (a) rotation-aligned symbol accuracy and (b) exact-delay hit rate versus SNR. Shading is the pointwise 95\% cluster-bootstrap interval. The proposed receiver tracks the full-delay reference at every SNR}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Confirmation cohort, random-phase gain (200 fresh seeds $\times $ 7 SNRs, 1400 records per method). Accuracy is rotation-aligned symbol accuracy; hit is exact-delay recovery; MAE in samples; time is mean per-record runtime under identical parallel load. Brackets are 95\% cluster-bootstrap intervals. The proposed receiver matches the full-delay reference at every SNR (Fig.~\ref {fig:performance}) while running $\sim $17$\times $ faster.}}{10}{table.2}\protected@file@percent }
+\newlabel{tab:main}{{II}{10}{Confirmation cohort, random-phase gain (200 fresh seeds $\times $ 7 SNRs, 1400 records per method). Accuracy is rotation-aligned symbol accuracy; hit is exact-delay recovery; MAE in samples; time is mean per-record runtime under identical parallel load. Brackets are 95\% cluster-bootstrap intervals. The proposed receiver matches the full-delay reference at every SNR (Fig.~\ref {fig:performance}) while running $\sim $17$\times $ faster}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Mean absolute delay error versus SNR (random-phase gain).}}{10}{figure.3}\protected@file@percent }
+\newlabel{fig:delay_mae}{{3}{10}{Mean absolute delay error versus SNR (random-phase gain)}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Regularizer ablation under the identical candidate search (accuracy \%, random phase). The fixed-$\beta $ row is an oracle reference that is told the dwell; the proposed regularizer is not.}}{10}{table.3}\protected@file@percent }
+\newlabel{tab:abl_prior}{{III}{10}{Regularizer ablation under the identical candidate search (accuracy \%, random phase). The fixed-$\beta $ row is an oracle reference that is told the dwell; the proposed regularizer is not}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Demodulation accuracy (\%) at the known true delay, isolating the inner solver and regularizer from search (random phase).}}{10}{table.4}\protected@file@percent }
+\newlabel{tab:abl_align}{{IV}{10}{Demodulation accuracy (\%) at the known true delay, isolating the inner solver and regularizer from search (random phase)}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Search ablation (accuracy \%, random phase): prescreen size $P$ and recheck radius $H$.}}{10}{table.5}\protected@file@percent }
+\newlabel{tab:abl_search}{{V}{10}{Search ablation (accuracy \%, random phase): prescreen size $P$ and recheck radius $H$}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F}Marginal-Likelihood Extension}{10}{subsection.6.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Representative $-4$\,dB record: (a) pulse-compression response reconstructed with each receiver's estimate (the proposed receiver concentrates at the true onset $k_0$); (b) recovered phase sequence against the truth.}}{11}{figure.4}\protected@file@percent }
+\newlabel{fig:single_record}{{4}{11}{Representative $-4$\,dB record: (a) pulse-compression response reconstructed with each receiver's estimate (the proposed receiver concentrates at the true onset $k_0$); (b) recovered phase sequence against the truth}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VI}{\ignorespaces Holding-time and sampling-rate invariance (accuracy \%, random phase; receiver frozen, no dwell/rate input). Top: dwell in samples at $f_s=4B$. Bottom: physical dwell $0.5$\,$\mu $s across sampling rates. The fixed-$\beta $ oracle is told the dwell; the proposed regularizer estimates it from data.}}{11}{table.6}\protected@file@percent }
+\newlabel{tab:invar}{{VI}{11}{Holding-time and sampling-rate invariance (accuracy \%, random phase; receiver frozen, no dwell/rate input). Top: dwell in samples at $f_s=4B$. Bottom: physical dwell $0.5$\,$\mu $s across sampling rates. The fixed-$\beta $ oracle is told the dwell; the proposed regularizer estimates it from data}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Regularizer ablation under the identical search: the profiled adaptive weight tracks the fixed-$\beta $ oracle and exceeds the quadratic penalty at low SNR.}}{11}{figure.5}\protected@file@percent }
+\newlabel{fig:ablation}{{5}{11}{Regularizer ablation under the identical search: the profiled adaptive weight tracks the fixed-$\beta $ oracle and exceeds the quadratic penalty at low SNR}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VII}{\ignorespaces Samples-per-segment sweep (accuracy \%, random phase, 100 fresh seeds). Top: dwell time varied at $f_s=4B$. Bottom: sampling rate varied at fixed physical dwell $0.5$\,$\mu $s. Receiver frozen; no $D$ or $f_s$ input.}}{11}{table.7}\protected@file@percent }
+\newlabel{tab:segment}{{VII}{11}{Samples-per-segment sweep (accuracy \%, random phase, 100 fresh seeds). Top: dwell time varied at $f_s=4B$. Bottom: sampling rate varied at fixed physical dwell $0.5$\,$\mu $s. Receiver frozen; no $D$ or $f_s$ input}{table.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G}Runtime and Limitations}{11}{subsection.6.7}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Invariance at $-2$\,dB: (a) accuracy versus dwell in samples at $f_s=4B$; (b) accuracy versus sampling rate at fixed physical dwell $0.5$\,$\mu $s. The proposed regularizer is told neither quantity.}}{12}{figure.6}\protected@file@percent }
+\newlabel{fig:invar}{{6}{12}{Invariance at $-2$\,dB: (a) accuracy versus dwell in samples at $f_s=4B$; (b) accuracy versus sampling rate at fixed physical dwell $0.5$\,$\mu $s. The proposed regularizer is told neither quantity}{figure.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Samples-per-segment sweep: (a) dwell time varied at $f_s=4B$; (b) sampling rate varied at fixed physical dwell. Solid: proposed; dashed: extreme-point baseline.}}{12}{figure.7}\protected@file@percent }
+\newlabel{fig:segment}{{7}{12}{Samples-per-segment sweep: (a) dwell time varied at $f_s=4B$; (b) sampling rate varied at fixed physical dwell. Solid: proposed; dashed: extreme-point baseline}{figure.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {VIII}{\ignorespaces MAP-sequence receiver vs.\ marginal-likelihood/MPM extension (accuracy \%, random phase). The marginal receiver selects the delay by summing over sequences.}}{12}{table.8}\protected@file@percent }
+\newlabel{tab:hmm}{{VIII}{12}{MAP-sequence receiver vs.\ marginal-likelihood/MPM extension (accuracy \%, random phase). The marginal receiver selects the delay by summing over sequences}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Pooled accuracy versus mean runtime (log scale): the proposed receiver reaches the full-delay accuracy at a fraction of its cost.}}{12}{figure.8}\protected@file@percent }
+\newlabel{fig:efficiency}{{8}{12}{Pooled accuracy versus mean runtime (log scale): the proposed receiver reaches the full-delay accuracy at a fraction of its cost}{figure.8}{}}
 \bibstyle{IEEEtaes}
 \bibdata{references}
 \bibcite{basar2019wireless}{1}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Anytime accuracy and delay-window coverage under fixed runtime budgets of 0.161, 0.483, and 1.609\,s, alongside fixed-schedule operating points of Algorithm~\ref {alg:math_solver} plotted at their measured mean runtimes (averaged across both gain conditions).}}{14}{figure.7}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(a)}{\ignorespaces {Modulation recovery.}}}{14}{subfigure.7.1}\protected@file@percent }
-\@writefile{lof}{\contentsline {subfigure}{\numberline{(b)}{\ignorespaces {Delay windows visited.}}}{14}{subfigure.7.2}\protected@file@percent }
-\newlabel{fig:paired_efficiency}{{7}{14}{Anytime accuracy and delay-window coverage under fixed runtime budgets of 0.161, 0.483, and 1.609\,s, alongside fixed-schedule operating points of Algorithm~\ref {alg:math_solver} plotted at their measured mean runtimes (averaged across both gain conditions)}{figure.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Performance of the mathematical receiver and the optional residual CNN (mean over three training initializations) under positive-real and random-phase gains. Hit and Accuracy are in percent; $\Delta $ is the paired accuracy difference relative to the mathematical receiver in percentage points with pointwise 95\% intervals; SD is the standard deviation across training initializations.}}{14}{table.3}\protected@file@percent }
-\newlabel{tab:campaign_cnn}{{III}{14}{Performance of the mathematical receiver and the optional residual CNN (mean over three training initializations) under positive-real and random-phase gains. Hit and Accuracy are in percent; $\Delta $ is the paired accuracy difference relative to the mathematical receiver in percentage points with pointwise 95\% intervals; SD is the standard deviation across training initializations}{table.3}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Sensitivity to RIS state holding time (percentages over 100 realizations per cell). Aligned accuracy evaluates LS-EXPP-I at the supplied true delay.}}{14}{table.4}\protected@file@percent }
-\newlabel{tab:holding}{{IV}{14}{Sensitivity to RIS state holding time (percentages over 100 realizations per cell). Aligned accuracy evaluates LS-EXPP-I at the supplied true delay}{table.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VII}CONCLUSION}{14}{section.7}\protected@file@percent }
-\newlabel{sec:conclusion}{{VII}{14}{}{section.7}{}}
 \bibcite{diRenzo2020smart}{2}
 \bibcite{bidabadi2025survey}{3}
 \bibcite{chen2016metasurfaces}{4}
@@ -200,12 +183,26 @@
 \bibcite{cui2026reconstruction}{24}
 \bibcite{venturino2023radar}{25}
 \bibcite{zhang2025ncdcft}{26}
-\bibcite{boyd2004convex}{27}
-\bibcite{liu2024exppI}{28}
-\bibcite{liu2024exppII}{29}
-\bibcite{oshea2016radio}{30}
-\bibcite{oshea2017deepwireless}{31}
-\bibcite{boyd2011admm}{32}
-\bibcite{absil2008optimization}{33}
-\@writefile{toc}{\contentsline {section}{REFERENCES}{15}{section.7}\protected@file@percent }
-\gdef \@abspage@last{15}
+\bibcite{forney1973}{27}
+\bibcite{raheli1995}{28}
+\bibcite{mengali1997}{29}
+\bibcite{proakis2008digital}{30}
+\bibcite{viterbi1967}{31}
+\bibcite{rabiner1989}{32}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}CONCLUSION}{13}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{VII}{13}{}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{REFERENCES}{13}{section.7}\protected@file@percent }
+\bibcite{kschischang2001}{33}
+\bibcite{baum1970}{34}
+\bibcite{dempster1977}{35}
+\bibcite{wu1983}{36}
+\bibcite{potts1952}{37}
+\bibcite{geman1984}{38}
+\bibcite{besag1986}{39}
+\bibcite{boykov2001}{40}
+\bibcite{rissanen1978}{41}
+\bibcite{krichevsky1981}{42}
+\bibcite{hunter2004}{43}
+\bibcite{liu2024exppI}{44}
+\bibcite{liu2024exppII}{45}
+\gdef \@abspage@last{14}
