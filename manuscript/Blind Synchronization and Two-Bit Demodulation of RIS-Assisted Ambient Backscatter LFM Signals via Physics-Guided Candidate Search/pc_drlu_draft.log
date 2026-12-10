@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.1.9)  9 DEC 2026 17:40
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2026.1.9)  10 DEC 2026 14:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -861,27 +861,408 @@ File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count349
 \l__pdf_internal_box=\box78
 ) (./pc_drlu_draft.aux)
-! I can't write on file `pc_drlu_draft.aux'.
-\document ...ate \openout \@mainaux \jobname .aux 
-                                                  \immediate \write \@mainau...
-l.46 \begin{document}
-                     
-(Press Enter to retry, or Control-Z to exit; default file extension is `.tex')
-Please type another output file name
-! Emergency stop.
-\document ...ate \openout \@mainaux \jobname .aux 
-                                                  \immediate \write \@mainau...
-l.46 \begin{document}
-                     
-*** (job aborted, file error in nonstop mode)
+\openout1 = `pc_drlu_draft.aux'.
 
- 
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count350
+\scratchdimen=\dimen313
+\scratchbox=\box79
+\nofMPsegments=\count351
+\nofMParguments=\count352
+\everyMPshowfont=\toks47
+\MPscratchCnt=\count353
+\MPscratchDim=\dimen314
+\MPnumerator=\count354
+\makeMPintoPDFobject=\count355
+\everyMPtoPDFconversion=\toks48
+)
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.
+sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cf
+g
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package hyperref Info: Link coloring ON on input line 46.
+ (./pc_drlu_draft.out) (./pc_drlu_draft.out)
+\@outlinefile=\write4
+\openout4 = `pc_drlu_draft.out'.
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: subfig package v1.3 is loaded.
+Package caption Info: End \AtBeginDocument code.
+LaTeX Font Info:    Trying to load font information for OT1+phv on input line 6
+3.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ot1phv.fd
+File: ot1phv.fd 2020/03/25 scalable font definitions for OT1/phv.
+)
+LaTeX Font Info:    Calculating math sizes for size <8.25> on input line 63.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 63.
+
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 63.
+
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 6
+3.
+
+(d:/Program Files/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+
+
+
+[1
+
+{d:/Program Files/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{d:
+/Program Files/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
+
+LaTeX Font Info:    Calculating math sizes for size <10.28844> on input line 90
+.
+
+Underfull \hbox (badness 1838) in paragraph at lines 92--93
+[]\OT1/ptm/m/it/10.28844 Statistical ex-ten-sion and eval-u-a-tion. \OT1/ptm/m/
+n/10.28844 We give
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 92--93
+\OT1/ptm/m/n/10.28844 te-rior de-ci-sions, and eval-u-ate the method on
+ []
+
+
+
+[2]
+Underfull \hbox (badness 2680) in paragraph at lines 110--112
+\OT1/ptm/m/n/10.28844 where $\OML/cmm/m/it/10 ^^V \OT1/cmr/m/n/10 = \OML/cmm/m/
+it/10 B=T[]$ \OT1/ptm/m/n/10.28844 is the chirp rate. Let $\OML/cmm/b/it/10 x \
+OT1/cmr/m/n/10 =
+ []
+
+
+
+
+
+[3]
+
+
+
+[4]
+Underfull \hbox (badness 5878) in paragraph at lines 283--285
+\OT1/ptm/m/n/10.28844 phase in-cre-ment $\OML/cmm/m/it/10 ! \OT1/cmr/m/n/10 = ^
+^B\OML/cmm/m/it/10 =M$\OT1/ptm/m/n/10.28844 : its mag-ni-tude is
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 294--296
+\OT1/ptm/m/it/10.28844 for $\OML/cmm/m/it/10 T[] \OMS/cmsy/m/n/10 ^^T \OT1/cmr/
+m/n/10 (\OML/cmm/m/it/10 M \OMS/cmsy/m/n/10 ^^@ \OT1/cmr/m/n/10 1)\OML/cmm/m/it
+/10 =\OT1/cmr/m/n/10 2$\OT1/ptm/m/it/10.28844 . Let $[] \OT1/cmr/m/n/10 =
+ []
+
+
+
+
+Underfull \hbox (badness 1635) in paragraph at lines 326--328
+\OT1/ptm/m/n/10.28844 Expanding the square and drop-ping terms in-de-pen-
+ []
+
+
+
+[5]
+
+
+Underfull \hbox (badness 3482) in paragraph at lines 389--390
+[][]\OT1/ptm/m/sc/10.28844 Proposition \OT1/ptm/m/n/10.28844 6 (Mono-tone ma-jo
+rize--min-i-mize) []\OT1/ptm/m/it/10.28844 Let
+ []
+
+
+Overfull \hbox (1.45813pt too wide) detected at line 403
+[][]
+ []
+
+
+
+[6]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 427.
+
+
+
+Underfull \hbox (badness 3364) in paragraph at lines 462--463
+[][]\OT1/ptm/m/sc/10.28844 Proposition \OT1/ptm/m/n/10.28844 8 (STCI is the low
+-SNR block-wise
+ []
+
+<figures/receiver_overview.pdf, id=360, 497.69235pt x 122.85901pt>
+File: figures/receiver_overview.pdf Graphic file (type pdf)
+<use figures/receiver_overview.pdf>
+Package pdftex.def Info: figures/receiver_overview.pdf  used on input line 474.
+
+(pdftex.def)             Requested size: 442.797pt x 109.30666pt.
+
+
+[7]
+
+
+
+[8
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.559 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.559 	
+        <./figures/receiver_overview.pdf>]
+<figures/performance.pdf, id=457, 497.55261pt x 201.92238pt>
+File: figures/performance.pdf Graphic file (type pdf)
+<use figures/performance.pdf>
+Package pdftex.def Info: figures/performance.pdf  used on input line 568.
+(pdftex.def)             Requested size: 452.6391pt x 183.70035pt.
+<figures/delay_mae.pdf, id=458, 237.28023pt x 185.71007pt>
+File: figures/delay_mae.pdf Graphic file (type pdf)
+<use figures/delay_mae.pdf>
+Package pdftex.def Info: figures/delay_mae.pdf  used on input line 574.
+(pdftex.def)             Requested size: 196.80176pt x 154.0373pt.
+<figures/single_record.pdf, id=459, 502.66608pt x 194.4817pt>
+File: figures/single_record.pdf Graphic file (type pdf)
+<use figures/single_record.pdf>
+Package pdftex.def Info: figures/single_record.pdf  used on input line 580.
+(pdftex.def)             Requested size: 452.6391pt x 175.12686pt.
+
+
+(./tables/main_results.tex)
+<figures/ablation_prior.pdf, id=468, 237.5111pt x 185.71007pt>
+File: figures/ablation_prior.pdf Graphic file (type pdf)
+<use figures/ablation_prior.pdf>
+Package pdftex.def Info: figures/ablation_prior.pdf  used on input line 591.
+(pdftex.def)             Requested size: 196.80176pt x 153.88428pt.
+ (./tables/abl_prior.tex) (./tables/abl_align.tex)
+(./tables/abl_search.tex)
+<figures/invariance.pdf, id=471, 497.55261pt x 201.5288pt>
+File: figures/invariance.pdf Graphic file (type pdf)
+<use figures/invariance.pdf>
+Package pdftex.def Info: figures/invariance.pdf  used on input line 604.
+(pdftex.def)             Requested size: 452.6391pt x 183.34227pt.
+ (./tables/invariance.tex) (./tables/segment_sweep.tex)
+<figures/segment_sweep.pdf, id=474, 497.73328pt x 194.83992pt>
+File: figures/segment_sweep.pdf Graphic file (type pdf)
+<use figures/segment_sweep.pdf>
+Package pdftex.def Info: figures/segment_sweep.pdf  used on input line 617.
+(pdftex.def)             Requested size: 452.6391pt x 177.19162pt.
+
+
+[9]
+
+
+
+[10
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.2}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.3}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.4}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.5}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.623 	
+        <./figures/performance.pdf> <./figures/delay_mae.pdf>]
+(./tables/hmm_extension.tex)
+<figures/efficiency.pdf, id=611, 237.24007pt x 184.79288pt>
+File: figures/efficiency.pdf Graphic file (type pdf)
+<use figures/efficiency.pdf>
+Package pdftex.def Info: figures/efficiency.pdf  used on input line 630.
+(pdftex.def)             Requested size: 196.80176pt x 153.29625pt.
+
+
+
+
+[11
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.634 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.6}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.634 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.634 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.7}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.634 	
+        <./figures/single_record.pdf> <./figures/ablation_prior.pdf>]
+Underfull \hbox (badness 1953) in paragraph at lines 635--636
+\OT1/ptm/m/n/10.28844 model of Sec-tion [][]II[][]: no mul-ti-path, clut-ter, c
+arrier-
+ []
+
+
+
+
+
+[12
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.640 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.640 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{table.8}) has
+ been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.640 	
+       
+pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) ha
+s been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.640 	
+        <./figures/invariance.pdf> <./figures/segment_sweep.pdf> <./figures/eff
+iciency.pdf>] (./pc_drlu_draft.bbl
+
+
+
+[13]
+Underfull \hbox (badness 2310) in paragraph at lines 254--258
+[]\OT1/ptm/m/n/8.25 R. B. Potts  Some gen-er-al-ized order-disorder trans-for-m
+a-
+ []
+
+)
+
+
+
+[14
+
+] (./pc_drlu_draft.aux)
+ ***********
+LaTeX2e <2024-11-01> patch level 2
+L3 programming layer <2025-01-18>
+ ***********
+Package rerunfilecheck Info: File `pc_drlu_draft.out' has not changed.
+(rerunfilecheck)             Checksum: 9718D90CB6CACAD504BF639F7A1E41DC;6849.
+ ) 
 Here is how much of TeX's memory you used:
- 23188 strings out of 473189
- 433970 string characters out of 5712631
- 800782 words of memory out of 5000000
- 46099 multiletter control sequences out of 15000+600000
- 579907 words of font info for 76 fonts, out of 8000000 for 9000
+ 24245 strings out of 473189
+ 452415 string characters out of 5712631
+ 854808 words of memory out of 5000000
+ 46896 multiletter control sequences out of 15000+600000
+ 606075 words of font info for 133 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 90i,0n,93p,586b,163s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
+ 90i,22n,93p,1977b,580s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx
+10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm
+/cmex10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfon
+ts/cmextra/cmex7.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmmi10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmmi5.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmmi6.pfb><d:/Program Files/texlive/2025/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmmi7.pfb><d:/Program Files/texlive/2025/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmmi8.pfb><d:/Program Files/texlive/2025/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb><d:/Program Files/texlive/2025/
+texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb><d:/Program Files/tex
+live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><d:/Program Files
+/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb><d:/Program Fi
+les/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><d:/Program
+ Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb><d:/Prog
+ram Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><d:/P
+rogram Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb>
+<d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.
+pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+sy7.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/c
+m/cmsy8.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/public/amsfon
+ts/symbols/msam10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/pub
+lic/amsfonts/symbols/msbm10.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts
+/type1/urw/helvetic/uhvr8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/
+type1/urw/times/utmb8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type
+1/urw/times/utmbi8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/u
+rw/times/utmr8a.pfb><d:/Program Files/texlive/2025/texmf-dist/fonts/type1/urw/t
+imes/utmri8a.pfb>
+Output written on pc_drlu_draft.pdf (14 pages, 557270 bytes).
+PDF statistics:
+ 1129 PDF objects out of 1200 (max. 8388607)
+ 659 compressed objects within 7 object streams
+ 157 named destinations out of 1000 (max. 500000)
+ 285 words of extra memory for PDF output out of 10000 (max. 10000000)
+

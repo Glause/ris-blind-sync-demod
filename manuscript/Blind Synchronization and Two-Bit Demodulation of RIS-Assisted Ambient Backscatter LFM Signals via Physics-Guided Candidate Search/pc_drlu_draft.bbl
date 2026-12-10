@@ -63,7 +63,8 @@ J.~R. Klauder, A.~C. Price, S.~Darlington, and W.~J. Albersheim
 
 \bibitem{levanon2004radarsignals}
 N.~Levanon and E.~Mozeson
-\newblock \emph{Radar Signals}. John Wiley and Sons, 2004.
+\newblock \emph{Radar Signals}. John Wiley and Sons, 2004,
+  doi:~\BIBdoi{10.1002/0471663085}.
 
 \bibitem{richards2014radar}
 M.~A. Richards
@@ -191,9 +192,106 @@ K.~Zhang, F.~K. Coutts, and J.~Thompson
   Syst.}, vol.~61, no.~1, pp. 135--150, Feb. 2025,
   doi:~\BIBdoi{10.1109/taes.2024.3445321}.
 
-\bibitem{boyd2004convex}
-S.~Boyd and L.~Vandenberghe
-\newblock \emph{Convex Optimization}. Cambridge University Press, 2004.
+\bibitem{forney1973}
+G.~D. Forney
+\newblock  The {Viterbi} algorithm \newblock  \emph{Proceedings of the IEEE},
+  vol.~61, no.~3, pp. 268--278, 1973, doi:~\BIBdoi{10.1109/PROC.1973.9030}.
+
+\bibitem{raheli1995}
+R.~Raheli, A.~Polydoros, and C.-K. Tzou
+\newblock  Per-survivor processing: A general approach to {MLSE} in uncertain
+  environments \newblock  \emph{IEEE Transactions on Communications}, vol.~43,
+  no. 2/3/4, pp. 354--364, 1995, doi:~\BIBdoi{10.1109/26.380054}.
+
+\bibitem{mengali1997}
+U.~Mengali and A.~N. D'Andrea
+\newblock \emph{Synchronization Techniques for Digital Receivers}. New York:
+  Plenum Press, 1997, doi:~\BIBdoi{10.1007/978-1-4899-1807-9}.
+
+\bibitem{proakis2008digital}
+J.~G. Proakis and M.~Salehi
+\newblock \emph{Digital Communications}, 5th~ed. McGraw-Hill, 2008.
+
+\bibitem{viterbi1967}
+A.~J. Viterbi
+\newblock  Error bounds for convolutional codes and an asymptotically optimum
+  decoding algorithm \newblock  \emph{IEEE Transactions on Information Theory},
+  vol.~13, no.~2, pp. 260--269, 1967, doi:~\BIBdoi{10.1109/TIT.1967.1054010}.
+
+\bibitem{rabiner1989}
+L.~R. Rabiner
+\newblock  A tutorial on hidden {Markov} models and selected applications in
+  speech recognition \newblock  \emph{Proceedings of the IEEE}, vol.~77, no.~2,
+  pp. 257--286, 1989, doi:~\BIBdoi{10.1109/5.18626}.
+
+\bibitem{kschischang2001}
+F.~R. Kschischang, B.~J. Frey, and H.-A. Loeliger
+\newblock  Factor graphs and the sum-product algorithm \newblock  \emph{IEEE
+  Transactions on Information Theory}, vol.~47, no.~2, pp. 498--519, 2001,
+  doi:~\BIBdoi{10.1109/18.910572}.
+
+\bibitem{baum1970}
+L.~E. Baum, T.~Petrie, G.~Soules, and N.~Weiss
+\newblock  A maximization technique occurring in the statistical analysis of
+  probabilistic functions of {Markov} chains \newblock  \emph{The Annals of
+  Mathematical Statistics}, vol.~41, no.~1, pp. 164--171, 1970,
+  doi:~\BIBdoi{10.1214/aoms/1177697196}.
+
+\bibitem{dempster1977}
+A.~P. Dempster, N.~M. Laird, and D.~B. Rubin
+\newblock  Maximum likelihood from incomplete data via the {EM} algorithm
+  \newblock  \emph{Journal of the Royal Statistical Society: Series B},
+  vol.~39, no.~1, pp. 1--38, 1977,
+  doi:~\BIBdoi{10.1111/j.2517-6161.1977.tb01600.x}.
+
+\bibitem{wu1983}
+C.~F.~J. Wu
+\newblock  On the convergence properties of the {EM} algorithm \newblock
+  \emph{The Annals of Statistics}, vol.~11, no.~1, pp. 95--103, 1983,
+  doi:~\BIBdoi{10.1214/aos/1176346060}.
+
+\bibitem{potts1952}
+R.~B. Potts
+\newblock  Some generalized order-disorder transformations \newblock
+  \emph{Mathematical Proceedings of the Cambridge Philosophical Society},
+  vol.~48, no.~1, pp. 106--109, 1952, doi:~\BIBdoi{10.1017/s0305004100027419}.
+
+\bibitem{geman1984}
+S.~Geman and D.~Geman
+\newblock  Stochastic relaxation, {Gibbs} distributions, and the {Bayesian}
+  restoration of images \newblock  \emph{IEEE Transactions on Pattern Analysis
+  and Machine Intelligence}, vol. PAMI-6, no.~6, pp. 721--741, 1984,
+  doi:~\BIBdoi{10.1109/tpami.1984.4767596}.
+
+\bibitem{besag1986}
+J.~Besag
+\newblock  On the statistical analysis of dirty pictures \newblock
+  \emph{Journal of the Royal Statistical Society: Series B}, vol.~48, no.~3,
+  pp. 259--302, 1986, doi:~\BIBdoi{10.1111/j.2517-6161.1986.tb01412.x}.
+
+\bibitem{boykov2001}
+Y.~Boykov, O.~Veksler, and R.~Zabih
+\newblock  Fast approximate energy minimization via graph cuts \newblock
+  \emph{IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  vol.~23, no.~11, pp. 1222--1239, 2001, doi:~\BIBdoi{10.1109/34.969114}.
+
+\bibitem{rissanen1978}
+J.~Rissanen
+\newblock  Modeling by shortest data description \newblock  \emph{Automatica},
+  vol.~14, no.~5, pp. 465--471, 1978,
+  doi:~\BIBdoi{10.1016/0005-1098(78)90005-5}.
+
+\bibitem{krichevsky1981}
+R.~E. Krichevsky and V.~K. Trofimov
+\newblock  The performance of universal encoding \newblock  \emph{IEEE
+  Transactions on Information Theory}, vol.~27, no.~2, pp. 199--207, 1981,
+  doi:~\BIBdoi{10.1109/tit.1981.1056331}.
+
+\bibitem{hunter2004}
+D.~R. Hunter and K.~Lange
+\newblock  A tutorial on {MM} algorithms \newblock  \emph{The American
+  Statistician}, vol.~58, no.~1, pp. 30--37, 2004,
+  doi:~\BIBdoi{10.1198/0003130042836}.
 
 \bibitem{liu2024exppI}
 \BIBentryALTinterwordspacing
@@ -210,29 +308,5 @@ J.~Liu, Y.~Liu, W.-K. Ma, M.~Shao, and A.~M.-C. So
   applications \newblock  \emph{IEEE Trans. Signal Process.}, vol.~72, pp.
   4557--4572, 2024, doi:~\BIBdoi{10.1109/tsp.2024.3458015}.
 \BIBentrySTDinterwordspacing
-
-\bibitem{oshea2016radio}
-T.~J. O'Shea, J.~Corgan, and T.~C. Clancy
-\newblock  Convolutional radio modulation recognition networks \newblock  In
-  \emph{Engineering Applications of Neural Networks}, 2016, pp. 213--226,
-  doi:~\BIBdoi{10.1007/978-3-319-44188-7_16}.
-
-\bibitem{oshea2017deepwireless}
-T.~J. O'Shea and J.~Hoydis
-\newblock  An introduction to deep learning for the physical layer \newblock
-  \emph{IEEE Trans. Cogn. Commun. Netw.}, vol.~3, no.~4, pp. 563--575, Dec.
-  2017, doi:~\BIBdoi{10.1109/TCCN.2017.2758370}.
-
-\bibitem{boyd2011admm}
-S.~Boyd, N.~Parikh, E.~Chu, B.~Peleato, and J.~Eckstein
-\newblock  Distributed optimization and statistical learning via the
-  alternating direction method of multipliers \newblock  \emph{Found. Trends
-  Mach. Learn.}, vol.~3, no.~1, pp. 1--122, Jul. 2011,
-  doi:~\BIBdoi{10.1561/2200000016}.
-
-\bibitem{absil2008optimization}
-P.-A. Absil, R.~Mahony, and R.~Sepulchre
-\newblock \emph{Optimization Algorithms on Matrix Manifolds}. Princeton, NJ:
-  Princeton University Press, 2008.
 
 \end{thebibliography}
