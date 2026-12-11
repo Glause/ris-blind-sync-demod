@@ -34,6 +34,8 @@ PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python reports/taes_revision_20261119/hold
 
 The [earlier confirmation](reports/taes_final_review/FINAL_REVIEW_REPORT.md) and the [historical Chinese manuscript](manuscript/中文论文.md) use seeds 130000–130199. The [expanded Chinese manuscript](manuscript/中文学位论文扩展稿.md) follows the current English manuscript and includes the separate holding-time study. The quick-start evaluation below defaults to the historical positive-real cohort beginning at seed 9999.
 
+Measured I/Q processing lives in `src/ris_blind_sync/measurements/`. The [measured-data reproduction commands](docs/MEASURED_DATA.md) cover narrowband checks, wideband blind reception, inter-record registration, and the residual-peak gain check. The original `.mmap` files remain in the measurement data directory.
+
 ## Repository layout
 
 ```text

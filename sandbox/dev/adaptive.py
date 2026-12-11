@@ -2,63 +2,15 @@
 
 R(J) = (M-1)*H(min(J/(M-1), 3/4)) + J*ln3   [nats]
 MM: beta_t = ln(3(1-q_t)/q_t) >= 0, exact Viterbi inner step, monotone F.
-No T_hold input; per-sample p estimated from data -> sampling-rate invariant.
+The adaptive path uses no segment-duration input. Its initial grid weight is fixed;
+subsequent weights are computed from the fitted state sequence.
 """
 import os, time, numpy as np
 from common import *
 from recv import noise_var
-from potts import potts_viterbi, n_jumps
-
-LN3 = np.log(3.0)
-
-
-def R_profiled(J, M):
-    q = np.minimum(np.asarray(J, float) / (M - 1), 0.75)
-    H = -(q * np.log(np.maximum(q, 1e-12)) + (1 - q) * np.log(np.maximum(1 - q, 1e-12)))
-    return (M - 1) * H + np.asarray(J, float) * LN3
-
-
-def beta_of_q(q, M):
-    q = np.clip(q, 0.5 / (M - 1), 0.75)
-    return np.log(3.0 * (1 - q) / q)
-
-
-def data_cost(Z, S):
-    c = np.sum(np.conj(Q[S]) * Z, axis=1)
-    return -np.abs(c) ** 2 / Z.shape[1]
-
-
-def mm_bcd(Z, S, rounds=8, fixed_beta=None):
-    """LS gain <-> exact Viterbi; beta from tangent of concave R (or fixed)."""
-    Mz = Z.shape[1]
-    for _ in range(rounds):
-        g = np.sum(np.conj(Q[S]) * Z, axis=1) / Mz
-        if fixed_beta is None:
-            beta = beta_of_q(n_jumps(S) / (Mz - 1), Mz)
-        else:
-            beta = fixed_beta
-        S_new, _ = potts_viterbi(Z, g, beta)
-        if np.array_equal(S_new, S):
-            break
-        S = S_new
-    J = n_jumps(S)
-    cost = data_cost(Z, S) + (beta_of_q(J / (Mz - 1), Mz) * 0 + (fixed_beta * J if fixed_beta is not None else R_profiled(J, Mz)))
-    return S, cost
-
-
-def init_grid(Z, beta0, n_phase=4):
-    mag = np.sqrt(np.maximum(np.mean(np.abs(Z) ** 2, axis=1) - 1.0, 1e-3))
-    bestS, bestc = None, np.full(Z.shape[0], np.inf)
-    for t in range(n_phase):
-        g = mag * np.exp(1j * (np.pi / 2) * (t / n_phase))
-        S, _ = potts_viterbi(Z, g, beta0)
-        c = data_cost(Z, S) + R_profiled(n_jumps(S), Z.shape[1])
-        if bestS is None:
-            bestS = S.copy()
-        upd = c < bestc
-        bestS[upd] = S[upd]; bestc[upd] = c[upd]
-    return bestS
-
+from ris_blind_sync.solver.potts import (
+    LN3, R_profiled, beta_of_q, data_cost, init_grid, mm_bcd, n_jumps, potts_viterbi,
+)
 
 def rx(y, x, adaptive=True, beta=4.3, P=64, n_phase=4, rounds=8, H=2):
     M = len(x)
