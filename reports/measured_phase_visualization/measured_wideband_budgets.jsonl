@@ -1,0 +1,1 @@
+{"prescreen": "phase-invariant", "budget": 8, "evaluated": 8, "energy_rank": 1, "raw_peak_lag": 76435, "estimated_lag": 76675, "after_peak_lag": 76675, "after_peak_vs_raw_peak_db": 0.6274578966348276, "change_at_raw_peak_db": -33.212164295500706, "change_at_estimated_lag_db": 30.6628214045144, "seconds": 5.058807977475226, "frame": "EchoData_2.mmap"}

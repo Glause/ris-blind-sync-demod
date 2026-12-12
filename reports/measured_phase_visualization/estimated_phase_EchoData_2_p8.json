@@ -1,0 +1,62 @@
+{
+  "input": {
+    "record": "工作-1MHz/工作-1MHz/WaveChoice_filewave_20251102_182613-F0-9.7GHz-Fs-1.2GHz-B-500MHz-Tp-400us-2bit/Angle1/EchoData_2.mmap",
+    "sha256": "d22f8d8fbbd8ea5f614c9912c82e2136395222f0f26f488a8f5dbaf83a168b1e",
+    "size_bytes": 4800016,
+    "sample_count": 600000
+  },
+  "sample_rate_hz": 1200000000.0,
+  "window_length_samples": 480000,
+  "lag_origin": "zero-based, from input record start",
+  "decimation": 60,
+  "decimated_length": 8000,
+  "expanded_length": 480000,
+  "state_labels_radians": [
+    0,
+    1.5707963267948966,
+    3.141592653589793,
+    4.71238898038469
+  ],
+  "phase_convention": "QPSK labels relative to the fitted complex gain, modulo a global QPSK rotation",
+  "expansion": "repeat each estimated grid state by the decimation factor and truncate to window length",
+  "estimated_gain": {
+    "real": 0.1384838198543136,
+    "imag": 0.1327883934628813,
+    "units": "input I/Q scale on decimated grid"
+  },
+  "transition_count": 400,
+  "decimated_occupancy_ratio": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "expanded_occupancy_ratio": [
+    0.25,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "receive_summary": {
+    "prescreen": "phase-invariant",
+    "budget": 8,
+    "evaluated": 8,
+    "energy_rank": 1,
+    "raw_peak_lag": 76435,
+    "estimated_lag": 76675,
+    "after_peak_lag": 76675,
+    "after_peak_vs_raw_peak_db": 0.6274578966348276,
+    "change_at_raw_peak_db": -33.212164295500706,
+    "change_at_estimated_lag_db": 30.6628214045144,
+    "seconds": 5.058807977475226,
+    "frame": "EchoData_2.mmap"
+  },
+  "arrays": "estimated_phase_EchoData_2_p8.npz",
+  "figures": {
+    "decimated": "estimated_phase_EchoData_2_p8_decimated.pdf",
+    "expanded": "estimated_phase_EchoData_2_p8_expanded.pdf",
+    "state_statistics": "estimated_phase_EchoData_2_p8_state_statistics.pdf",
+    "dechirped_iq": "estimated_phase_EchoData_2_p8_dechirped_iq.pdf",
+    "compression": "estimated_phase_EchoData_2_p8_compression.pdf"
+  }
+}

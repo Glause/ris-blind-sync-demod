@@ -17,6 +17,7 @@ from ris_blind_sync.experiments.plotting import experiment_style
 from ris_blind_sync.solver.potts import Q, init_grid, mm_bcd
 
 from .io import noise_var, read_iq
+from .wideband_diagnostics import save_diagnostics
 
 
 FS = 1.2e9
@@ -71,6 +72,7 @@ def state_gain_check(y, reference, lag, states, raw_peak):
 
 
 def receive(y, reference, budgets, decimation, prescreen="stci", check_state_gain=False):
+    """Return summaries, raw compression, and compensated curves and estimates by budget."""
     started = perf_counter()
     raw = pulse_compress(y, reference)
     raw_peak = int(raw.argmax())
@@ -105,7 +107,7 @@ def receive(y, reference, budgets, decimation, prescreen="stci", check_state_gai
         energy_rank = int(np.flatnonzero(candidates[rank] == energy_peak)[0]) + 1
     screen_seconds = perf_counter() - started
 
-    rows, curves = [], {}
+    rows, curves, estimates = [], {}, {}
     for budget in budgets:
         started = perf_counter()
         keep = rank[:budget]
@@ -113,6 +115,7 @@ def receive(y, reference, budgets, decimation, prescreen="stci", check_state_gai
         best = int(np.argmin(costs))
         lag = int(candidates[keep[best]])
         state = states[best]
+        fitted_window = windows[keep[best]]
         neighbors = np.arange(max(0, lag - 3), min(len(raw), lag + 4))
         neighbors = neighbors[neighbors != lag]
         nearby = np.stack([window(index) for index in neighbors])
@@ -122,6 +125,7 @@ def receive(y, reference, budgets, decimation, prescreen="stci", check_state_gai
         if near_costs[neighbor] < costs[best]:
             lag = int(neighbors[neighbor])
             state = near_states[neighbor]
+            fitted_window = nearby[neighbor]
 
         cleaned = y.copy()
         expanded_states = np.repeat(state, decimation)[:length]
@@ -145,22 +149,36 @@ def receive(y, reference, budgets, decimation, prescreen="stci", check_state_gai
         if check_state_gain:
             rows[-1]["state_gain_check"] = state_gain_check(y, reference, lag, expanded_states, raw_peak)
         curves[budget] = after
-    return rows, raw, curves
+        run_starts = np.r_[0, np.flatnonzero(np.diff(state)) + 1]
+        dechirped_decimated = fitted_window * sigma
+        estimates[budget] = {
+            "estimated_lag": lag,
+            "decimation": decimation,
+            "decimated_states": state.copy(),
+            "expanded_states": expanded_states,
+            "estimated_gain": np.mean(Q[state].conj() * dechirped_decimated),
+            "decimated_noise_std": sigma,
+            "dechirped_decimated": dechirped_decimated,
+            "transition_count": len(run_starts) - 1,
+            "decimated_occupancy_ratio": np.bincount(state, minlength=len(Q)) / len(state),
+            "expanded_occupancy_ratio": np.bincount(expanded_states, minlength=len(Q)) / length,
+            "dwell_states": state[run_starts],
+            "dwell_lengths_decimated": np.diff(np.r_[run_starts, len(state)]),
+            "dwell_lengths_expanded": np.diff(np.r_[run_starts * decimation, length]),
+        }
+    return rows, raw, curves, estimates
 
 
 def replay(task):
     path, budgets, decimation, prescreen, check_state_gain = task
-    rows, _, _ = receive(read_iq(path), lfm_template(), budgets, decimation, prescreen, check_state_gain)
+    rows, _, _, _ = receive(read_iq(path), lfm_template(), budgets, decimation, prescreen, check_state_gain)
     for row in rows:
         row["frame"] = path.name
     return rows
 
 
-def plot_comparison(path, control_path, options):
-    reference = lfm_template()
-    _, raw, curves = receive(read_iq(path), reference, [options.plot_budget], options.decimation, options.prescreen)
+def plot_comparison(control_path, reference, raw, after, options):
     control = pulse_compress(read_iq(control_path), reference)
-    after = curves[options.plot_budget]
     distance = np.arange(len(raw)) * LIGHT_SPEED / (2 * FS)
     wide_distance = distance - options.registration_offset * LIGHT_SPEED / (2 * FS)
     peaks = [distance[control.argmax()], wide_distance[raw.argmax()], wide_distance[after.argmax()]]
@@ -212,26 +230,55 @@ def main():
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--frames", type=int, nargs="+", default=list(range(2, 11)))
     parser.add_argument("--plot-budget", type=int)
+    parser.add_argument("--diagnostics-budget", type=int,
+                        help="Save full estimated states, diagnostics and compression for the first frame")
     parser.add_argument("--registration-offset", type=float, default=0,
                         help="Independent envelope timing offset in samples, used only for plotting")
     parser.add_argument("--check-state-gain", action="store_true",
                         help="Report residual peak levels after cross-fitted state-gain correction")
     parser.add_argument("--font-dir", type=Path)
     options = parser.parse_args()
+    if any(budget < 1 for budget in options.budgets) or any(
+        budget is not None and budget < 1 for budget in (options.plot_budget, options.diagnostics_budget)
+    ):
+        parser.error("candidate budgets must be positive")
     options.output.mkdir(parents=True, exist_ok=True)
     wideband = next(options.data.rglob("WaveChoice_filewave_20251102_182613-*"))
     paths = [next(wideband.rglob(f"EchoData_{frame}.mmap")) for frame in options.frames]
     results_path = options.output / "measured_wideband_budgets.jsonl"
-    with ProcessPoolExecutor(max_workers=options.workers) as pool, results_path.open("w") as output:
+    with results_path.open("w") as output:
+        figure_budgets = [b for b in (options.plot_budget, options.diagnostics_budget) if b is not None]
+        if figure_budgets:
+            path, *paths = paths
+            y = read_iq(path)
+            reference = lfm_template()
+            budgets = list(dict.fromkeys(options.budgets + figure_budgets))
+            rows, raw, curves, estimates = receive(
+                y, reference, budgets, options.decimation, options.prescreen, options.check_state_gain
+            )
+            for row in rows:
+                row["frame"] = path.name
+                if row["budget"] in options.budgets:
+                    print(json.dumps(row), file=output, flush=True)
+                    print(json.dumps(row), flush=True)
+            if options.plot_budget is not None:
+                control_group = next(options.data.glob("WaveChoice_filewave_20251102_143329-*"))
+                plot_comparison(next(control_group.rglob(path.name)), reference,
+                                raw, curves[options.plot_budget], options)
+            if options.diagnostics_budget is not None:
+                budget = options.diagnostics_budget
+                summary = next(row for row in rows if row["budget"] == budget)
+                save_diagnostics(
+                    path, options, FS, reference, y, summary, estimates[budget], raw, curves[budget]
+                )
         tasks = [(path, options.budgets, options.decimation, options.prescreen, options.check_state_gain)
                  for path in paths]
-        for rows in pool.map(replay, tasks):
-            for row in rows:
-                print(json.dumps(row), file=output, flush=True)
-                print(json.dumps(row), flush=True)
-    if options.plot_budget is not None:
-        control_group = next(options.data.glob("WaveChoice_filewave_20251102_143329-*"))
-        plot_comparison(paths[0], next(control_group.rglob(paths[0].name)), options)
+        if tasks:
+            with ProcessPoolExecutor(max_workers=options.workers) as pool:
+                for rows in pool.map(replay, tasks):
+                    for row in rows:
+                        print(json.dumps(row), file=output, flush=True)
+                        print(json.dumps(row), flush=True)
 
 
 if __name__ == "__main__":
