@@ -5,6 +5,7 @@
 #include <iomanip>
 #include <iostream>
 #include <queue>
+#include <string>
 #include <vector>
 
 using Point = std::array<double, 3>;
@@ -44,7 +45,7 @@ void bound(Box& box, int m) {
     box.axis = std::max_element(errors.begin(),errors.end())-errors.begin();
 }
 
-void solve(const std::vector<Sample>& z, double cutoff, double tolerance) {
+void solve(const std::vector<Sample>& z, double cutoff, double tolerance, bool parameters) {
     const int m = z.size();
     double radius = 0;
     for (auto [re,im] : z) radius += std::hypot(re,im);
@@ -52,11 +53,16 @@ void solve(const std::vector<Sample>& z, double cutoff, double tolerance) {
     Box root;
     root.hi = {radius, radius, std::log(3*(2*m-3))};
     double lower = -INFINITY;
+    Point best{};
     int calls = 0;
     auto evaluate = [&](Box& box, int i) {
-        box.values[i] = viterbi(z, (i&1 ? box.hi : box.lo)[0],
-                                (i&2 ? box.hi : box.lo)[1], (i&4 ? box.hi : box.lo)[2]);
-        lower = std::max(lower, box.values[i]);
+        Point point = {(i&1 ? box.hi : box.lo)[0], (i&2 ? box.hi : box.lo)[1],
+                       (i&4 ? box.hi : box.lo)[2]};
+        box.values[i] = viterbi(z, point[0], point[1], point[2]);
+        if (box.values[i] > lower) {
+            best = point;
+            lower = box.values[i];
+        }
         ++calls;
     };
     for (int i=0; i<8; ++i) evaluate(root, i);
@@ -80,10 +86,16 @@ void solve(const std::vector<Sample>& z, double cutoff, double tolerance) {
         queue.push(left);
         queue.push(right);
     }
-    std::cout << lower << ' ' << std::max(lower,queue.top().upper) << ' ' << calls << '\n';
+    std::cout << lower << ' ' << std::max(lower,queue.top().upper) << ' ' << calls;
+    if (parameters) {
+        for (double coordinate : best) std::cout << ' ' << coordinate;
+    }
+    std::cout << '\n';
 }
 
-int main() {
+int main(int argc, char** argv) {
+    const bool parameters = argc == 2 && std::string(argv[1]) == "--parameters";
+    if (argc > 1 && !parameters) return 1;
     int m;
     double cutoff, tolerance;
     std::cout << std::setprecision(17);
@@ -91,7 +103,7 @@ int main() {
         if (m<2 || tolerance<1e-10) return 1;
         std::vector<Sample> z(m);
         for (auto& s : z) if (!(std::cin >> s.re >> s.im)) return 1;
-        solve(z,cutoff,tolerance);
+        solve(z,cutoff,tolerance,parameters);
     }
     return std::cin.eof() ? 0 : 1;
 }
