@@ -1,0 +1,1196 @@
+{
+  "dev": {
+    "n": 24,
+    "covered": 24,
+    "period_matches": 23,
+    "methods": {
+      "potts": {
+        "hits": 18,
+        "by_snr": [
+          4,
+          6,
+          8
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 1.2083333333333333,
+        "phase_pct": 80.67708333333333
+      },
+      "cv1": {
+        "hits": 15,
+        "by_snr": [
+          3,
+          5,
+          7
+        ],
+        "rescued": 0,
+        "lost": 3,
+        "delta_pp_ci": [
+          -25.0,
+          0.0
+        ],
+        "mae": 0.9166666666666666,
+        "phase_pct": 76.66666666666667
+      },
+      "cv4": {
+        "hits": 12,
+        "by_snr": [
+          2,
+          3,
+          7
+        ],
+        "rescued": 0,
+        "lost": 6,
+        "delta_pp_ci": [
+          -45.83,
+          -8.33
+        ],
+        "mae": 2.25,
+        "phase_pct": 71.38020833333333
+      },
+      "pslr": {
+        "hits": 6,
+        "by_snr": [
+          2,
+          2,
+          2
+        ],
+        "rescued": 2,
+        "lost": 14,
+        "delta_pp_ci": [
+          -75.0,
+          -20.83
+        ],
+        "mae": 13.416666666666666,
+        "phase_pct": 50.130208333333336
+      },
+      "islr": {
+        "hits": 7,
+        "by_snr": [
+          1,
+          2,
+          4
+        ],
+        "rescued": 1,
+        "lost": 12,
+        "delta_pp_ci": [
+          -75.0,
+          -12.5
+        ],
+        "mae": 11.833333333333334,
+        "phase_pct": 55.3125
+      },
+      "shape32": {
+        "hits": 6,
+        "by_snr": [
+          1,
+          1,
+          4
+        ],
+        "rescued": 0,
+        "lost": 12,
+        "delta_pp_ci": [
+          -75.0,
+          -25.0
+        ],
+        "mae": 8.5,
+        "phase_pct": 53.4375
+      },
+      "shape_all": {
+        "hits": 9,
+        "by_snr": [
+          1,
+          3,
+          5
+        ],
+        "rescued": 1,
+        "lost": 10,
+        "delta_pp_ci": [
+          -62.5,
+          -8.33
+        ],
+        "mae": 9.166666666666666,
+        "phase_pct": 59.375
+      },
+      "clock": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 4,
+        "lost": 0,
+        "delta_pp_ci": [
+          4.17,
+          29.17
+        ],
+        "mae": 0.5833333333333334,
+        "phase_pct": 88.81510416666667
+      },
+      "aligned": {
+        "hits": 24,
+        "by_snr": [
+          8,
+          8,
+          8
+        ],
+        "rescued": 6,
+        "lost": 0,
+        "delta_pp_ci": [
+          8.33,
+          45.83
+        ],
+        "mae": 0.0,
+        "phase_pct": 92.01822916666667
+      },
+      "renewal": {
+        "hits": 20,
+        "by_snr": [
+          5,
+          7,
+          8
+        ],
+        "rescued": 2,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          20.83
+        ],
+        "mae": 0.8333333333333334,
+        "phase_pct": 84.66145833333333
+      },
+      "mixture": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 4,
+        "lost": 0,
+        "delta_pp_ci": [
+          4.17,
+          29.17
+        ],
+        "mae": 0.5833333333333334,
+        "phase_pct": 88.81510416666667
+      },
+      "cv1_top4": {
+        "hits": 16,
+        "by_snr": [
+          3,
+          5,
+          8
+        ],
+        "rescued": 0,
+        "lost": 2,
+        "delta_pp_ci": [
+          -16.67,
+          0.0
+        ],
+        "mae": 0.9583333333333334,
+        "phase_pct": 76.73177083333333
+      },
+      "cv4_top4": {
+        "hits": 14,
+        "by_snr": [
+          3,
+          4,
+          7
+        ],
+        "rescued": 0,
+        "lost": 4,
+        "delta_pp_ci": [
+          -33.33,
+          -4.17
+        ],
+        "mae": 1.2083333333333333,
+        "phase_pct": 74.453125
+      },
+      "pslr_top4": {
+        "hits": 13,
+        "by_snr": [
+          2,
+          6,
+          5
+        ],
+        "rescued": 2,
+        "lost": 7,
+        "delta_pp_ci": [
+          -45.83,
+          4.17
+        ],
+        "mae": 1.4166666666666667,
+        "phase_pct": 73.90625
+      },
+      "islr_top4": {
+        "hits": 19,
+        "by_snr": [
+          4,
+          7,
+          8
+        ],
+        "rescued": 1,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 1.1666666666666667,
+        "phase_pct": 81.09375
+      },
+      "shape32_top4": {
+        "hits": 18,
+        "by_snr": [
+          3,
+          7,
+          8
+        ],
+        "rescued": 1,
+        "lost": 1,
+        "delta_pp_ci": [
+          -12.5,
+          12.5
+        ],
+        "mae": 1.6666666666666667,
+        "phase_pct": 79.50520833333333
+      },
+      "shape_all_top4": {
+        "hits": 17,
+        "by_snr": [
+          3,
+          7,
+          7
+        ],
+        "rescued": 1,
+        "lost": 2,
+        "delta_pp_ci": [
+          -12.5,
+          0.0
+        ],
+        "mae": 1.2916666666666667,
+        "phase_pct": 77.60416666666667
+      },
+      "markov": {
+        "hits": 19,
+        "by_snr": [
+          5,
+          6,
+          8
+        ],
+        "rescued": 1,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 0.875,
+        "phase_pct": 82.35677083333333
+      }
+    }
+  },
+  "fixed": {
+    "n": 48,
+    "covered": 48,
+    "period_matches": 48,
+    "methods": {
+      "potts": {
+        "hits": 34,
+        "by_snr": [
+          6,
+          12,
+          16
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 1.2083333333333333,
+        "phase_pct": 80.5859375
+      },
+      "cv1": {
+        "hits": 26,
+        "by_snr": [
+          4,
+          7,
+          15
+        ],
+        "rescued": 1,
+        "lost": 9,
+        "delta_pp_ci": [
+          -25.0,
+          -6.25
+        ],
+        "mae": 2.375,
+        "phase_pct": 70.94401041666667
+      },
+      "cv4": {
+        "hits": 21,
+        "by_snr": [
+          3,
+          7,
+          11
+        ],
+        "rescued": 0,
+        "lost": 13,
+        "delta_pp_ci": [
+          -39.58,
+          -14.58
+        ],
+        "mae": 3.5625,
+        "phase_pct": 65.21484375
+      },
+      "pslr": {
+        "hits": 2,
+        "by_snr": [
+          0,
+          1,
+          1
+        ],
+        "rescued": 0,
+        "lost": 32,
+        "delta_pp_ci": [
+          -81.25,
+          -52.08
+        ],
+        "mae": 15.4375,
+        "phase_pct": 39.98046875
+      },
+      "islr": {
+        "hits": 15,
+        "by_snr": [
+          3,
+          5,
+          7
+        ],
+        "rescued": 3,
+        "lost": 22,
+        "delta_pp_ci": [
+          -60.42,
+          -16.67
+        ],
+        "mae": 10.604166666666666,
+        "phase_pct": 53.313802083333336
+      },
+      "shape32": {
+        "hits": 22,
+        "by_snr": [
+          4,
+          9,
+          9
+        ],
+        "rescued": 2,
+        "lost": 14,
+        "delta_pp_ci": [
+          -41.67,
+          -10.42
+        ],
+        "mae": 9.729166666666666,
+        "phase_pct": 63.567708333333336
+      },
+      "shape_all": {
+        "hits": 16,
+        "by_snr": [
+          4,
+          4,
+          8
+        ],
+        "rescued": 3,
+        "lost": 21,
+        "delta_pp_ci": [
+          -54.17,
+          -18.75
+        ],
+        "mae": 10.979166666666666,
+        "phase_pct": 54.4140625
+      },
+      "clock": {
+        "hits": 44,
+        "by_snr": [
+          12,
+          16,
+          16
+        ],
+        "rescued": 10,
+        "lost": 0,
+        "delta_pp_ci": [
+          10.42,
+          33.33
+        ],
+        "mae": 0.375,
+        "phase_pct": 87.23307291666667
+      },
+      "aligned": {
+        "hits": 48,
+        "by_snr": [
+          16,
+          16,
+          16
+        ],
+        "rescued": 14,
+        "lost": 0,
+        "delta_pp_ci": [
+          16.67,
+          41.67
+        ],
+        "mae": 0.0,
+        "phase_pct": 90.59244791666667
+      },
+      "renewal": {
+        "hits": 37,
+        "by_snr": [
+          7,
+          14,
+          16
+        ],
+        "rescued": 3,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 0.8541666666666666,
+        "phase_pct": 82.74088541666667
+      },
+      "mixture": {
+        "hits": 43,
+        "by_snr": [
+          11,
+          16,
+          16
+        ],
+        "rescued": 9,
+        "lost": 0,
+        "delta_pp_ci": [
+          8.33,
+          31.25
+        ],
+        "mae": 0.5416666666666666,
+        "phase_pct": 86.09375
+      },
+      "cv1_top4": {
+        "hits": 26,
+        "by_snr": [
+          4,
+          7,
+          15
+        ],
+        "rescued": 0,
+        "lost": 8,
+        "delta_pp_ci": [
+          -25.0,
+          -8.33
+        ],
+        "mae": 2.125,
+        "phase_pct": 71.875
+      },
+      "cv4_top4": {
+        "hits": 24,
+        "by_snr": [
+          4,
+          8,
+          12
+        ],
+        "rescued": 0,
+        "lost": 10,
+        "delta_pp_ci": [
+          -33.33,
+          -10.42
+        ],
+        "mae": 1.9166666666666667,
+        "phase_pct": 70.46223958333333
+      },
+      "pslr_top4": {
+        "hits": 21,
+        "by_snr": [
+          3,
+          8,
+          10
+        ],
+        "rescued": 1,
+        "lost": 14,
+        "delta_pp_ci": [
+          -45.83,
+          -10.42
+        ],
+        "mae": 2.9583333333333335,
+        "phase_pct": 64.83072916666667
+      },
+      "islr_top4": {
+        "hits": 30,
+        "by_snr": [
+          3,
+          13,
+          14
+        ],
+        "rescued": 2,
+        "lost": 6,
+        "delta_pp_ci": [
+          -22.92,
+          4.17
+        ],
+        "mae": 2.1666666666666665,
+        "phase_pct": 73.61328125
+      },
+      "shape32_top4": {
+        "hits": 31,
+        "by_snr": [
+          4,
+          12,
+          15
+        ],
+        "rescued": 2,
+        "lost": 5,
+        "delta_pp_ci": [
+          -18.75,
+          4.17
+        ],
+        "mae": 2.1458333333333335,
+        "phase_pct": 74.86328125
+      },
+      "shape_all_top4": {
+        "hits": 30,
+        "by_snr": [
+          3,
+          13,
+          14
+        ],
+        "rescued": 2,
+        "lost": 6,
+        "delta_pp_ci": [
+          -20.83,
+          4.17
+        ],
+        "mae": 2.1875,
+        "phase_pct": 73.63932291666667
+      },
+      "markov": {
+        "hits": 37,
+        "by_snr": [
+          6,
+          15,
+          16
+        ],
+        "rescued": 3,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 1.7291666666666667,
+        "phase_pct": 80.97005208333333
+      }
+    }
+  },
+  "irregular": {
+    "n": 48,
+    "covered": 48,
+    "period_matches": 3,
+    "methods": {
+      "potts": {
+        "hits": 37,
+        "by_snr": [
+          8,
+          13,
+          16
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 1.1666666666666667,
+        "phase_pct": 80.88541666666667
+      },
+      "cv1": {
+        "hits": 27,
+        "by_snr": [
+          3,
+          8,
+          16
+        ],
+        "rescued": 2,
+        "lost": 12,
+        "delta_pp_ci": [
+          -35.42,
+          -6.25
+        ],
+        "mae": 2.5208333333333335,
+        "phase_pct": 69.2578125
+      },
+      "cv4": {
+        "hits": 17,
+        "by_snr": [
+          1,
+          5,
+          11
+        ],
+        "rescued": 0,
+        "lost": 20,
+        "delta_pp_ci": [
+          -56.25,
+          -27.08
+        ],
+        "mae": 3.5833333333333335,
+        "phase_pct": 60.182291666666664
+      },
+      "pslr": {
+        "hits": 7,
+        "by_snr": [
+          2,
+          3,
+          2
+        ],
+        "rescued": 1,
+        "lost": 31,
+        "delta_pp_ci": [
+          -79.17,
+          -45.83
+        ],
+        "mae": 13.6875,
+        "phase_pct": 47.662760416666664
+      },
+      "islr": {
+        "hits": 12,
+        "by_snr": [
+          2,
+          3,
+          7
+        ],
+        "rescued": 1,
+        "lost": 26,
+        "delta_pp_ci": [
+          -68.75,
+          -35.42
+        ],
+        "mae": 12.291666666666666,
+        "phase_pct": 51.66015625
+      },
+      "shape32": {
+        "hits": 20,
+        "by_snr": [
+          3,
+          6,
+          11
+        ],
+        "rescued": 1,
+        "lost": 18,
+        "delta_pp_ci": [
+          -54.17,
+          -16.67
+        ],
+        "mae": 7.833333333333333,
+        "phase_pct": 60.950520833333336
+      },
+      "shape_all": {
+        "hits": 11,
+        "by_snr": [
+          3,
+          3,
+          5
+        ],
+        "rescued": 2,
+        "lost": 28,
+        "delta_pp_ci": [
+          -70.83,
+          -37.5
+        ],
+        "mae": 11.729166666666666,
+        "phase_pct": 48.776041666666664
+      },
+      "clock": {
+        "hits": 29,
+        "by_snr": [
+          3,
+          10,
+          16
+        ],
+        "rescued": 1,
+        "lost": 9,
+        "delta_pp_ci": [
+          -27.08,
+          -4.17
+        ],
+        "mae": 2.0208333333333335,
+        "phase_pct": 72.58463541666667
+      },
+      "aligned": {
+        "hits": 21,
+        "by_snr": [
+          3,
+          8,
+          10
+        ],
+        "rescued": 2,
+        "lost": 18,
+        "delta_pp_ci": [
+          -56.25,
+          -10.42
+        ],
+        "mae": 2.5416666666666665,
+        "phase_pct": 64.86328125
+      },
+      "renewal": {
+        "hits": 40,
+        "by_snr": [
+          9,
+          15,
+          16
+        ],
+        "rescued": 3,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 1.1458333333333333,
+        "phase_pct": 83.8671875
+      },
+      "mixture": {
+        "hits": 39,
+        "by_snr": [
+          8,
+          15,
+          16
+        ],
+        "rescued": 2,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          10.42
+        ],
+        "mae": 0.8958333333333334,
+        "phase_pct": 83.58723958333333
+      },
+      "cv1_top4": {
+        "hits": 30,
+        "by_snr": [
+          4,
+          10,
+          16
+        ],
+        "rescued": 2,
+        "lost": 9,
+        "delta_pp_ci": [
+          -29.17,
+          0.0
+        ],
+        "mae": 1.6041666666666667,
+        "phase_pct": 74.15364583333333
+      },
+      "cv4_top4": {
+        "hits": 19,
+        "by_snr": [
+          2,
+          6,
+          11
+        ],
+        "rescued": 0,
+        "lost": 18,
+        "delta_pp_ci": [
+          -52.08,
+          -22.92
+        ],
+        "mae": 2.5625,
+        "phase_pct": 61.901041666666664
+      },
+      "pslr_top4": {
+        "hits": 23,
+        "by_snr": [
+          5,
+          9,
+          9
+        ],
+        "rescued": 1,
+        "lost": 15,
+        "delta_pp_ci": [
+          -45.83,
+          -12.5
+        ],
+        "mae": 2.5625,
+        "phase_pct": 67.2265625
+      },
+      "islr_top4": {
+        "hits": 33,
+        "by_snr": [
+          6,
+          12,
+          15
+        ],
+        "rescued": 2,
+        "lost": 6,
+        "delta_pp_ci": [
+          -20.83,
+          4.17
+        ],
+        "mae": 1.8541666666666667,
+        "phase_pct": 76.43229166666667
+      },
+      "shape32_top4": {
+        "hits": 36,
+        "by_snr": [
+          8,
+          14,
+          14
+        ],
+        "rescued": 3,
+        "lost": 4,
+        "delta_pp_ci": [
+          -10.42,
+          6.25
+        ],
+        "mae": 1.625,
+        "phase_pct": 80.32552083333333
+      },
+      "shape_all_top4": {
+        "hits": 32,
+        "by_snr": [
+          6,
+          13,
+          13
+        ],
+        "rescued": 2,
+        "lost": 7,
+        "delta_pp_ci": [
+          -22.92,
+          0.0
+        ],
+        "mae": 1.6875,
+        "phase_pct": 75.7421875
+      },
+      "markov": {
+        "hits": 39,
+        "by_snr": [
+          8,
+          15,
+          16
+        ],
+        "rescued": 2,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          10.42
+        ],
+        "mae": 1.0,
+        "phase_pct": 83.45703125
+      }
+    }
+  },
+  "13": {
+    "n": 24,
+    "covered": 24,
+    "period_matches": 24,
+    "methods": {
+      "clock": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 11,
+        "lost": 0,
+        "delta_pp_ci": [
+          29.17,
+          62.5
+        ],
+        "mae": 0.4583333333333333,
+        "phase_pct": 81.04166666666667
+      },
+      "aligned": {
+        "hits": 0,
+        "by_snr": [
+          0,
+          0,
+          0
+        ],
+        "rescued": 0,
+        "lost": 11,
+        "delta_pp_ci": [
+          -62.5,
+          -33.33
+        ],
+        "mae": 3.625,
+        "phase_pct": 36.119791666666664
+      },
+      "renewal": {
+        "hits": 13,
+        "by_snr": [
+          2,
+          3,
+          8
+        ],
+        "rescued": 2,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          25.0
+        ],
+        "mae": 5.375,
+        "phase_pct": 67.52604166666667
+      },
+      "mixture": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 11,
+        "lost": 0,
+        "delta_pp_ci": [
+          29.17,
+          62.5
+        ],
+        "mae": 0.4583333333333333,
+        "phase_pct": 81.04166666666667
+      },
+      "markov": {
+        "hits": 12,
+        "by_snr": [
+          1,
+          3,
+          8
+        ],
+        "rescued": 1,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          12.5
+        ],
+        "mae": 6.666666666666667,
+        "phase_pct": 66.328125
+      },
+      "potts": {
+        "hits": 11,
+        "by_snr": [
+          1,
+          2,
+          8
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 6.791666666666667,
+        "phase_pct": 65.69010416666667
+      }
+    }
+  },
+  "20": {
+    "n": 24,
+    "covered": 24,
+    "period_matches": 24,
+    "methods": {
+      "clock": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 5,
+        "lost": 1,
+        "delta_pp_ci": [
+          0.0,
+          33.33
+        ],
+        "mae": 0.375,
+        "phase_pct": 90.0
+      },
+      "aligned": {
+        "hits": 1,
+        "by_snr": [
+          0,
+          0,
+          1
+        ],
+        "rescued": 0,
+        "lost": 17,
+        "delta_pp_ci": [
+          -83.33,
+          -58.33
+        ],
+        "mae": 5.541666666666667,
+        "phase_pct": 38.515625
+      },
+      "renewal": {
+        "hits": 18,
+        "by_snr": [
+          2,
+          8,
+          8
+        ],
+        "rescued": 2,
+        "lost": 2,
+        "delta_pp_ci": [
+          -16.67,
+          16.67
+        ],
+        "mae": 1.9583333333333333,
+        "phase_pct": 79.6484375
+      },
+      "mixture": {
+        "hits": 22,
+        "by_snr": [
+          6,
+          8,
+          8
+        ],
+        "rescued": 5,
+        "lost": 1,
+        "delta_pp_ci": [
+          0.0,
+          33.33
+        ],
+        "mae": 0.375,
+        "phase_pct": 90.0
+      },
+      "markov": {
+        "hits": 19,
+        "by_snr": [
+          4,
+          7,
+          8
+        ],
+        "rescued": 2,
+        "lost": 1,
+        "delta_pp_ci": [
+          -8.33,
+          16.67
+        ],
+        "mae": 1.8333333333333333,
+        "phase_pct": 81.53645833333333
+      },
+      "potts": {
+        "hits": 18,
+        "by_snr": [
+          3,
+          7,
+          8
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 2.4166666666666665,
+        "phase_pct": 79.36197916666667
+      }
+    }
+  },
+  "31": {
+    "n": 24,
+    "covered": 24,
+    "period_matches": 23,
+    "methods": {
+      "clock": {
+        "hits": 21,
+        "by_snr": [
+          6,
+          7,
+          8
+        ],
+        "rescued": 5,
+        "lost": 0,
+        "delta_pp_ci": [
+          4.17,
+          41.67
+        ],
+        "mae": 0.2916666666666667,
+        "phase_pct": 89.77864583333333
+      },
+      "aligned": {
+        "hits": 9,
+        "by_snr": [
+          1,
+          3,
+          5
+        ],
+        "rescued": 2,
+        "lost": 9,
+        "delta_pp_ci": [
+          -62.5,
+          4.17
+        ],
+        "mae": 3.2083333333333335,
+        "phase_pct": 65.5859375
+      },
+      "renewal": {
+        "hits": 20,
+        "by_snr": [
+          5,
+          7,
+          8
+        ],
+        "rescued": 4,
+        "lost": 0,
+        "delta_pp_ci": [
+          4.17,
+          33.33
+        ],
+        "mae": 0.3333333333333333,
+        "phase_pct": 89.0625
+      },
+      "mixture": {
+        "hits": 21,
+        "by_snr": [
+          6,
+          7,
+          8
+        ],
+        "rescued": 5,
+        "lost": 0,
+        "delta_pp_ci": [
+          4.17,
+          41.67
+        ],
+        "mae": 0.2916666666666667,
+        "phase_pct": 89.77864583333333
+      },
+      "markov": {
+        "hits": 16,
+        "by_snr": [
+          3,
+          5,
+          8
+        ],
+        "rescued": 1,
+        "lost": 1,
+        "delta_pp_ci": [
+          -12.5,
+          12.5
+        ],
+        "mae": 1.4583333333333333,
+        "phase_pct": 80.13020833333333
+      },
+      "potts": {
+        "hits": 16,
+        "by_snr": [
+          3,
+          5,
+          8
+        ],
+        "rescued": 0,
+        "lost": 0,
+        "delta_pp_ci": [
+          0.0,
+          0.0
+        ],
+        "mae": 2.2083333333333335,
+        "phase_pct": 77.98177083333333
+      }
+    }
+  }
+}
