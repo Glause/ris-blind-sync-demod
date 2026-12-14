@@ -43,7 +43,7 @@ def make_case(t):
     return c['y'], c['x'], c['k0'], c['m_true']
 
 
-def run_method(name, y, x, k0, m_true):
+def run_method(name, y, x, k0, m_true, *, return_estimate=False):
     t0 = time.perf_counter()
     M = len(x)
     if name == 'mf':
@@ -106,7 +106,8 @@ def run_method(name, y, x, k0, m_true):
             m = Q[np.argmax(post[0], 1)]
     dt = time.perf_counter() - t0
     a = None if m is None else best_phase_acc(m, m_true)[0]
-    return dict(hit=bool(k == k0), mae=int(abs(k - k0)), acc=a, time_ms=dt * 1e3)
+    metrics = dict(hit=bool(k == k0), mae=int(abs(k - k0)), acc=a, time_ms=dt * 1e3)
+    return (metrics, k, m) if return_estimate else metrics
 
 
 def worker(t):

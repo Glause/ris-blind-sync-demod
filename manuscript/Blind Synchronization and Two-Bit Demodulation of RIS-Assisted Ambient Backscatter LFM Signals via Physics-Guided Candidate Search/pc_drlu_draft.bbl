@@ -301,12 +301,4 @@ J.~Liu, Y.~Liu, W.-K. Ma, M.~Shao, and A.~M.-C. So
   4541--4556, 2024, doi:~\BIBdoi{10.1109/tsp.2024.3458008}.
 \BIBentrySTDinterwordspacing
 
-\bibitem{liu2024exppII}
-\BIBentryALTinterwordspacing
-J.~Liu, Y.~Liu, W.-K. Ma, M.~Shao, and A.~M.-C. So
-\newblock  Extreme point pursuit---{Part II}: Further error bound analysis and
-  applications \newblock  \emph{IEEE Trans. Signal Process.}, vol.~72, pp.
-  4557--4572, 2024, doi:~\BIBdoi{10.1109/tsp.2024.3458015}.
-\BIBentrySTDinterwordspacing
-
 \end{thebibliography}

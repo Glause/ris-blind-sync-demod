@@ -39,7 +39,7 @@ def plot_validation(data, save, colors):
         outputs.append(dict(method=str(method), receiver_delay=int(delay),
                             compression_peak=peak, accuracy_percent=float(accuracy)))
         color = colors[index]
-        fig, (left, right) = plt.subplots(1, 2, figsize=(7.12, 1.0 if index == 6 else .66),
+        fig, (left, right) = plt.subplots(1, 2, figsize=(7.12, 1.0 if index == len(methods) - 1 else .66),
                                           gridspec_kw={"width_ratios": [1, 1.05]})
         last = index == len(methods) - 1
         fig.subplots_adjust(left=.069, right=.984, wspace=.21, top=.94, bottom=.38 if last else .09)
@@ -274,10 +274,15 @@ def band_color(color):
     return .86 + .14 * np.asarray(to_rgb(color))
 
 
-def comparison_panel(wide=False):
-    # Companion panels share their plotting dimensions.
-    fig, ax = plt.subplots(figsize=(3.45, 3.23) if wide else (2.45, 2.26))
-    fig.subplots_adjust(left=.19 if wide else .24, right=.975, bottom=.165, top=.96)
+def comparison_panel(wide=False, *, landscape=False):
+    # Companion panels have equal plotting dimensions.
+    size = (3.45, 2.25) if wide else (2.65, 1.85)
+    margins = dict(left=.18 if wide else .23, right=.975, bottom=.23, top=.96)
+    if not landscape:
+        size = (3.45, 3.23) if wide else (2.45, 2.26)
+        margins = dict(left=.19 if wide else .24, right=.975, bottom=.165, top=.96)
+    fig, ax = plt.subplots(figsize=size)
+    fig.subplots_adjust(**margins)
     return fig, ax
 
 
