@@ -1,0 +1,38 @@
+{
+  "-6": {
+    "counts": {
+      "hit": 50,
+      "inside": 150,
+      "outside": 0
+    },
+    "covered": 200,
+    "miss_accuracy": [
+      39.68333333333333,
+      81.85416666666667
+    ]
+  },
+  "-4": {
+    "counts": {
+      "hit": 153,
+      "inside": 47,
+      "outside": 0
+    },
+    "covered": 200,
+    "miss_accuracy": [
+      42.2406914893617,
+      90.27925531914893
+    ]
+  },
+  "-2": {
+    "counts": {
+      "hit": 200,
+      "inside": 0,
+      "outside": 0
+    },
+    "covered": 200,
+    "miss_accuracy": [
+      null,
+      null
+    ]
+  }
+}

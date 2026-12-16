@@ -1,0 +1,130 @@
+{
+  "seeds": [
+    3300100,
+    3300299
+  ],
+  "per_cell": 200,
+  "intervals": "5000 paired bootstrap resamples of seeds",
+  "results": {
+    "-6": {
+      "irregular_minus_fixed": {
+        "accuracy": {
+          "first": 55.79375,
+          "second": 56.9171875,
+          "difference": 1.1234375,
+          "ci95": [
+            -2.4721484374999996,
+            4.7205078124999975
+          ]
+        },
+        "hit": {
+          "first": 33.0,
+          "second": 36.0,
+          "difference": 3.0,
+          "ci95": [
+            -4.0,
+            10.0
+          ]
+        },
+        "mae": {
+          "first": 4.365,
+          "second": 4.285,
+          "difference": -0.08,
+          "ci95": [
+            -0.775,
+            0.625
+          ]
+        }
+      },
+      "profiled_minus_quadratic": {
+        "first": 68.6546875,
+        "second": 82.8875,
+        "difference": 14.2328125,
+        "ci95": [
+          12.5125,
+          15.906445312499997
+        ]
+      }
+    },
+    "-4": {
+      "irregular_minus_fixed": {
+        "accuracy": {
+          "first": 83.9296875,
+          "second": 80.5703125,
+          "difference": -3.359375,
+          "ci95": [
+            -6.875,
+            0.11015624999998863
+          ]
+        },
+        "hit": {
+          "first": 80.5,
+          "second": 77.5,
+          "difference": -3.0,
+          "ci95": [
+            -9.5,
+            3.5
+          ]
+        },
+        "mae": {
+          "first": 0.735,
+          "second": 1.14,
+          "difference": 0.405,
+          "ci95": [
+            0.035,
+            0.79
+          ]
+        }
+      },
+      "profiled_minus_quadratic": {
+        "first": 82.9515625,
+        "second": 91.990625,
+        "difference": 9.0390625,
+        "ci95": [
+          7.69359375,
+          10.40625
+        ]
+      }
+    },
+    "-2": {
+      "irregular_minus_fixed": {
+        "accuracy": {
+          "first": 96.671875,
+          "second": 96.2578125,
+          "difference": -0.4140625,
+          "ci95": [
+            -1.25625,
+            0.16875
+          ]
+        },
+        "hit": {
+          "first": 100.0,
+          "second": 99.5,
+          "difference": -0.5,
+          "ci95": [
+            -1.5,
+            0.0
+          ]
+        },
+        "mae": {
+          "first": 0.0,
+          "second": 0.055,
+          "difference": 0.055,
+          "ci95": [
+            0.0,
+            0.165
+          ]
+        }
+      },
+      "profiled_minus_quadratic": {
+        "first": 93.4734375,
+        "second": 96.4453125,
+        "difference": 2.971875,
+        "ci95": [
+          2.2390234375,
+          3.7625
+        ]
+      }
+    }
+  }
+}

@@ -11,6 +11,11 @@ This repository studies blind delay synchronization and two-bit phase-sequence r
 
 ## Method overview
 
+The current manuscript uses a profiled Potts persistence penalty and a four-state Viterbi fit after short-time coherence screening. Its [replay protocol and main findings](results/potts_confirmation/README.md) cover the current tables and the per-receiver figure panels.
+
+### Frozen EXPP-I receiver
+
+
 `STCI -> exact gated correlation peak -> local top-K -> LS-EXPP-I -> profiled regularized ranking -> final hard QPSK`
 
 An optional 1-D CNN predicts a bounded residual delay offset in `[-8, 8]`. Its corrected window is passed back to the same model-based demodulator; the CNN does not predict the phase sequence.
@@ -24,7 +29,7 @@ from ris_blind_sync import solve_joint, TAES_FINAL_PRESET
 result = solve_joint(y, x, **TAES_FINAL_PRESET)
 ```
 
-The [English manuscript](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) uses locked campaign `4f604720fec2`, seeds 1001000–1001199, six SNRs and two paired gain conditions. See the [current results index](results/README.md) for published tables, paper figures, and local archive paths. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
+The current [English manuscript](manuscript/Blind%20Synchronization%20and%20Two-Bit%20Demodulation%20of%20RIS-Assisted%20Ambient%20Backscatter%20LFM%20Signals%20via%20Physics-Guided%20Candidate%20Search/pc_drlu_draft.pdf) uses the Potts confirmation cohort, seeds 3000000–3000199, seven SNRs and two paired gain conditions. The frozen EXPP-I campaign used seeds 1001000–1001199 and six SNRs. See the [current results index](results/README.md) for published tables, paper figures, and local archive paths. The supplementary [holding-time experiment](reports/taes_revision_20261119/holding_sensitivity.py) and [candidate and CNN comparisons](reports/taes_revision_20261119/check_frozen_results.py) accompany the revised results.
 
 To reproduce the supplementary holding-time table from its saved records, run the following command from the repository root. Omitting the final flag regenerates the 800 observations with the frozen receiver.
 
@@ -32,7 +37,7 @@ To reproduce the supplementary holding-time table from its saved records, run th
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python reports/taes_revision_20261119/holding_sensitivity.py --summarize-only
 ```
 
-The [earlier confirmation](reports/taes_final_review/FINAL_REVIEW_REPORT.md) and the [historical Chinese manuscript](manuscript/中文论文.md) use seeds 130000–130199. The [expanded Chinese manuscript](manuscript/中文学位论文扩展稿.md) follows the current English manuscript and includes the separate holding-time study. The quick-start evaluation below defaults to the historical positive-real cohort beginning at seed 9999.
+The [earlier confirmation](reports/taes_final_review/FINAL_REVIEW_REPORT.md) and the [historical Chinese manuscript](manuscript/中文论文.md) use seeds 130000–130199. The [expanded Chinese manuscript](manuscript/中文学位论文扩展稿.md) documents the earlier EXPP-I manuscript and its separate holding-time study. The quick-start evaluation below defaults to the historical positive-real cohort beginning at seed 9999.
 
 Measured I/Q processing lives in `src/ris_blind_sync/measurements/`. The [measured-data reproduction commands](docs/MEASURED_DATA.md) cover narrowband checks, wideband blind reception, inter-record registration, and the residual-peak gain check. The original `.mmap` files remain in the measurement data directory.
 

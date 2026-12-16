@@ -1,0 +1,80 @@
+{
+  "main_records": 22400,
+  "extra_records": 9500,
+  "segment_records": 6000,
+  "compression_rows": 19600,
+  "validation_seed": 3000000,
+  "true_delay": 1428,
+  "validation_panels": [
+    {
+      "method": "Proposed",
+      "receiver_delay": 1428,
+      "compression_peak": 1428,
+      "accuracy_percent": 93.75
+    },
+    {
+      "method": "Full-delay DP",
+      "receiver_delay": 1428,
+      "compression_peak": 1428,
+      "accuracy_percent": 93.75
+    },
+    {
+      "method": "Quadratic DP",
+      "receiver_delay": 1428,
+      "compression_peak": 1428,
+      "accuracy_percent": 94.0625
+    },
+    {
+      "method": "STCI + DP",
+      "receiver_delay": 1432,
+      "compression_peak": 1432,
+      "accuracy_percent": 26.875
+    },
+    {
+      "method": "STCI + slicer",
+      "receiver_delay": 1432,
+      "compression_peak": 1432,
+      "accuracy_percent": 28.125
+    },
+    {
+      "method": "MF + slicer",
+      "receiver_delay": 1421,
+      "compression_peak": 1421,
+      "accuracy_percent": 27.500000000000004
+    }
+  ],
+  "paper_metrics": {
+    "HitPropFour": "76.5",
+    "AccPropFour": "81.7",
+    "HitPropTwo": "100.0",
+    "AccPropTwo": "96.6",
+    "AlignPropFour": "92.8",
+    "AlignTVFour": "81.6",
+    "PulseBareFour": "-13.11",
+    "PulsePropFour": "0.20",
+    "FullDiffAcc": "\\mbox{$-0.003$} (95\\% CI $-0.010$ to $0.000$)",
+    "FullDiffHit": "0.000 (95\\% CI 0.000 to 0.000)"
+  },
+  "runtime_ms": {
+    "prop": 277.68336061853915,
+    "full": 5901.199729026605,
+    "tv": 375.3669273185854,
+    "stci_dp": 111.21946972950052,
+    "stci_slice": 64.09262008188914,
+    "mf_slice": 5.120913110052546
+  },
+  "replay_audit": {
+    "main_backend_counts": {
+      "reference": 1826,
+      "kernel_replay": 974
+    },
+    "duplicate_tasks": 301,
+    "sha256": {
+      "segments.jsonl": "c4cc3726da808d7a795aedd05ce2127dd0de598622117689b044fd0a91ecd9ee",
+      "extra.jsonl": "7adf8d9e271cb75db9bbff3f2bc8ae92eba173678a0ccd6fec0811c382ea3d89",
+      "slicers.jsonl": "9f6e92de5f837d7f22b0ea901ea514c39a9328a106f70556a737a2843f2770e2",
+      "timing.json": "61d4d35fa284121907b164586327de8917ec0c9d7dbf212d5a70a30babedc731",
+      "main.jsonl": "c7317334a26f75fed32689966a5f14e21dd851b26b87bb248e497655c94d5fba"
+    }
+  }
+}

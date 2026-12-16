@@ -1,10 +1,8 @@
-# 当前论文结果
+# 论文结果
 
-- [tables/](tables/) 保存全量扫描和配对统计的汇总、候选召回与 CNN 诊断、补齐扫描的逐记录指标以及保持时长补充实验。新增脉压数据见[跨 SNR 汇总](tables/pulse_compression_summary.csv)和[验证记录逐算法统计](tables/validation_compression.json)。
-- [figures/](figures/) 保存当前英文稿实际引用的 18 个独立图件，包括整合接收机主线与 CNN 支路的图 1、图 5 的七组逐算法子图，以及两张跨 SNR 脉压诊断。每张图提供同名 PDF、300 dpi PNG 和 EPS。实验图的 PDF 和 EPS 均使用矢量曲线和嵌入的 Times New Roman 字体。
-- [figure_inputs/](figure_inputs/) 保存重建论文表图需要的小型输入，包括锁定配置、验证实例和 CNN 输出。
+当前论文采用 [Potts/Viterbi 复验](potts_confirmation/README.md)。[figures/](figures/) 是论文图件的独立导出，提供矢量 PDF、EPS 和 300 dpi PNG。LaTeX 源文件负责子图编号和图注。
 
-完整测试队列是 4f604720fec2，包含 200 个独立种子、6 个 SNR 和 2 种常增益条件。补充保持时长试验另用 100 个种子。详见[完整扫描结果](../reports/taes_manuscript_consolidation/FULL_200_RESULTS.md)及[中文扩展稿](../manuscript/中文学位论文扩展稿.md)。
+[原 EXPP-I 表格与汇总](tables/) 和 [出图输入](figure_inputs/) 保留供历史复现。下文的锁定队列 4f604720fec2 与 EXPP-I 出图命令对应原版论文。当前稿件的生成命令见 Potts/Viterbi 复验说明。
 
 ## 本地归档与复算
 
