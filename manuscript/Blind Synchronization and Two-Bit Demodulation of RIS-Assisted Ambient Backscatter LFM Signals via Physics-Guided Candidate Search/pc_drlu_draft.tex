@@ -402,7 +402,17 @@ The timing decision is $\widehat k=\arg\max_{k\in\mathcal P}\Lambda(k)$. The max
 	\begin{figure*}[t]
 	\centering
 	\captionsetup[subfloat]{farskip=2pt,nearskip=0pt,captionskip=2pt}
-	\input{tables/validation_panels.tex}
+	\subfloat[SCML, $\widehat k=1428$, peak at 1428, 93.75\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_1.pdf}}
+\par
+\subfloat[Potts, $\widehat k=1428$, peak at 1428, 93.75\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_2.pdf}}
+\par
+\subfloat[Markov, $\widehat k=1428$, peak at 1428, 93.75\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_3.pdf}}
+\par
+\subfloat[EXPP-I, $\widehat k=1433$, peak at 1433, 31.87\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_4.pdf}}
+\par
+\subfloat[STCI, $\widehat k=1432$, peak at 1432, 28.12\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_5.pdf}}
+\par
+\subfloat[MF, $\widehat k=1421$, peak at 1421, 27.50\% state accuracy.]{\includegraphics[width=.94\textwidth]{consolidated/validation_receiver_6.pdf}}
 	\caption{Per-receiver comparison on the retained illustrative record ($-4$\,dB, random-phase gain). Left: true states (gray) and the rotation-aligned recovered states (dashed). Right: true-template and receiver-template pulse compression, on the same dB scale. The vertical line denotes the true onset, the circle denotes the receiver estimate, and the triangle is the plotted template's global peak.}
 	\label{fig:single_record}
 	\end{figure*}
@@ -496,7 +506,23 @@ Two passes alternate a gain estimate with 60 projected updates. Within a pass, $
 
 \emph{STCI and MF (single-peak references).} STCI selects the maximum of~\eqref{eq:stci}. The matched filter (MF) instead maximizes $|\bm x^H\bm y_k|$. The first combines local coherent sums and the second uses the entire pulse coherently. For the state and compression panels both apply a common slicer at the chosen start. They estimate the phase as $\arg(\sum_i z_k[i]^4)/4$, derotate the window and choose the nearest QPSK state at each sample. Slicing leaves their delay estimates unchanged.
 
-\input{tables/main_results.tex}
+\begin{table*}[!t]
+\centering\footnotesize
+\caption{Paired random-phase simulations, 200 seeds at seven SNRs. Brackets give pointwise 95\% intervals from 10,000 seed-cluster bootstrap draws.}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Receiver & Exact onset (\%) & MAE (samples) & State accuracy (\%) \\
+\midrule
+Proposed SCML & 96.21 [95.07, 97.29] & 0.10 [0.07, 0.13] & 94.42 [93.90, 94.92] \\
+Potts & 86.43 [85.00, 87.93] & 0.88 [0.74, 1.03] & 89.82 [89.04, 90.62] \\
+Markov & 89.21 [87.71, 90.71] & 0.66 [0.53, 0.79] & 91.19 [90.42, 91.95] \\
+EXPP-I & 73.29 [71.21, 75.36] & 1.19 [1.04, 1.34] & 81.42 [80.27, 82.56] \\
+STCI & 29.86 [25.29, 34.64] & 1.80 [1.62, 1.98] & 54.30 [52.80, 55.82] \\
+MF & 2.71 [1.00, 4.79] & 13.46 [11.08, 16.62] & 33.12 [32.12, 34.23] \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \subsection{Endpoints and Paired Inference}
 The primary contrast averages the SCML-minus-Potts difference in exact hits over the seven SNRs within each seed, then over seeds. We report percentile intervals from 10,000 paired bootstrap draws of whole seeds. Secondary intervals are pointwise. Mean absolute error (MAE) averages $|\widehat k-k_0|$ in samples. State accuracy counts matching samples after the best common QPSK rotation, including records with timing errors.
@@ -531,10 +557,38 @@ At $-6$\,dB, SCML obtained 64, 133 and 157 hits in 200 trials for $P=4,16,64$, r
 
 \emph{Post hoc quadratic control.} Replacing $\Lambda(k)$ by~\eqref{eq:qclock} on the same shortlists gave 295 of 1400 hits, including 19, 26 and 32 at $-6,-4,-2$\,dB. Even at $6$\,dB, only 63 of 200 estimates were exact. Despite the positive mean gap in~\eqref{eq:mean_gap_clock}, pairwise coherence alone provided much weaker discrimination than the full score on these records.
 
-\input{tables/persistence_controls.tex}
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Exact onset counts across three SNRs. The asynchronous rows give the symbol length in samples.}
+\label{tab:persistence_controls}
+\begin{tabular}{lccccc}
+\toprule
+Updates & N & Potts & Aligned & SCML & Renewal \\
+\midrule
+Fixed & 192 & 130 & 191 & 175 & 152 \\
+Irregular & 192 & 128 & 81 & 147 & 156 \\
+Async. 13 & 192 & 95 & 2 & 156 & 105 \\
+Async. 20 & 192 & 129 & 36 & 184 & 154 \\
+Async. 31 & 192 & 151 & 110 & 183 & 174 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Where Synchronization Fails}
-\input{tables/timing_diagnostics.tex}
+\begin{table}[!t]
+\centering\footnotesize
+\caption{Timing diagnostics, 200 records per SNR. Out and In count misses outside and inside the shortlist. The last column counts correct period estimates.}
+\label{tab:timing_diagnostics}
+\begin{tabular}{lccccc}
+\toprule
+dB & Covered & Hits & Out & In & $\widehat D=20$ \\
+\midrule
+-6 & 200 & 157 & 0 & 43 & 198 \\
+-4 & 200 & 190 & 0 & 10 & 199 \\
+-2 & 200 & 200 & 0 & 0 & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
 All 1400 true onsets survived the 64-window screen. The 43 errors at $-6$\,dB and 10 at $-4$\,dB therefore arose within the candidate list (Table~\ref{tab:timing_diagnostics}). In 52 of those 53 cases SCML estimated the period correctly. A correct period still allows different alignments between the pulse and the symbol grid. Among the 53 errors, 20 displaced the estimate by one sample. Coverage in these single-pulse records gives no guarantee for longer records or additional strong returns.
 
 A separate diagnostic on eight development seeds (6550100--6550107) at $-6,-4,-2$\,dB fitted all 2881 starts by Algorithm~\ref{alg:window_fit}. Ranking by the profile gave 18 hits in 24 trials. Ranking instead by the largest full-record compression peak of each fitted template gave 10. The template fitted at the supplied true onset peaked there in all 24 trials. Other windows could produce even larger peaks by adapting their own paths to the data. This diagnostic motivates averaging over possible symbol sequences when choosing a delay.
